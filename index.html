@@ -2340,6 +2340,112 @@ body.in-parents .pet-widget{opacity:0;pointer-events:none;transform:translateY(1
  .fest-admin-grid{grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr))}
  #parents .qactions .btn{flex:1 1 auto;justify-content:center}
 }
+
+/* ── 怪獸星球大冒險：教怪獸／世界地圖／星星商店／成就證書／弱點專練 ── */
+.plus-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.plus-tab{min-width:0;border:3px solid var(--line);background:#fff;border-radius:22px;padding:14px 8px;
+ color:var(--green);font-weight:900;font-size:18px;line-height:1.35}
+.plus-tab small{display:block;color:var(--muted);font-size:13px;font-weight:700;margin-top:3px}
+.plus-tab.on{border-color:var(--orange);background:#fff3da;box-shadow:0 10px 22px rgba(159,94,57,.16)}
+.plus-panel{min-width:0}
+.plus-panel.hidden{display:none}
+.plus-lead{color:var(--muted);font-weight:700;margin:0 0 16px}
+.plus-stats{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.plus-stat{background:var(--mint);border-radius:999px;padding:8px 16px;font-weight:900;color:var(--green);min-width:0}
+.teach-stage{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
+.teach-pet{text-align:center;background:linear-gradient(165deg,#e2f3f7,#e2f5e9);border-radius:26px;padding:16px;min-width:0}
+.teach-pet .pet-art{max-width:190px;margin:0 auto}
+.teach-pet b{display:block;color:var(--green);font-size:21px;margin-top:4px}
+.teach-speech{position:relative;background:#fff8e8;border:3px solid #f0d9a8;border-radius:24px;
+ padding:18px 20px;font-size:20px;font-weight:900;color:var(--ink);overflow-wrap:anywhere}
+.teach-speech:before{content:"";position:absolute;left:-14px;top:34px;border:7px solid transparent;border-right-color:#f0d9a8}
+.teach-answer{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:4px 16px;margin:4px 2px}
+.teach-judge{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.teach-judge .btn{justify-content:center;min-height:64px;font-size:19px;min-width:0}
+.world-ship{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;
+ background:linear-gradient(135deg,#dff3e8,#e2f3f7);border-radius:26px;padding:18px 20px;margin-bottom:18px}
+.world-ship h3{color:var(--green);font-size:24px}
+.world-ship p{margin:4px 0 0;color:var(--muted);font-weight:700}
+.ship-meter{height:18px;background:#fff;border-radius:999px;overflow:hidden;margin-top:12px;border:2px solid var(--line)}
+.ship-meter i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--orange));border-radius:999px;transition:width .4s}
+.ship-frag{text-align:center;background:#fff;border-radius:22px;padding:12px 18px;min-width:118px}
+.ship-frag b{display:block;font-size:34px;line-height:1;color:var(--orange-d)}
+.ship-frag span{font-weight:900;color:var(--muted);font-size:14px}
+.world-map{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:8px 0}
+.world-node{position:relative;min-width:0;border:3px solid var(--line);background:#fff;border-radius:26px;
+ padding:18px 14px;text-align:center;color:var(--ink);box-shadow:0 8px 20px rgba(58,110,120,.08)}
+.world-node:nth-child(2),.world-node:nth-child(5){transform:translateY(18px)}
+.world-node.on{border-color:var(--orange);background:#fff8e8}
+.world-node.locked{opacity:.58;filter:saturate(.55)}
+.world-node .wn-ic{display:flex;align-items:center;justify-content:center;width:72px;height:72px;margin:0 auto 8px;
+ border-radius:50%;background:var(--mint)}
+.world-node .wn-ic svg{width:48px;height:48px}
+.world-node b{display:block;color:var(--green);font-size:20px;line-height:1.3;overflow-wrap:anywhere}
+.world-node span{display:block;color:var(--muted);font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.world-node .wn-stars{color:var(--amber);font-size:18px;letter-spacing:2px}
+.world-detail{margin-top:26px;background:#fff8e8;border:3px dashed #e8cf9e;border-radius:26px;padding:20px}
+.world-detail h3{color:var(--green);font-size:24px;margin-bottom:6px}
+.world-detail p{margin:0 0 12px;color:var(--muted);font-weight:700}
+.shop-top{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start;margin-bottom:18px}
+.shop-preview{text-align:center;background:linear-gradient(165deg,#fff3da,#e2f5e9);border-radius:26px;padding:16px;min-width:0}
+.shop-preview .pet-art{max-width:205px;margin:0 auto}
+.shop-preview b{display:block;color:var(--green);font-size:21px}
+.shop-balance{font-size:22px;font-weight:900;color:var(--orange-d)}
+.shop-filters{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.shop-filter{border:2.5px solid var(--line);background:#fff;color:var(--green);border-radius:999px;
+ padding:9px 18px;font-weight:900;min-height:48px}
+.shop-filter.on{border-color:var(--orange);background:#fff3da}
+.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.shop-card{min-width:0;border:3px solid var(--line);border-radius:24px;padding:16px;background:#fff;text-align:center}
+.shop-card.equipped{border-color:var(--green2);background:#eefaf2}
+.shop-card .shop-ic{display:flex;align-items:center;justify-content:center;width:82px;height:82px;margin:0 auto 8px;
+ border-radius:50%;background:#fff3da}
+.shop-card .shop-ic svg{width:62px;height:62px}
+.shop-card h4{margin:0;color:var(--green);font-size:20px}
+.shop-card p{margin:4px 0 10px;color:var(--muted);font-weight:700;font-size:14.5px}
+.shop-card .btn{width:100%;justify-content:center;min-width:0;padding-left:12px;padding-right:12px}
+.shop-price{font-weight:900;color:var(--orange-d);margin-bottom:10px}
+.cert-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cert-card{min-width:0;border:3px solid var(--line);border-radius:24px;padding:18px;background:#fff}
+.cert-card.unlocked{border-color:#e8cf9e;background:linear-gradient(160deg,#fffdf4,#fff3da)}
+.cert-card h4{margin:0 0 4px;color:var(--green);font-size:20px}
+.cert-card p{margin:0;color:var(--muted);font-weight:700}
+.cert-progress{height:14px;background:var(--mint);border-radius:999px;overflow:hidden;margin:12px 0 6px}
+.cert-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--amber))}
+.cert-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.cert-actions .btn{min-width:0;flex:1 1 150px;justify-content:center;padding-left:12px;padding-right:12px}
+.letter-box{margin-top:18px;background:#fffdf4;border:3px dashed #e8cf9e;border-radius:26px;padding:22px}
+.letter-box h3{color:var(--green);font-size:24px;margin-bottom:10px}
+.letter-body{white-space:pre-wrap;font-size:18px;line-height:1.9;overflow-wrap:anywhere}
+.weak-banner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.weak-banner h3{color:var(--green);font-size:24px;margin-bottom:4px}
+.weak-banner p{margin:0;color:var(--muted);font-weight:700}
+.weak-note-chip{display:inline-block;background:#fff3da;color:var(--orange-d);border-radius:999px;
+ padding:3px 13px;font-weight:900;margin:6px 4px 0 0}
+@media(max-width:760px){
+ .plus-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .teach-stage,.shop-top{grid-template-columns:1fr}
+ .teach-pet,.shop-preview{max-width:320px;width:100%;margin:0 auto}
+ .teach-speech:before{left:34px;top:-14px;border-right-color:transparent;border-bottom-color:#f0d9a8}
+ .world-map{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .world-node:nth-child(2),.world-node:nth-child(5){transform:none}
+ .world-node{padding:14px 8px}
+ .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cert-grid{grid-template-columns:1fr}
+ .world-ship,.weak-banner{grid-template-columns:1fr}
+ .ship-frag{justify-self:start}
+ .weak-banner .btn{width:100%;justify-content:center}
+}
+@media(max-width:430px){
+ .plus-tab{font-size:16.5px;padding:12px 4px}
+ .teach-judge{grid-template-columns:1fr}
+ .shop-grid{grid-template-columns:1fr}
+ .world-node b{font-size:17.5px}
+ .world-node .wn-ic{width:60px;height:60px}
+ .world-node .wn-ic svg{width:40px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){.ship-meter i{transition:none}}
+
 </style>
 </head>
 <body class="gate-open">
@@ -2491,6 +2597,7 @@ body.in-parents .pet-widget{opacity:0;pointer-events:none;transform:translateY(1
     <button class="btn solid-o" id="ppFeed" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-cookie"/></svg></span>餵點心（10 金幣 · +15 經驗）</button>
     <button class="btn ghost" id="ppReport" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-heart-house"/></svg></span>家長報告與進度碼</button>
     <button class="btn solid-o" id="designOpenPanel" type="button">設計我的怪獸</button>
+    <button class="btn ghost" id="ppShop" type="button">星星商店・幫怪獸裝扮</button>
     <button class="btn ghost" id="ppChange" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-swap"/></svg></span>換年級／名字／小怪獸</button>
     <ul class="pet-earn">
       <li><span class="earn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-clipboard"/></svg></span>答對一題：+10 經驗、+2 金幣</li>
@@ -2599,6 +2706,7 @@ body.in-parents .pet-widget{opacity:0;pointer-events:none;transform:translateY(1
   <a href="#calendar"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>行事曆</a>
   <a href="#grades"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-stairs"/></svg></span>年級</a>
   <a href="#challenge"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-rocket"/></svg></span>挑戰</a>
+  <a href="#monsterPlus"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-map-flag"/></svg></span>大冒險</a>
   <a href="#contest"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-trophy"/></svg></span>競賽模擬</a>
   <a href="#quiz"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-pencil"/></svg></span>練習</a>
       <a href="#speaking"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-speaker"/></svg></span>口說跟讀</a>
@@ -2701,6 +2809,59 @@ body.in-parents .pet-widget{opacity:0;pointer-events:none;transform:translateY(1
         <button class="type-tab" type="button" data-cog="find"><span><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-magnifier"/></svg></span>專注找找<small>找出不一樣的那個</small></span></button>
       </div>
       <div id="cogPlay"></div>
+    </div>
+  </section>
+
+
+  <!-- 家長指定的弱點專練（孩子端入口） -->
+  <section class="sec hidden" id="weakAssignPanel" aria-label="弱點專練">
+    <div class="panel">
+      <div id="weakAssignSummary"></div>
+      <div id="weakPlay" class="hidden" style="margin-top:18px"></div>
+    </div>
+  </section>
+
+  <!-- 怪獸星球大冒險：教怪獸／世界地圖／星星商店／成就證書與怪獸的信 -->
+  <section class="sec" id="monsterPlus">
+    <div class="sec-head">
+      <h2><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-rocket"/></svg></span>怪獸星球大冒險</h2>
+      <p>你當小老師教怪獸、收集星星碎片修復學院飛船，還能用星星幫怪獸買裝扮！</p>
+    </div>
+    <div class="panel">
+      <div class="plus-tabs" role="tablist" aria-label="怪獸星球大冒險玩法">
+        <button class="plus-tab on" type="button" role="tab" aria-selected="true" data-plus-tab="teach">教怪獸<small>你當老師，糾正牠</small></button>
+        <button class="plus-tab" type="button" role="tab" aria-selected="false" data-plus-tab="world">世界地圖<small>修復學院飛船</small></button>
+        <button class="plus-tab" type="button" role="tab" aria-selected="false" data-plus-tab="shop">星星商店<small>帽子與搞怪配件</small></button>
+        <button class="plus-tab" type="button" role="tab" aria-selected="false" data-plus-tab="cert">成就與信<small>證書和怪獸來信</small></button>
+      </div>
+
+      <div class="plus-panel" data-plus-panel="teach">
+        <p class="plus-lead">怪獸會先回答一題，有時候牠會故意答錯。你是小老師，要判斷牠答對還是答錯；答錯時，再選出正確答案教牠。</p>
+        <div id="teachSetup">
+          <div class="subj-wrap" id="teachSubjects"><span class="lab">選科目</span></div>
+          <div class="plus-stats" id="teachStats"></div>
+          <div class="qactions">
+            <button class="btn solid" id="teachStart" type="button">開始教怪獸（8 題）</button>
+          </div>
+        </div>
+        <div id="teachPlay" class="hidden"></div>
+      </div>
+
+      <div class="plus-panel hidden" data-plus-panel="world">
+        <p class="plus-lead">學院飛船的星星碎片散落在怪獸星球各地。每個地點練一種科目技能，通過闖關收集碎片，飛船就能慢慢修好，新的地區也會解鎖。</p>
+        <div id="worldBox"></div>
+      </div>
+
+      <div class="plus-panel hidden" data-plus-panel="shop">
+        <p class="plus-lead">答題和挑戰賺到的星星可以在這裡花：買帽子、眼鏡、披風和搞怪零件，穿到你的怪獸身上。買過的配件會跟著進度碼保存。</p>
+        <div id="shopBox"></div>
+      </div>
+
+      <div class="plus-panel hidden" data-plus-panel="cert">
+        <p class="plus-lead">達成里程碑就能下載成就證書，還會收到怪獸寫給你的信。證書可以存成圖片，也可以下載列印版回家印出來。</p>
+        <div id="certBox"></div>
+        <div id="letterBox"></div>
+      </div>
     </div>
   </section>
 
@@ -3188,7 +3349,7 @@ body.in-parents .pet-widget{opacity:0;pointer-events:none;transform:translateY(1
       </div>
       <div class="progress-code">
         <h4 style="margin:0 0 6px;color:var(--green);font-size:17px">保存進度（進度碼）</h4>
-        <p style="margin:0 0 12px;color:var(--muted);font-weight:700">離開前先產生進度碼並複製保存；下次開啟或換裝置時，把進度碼貼回來按「還原進度」，年級、名字、小怪獸、星星、進化、闖關、錯題、報告、月報、獎勵規則、徽章與護眼設定都會回來。請勿把進度碼分享給陌生人。</p>
+        <p style="margin:0 0 12px;color:var(--muted);font-weight:700">離開前先產生進度碼並複製保存；下次開啟或換裝置時，把進度碼貼回來按「還原進度」，年級、名字、小怪獸、星星、進化、闖關、錯題、報告、月報、獎勵規則、徽章、星星商店裝扮、成就證書、弱點專練與護眼設定都會回來。請勿把進度碼分享給陌生人。</p>
         <textarea id="progressCode" aria-label="進度碼" placeholder="進度碼會出現在這裡，也可以把之前保存的進度碼貼進來"></textarea>
         <div class="qactions" style="margin-top:12px">
           <button class="btn solid" id="makeCode" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-wand"/></svg></span>產生進度碼</button>
@@ -3203,6 +3364,33 @@ body.in-parents .pet-widget{opacity:0;pointer-events:none;transform:translateY(1
       <div id="adminBody">
         <h4 style="color:var(--green);font-size:19px;margin:0 0 10px">積分總覽</h4>
         <div id="pointsOverview"></div>
+
+        <div class="progress-code" id="weakAssignSettings">
+          <h4 style="color:var(--green);font-size:19px;margin:0 0 6px">弱點專練指定</h4>
+          <p style="margin:0 0 14px;color:var(--muted);font-weight:700">家長指定科目與單元後，孩子端首頁會出現「弱點專練」入口，題目會優先挑和該單元相關的題目，作答紀錄也會併入報告與進度碼。</p>
+          <div class="admin-grid">
+            <div class="admin-field"><label for="weakGrade">年級</label>
+              <select id="weakGrade"></select></div>
+            <div class="admin-field"><label for="weakSubject">科目</label>
+              <select id="weakSubject"></select></div>
+            <div class="admin-field"><label for="weakUnit">單元</label>
+              <select id="weakUnit"></select></div>
+            <div class="admin-field"><label for="weakCount">題數</label>
+              <select id="weakCount">
+                <option value="5">5 題</option>
+                <option value="8" selected>8 題</option>
+                <option value="10">10 題</option>
+                <option value="12">12 題</option>
+              </select></div>
+            <div class="admin-field" style="grid-column:1/-1"><label for="weakNote">給孩子的話（可不填）</label>
+              <input id="weakNote" type="text" maxlength="60" placeholder="例如：這一單元慢慢想，答錯沒關係"></div>
+          </div>
+          <div class="qactions" style="margin-top:14px">
+            <button class="btn solid" id="weakAssignSave" type="button">指定弱點專練</button>
+            <button class="btn ghost" id="weakAssignClear" type="button">取消指定</button>
+          </div>
+          <p class="type-note" id="weakAssignStatus" style="margin-top:10px" role="status"></p>
+        </div>
 
 <div class="progress-code" id="visitStatsBox">
 <h4 style="color:var(--green);font-size:19px;margin:0 0 6px">訪客統計（全站＋本機）</h4>
@@ -10800,6 +10988,933 @@ buildGate();gateCheck();
    document.body.classList.toggle("in-parents",es[0].isIntersecting);
  },{rootMargin:"-35% 0px -35% 0px"}).observe(sec);
 })();
+</script>
+
+<script>
+"use strict";
+/* ═══════════ 怪獸星球大冒險 ═══════════
+   教怪獸（孩子當老師）／世界地圖闖關（修復飛船）／星星商店裝扮／
+   成就證書＋怪獸的信／家長指定弱點專練。全部原創玩法，狀態併入進度碼。 */
+function plusDefault(){
+  return{shop:{owned:[],equipped:{head:"",face:"",body:"",fun:""}},
+    teach:{plays:0,points:0,total:0,full:0,best:0},
+    certs:{read:[]},weak:null};
+}
+function plusState(){
+  if(!LS.plus||typeof LS.plus!=="object")LS.plus=plusDefault();
+  var p=LS.plus,d=plusDefault();
+  if(!p.shop||typeof p.shop!=="object")p.shop=d.shop;
+  if(!Array.isArray(p.shop.owned))p.shop.owned=[];
+  if(!p.shop.equipped||typeof p.shop.equipped!=="object")p.shop.equipped=d.shop.equipped;
+  ["head","face","body","fun"].forEach(function(k){
+    if(typeof p.shop.equipped[k]!=="string")p.shop.equipped[k]="";
+  });
+  if(!p.teach||typeof p.teach!=="object")p.teach=d.teach;
+  ["plays","points","total","full","best"].forEach(function(k){
+    p.teach[k]=Math.max(0,Math.round(Number(p.teach[k])||0));
+  });
+  if(!p.certs||typeof p.certs!=="object"||!Array.isArray(p.certs.read))p.certs={read:[]};
+  if(p.weak&&typeof p.weak!=="object")p.weak=null;
+  return p;
+}
+function plusPet(){return (typeof profile!=="undefined"&&profile.pet)?profile.pet:PETS[0]}
+function plusChildName(){return (typeof profile!=="undefined"&&profile.name)?profile.name:"小小學習家"}
+function plusGrade(){return Math.min(6,Math.max(1,currentGrade||3))}
+
+/* ── 分頁切換 ── */
+function openPlusTab(name,scroll){
+  document.querySelectorAll("[data-plus-tab]").forEach(function(b){
+    var on=b.dataset.plusTab===name;
+    b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false");
+  });
+  document.querySelectorAll("[data-plus-panel]").forEach(function(p){
+    p.classList.toggle("hidden",p.dataset.plusPanel!==name);
+  });
+  if(scroll)$("monsterPlus").scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.querySelectorAll("[data-plus-tab]").forEach(function(b){
+  b.onclick=function(){openPlusTab(b.dataset.plusTab,false)};
+});
+var shopPanelBtn=$("ppShop");
+if(shopPanelBtn)shopPanelBtn.onclick=function(){
+  $("petPanel").classList.add("hidden");openPlusTab("shop",true);
+};
+
+/* ═══ 星星商店 ═══ */
+var SHOP_ITEMS=[
+ {id:"star-cap",name:"星星棒球帽",slot:"head",slotName:"頭上",price:8,desc:"帽子上有閃亮星星",color:"#4a86b8"},
+ {id:"party-hat",name:"派對尖帽",slot:"head",slotName:"頭上",price:10,desc:"慶祝時戴最適合",color:"#c25e7e"},
+ {id:"explorer-hat",name:"探險家帽",slot:"head",slotName:"頭上",price:14,desc:"去世界地圖探險用",color:"#b0894a"},
+ {id:"crown",name:"小皇冠",slot:"head",slotName:"頭上",price:24,desc:"閃閃發亮的皇冠",color:"#f0b84a"},
+ {id:"flower",name:"幸運小花",slot:"head",slotName:"頭上",price:6,desc:"別在頭邊的小花",color:"#f2a7bb"},
+ {id:"glasses",name:"圓框眼鏡",slot:"face",slotName:"臉上",price:9,desc:"看起來像小博士",color:"#3a3630"},
+ {id:"hero-mask",name:"英雄眼罩",slot:"face",slotName:"臉上",price:12,desc:"怪獸小英雄出動",color:"#2e8b74"},
+ {id:"star-shades",name:"星星墨鏡",slot:"face",slotName:"臉上",price:16,desc:"超級酷的星星眼鏡",color:"#7c6bb3"},
+ {id:"scarf",name:"薄荷圍巾",slot:"body",slotName:"身上",price:8,desc:"軟綿綿的圍巾",color:"#5fbfa5"},
+ {id:"gem-badge",name:"寶石徽章",slot:"body",slotName:"身上",price:12,desc:"胸前閃亮的寶石",color:"#5d9db8"},
+ {id:"cape",name:"英雄披風",slot:"body",slotName:"身上",price:18,desc:"跑起來會飄起來",color:"#c2514a"},
+ {id:"balloon",name:"星星氣球",slot:"fun",slotName:"搞怪零件",price:10,desc:"牽著一顆星星氣球",color:"#e07a4f"},
+ {id:"wand",name:"魔法棒",slot:"fun",slotName:"搞怪零件",price:15,desc:"揮一下就有星星",color:"#f0b84a"},
+ {id:"rocket",name:"迷你火箭",slot:"fun",slotName:"搞怪零件",price:22,desc:"背著小火箭出發",color:"#7fb6d9"}
+];
+function shopItem(id){
+  for(var i=0;i<SHOP_ITEMS.length;i++)if(SHOP_ITEMS[i].id===id)return SHOP_ITEMS[i];
+  return null;
+}
+function shopIcon(item){
+  var c=item.color,ink="#3a3630";
+  var art="";
+  if(item.slot==="head")art='<path d="M14 42 Q16 18 32 17 Q48 18 50 42 Q32 48 14 42Z" fill="'+c+'" stroke="'+ink+'" stroke-width="3.5" stroke-linejoin="round"/><path d="M8 44 Q32 52 56 44 L54 52 Q32 58 10 52Z" fill="'+c+'" stroke="'+ink+'" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 24 l2.4 5 5.5.7 -4 3.8 1 5.4 -4.9 -2.7 -4.9 2.7 1 -5.4 -4 -3.8 5.5 -.7Z" fill="#fff3da"/>';
+  else if(item.slot==="face")art='<circle cx="20" cy="32" r="12" fill="rgba(255,255,255,.45)" stroke="'+ink+'" stroke-width="4"/><circle cx="44" cy="32" r="12" fill="rgba(255,255,255,.45)" stroke="'+ink+'" stroke-width="4"/><path d="M32 30 Q32 25 32 30 M8 28 L3 22 M56 28 L61 22" stroke="'+ink+'" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="20" cy="32" r="3.5" fill="'+c+'"/><circle cx="44" cy="32" r="3.5" fill="'+c+'"/>';
+  else if(item.slot==="body")art='<path d="M14 14 Q32 26 50 14 L54 34 Q32 46 10 34Z" fill="'+c+'" stroke="'+ink+'" stroke-width="3.5" stroke-linejoin="round"/><path d="M40 34 L46 56 L34 58 L30 38Z" fill="'+c+'" stroke="'+ink+'" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 24 l2.4 5 5.5.7 -4 3.8 1 5.4 -4.9 -2.7 -4.9 2.7 1 -5.4 -4 -3.8 5.5 -.7Z" fill="#fff3da"/>';
+  else art='<path d="M32 8 l5 10.5 11.5 1.5 -8.4 8 2.1 11.4 -10.2 -5.5 -10.2 5.5 2.1 -11.4 -8.4 -8 11.5 -1.5Z" fill="'+c+'" stroke="'+ink+'" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 42 Q26 50 32 58" stroke="'+ink+'" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+  return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+art+"</svg>";
+}
+function shopOverlayArt(id){
+  var ink="#3a3630";
+  var o=' stroke="'+ink+'" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"';
+  switch(id){
+    case "star-cap":return '<g><path d="M68 52 Q74 22 107 20 Q140 22 146 52 Q107 64 68 52Z" fill="#4a86b8"'+o+'/>'
+      +'<path d="M58 54 Q107 70 156 54 L150 68 Q107 80 64 68Z" fill="#3a6f99"'+o+'/>'
+      +'<path d="M107 28 l4 8.4 9.2 1.2 -6.7 6.4 1.7 9.1 -8.2 -4.4 -8.2 4.4 1.7 -9.1 -6.7 -6.4 9.2 -1.2Z" fill="#f0b84a"'+o+'/></g>';
+    case "party-hat":return '<g><path d="M84 52 L107 2 L130 52 Q107 62 84 52Z" fill="#c25e7e"'+o+'/>'
+      +'<path d="M94 32 Q107 38 120 32 M89 44 Q107 51 125 44" stroke="#fff3da" stroke-width="5" fill="none" stroke-linecap="round"/>'
+      +'<circle cx="107" cy="5" r="9" fill="#f0b84a"'+o+'/></g>';
+    case "explorer-hat":return '<g><ellipse cx="107" cy="56" rx="58" ry="13" fill="#b0894a"'+o+'/>'
+      +'<path d="M76 54 Q80 24 107 23 Q134 24 138 54 Q107 63 76 54Z" fill="#c9a35f"'+o+'/>'
+      +'<path d="M78 46 Q107 55 136 46" stroke="#7c5a36" stroke-width="7" fill="none"/></g>';
+    case "crown":return '<g><path d="M74 46 L80 14 L97 32 L107 8 L117 32 L134 14 L140 46 Q107 56 74 46Z" fill="#f6c453"'+o+'/>'
+      +'<circle cx="107" cy="38" r="6" fill="#c25e7e"'+o+'/><circle cx="88" cy="40" r="4" fill="#5d9db8"/><circle cx="126" cy="40" r="4" fill="#5fbfa5"/></g>';
+    case "flower":return '<g transform="translate(156,42)">'
+      +[0,72,144,216,288].map(function(a){var r=a*Math.PI/180;
+        return '<circle cx="'+(Math.cos(r)*13).toFixed(1)+'" cy="'+(Math.sin(r)*13).toFixed(1)+'" r="11" fill="#f2a7bb"'+o+'/>';}).join("")
+      +'<circle cx="0" cy="0" r="8" fill="#f0b84a"'+o+'/></g>';
+    case "glasses":return '<g fill="none" stroke="'+ink+'" stroke-width="5">'
+      +'<circle cx="76" cy="94" r="25"/><circle cx="138" cy="94" r="25"/>'
+      +'<path d="M101 90 Q107 83 113 90 M51 88 L34 76 M163 88 L180 76"/></g>';
+    case "hero-mask":return '<g><path d="M42 78 Q107 60 172 78 Q168 112 138 110 Q116 108 107 94 Q98 108 76 110 Q46 112 42 78Z" fill="#2e8b74"'+o+'/>'
+      +'<ellipse cx="76" cy="90" rx="15" ry="10" fill="#fffaf0"'+o+'/><ellipse cx="138" cy="90" rx="15" ry="10" fill="#fffaf0"'+o+'/>'
+      +'<path d="M107 70 l3 6.4 7 .9 -5.1 4.8 1.3 6.9 -6.2 -3.4 -6.2 3.4 1.3 -6.9 -5.1 -4.8 7 -.9Z" fill="#f0b84a"/></g>';
+    case "star-shades":return '<g><path d="M76 68 l7.5 15.5 17 2.3 -12.4 11.8 3.1 16.8 -15.2 -8.1 -15.2 8.1 3.1 -16.8 -12.4 -11.8 17 -2.3Z" fill="#7c6bb3"'+o+'/>'
+      +'<path d="M138 68 l7.5 15.5 17 2.3 -12.4 11.8 3.1 16.8 -15.2 -8.1 -15.2 8.1 3.1 -16.8 -12.4 -11.8 17 -2.3Z" fill="#7c6bb3"'+o+'/>'
+      +'<path d="M96 88 Q107 82 118 88" stroke="'+ink+'" stroke-width="5" fill="none" stroke-linecap="round"/></g>';
+    case "scarf":return '<g><path d="M54 146 Q107 166 160 146 L156 166 Q107 184 58 166Z" fill="#5fbfa5"'+o+'/>'
+      +'<path d="M136 160 L146 194 L130 198 L122 166Z" fill="#4aa88d"'+o+'/>'
+      +'<path d="M64 154 Q107 169 150 154" stroke="#dff3e8" stroke-width="5" fill="none" stroke-linecap="round"/></g>';
+    case "gem-badge":return '<g><path d="M107 142 L132 164 L107 198 L82 164Z" fill="#5d9db8"'+o+'/>'
+      +'<path d="M82 164 H132 M107 142 L96 164 L107 198 L118 164Z" fill="none" stroke="#dff3f7" stroke-width="4"/>'
+      +'<circle cx="107" cy="142" r="7" fill="#f0b84a"'+o+'/></g>';
+    case "cape":return '<g><path d="M52 132 Q20 160 26 212 Q58 196 76 206 Q66 166 76 140Z" fill="#c2514a"'+o+'/>'
+      +'<path d="M162 132 Q194 160 188 212 Q156 196 138 206 Q148 166 138 140Z" fill="#c2514a"'+o+'/>'
+      +'<circle cx="107" cy="146" r="10" fill="#f0b84a"'+o+'/></g>';
+    case "balloon":return '<g><path d="M178 118 Q168 96 182 76" stroke="'+ink+'" stroke-width="4" fill="none" stroke-linecap="round"/>'
+      +'<path d="M184 18 l8.5 17.5 19.2 2.6 -14 13.4 3.5 19 -17.2 -9.2 -17.2 9.2 3.5 -19 -14 -13.4 19.2 -2.6Z" fill="#e07a4f"'+o+'/>'
+      +'<circle cx="176" cy="42" r="4" fill="#fff3da"/></g>';
+    case "wand":return '<g><path d="M172 168 L196 100" stroke="#8a5a3b" stroke-width="8" stroke-linecap="round"/>'
+      +'<path d="M198 58 l7 14.6 16 2.2 -11.7 11.1 2.9 15.9 -14.2 -7.6 -14.2 7.6 2.9 -15.9 -11.7 -11.1 16 -2.2Z" fill="#f0b84a"'+o+'/></g>';
+    case "rocket":return '<g><path d="M176 62 Q198 84 194 122 L158 122 Q154 84 176 62Z" fill="#7fb6d9"'+o+'/>'
+      +'<circle cx="176" cy="94" r="11" fill="#fffaf0"'+o+'/>'
+      +'<path d="M158 112 L140 140 L160 136 M194 112 L212 140 L192 136" fill="#c2514a"'+o+'/>'
+      +'<path d="M166 124 Q176 150 186 124 Q176 134 166 124Z" fill="#f0b84a"'+o+'/></g>';
+  }
+  return "";
+}
+function shopLayer(){
+  var eq=plusState().shop.equipped,parts="";
+  ["cape","scarf","gem-badge"].forEach(function(id){
+    if(Object.keys(eq).some(function(k){return eq[k]===id}))parts+=shopOverlayArt(id);
+  });
+  Object.keys(eq).forEach(function(slot){
+    var id=eq[slot];
+    if(id&&["cape","scarf","gem-badge"].indexOf(id)<0)parts+=shopOverlayArt(id);
+  });
+  return parts?'<svg class="evo-layer shop-layer" viewBox="0 0 214 226" aria-hidden="true" focusable="false">'+parts+"</svg>":"";
+}
+/* 商店配件疊到全站每一隻怪獸身上 */
+var _plusPetStageHTML=petStageHTML;
+petStageHTML=function(id,mood,level){
+  var html=_plusPetStageHTML(id,mood,level),layer=shopLayer();
+  if(layer)html=html.replace(/<\/span>$/,layer+"</span>");
+  return html;
+};
+window.petArtHTML=petStageHTML;
+function refreshPetArt(){
+  document.querySelectorAll("[data-pet-live]").forEach(function(el){
+    el.dataset.petId="";el.dataset.petLevel="";
+  });
+  if(typeof profile!=="undefined"&&profile.pet)renderPet();
+}
+var shopFilter="all";
+function renderShop(){
+  var box=$("shopBox");if(!box)return;
+  var p=plusState(),pet=plusPet();
+  var equippedNames=Object.keys(p.shop.equipped).map(function(k){
+    var it=shopItem(p.shop.equipped[k]);return it?it.name:"";
+  }).filter(Boolean);
+  var filters=[["all","全部"],["head","帽子"],["face","臉上"],["body","身上"],["fun","搞怪零件"]];
+  var items=SHOP_ITEMS.filter(function(it){return shopFilter==="all"||it.slot===shopFilter});
+  box.innerHTML='<div class="shop-top"><div class="shop-preview">'
+    +petStageHTML(pet.id,"happy",currentPetLevel())
+    +"<b>"+esc(pet.name)+"</b><span>目前裝扮："+(equippedNames.length?esc(equippedNames.join("、")):"還沒有配件")+"</span>"
+    +(equippedNames.length?'<div style="margin-top:10px"><button class="btn ghost" type="button" id="shopRemoveAll">全部卸下</button></div>':"")
+    +'</div><div><div class="shop-balance">你有 ★ '+petState.stars+' 顆星星</div>'
+    +'<p class="plus-lead" style="margin-top:6px">完成練習、闖關和每日挑戰都能賺星星。買下配件會自動穿上，同一個位置一次穿一件。</p>'
+    +'<div class="shop-filters" role="group" aria-label="商店分類">'
+    +filters.map(function(f){
+      return '<button type="button" class="shop-filter'+(shopFilter===f[0]?" on":"")+'" data-shop-filter="'+f[0]+'">'+f[1]+"</button>";
+    }).join("")+"</div></div></div>"
+    +'<div class="shop-grid">'
+    +items.map(function(it){
+      var owned=p.shop.owned.indexOf(it.id)>=0;
+      var equipped=p.shop.equipped[it.slot]===it.id;
+      var btn=equipped?'<button class="btn ghost" type="button" data-shop-remove="'+it.id+'">卸下來</button>'
+        :owned?'<button class="btn solid" type="button" data-shop-wear="'+it.id+'">穿上去</button>'
+        :'<button class="btn solid-o" type="button" data-shop-buy="'+it.id+'"'+(petState.stars<it.price?" disabled":"")+">用 ★ "+it.price+" 買</button>";
+      return '<div class="shop-card'+(equipped?" equipped":"")+'"><span class="shop-ic">'+shopIcon(it)+"</span>"
+        +"<h4>"+esc(it.name)+"</h4><p>"+esc(it.slotName)+"・"+esc(it.desc)+"</p>"
+        +'<div class="shop-price">'+(equipped?"穿戴中":owned?"已經買了":"★ "+it.price+" 顆星星")+"</div>"+btn+"</div>";
+    }).join("")+"</div>";
+  box.querySelectorAll("[data-shop-filter]").forEach(function(b){
+    b.onclick=function(){shopFilter=b.dataset.shopFilter;renderShop()};
+  });
+  box.querySelectorAll("[data-shop-buy]").forEach(function(b){
+    b.onclick=function(){
+      var it=shopItem(b.dataset.shopBuy);
+      if(!it||p.shop.owned.indexOf(it.id)>=0)return;
+      if(petState.stars<it.price){toast("星星還不夠，先完成一回合練習賺星星吧！");return}
+      petState.stars-=it.price;
+      p.shop.owned.push(it.id);
+      p.shop.equipped[it.slot]=it.id;
+      refreshPetArt();renderShop();renderCerts();
+      if(window.confetti)confetti();
+      toast("買到「"+it.name+"」，"+pet.name+"已經穿上了！");
+    };
+  });
+  box.querySelectorAll("[data-shop-wear]").forEach(function(b){
+    b.onclick=function(){
+      var it=shopItem(b.dataset.shopWear);if(!it)return;
+      p.shop.equipped[it.slot]=it.id;
+      refreshPetArt();renderShop();
+      toast(pet.name+"穿上「"+it.name+"」了！");
+    };
+  });
+  box.querySelectorAll("[data-shop-remove]").forEach(function(b){
+    b.onclick=function(){
+      var it=shopItem(b.dataset.shopRemove);if(!it)return;
+      p.shop.equipped[it.slot]="";
+      refreshPetArt();renderShop();
+      toast("已經卸下「"+it.name+"」");
+    };
+  });
+  var removeAll=$("shopRemoveAll");
+  if(removeAll)removeAll.onclick=function(){
+    ["head","face","body","fun"].forEach(function(k){p.shop.equipped[k]=""});
+    refreshPetArt();renderShop();toast("配件全部卸下來了");
+  };
+}
+
+/* ═══ 教怪獸：孩子當老師 ═══ */
+var teachSubject="綜合",teachRun=null;
+function renderTeachSetup(){
+  var box=$("teachSubjects");if(!box)return;
+  var subs=["綜合"].concat(subjectsOf(plusGrade()));
+  if(subs.indexOf(teachSubject)<0)teachSubject="綜合";
+  buildSubjectGrid(box,subs,teachSubject,plusGrade(),function(s){
+    teachSubject=s;renderTeachSetup();
+  });
+  var t=plusState().teach;
+  $("teachStats").innerHTML='<span class="plus-stat">教過 '+t.plays+' 回合</span>'
+    +'<span class="plus-stat">小老師得分 '+t.points+' / '+t.total+'</span>'
+    +'<span class="plus-stat">完全教對 '+t.full+' 題</span>'
+    +'<span class="plus-stat">最佳一回合 '+t.best+' 分</span>';
+}
+function teachPetHTML(mood){
+  var pet=plusPet();
+  return '<div class="teach-pet">'+petStageHTML(pet.id,mood||"idle",currentPetLevel())
+    +"<b>"+esc(pet.name)+"學生</b><span>老師，請你教我！</span></div>";
+}
+function startTeach(){
+  var g=plusGrade();
+  var qs=drawQuestions(g,teachSubject,8,3).filter(function(q){
+    return q&&q.opts&&q.opts.length>=2;
+  });
+  if(qs.length<4){toast("這一科題目準備中，換一科教怪獸吧");return}
+  var wrongCount=g<=2?2:3;
+  var wrongIdx=shuffle(qs.map(function(_,i){return i})).slice(0,wrongCount);
+  teachRun={qs:qs,idx:0,points:0,full:0,grade:g,subject:teachSubject,
+    monster:qs.map(function(q,i){
+      if(wrongIdx.indexOf(i)<0)return q.ans;
+      var wrong=q.opts.map(function(_,j){return j}).filter(function(j){return j!==q.ans});
+      return pick(wrong);
+    }),phase:"judge",judgedRight:false};
+  $("teachSetup").classList.add("hidden");
+  $("teachPlay").classList.remove("hidden");
+  showTeachQuestion();
+  $("teachPlay").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function showTeachQuestion(){
+  var run=teachRun,q=run.qs[run.idx],pet=plusPet();
+  run.phase="judge";run.judgedRight=false;
+  $("teachPlay").innerHTML='<p class="type-note">教怪獸・'+run.grade+" 年級・"+esc(subjLabel(run.subject,run.grade))
+    +"・第 "+(run.idx+1)+" / "+run.qs.length+" 題・小老師得分 "+run.points+"</p>"
+    +'<div class="bar"><i id="teachBar"></i></div>'
+    +'<div class="qtext">'+esc(q.q)+"</div>"
+    +'<div class="teach-stage">'+teachPetHTML("idle")
+    +'<div><div class="teach-speech">'+esc(pet.name)+'想了想說：「老師，我選 <span class="teach-answer">'
+    +esc(q.opts[run.monster[run.idx]])+'</span>，我答對了嗎？」</div>'
+    +'<div class="teach-judge">'
+    +'<button class="btn solid" type="button" id="teachJudgeRight">牠答對了</button>'
+    +'<button class="btn solid-o" type="button" id="teachJudgeWrong">牠答錯了，我來糾正</button>'
+    +'</div><div class="feedback" id="teachFeedback" role="status"></div>'
+    +'<div id="teachCorrectBox"></div>'
+    +'<div class="qactions"><button class="btn solid hidden" type="button" id="teachNext">下一題</button>'
+    +'<button class="btn ghost" type="button" id="teachQuit">離開教怪獸</button></div>'
+    +"</div></div>";
+  setBar("teachBar",run.idx/run.qs.length);
+  $("teachJudgeRight").onclick=function(){judgeTeach(true)};
+  $("teachJudgeWrong").onclick=function(){judgeTeach(false)};
+  $("teachQuit").onclick=function(){
+    teachRun=null;
+    $("teachPlay").classList.add("hidden");
+    $("teachSetup").classList.remove("hidden");
+    renderTeachSetup();
+  };
+}
+function teachFeedback(good,html){
+  var fb=$("teachFeedback");
+  fb.className="feedback show "+(good?"good":"bad");
+  fb.innerHTML="<span>"+html+"</span>";
+}
+function finishTeachQuestion(full,points,givenText){
+  var run=teachRun,q=run.qs[run.idx];
+  run.points+=points;
+  if(full)run.full++;
+  var t=plusState().teach;
+  t.points+=points;t.total+=10;if(full)t.full++;
+  recordAnswer(q,full,"教怪獸",run.grade,{
+    given:givenText||"",correct:q.opts[q.ans],unit:"小老師糾正"});
+  setBar("teachBar",(run.idx+1)/run.qs.length);
+  var next=$("teachNext");
+  next.textContent=run.idx===run.qs.length-1?"看小老師成績":"下一題";
+  next.classList.remove("hidden");
+  next.onclick=function(){
+    if(run.idx<run.qs.length-1){run.idx++;showTeachQuestion()}
+    else finishTeach();
+  };
+  next.focus();
+}
+function judgeTeach(saysRight){
+  var run=teachRun;if(!run||run.phase!=="judge")return;
+  var q=run.qs[run.idx],pet=plusPet();
+  var monsterRight=run.monster[run.idx]===q.ans;
+  run.judgedRight=saysRight===monsterRight;
+  $("teachJudgeRight").disabled=true;
+  $("teachJudgeWrong").disabled=true;
+  if(!run.judgedRight){
+    run.phase="done";
+    if(window.petReact)petReact(false);
+    teachFeedback(false,"<b>小老師再想想：</b>"+esc(pet.name)
+      +(monsterRight?"其實答對了，正確答案就是「":"答錯了，正確答案是「")
+      +esc(q.opts[q.ans])+"」。"+esc(q.ex));
+    finishTeachQuestion(false,0,saysRight?"判斷怪獸答對":"判斷怪獸答錯");
+    return;
+  }
+  if(monsterRight){
+    run.phase="done";
+    if(window.petReact)petReact(true);
+    teachFeedback(true,"<b>判斷正確！</b>"+esc(pet.name)+"答對了，老師也看得很準。"+esc(q.ex)
+      +" <b>小老師 +10 分</b>");
+    finishTeachQuestion(true,10,"判斷怪獸答對");
+    return;
+  }
+  run.phase="correct";
+  if(window.petReact)petReact(true);
+  teachFeedback(true,"<b>抓到錯誤了！</b>"+esc(pet.name)
+    +"選的「"+esc(q.opts[run.monster[run.idx]])+"」不對。老師，請選出正確答案教牠：<b>+5 分</b>");
+  var box=$("teachCorrectBox");
+  box.innerHTML='<div class="opts" style="margin-top:14px">'
+    +q.opts.map(function(opt,i){
+      return '<button type="button" class="opt" data-teach-opt="'+i+'"><span class="k">'
+        +"ABCD"[i]+"</span><span>"+esc(opt)+"</span></button>";
+    }).join("")+"</div>";
+  box.querySelectorAll("[data-teach-opt]").forEach(function(b){
+    b.onclick=function(){correctTeach(Number(b.dataset.teachOpt),b)};
+  });
+}
+function correctTeach(i,btn){
+  var run=teachRun;if(!run||run.phase!=="correct")return;
+  run.phase="done";
+  var q=run.qs[run.idx],right=i===q.ans,pet=plusPet();
+  var opts=$("teachCorrectBox").querySelectorAll(".opt");
+  opts.forEach(function(o){o.disabled=true});
+  opts[q.ans].classList.add("right");
+  if(!right)btn.classList.add("wrong");
+  if(window.petReact)petReact(right);
+  teachFeedback(right,right
+    ?"<b>糾正成功！</b>"+esc(pet.name)+"學會了：「"+esc(q.opts[q.ans])+"」。"+esc(q.ex)+" <b>再 +5 分</b>"
+    :"<b>差一點。</b>正確答案是「"+esc(q.opts[q.ans])+"」。"+esc(q.ex));
+  finishTeachQuestion(right,right?10:5,"糾正為「"+q.opts[i]+"」");
+}
+function finishTeach(){
+  var run=teachRun,t=plusState().teach;
+  t.plays++;t.best=Math.max(t.best,run.points);
+  var stars=run.points>=70?2:run.points>=50?1:0;
+  if(window.award)award(15,5,stars,"教怪獸完成");
+  var pet=plusPet();
+  $("teachPlay").innerHTML='<div class="result">'+teachPetHTML("celebrate")
+    +"<h3>小老師成績："+run.points+" / "+(run.qs.length*10)+" 分</h3>"
+    +"<p>你完全教對了 "+run.full+" / "+run.qs.length+" 題，"+esc(pet.name)
+    +"說：「謝謝老師，我又學會了好多！」</p>"
+    +'<div class="qactions" style="justify-content:center">'
+    +'<button class="btn solid" type="button" id="teachAgain">再教一回合</button>'
+    +'<button class="btn ghost" type="button" id="teachBack">回教怪獸選單</button>'
+    +'<button class="btn ghost" type="button" id="teachToShop">去星星商店</button></div></div>';
+  teachRun=null;
+  renderTeachSetup();renderShop();renderCerts();
+  $("teachAgain").onclick=startTeach;
+  $("teachBack").onclick=function(){
+    $("teachPlay").classList.add("hidden");
+    $("teachSetup").classList.remove("hidden");
+  };
+  $("teachToShop").onclick=function(){openPlusTab("shop",true)};
+}
+$("teachStart").onclick=startTeach;
+
+/* ═══ 怪獸世界地圖：地點＝科目技能，碎片修復飛船 ═══ */
+var WORLD_META={
+ "國語":{place:"故事森林",skill:"字詞、注音與閱讀理解",story:"故事森林的樹洞裡藏著一塊星星碎片，讀懂路牌才能找到它。",icon:"subj-chinese"},
+ "數學":{place:"數字山谷",skill:"計算、圖形與應用題",story:"數字山谷的吊橋少了幾塊木板，算對題目就能一塊一塊修好。",icon:"subj-math"},
+ "英文":{place:"字母港",skill:"單字、句型與聽讀",story:"字母港的船帆寫滿英文，唸對單字，船就會帶你找到碎片。",icon:"subj-english"},
+ "生活":{place:"陽光花園",skill:"健康、安全與生活常識",story:"陽光花園的花朵守著碎片，懂生活常識就能走進花園深處。",icon:"subj-life"},
+ "自然":{place:"實驗花園",skill:"植物、磁鐵、電路與天文",story:"實驗花園的儀器需要星星能量，觀察和實驗能喚醒碎片。",icon:"subj-science"},
+ "社會":{place:"地圖小鎮",skill:"家鄉、台灣與世界知識",story:"地圖小鎮的鐘樓指向碎片的方向，認識家鄉就能找到路。",icon:"subj-social"},
+ "綜合":{place:"飛船核心",skill:"五科混合挑戰",story:"最後一塊碎片在飛船核心，需要把所有科目本領一起用上！",icon:"rocket"}
+};
+var worldSelected="";
+function worldProgress(subject){
+  var st=stageProgress[plusGrade()+"-"+subject]||{unlocked:1,stars:{},scores:{}};
+  var stars=0,passed=0;
+  Object.keys(st.stars||{}).forEach(function(k){
+    stars+=Number(st.stars[k])||0;
+    if(st.stars[k]>0)passed++;
+  });
+  return{stars:stars,passed:passed,unlockedStage:Math.min(6,Math.max(1,st.unlocked||1))};
+}
+function worldLocations(){
+  var subs=subjectsOf(plusGrade()).concat(["綜合"]);
+  var fragments=subs.reduce(function(n,s){return n+worldProgress(s).stars},0);
+  var passedPlaces=subs.filter(function(s){return worldProgress(s).passed>0}).length;
+  return subs.map(function(s,i){
+    var prog=worldProgress(s),unlocked=false;
+    if(i===0)unlocked=true;
+    else if(s==="綜合")unlocked=passedPlaces>=3||fragments>=9;
+    else unlocked=worldProgress(subs[i-1]).passed>0||fragments>=i*3;
+    return{subject:s,meta:WORLD_META[s],prog:prog,unlocked:unlocked,fragments:fragments};
+  });
+}
+function renderWorld(){
+  var box=$("worldBox");if(!box)return;
+  var locs=worldLocations();
+  var fragments=locs.length?locs[0].fragments:0;
+  var repair=Math.min(100,Math.round(fragments/30*100));
+  var repairText=fragments>=30?"飛船修復完成，可以出發探險了！"
+    :fragments>=20?"飛船快修好了，只差最後的星星能量。"
+    :fragments>=12?"引擎亮起來了，繼續收集碎片。"
+    :fragments>=6?"船身補好一半，燈光恢復了。"
+    :fragments>=1?"第一塊碎片裝上了，飛船有反應了。"
+    :"飛船還在等待第一塊星星碎片。";
+  if(!worldSelected||!locs.some(function(l){return l.subject===worldSelected}))
+    worldSelected=locs[0].subject;
+  var sel=locs.filter(function(l){return l.subject===worldSelected})[0];
+  box.innerHTML='<div class="world-ship"><div><h3>學院飛船修復進度 '+repair+'%</h3>'
+    +"<p>"+esc(repairText)+" 每在闖關拿到一顆星，就多一塊星星碎片；收集 30 塊完成修復。</p>"
+    +'<div class="ship-meter" role="progressbar" aria-valuenow="'+repair+'" aria-valuemin="0" aria-valuemax="100" aria-label="學院飛船修復進度"><i style="width:'+repair+'%"></i></div></div>'
+    +'<div class="ship-frag"><b>★ '+fragments+'</b><span>星星碎片 / 30</span></div></div>'
+    +'<div class="world-map" aria-label="怪獸星球世界地圖">'
+    +locs.map(function(l){
+      var starText=l.prog.stars?("★".repeat(Math.min(6,l.prog.stars))+" "+l.prog.stars+" 顆"):"還沒有碎片";
+      return '<button type="button" class="world-node'+(l.subject===worldSelected?" on":"")
+        +(l.unlocked?"":" locked")+'" data-world="'+esc(l.subject)+'" aria-pressed="'
+        +(l.subject===worldSelected?"true":"false")+'">'
+        +'<span class="wn-ic"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#ic-'
+        +l.meta.icon+'"/></svg></span><b>'+esc(l.meta.place)+"</b>"
+        +"<span>"+esc(subjLabel(l.subject,plusGrade()))+"・"+esc(l.meta.skill)+"</span>"
+        +'<span class="wn-stars">'+esc(starText)+"</span>"
+        +"<span>"+(l.unlocked
+          ?"已通過 "+l.prog.passed+" / 6 關・下一關第 "+l.prog.unlockedStage+" 關"
+          :"尚未解鎖，先通過前一個地點")+"</span></button>";
+    }).join("")+"</div>"
+    +'<div class="world-detail"><h3>'+esc(sel.meta.place)+"・"+esc(subjLabel(sel.subject,plusGrade()))+"</h3>"
+    +"<p>"+esc(sel.meta.story)+"</p>"
+    +"<p>技能："+esc(sel.meta.skill)+"。目前收集 ★ "+sel.prog.stars
+    +"，已通過 "+sel.prog.passed+" / 6 關。</p>"
+    +(sel.unlocked
+      ?'<button class="btn solid" type="button" id="worldEnter">前往'+esc(sel.meta.place)+'闖關</button>'
+      :'<button class="btn ghost" type="button" disabled>先通過前一個地點解鎖</button>')
+    +"</div>";
+  box.querySelectorAll("[data-world]").forEach(function(b){
+    b.onclick=function(){worldSelected=b.dataset.world;renderWorld()};
+  });
+  var enter=$("worldEnter");
+  if(enter)enter.onclick=function(){
+    chSubject=sel.subject;chMode="stage";
+    renderChallengeSetup();
+    document.getElementById("challenge").scrollIntoView({behavior:"smooth",block:"start"});
+    toast("來到"+sel.meta.place+"，選一關收集星星碎片吧！");
+  };
+}
+
+/* ═══ 成就證書＋怪獸的信 ═══ */
+function plusMetrics(){
+  var r=reportData();
+  var bestContest=0;
+  (LS.contests||[]).forEach(function(c){bestContest=Math.max(bestContest,Number(c.pct)||0)});
+  var fragments=subjectsOf(plusGrade()).concat(["綜合"]).reduce(function(n,s){
+    return n+worldProgress(s).stars;
+  },0);
+  return{streak:streakDays(),correct:r.correct,total:r.total,
+    level:currentPetLevel(),stage:stageOf(currentPetLevel()),
+    contests:(LS.contests||[]).length,bestContest:bestContest,
+    teachFull:plusState().teach.full,fragments:fragments,
+    shopOwned:plusState().shop.owned.length};
+}
+function milestones(){
+  var m=plusMetrics(),pet=plusPet().name;
+  return[
+   {id:"streak3",title:"三天小勇士",desc:"連續練習 3 天",cur:m.streak,target:3,unit:"天",
+    letter:"你連續三天都來陪我練習，我的觸角開心得一直晃。每天一點點，真的會變厲害！"},
+   {id:"streak7",title:"一週學習王",desc:"連續練習 7 天",cur:m.streak,target:7,unit:"天",
+    letter:"一整個星期都沒有放棄，你是我的學習王。下次累的時候，我會陪你慢慢來。"},
+   {id:"correct50",title:"答對 50 題",desc:"累計答對 50 題",cur:m.correct,target:50,unit:"題",
+    letter:"五十題答對了！我把每一題都記在星星口袋裡，口袋現在閃閃發亮。"},
+   {id:"correct100",title:"百題小達人",desc:"累計答對 100 題",cur:m.correct,target:100,unit:"題",
+    letter:"一百題！你解題的樣子像小小探險家，遇到難題也不怕，我要跟你學。"},
+   {id:"correct300",title:"三百題大師",desc:"累計答對 300 題",cur:m.correct,target:300,unit:"題",
+    letter:"三百題答對，這不是運氣，是你一天一天練出來的本事。學院的星星都為你亮起來。"},
+   {id:"evo1",title:"怪獸第一次進化",desc:"讓怪獸進化到成長期",cur:m.stage,target:1,unit:"階段",
+    letter:"我長大了！謝謝你陪我答題、餵我點心。新的星星徽章，是我們一起得到的。"},
+   {id:"evo3",title:"閃亮進化",desc:"讓怪獸進化到閃亮期",cur:m.stage,target:3,unit:"階段",
+    letter:"我長出小翅膀了！以後你飛向夢想的時候，我會在旁邊陪你飛。"},
+   {id:"contest1",title:"競賽初體驗",desc:"完成 1 次競賽模擬",cur:m.contests,target:1,unit:"次",
+    letter:"競賽題目很難，但你勇敢完成了。敢挑戰，就是很了不起的第一步。"},
+   {id:"contest80",title:"競賽小高手",desc:"競賽模擬達到 80 分",cur:m.bestContest,target:80,unit:"分",
+    letter:"八十分！你的腦袋轉得像飛船引擎一樣快。記得休息眼睛，我們還要一起走很遠。"},
+   {id:"teach10",title:"小老師證書",desc:"在教怪獸完全教對 10 題",cur:m.teachFull,target:10,unit:"題",
+    letter:"老師，你教我的時候好有耐心。能把答案講清楚，代表你真的懂了，我最喜歡上你的課。"},
+   {id:"world10",title:"飛船修理員",desc:"收集 10 塊星星碎片",cur:m.fragments,target:10,unit:"塊",
+    letter:"飛船的燈亮起來了！你收集的星星碎片，讓整個怪獸星球都暖暖的。"},
+   {id:"shop3",title:"裝扮設計師",desc:"在星星商店買下 3 件配件",cur:m.shopOwned,target:3,unit:"件",
+    letter:"你幫我挑的配件好好看。穿上它們，我覺得自己是全學院最有型的怪獸！"}
+  ].map(function(x){
+    x.unlocked=x.cur>=x.target;
+    x.pet=pet;
+    return x;
+  });
+}
+function letterText(ms){
+  var today=new Date();
+  return "親愛的"+plusChildName()+"：\n\n"+ms.letter
+    +"\n\n恭喜你達成「"+ms.title+"」："+ms.desc+"。我會一直陪你快樂學習，學習好快樂！\n\n愛你的"+ms.pet
+    +"\n"+today.getFullYear()+" 年 "+(today.getMonth()+1)+" 月 "+today.getDate()+" 日";
+}
+function downloadBlob(blob,filename){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+}
+function downloadCertPNG(ms){
+  var canvas=document.createElement("canvas");
+  canvas.width=1600;canvas.height=1131;
+  var x=canvas.getContext("2d");
+  x.fillStyle="#fffdf4";x.fillRect(0,0,1600,1131);
+  x.strokeStyle="#1f6f5f";x.lineWidth=18;x.strokeRect(48,48,1504,1035);
+  x.strokeStyle="#f0b84a";x.lineWidth=6;x.strokeRect(86,86,1428,959);
+  x.textAlign="center";x.fillStyle="#dd9a2e";
+  x.font="900 72px 'Noto Sans TC',sans-serif";
+  x.fillText("★ ★ ★",800,190);
+  x.fillStyle="#1f6f5f";x.font="900 92px 'Noto Sans TC',sans-serif";
+  x.fillText("怪獸學院成就證書",800,320);
+  x.fillStyle="#24424a";x.font="700 54px 'Noto Sans TC',sans-serif";
+  x.fillText("頒給 "+plusChildName(),800,455);
+  x.fillStyle="#c85a32";x.font="900 84px 'Noto Sans TC',sans-serif";
+  x.fillText(ms.title,800,600);
+  x.fillStyle="#24424a";x.font="700 48px 'Noto Sans TC',sans-serif";
+  x.fillText(ms.desc,800,700);
+  x.font="500 42px 'Noto Sans TC',sans-serif";x.fillStyle="#5a767c";
+  x.fillText("快樂學習，學習好快樂",800,810);
+  var today=new Date();
+  x.font="700 40px 'Noto Sans TC',sans-serif";x.fillStyle="#1f6f5f";
+  x.fillText(ms.pet+" 與怪獸學院　"+today.getFullYear()+" 年 "+(today.getMonth()+1)+" 月 "+today.getDate()+" 日",800,945);
+  if(canvas.toBlob){
+    canvas.toBlob(function(blob){
+      if(blob)downloadBlob(blob,"怪獸學院證書-"+ms.title+".png");
+    },"image/png");
+  }else{
+    var a=document.createElement("a");
+    a.href=canvas.toDataURL("image/png");
+    a.download="怪獸學院證書-"+ms.title+".png";
+    document.body.appendChild(a);a.click();a.remove();
+  }
+  toast("證書圖片已下載，可以傳給家人看！");
+}
+function downloadCertPrint(ms){
+  var html="<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\">"
+    +"<title>怪獸學院成就證書</title><style>"
+    +"@page{size:A4 landscape;margin:12mm}body{font-family:'Noto Sans TC',sans-serif;color:#24424a;margin:0}"
+    +".cert{border:8px solid #1f6f5f;outline:3px solid #f0b84a;outline-offset:-22px;text-align:center;padding:64px 40px}"
+    +"h1{color:#1f6f5f;font-size:44px}.stars{color:#dd9a2e;font-size:34px;letter-spacing:12px}"
+    +".name{font-size:30px;font-weight:700}.title{color:#c85a32;font-size:42px;font-weight:900}"
+    +".desc{font-size:24px}.letter{page-break-before:always;max-width:720px;margin:40px auto;font-size:20px;line-height:2;white-space:pre-wrap}"
+    +"</style></head><body><div class=\"cert\"><div class=\"stars\">★★★</div>"
+    +"<h1>怪獸學院成就證書</h1><p class=\"name\">頒給 "+esc(plusChildName())+"</p>"
+    +"<p class=\"title\">"+esc(ms.title)+"</p><p class=\"desc\">"+esc(ms.desc)+"</p>"
+    +"<p>快樂學習，學習好快樂</p><p>"+esc(ms.pet)+" 與怪獸學院</p></div>"
+    +"<div class=\"letter\">"+esc(letterText(ms))+"</div></body></html>";
+  downloadBlob(new Blob(["\ufeff"+html],{type:"text/html;charset=utf-8"}),
+    "怪獸學院證書列印版-"+ms.title+".html");
+  toast("列印版已下載，打開檔案就能用瀏覽器列印");
+}
+function renderCerts(){
+  var box=$("certBox");if(!box)return;
+  var list=milestones(),read=plusState().certs.read;
+  var unlocked=list.filter(function(m){return m.unlocked}).length;
+  box.innerHTML='<div class="plus-stats"><span class="plus-stat">已解鎖 '+unlocked+" / "+list.length
+    +' 張證書</span><span class="plus-stat">怪獸的信 '+(list.filter(function(m){
+      return m.unlocked&&read.indexOf(m.id)<0;
+    }).length)+' 封未讀</span></div><div class="cert-grid">'
+    +list.map(function(m){
+      var pct=Math.min(100,Math.round(m.cur/m.target*100));
+      return '<div class="cert-card'+(m.unlocked?" unlocked":"")+'"><h4>'
+        +(m.unlocked?"★ ":"")+esc(m.title)+"</h4><p>"+esc(m.desc)+"</p>"
+        +'<div class="cert-progress" role="progressbar" aria-valuenow="'+pct
+        +'" aria-valuemin="0" aria-valuemax="100" aria-label="'+esc(m.title)+'進度"><i style="width:'+pct+'%"></i></div>'
+        +"<p>目前 "+Math.min(m.cur,m.target)+" / "+m.target+" "+esc(m.unit)
+        +(m.unlocked?"・已解鎖":"")+"</p>"
+        +(m.unlocked?'<div class="cert-actions">'
+          +'<button class="btn solid" type="button" data-cert-png="'+m.id+'">下載證書圖片</button>'
+          +'<button class="btn ghost" type="button" data-cert-print="'+m.id+'">下載列印版</button>'
+          +'<button class="btn solid-o" type="button" data-letter-open="'+m.id+'">'
+          +(read.indexOf(m.id)>=0?"再看怪獸的信":"打開怪獸的信")+"</button></div>"
+          :'<div class="cert-actions"><button class="btn ghost" type="button" disabled>達成後解鎖證書與信</button></div>')
+        +"</div>";
+    }).join("")+"</div>";
+  function find(id){return list.filter(function(m){return m.id===id})[0]}
+  box.querySelectorAll("[data-cert-png]").forEach(function(b){
+    b.onclick=function(){downloadCertPNG(find(b.dataset.certPng))};
+  });
+  box.querySelectorAll("[data-cert-print]").forEach(function(b){
+    b.onclick=function(){downloadCertPrint(find(b.dataset.certPrint))};
+  });
+  box.querySelectorAll("[data-letter-open]").forEach(function(b){
+    b.onclick=function(){
+      var ms=find(b.dataset.letterOpen);
+      if(read.indexOf(ms.id)<0)read.push(ms.id);
+      $("letterBox").innerHTML='<div class="letter-box"><h3>'+esc(ms.pet)+"寫給你的信</h3>"
+        +'<div class="letter-body">'+esc(letterText(ms))+"</div>"
+        +'<div class="qactions" style="margin-top:16px">'
+        +'<button class="btn ghost" type="button" id="letterDownload">下載這封信</button></div></div>';
+      $("letterDownload").onclick=function(){
+        downloadBlob(new Blob(["\ufeff"+letterText(ms)],{type:"text/plain;charset=utf-8"}),
+          "怪獸的信-"+ms.title+".txt");
+      };
+      renderCerts();
+      $("letterBox").scrollIntoView({behavior:"smooth",block:"start"});
+    };
+  });
+}
+
+/* ═══ 弱點專練：家長指定科目單元，孩子端專練入口 ═══ */
+function weakUnitKey(grade,subject){
+  if(subject==="英文")return grade<=2?"英文啟蒙（校訂課程）":"英語";
+  if(subject==="自然")return "自然科學";
+  return subject;
+}
+function weakUnits(grade,subject){
+  var units=GRADES[grade]&&GRADES[grade].units[weakUnitKey(grade,subject)];
+  return units&&units.length?units:[subjLabel(subject,grade)+"複習"];
+}
+function fillWeakParentForm(force){
+  var gradeSel=$("weakGrade");if(!gradeSel)return;
+  if(!gradeSel.options.length){
+    for(var g=1;g<=6;g++){
+      var o=document.createElement("option");o.value=g;o.textContent=g+" 年級";
+      gradeSel.appendChild(o);
+    }
+    gradeSel.value=plusGrade();
+  }
+  function fillSubjects(){
+    var g=Number(gradeSel.value)||plusGrade(),sel=$("weakSubject"),old=sel.value;
+    sel.innerHTML="";
+    subjectsOf(g).forEach(function(s){
+      var o=document.createElement("option");o.value=s;o.textContent=subjLabel(s,g);
+      sel.appendChild(o);
+    });
+    if(subjectsOf(g).indexOf(old)>=0)sel.value=old;
+    fillUnits();
+  }
+  function fillUnits(){
+    var g=Number(gradeSel.value)||plusGrade(),sel=$("weakUnit"),old=sel.value;
+    sel.innerHTML="";
+    weakUnits(g,$("weakSubject").value).forEach(function(u){
+      var o=document.createElement("option");o.value=u;o.textContent=u;
+      sel.appendChild(o);
+    });
+    if(weakUnits(g,$("weakSubject").value).indexOf(old)>=0)sel.value=old;
+  }
+  if(!gradeSel.dataset.bound){
+    gradeSel.dataset.bound="1";
+    gradeSel.onchange=fillSubjects;
+    $("weakSubject").onchange=fillUnits;
+    $("weakAssignSave").onclick=function(){
+      var assign={grade:Number(gradeSel.value)||plusGrade(),
+        subject:$("weakSubject").value,unit:$("weakUnit").value,
+        count:Number($("weakCount").value)||8,
+        note:$("weakNote").value.trim().slice(0,60),
+        active:true,assignedAt:Date.now(),done:0,correct:0,completedAt:0};
+      plusState().weak=assign;
+      renderWeakChild();renderWeakParentStatus();
+      toast("已指定弱點專練，孩子端首頁會出現入口");
+    };
+    $("weakAssignClear").onclick=function(){
+      plusState().weak=null;weakRun=null;
+      $("weakPlay").classList.add("hidden");
+      renderWeakChild();renderWeakParentStatus();
+      toast("已取消弱點專練指定");
+    };
+  }
+  var assign=plusState().weak;
+  if(force&&assign){
+    gradeSel.value=assign.grade;
+    fillSubjects();
+    $("weakSubject").value=assign.subject;fillUnits();
+    $("weakUnit").value=assign.unit;
+    $("weakCount").value=String(assign.count||8);
+    $("weakNote").value=assign.note||"";
+  }else if(force||!$("weakSubject").options.length){
+    fillSubjects();
+  }
+  renderWeakParentStatus();
+}
+function renderWeakParentStatus(){
+  var el=$("weakAssignStatus");if(!el)return;
+  var a=plusState().weak;
+  el.textContent=!a?"目前沒有指定弱點專練。"
+    :a.active?"進行中："+a.grade+" 年級・"+subjLabel(a.subject,a.grade)+"・"+a.unit
+      +"・"+a.count+" 題。孩子端已出現專練入口。"
+    :"已完成："+a.grade+" 年級・"+subjLabel(a.subject,a.grade)+"・"+a.unit
+      +"，答對 "+a.correct+" / "+a.count+" 題。可以再指定新的單元。";
+}
+var weakRun=null;
+function renderWeakChild(){
+  var panel=$("weakAssignPanel"),box=$("weakAssignSummary");
+  if(!panel||!box)return;
+  var a=plusState().weak;
+  if(!a){panel.classList.add("hidden");box.innerHTML="";return}
+  panel.classList.remove("hidden");
+  box.innerHTML='<div class="weak-banner"><div>'
+    +'<span class="weak-note-chip">家長指定</span><span class="weak-note-chip">弱點專練</span>'
+    +"<h3>"+a.grade+" 年級・"+esc(subjLabel(a.subject,a.grade))+"・"+esc(a.unit)+"</h3>"
+    +"<p>"+(a.active
+      ?"這一單元專練 "+a.count+" 題，題目會優先挑和單元相關的內容。慢慢想，答錯有解析，錯題也會進錯題本。"
+      :"這一單元專練完成了，答對 "+a.correct+" / "+a.count+" 題。可以再練一次，或等家長指定下一個單元。")
+    +(a.note?"<br>家長的話：「"+esc(a.note)+"」":"")+"</p></div>"
+    +'<button class="btn solid-o" type="button" id="weakStart">'
+    +(a.active?"開始弱點專練":"再練一次")+"</button></div>";
+  $("weakStart").onclick=startWeakAssign;
+}
+function weakQuestionScore(q,assign){
+  var text=(q.q||"")+" "+(q.ex||"");
+  var score=0;
+  if(assign.subject==="數學"&&typeof unitOfMathText==="function"){
+    try{
+      var unit=unitOfMathText(q.q);
+      if(unit&&assign.unit.indexOf(unit)>=0)score+=5;
+    }catch(e){}
+  }
+  assign.unit.split(/[、，,與和及／/・：:（）()\s]+/).forEach(function(token){
+    token=token.trim();
+    if(token.length>=2&&text.indexOf(token)>=0)score+=2;
+  });
+  ["分數","小數","乘法","除法","面積","周長","注音","成語","閱讀","電路","月亮","磁鐵",
+   "單字","句型","地圖","歷史","地理","時間","金錢","形狀"].forEach(function(k){
+    if(assign.unit.indexOf(k)>=0&&text.indexOf(k)>=0)score+=3;
+  });
+  return score;
+}
+function startWeakAssign(){
+  var a=plusState().weak;if(!a)return;
+  if(a.grade!==plusGrade())syncAllGrades(a.grade);
+  var pool=drawQuestions(a.grade,a.subject,Math.max(a.count*3,a.count),3)
+    .filter(function(q){return q&&q.opts&&q.opts.length>=2});
+  pool.sort(function(x,y){return weakQuestionScore(y,a)-weakQuestionScore(x,a)});
+  var qs=pool.slice(0,a.count);
+  if(qs.length<a.count){
+    qs=qs.concat(drawQuestions(a.grade,a.subject,a.count-qs.length,2));
+  }
+  weakRun={qs:qs.slice(0,a.count),idx:0,correct:0,answered:false,assign:a};
+  $("weakPlay").classList.remove("hidden");
+  showWeakQuestion();
+  $("weakPlay").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function showWeakQuestion(){
+  var run=weakRun,a=run.assign,q=run.qs[run.idx];
+  run.answered=false;
+  $("weakPlay").innerHTML='<p class="type-note">弱點專練・'+a.grade+" 年級・"
+    +esc(subjLabel(a.subject,a.grade))+"・"+esc(a.unit)
+    +"・第 "+(run.idx+1)+" / "+run.qs.length+" 題・已答對 "+run.correct+" 題</p>"
+    +'<div class="bar"><i id="weakBar"></i></div>'
+    +'<div class="qtext">'+esc(q.q)+"</div>"
+    +'<div class="opts" id="weakOpts">'
+    +q.opts.map(function(opt,i){
+      return '<button type="button" class="opt" data-weak-opt="'+i+'"><span class="k">'
+        +"ABCD"[i]+"</span><span>"+esc(opt)+"</span></button>";
+    }).join("")+"</div>"
+    +'<div class="feedback" id="weakFeedback" role="status"></div>'
+    +'<div class="qactions"><button class="btn solid hidden" type="button" id="weakNext">下一題</button>'
+    +'<button class="btn ghost" type="button" id="weakQuit">先離開專練</button></div>';
+  setBar("weakBar",run.idx/run.qs.length);
+  $("weakPlay").querySelectorAll("[data-weak-opt]").forEach(function(b){
+    b.onclick=function(){answerWeak(Number(b.dataset.weakOpt),b)};
+  });
+  $("weakQuit").onclick=function(){
+    weakRun=null;$("weakPlay").classList.add("hidden");
+    toast("弱點專練先停在這裡，隨時可以回來");
+  };
+}
+function answerWeak(i,btn){
+  var run=weakRun;if(!run||run.answered)return;
+  run.answered=true;
+  var a=run.assign,q=run.qs[run.idx],right=i===q.ans;
+  if(right)run.correct++;
+  var opts=$("weakPlay").querySelectorAll(".opt");
+  opts.forEach(function(o){o.disabled=true});
+  opts[q.ans].classList.add("right");
+  if(!right)btn.classList.add("wrong");
+  if(window.petReact)petReact(right);
+  var fb=$("weakFeedback");
+  fb.className="feedback show "+(right?"good":"bad");
+  fb.innerHTML="<span>"+(right?"<b>答對了，這一單元越來越熟了！</b> "
+    :"<b>差一點！正確答案是「"+esc(q.opts[q.ans])+"」。</b> ")+esc(q.ex)+"</span>";
+  recordAnswer(q,right,"弱點專練",a.grade,{
+    given:q.opts[i],correct:q.opts[q.ans],unit:a.unit});
+  setBar("weakBar",(run.idx+1)/run.qs.length);
+  var next=$("weakNext");
+  next.textContent=run.idx===run.qs.length-1?"看專練成績":"下一題";
+  next.classList.remove("hidden");
+  next.onclick=function(){
+    if(run.idx<run.qs.length-1){run.idx++;showWeakQuestion()}
+    else finishWeakAssign();
+  };
+  next.focus();
+}
+function finishWeakAssign(){
+  var run=weakRun,a=plusState().weak;
+  if(a){
+    a.done=run.qs.length;a.correct=run.correct;
+    a.active=false;a.completedAt=Date.now();
+  }
+  var ratio=run.qs.length?run.correct/run.qs.length:0;
+  var stars=ratio>=0.9?2:ratio>=0.6?1:0;
+  if(window.award)award(15,5,stars,"弱點專練完成");
+  $("weakPlay").innerHTML='<div class="result"><h3>弱點專練完成！</h3>'
+    +"<p>"+esc(a?a.unit:"")+"：答對 "+run.correct+" / "+run.qs.length+" 題。</p>"
+    +"<p>"+(ratio>=0.9?"這一單元已經很熟了，太厲害！"
+      :ratio>=0.6?"進步很多，錯題隔天再複習一次會更牢。"
+      :"沒關係，錯題已經收進錯題本，慢慢練就會進步。")+"</p>"
+    +'<div class="qactions" style="justify-content:center">'
+    +'<button class="btn solid" type="button" id="weakAgain">再練一次</button>'
+    +'<a class="btn ghost" href="#wrongbook">看錯題本</a></div></div>';
+  weakRun=null;
+  renderWeakChild();renderWeakParentStatus();renderCerts();renderShop();
+  $("weakAgain").onclick=startWeakAssign;
+}
+
+/* ═══ 併入既有流程：年級同步／獎勵／報告／進度碼 ═══ */
+function plusRender(){
+  renderTeachSetup();renderWorld();renderShop();renderCerts();
+  renderWeakChild();renderWeakParentStatus();
+}
+var _plusSyncAllGrades=syncAllGrades;
+syncAllGrades=function(g){
+  _plusSyncAllGrades(g);
+  teachRun=null;
+  var tp=$("teachPlay");
+  if(tp&&!tp.classList.contains("hidden")){
+    tp.classList.add("hidden");$("teachSetup").classList.remove("hidden");
+  }
+  plusRender();
+};
+var _plusAward=window.award;
+window.award=function(xp,coins,stars,label,quiet){
+  _plusAward(xp,coins,stars,label,quiet);
+  renderShop();renderCerts();
+};
+var _plusRenderParentReport=renderParentReport;
+renderParentReport=function(){
+  _plusRenderParentReport();
+  renderWorld();renderCerts();renderWeakParentStatus();
+};
+function sanitizePlus(data){
+  var p=plusDefault(),src=(data&&data.plus)||{};
+  if(src.shop){
+    p.shop.owned=(Array.isArray(src.shop.owned)?src.shop.owned:[])
+      .filter(function(id){return !!shopItem(id)});
+    ["head","face","body","fun"].forEach(function(slot){
+      var id=src.shop.equipped&&src.shop.equipped[slot];
+      var it=shopItem(id);
+      p.shop.equipped[slot]=(it&&it.slot===slot&&p.shop.owned.indexOf(id)>=0)?id:"";
+    });
+  }
+  if(src.teach){
+    ["plays","points","total","full","best"].forEach(function(k){
+      p.teach[k]=Math.max(0,Math.round(Number(src.teach[k])||0));
+    });
+  }
+  if(src.certs&&Array.isArray(src.certs.read)){
+    p.certs.read=src.certs.read.filter(function(id){
+      return milestones().some(function(m){return m.id===id});
+    }).slice(0,30);
+  }
+  if(src.weak&&typeof src.weak==="object"){
+    var g=Math.min(6,Math.max(1,Math.round(Number(src.weak.grade)||3)));
+    var subj=subjectsOf(g).indexOf(src.weak.subject)>=0?src.weak.subject:subjectsOf(g)[0];
+    var units=weakUnits(g,subj);
+    p.weak={grade:g,subject:subj,
+      unit:units.indexOf(src.weak.unit)>=0?src.weak.unit:units[0],
+      count:[5,8,10,12].indexOf(Number(src.weak.count))>=0?Number(src.weak.count):8,
+      note:String(src.weak.note||"").slice(0,60),
+      active:src.weak.active!==false,
+      assignedAt:Math.max(0,Number(src.weak.assignedAt)||0),
+      done:Math.max(0,Math.round(Number(src.weak.done)||0)),
+      correct:Math.max(0,Math.round(Number(src.weak.correct)||0)),
+      completedAt:Math.max(0,Number(src.weak.completedAt)||0)};
+  }
+  LS.plus=p;
+}
+var _plusEncodeProgress=encodeProgress;
+encodeProgress=function(){
+  var data=decodeProgress(_plusEncodeProgress());
+  data.plus=plusState();
+  return encodeRawProgress(data);
+};
+var _plusRestoreProgress=restoreProgress;
+restoreProgress=function(code){
+  var data=null;
+  try{data=decodeProgress(code)}catch(e){}
+  _plusRestoreProgress(code);
+  sanitizePlus(data);
+  teachRun=null;weakRun=null;
+  $("teachPlay").classList.add("hidden");
+  $("teachSetup").classList.remove("hidden");
+  $("weakPlay").classList.add("hidden");
+  fillWeakParentForm(true);
+  refreshPetArt();
+  plusRender();
+};
+$("gateStart").addEventListener("click",function(){plusRender()});
+fillWeakParentForm(true);
+plusRender();
 </script>
 
 </body>
