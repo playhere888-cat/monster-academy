@@ -495,7 +495,7 @@ var MATH_VARIANTS={
 var _mathVarCount={};
 /* 數學題型辨識：去掉數字與空白；換情境的題目記成原本算式的題型，同一輪才不會出同一種題 */
 window.__mathKind={};
-function mathPattern(t){return String(t||"").replace(/[0-9.]+/g,"#").replace(/\s+/g,"")}
+function mathPattern(t){return String(t||"").replace(/(★\s*)+/g,"★").replace(/[0-9.]+/g,"#").replace(/\s+/g,"")}
 function mathKindOf(t){return window.__mathKind[t]||mathPattern(t)}
 function plusMath(g,rows){
 var rs=rows||BANK_PLUS_MATH_ROWS[g];

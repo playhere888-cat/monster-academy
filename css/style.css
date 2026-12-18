@@ -2379,3 +2379,9 @@ html.xmas .entry::before,html.fest-on:not(.xmas):not(.fest-solemn) .entry::befor
 .slogan-note{margin:10px auto 0;max-width:100%;text-align:center;color:var(--muted);font-weight:800;font-size:16px;line-height:1.6}
 .slogan-note.test{display:table;margin-top:8px;padding:4px 14px;background:var(--mint);color:var(--green);border-radius:999px;font-weight:900}
 .slogan-note[hidden]{display:none}
+
+/* 依課本版本進度出題（22 號檔） */
+.tb-progress{margin-top:10px;padding-top:10px;border-top:1.5px dashed var(--line);font-size:15px;line-height:1.6}
+.tb-progress .tb-sel{display:block;margin-top:8px;font-weight:900;color:var(--green)}
+.tb-progress select{width:100%;margin-top:5px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:10px 14px;background:var(--paper);min-height:48px}
+.tb-progress .tb-note{display:block;margin-top:6px;font-size:13px;color:var(--muted)}

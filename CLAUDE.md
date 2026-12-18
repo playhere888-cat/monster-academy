@@ -35,4 +35,5 @@ node tools/smoke.mjs    # 操作測試，需先 npm install --no-save playwright
 - 擴充方式：在 `js/01-question-bank.js` 最後一輪之後新增 `BANK_Vn_ZH／EN／FACT／MATH`，呼叫 `mergeBankRound(...)` 併入；以題目文字去重，數學列要避開舊題（含程式生成題）。FACT 的鍵是「年級|科目」，國語、英文也能放手寫四選一題。更新 `index.html` 的 `?v=` 與「更新紀錄」第一條。
 - 題型要多樣（使用者反映過「題目太單一」）：`plusPairs` 會輪換詞→意思／意思→詞（國語）、英中互譯／拼字／缺字母（英文）；`plusMath` 依 `MATH_VARIANTS` 輪換算式與情境。國語、英文每輪手寫題至少一半要是非「詞語意思」的題型；`spreadSimilar`（16 號檔）讓同一輪同句型不相鄰。
 - 數學「同一題換數字」也要避免：`mathKindOf`（01 號檔）辨識題型，換情境的題目算原算式的題型；`mathQuestionUnique`、練習與闖關的題庫抽題都讓同一輪題型不重複。出題器題型在 `makeMath`（原 7 種）與 `MATH_MORE`（02 號檔，各年級 8–9 種）；新增題型放 `MATH_MORE`，答案是數字就回傳 `ans`，選項題回傳 `opts`（正解放第一個）與 `ansText`。
+- 數學依版本進度（22 號檔）：`TEXTBOOK_UNITS` 是三家版本各年級上下學期單元（名稱、週次、課綱代碼），`MATH_CODE_RULES` 用題型辨識課綱代碼；進度存 `profile.versions["數學進度"]`（"auto" 或「年-學期-單元」）。新增數學題型時要在 `MATH_CODE_RULES` 補對應代碼，否則該題型不受進度限制。自然、社會、生活的單元資料尚未清理上線。
 - 待辦建議：收合「年級專區」與「學習單」縮短手機首頁；512×512 主畫面圖示需要原圖；語音與麥克風需真機測試。
