@@ -3868,6 +3868,7 @@ body.preview-on .pet-widget{bottom:calc(162px + max(env(safe-area-inset-bottom,0
     <details class="parent-box" id="updateLog" open><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>更新優化項目（最近更新）</summary>
       <p style="margin:4px 0 0;color:var(--muted);font-weight:700">怪獸學院持續更新中，這裡列最近的更新與優化，讓家長知道孩子玩到的內容有什麼變化。</p>
       <ul class="update-list">
+        <li><span class="update-date">2026/12/18</span><div><b>家長專區獨立頁面＋分類導覽</b><p>家長後台不再擠在長頁最下方：點「家長專區」會另開一頁，上方分類籤分成總覽、學習明細、月報、獎勵、護眼與設定、題庫與更新、行事曆節慶、留言統計、密碼安全，點哪類只看哪類，不用一直往下滑。進站網址加 ?parent=1 可直達家長專區（仍需家長密碼）；預覽模式可先看示範版面。另修正正式開始後聖誕活動不見：進站後雪、燈串、聖誕樹、怪獸聖誕帽與活動卡都保留，與預覽一致。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>預覽點擊修復</b><p>手機點「預覽體驗」改成立刻進站：不用等整頁載完，姊姊陪玩、年級可切換、各模式都能試玩；正式開始也一樣立刻反應。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>預覽體驗模式上線</b><p>進站先跳出視窗選「預覽體驗」或「正式開始」：預覽不用填資料，怪獸姊姊陪玩，各模式都能試玩、也能切換年級看難度，預覽不保存進度；喜歡再正式開始填年級、名字、選怪獸。首頁維持原本版面。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>題庫擴充至 1,287 題，目標 3,000 題</b><p>今天新增約 280 題；之後每週一、週四各加約 250 題（每週約 500 題），約一個月達 3,000 題，達標後改為每週持續更新。出題加入去重與「近期答對降權」，孩子比較不會一直遇到同一題；學習單也不再重複同一模板。</p></div></li>
@@ -3936,7 +3937,7 @@ body.preview-on .pet-widget{bottom:calc(162px + max(env(safe-area-inset-bottom,0
       <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>錯題本怎麼運作？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
         <p class="faq-a">答錯的題目會自動收進錯題本。孩子重練答對後，題目不會馬上消失，而是排進間隔複習：<b>隔天、三天後、七天後</b>再出現確認，都答對才算真正學會。這是利用「隔一段時間再回想」的原理，讓記憶更牢。家長只要提醒孩子每天先清錯題本，再玩新題目就好。</p></details>
       <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>家長報告怎麼看？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
-        <p class="faq-a">就在家長專區最上面的「練習報告」：看各科答對率、哪一科最弱、最近練了什麼、錯題本還剩幾題。重點看<b>最弱的那一科</b>，陪孩子先重練那科的錯題，再做一回合練習。也可以點「複製家長報告」把文字貼到 LINE 或記事本留紀錄。</p></details>
+        <p class="faq-a">在家長專區「總覽」分類的「練習報告」：看各科答對率、哪一科最弱、最近練了什麼、錯題本還剩幾題。重點看<b>最弱的那一科</b>，陪孩子先重練那科的錯題，再做一回合練習。也可以點「複製家長報告」把文字貼到 LINE 或記事本留紀錄。</p></details>
 
       <h3 class="faq-group">口說、月報與獎勵</h3>
       <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>英文口說跟讀要開麥克風嗎？聲音會被保存嗎？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
@@ -12987,6 +12988,361 @@ else if(window.__pendingEntry==="formal"){window.__pendingEntry="";formalEntry()
 if(window.__pendingTrial){window.__pendingTrial=false;
   var tb=$("guestBarTrial");if(tb)tb.textContent="試玩 3 題";
   if(typeof openTrial==="function")openTrial()}
+</script>
+<script>
+/* ═══════════ 家長專區獨立頁面＋分類導覽 ═══════════
+   家長後台不再擠在長頁最下方：點「家長專區」另開站內一頁，
+   上方分類籤（手機可左右滑）點哪類只顯示哪類。
+   直達：?parent=1（需家長密碼）、?parent=1&demo=1（示範版面、唯讀）、
+   ?parent=monthly 等分類代號也可直達該分類。預覽模式進家長專區自動看示範。 */
+(function(){
+var section=document.getElementById("parents");
+if(!section||document.getElementById("parentTabs"))return;
+function $(id){return document.getElementById(id)}
+function closest(el,sel){while(el&&el!==document){if(el.matches&&el.matches(sel))return el;el=el.parentNode}return null}
+function blockOf(id){var el=$(id);return el?closest(el,".progress-code")||closest(el,".panel"):null}
+
+var CATS=[
+ {key:"overview",label:"總覽",desc:"練習報告、積分總覽、加入主畫面、家長指南與常見問題。"},
+ {key:"detail",label:"學習明細",desc:"每一題的對錯明細，還有家長指定的弱點專練。"},
+ {key:"monthly",label:"月報",desc:"本月答題、答對率與上月比較，可複製或下載列印。"},
+ {key:"reward",label:"獎勵",desc:"設定獎勵規則，孩子達成後在這裡標記兌換。"},
+ {key:"eye",label:"護眼與設定",desc:"護眼休息時間、雲端串接代碼等設定。"},
+ {key:"bank",label:"題庫與更新",desc:"各年級科目題數統計與最近的更新優化項目。"},
+ {key:"calendar",label:"行事曆節慶",desc:"節慶主題預覽／固定，與行事曆自訂行程。"},
+ {key:"msg",label:"留言統計",desc:"全站訪客統計與留言給怪獸學院。"},
+ {key:"security",label:"密碼安全",desc:"進度碼備份還原與家長密碼管理。"}
+];
+var catKeys=CATS.map(function(c){return c.key});
+
+/* ── 樣式（由程式注入，程式沒跑時維持原長頁） ── */
+var css=document.createElement("style");
+css.textContent=[
+"body:not(.parent-page) #parents>*:not(.sec-head):not(.parent-entry-card){display:none!important}",
+"body.parent-page{padding-bottom:48px!important}",
+"body.parent-page>nav,body.parent-page>header,body.parent-page>footer,body.parent-page .guest-bar,body.parent-page .pet-widget,body.parent-page #a2hsBar{display:none!important}",
+"body.parent-page main>*:not(#parents){display:none!important}",
+"body.parent-page #parents{padding-top:18px}",
+"body.parent-page #parents .parent-entry-card{display:none!important}",
+"body.parent-page #parents.locked>.parent-page-bar{display:flex!important}",
+"body.parent-page #parents.locked>.sec-head{display:block!important}",
+"body.parent-demo #parents.locked>*:not(.parent-entry-card):not(#parentLock):not(.parent-tabs):not(#parentAdmin):not(.cat-off){display:block!important}",
+"body.parent-demo #parents.locked>.parent-tabs{display:flex!important}",
+"body.parent-page #parents>.parent-entry-card{display:none!important}",
+"body.parent-demo #parents.locked>.parent-page-bar{display:flex!important}",
+"body.parent-demo #parentLock{display:none!important}",
+"body.parent-is-locked:not(.parent-demo) .parent-tabs{display:none!important}",
+".parent-entry-card{background:var(--paper);border-radius:34px;box-shadow:var(--shadow);padding:26px 28px;margin-bottom:18px}",
+".parent-entry-card p{margin:0 0 14px;color:var(--muted);font-weight:700;line-height:1.7}",
+".parent-entry-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}",
+".parent-entry-chips li{background:var(--mint);color:var(--green);font-weight:900;font-size:14.5px;border-radius:999px;padding:7px 14px}",
+".parent-page-bar{display:none;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}",
+"body.parent-page .parent-page-bar{display:flex}",
+".parent-page-bar .ppb-title{font-weight:900;color:var(--green);font-size:17px}",
+".parent-demo-note{display:none;background:#fff6e6;border:2px dashed #d99a2b;color:#7c5310;font-weight:800;border-radius:18px;padding:13px 18px;margin:12px 0 4px;line-height:1.65}",
+"body.parent-demo .parent-demo-note{display:block}",
+".parent-tabs{position:sticky;top:8px;z-index:60;display:flex;gap:8px;overflow-x:auto;padding:10px 4px;margin:10px -4px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,var(--cream) 78%,transparent)}",
+".parent-tabs::-webkit-scrollbar{display:none}",
+".parent-tab{flex:0 0 auto;border:2.5px solid var(--line);background:var(--paper);color:var(--green);font-family:inherit;font-weight:900;font-size:16px;border-radius:999px;padding:11px 20px;min-height:48px;cursor:pointer}",
+".parent-tab.on{background:var(--green);border-color:var(--green);color:#fff}",
+".parent-tab:focus-visible{outline:3px solid var(--amber,#f0b84a);outline-offset:2px}",
+".parent-cat-head{margin:2px 0 16px}",
+".parent-cat-head h3{color:var(--green);font-size:24px;margin:0 0 4px}",
+".parent-cat-head p{margin:0;color:var(--muted);font-weight:700;line-height:1.65}",
+"body.parent-page #parents .cat-off{display:none!important}",
+"body.parent-demo #parents.locked>.parent-cat.cat-off{display:none!important}",
+".parent-cat>.progress-code{margin-top:0}",
+".parent-cat>*{margin-bottom:18px}",
+".parent-cat>.parent-cat-head{margin-bottom:16px}",
+".parent-demo-sample{display:none;background:var(--paper);border:2.5px dashed var(--line);border-radius:28px;padding:24px 26px;box-shadow:var(--shadow)}",
+".parent-demo-sample h4{color:var(--green);font-size:19px;margin:0 0 10px}",
+".parent-demo-sample p,.parent-demo-sample li{color:var(--muted);font-weight:700;line-height:1.75}",
+".parent-demo-sample ul{margin:0;padding-left:22px}",
+"body.parent-demo .parent-cat>*:not(.parent-cat-head):not(.parent-demo-sample){display:none!important}",
+"body.parent-demo .parent-demo-sample{display:block!important}",
+"@media(max-width:560px){.parent-entry-card{padding:22px 20px;border-radius:28px}.parent-tab{font-size:15px;padding:10px 16px}.parent-cat-head h3{font-size:21px}}",
+"@media print{.parent-tabs,.parent-page-bar,.parent-entry-card{display:none!important}}"
+].join("\n");
+document.head.appendChild(css);
+
+/* ── 分類容器 ── */
+var secHead=section.querySelector(".sec-head");
+var bar=document.createElement("div");bar.className="parent-page-bar";
+bar.innerHTML='<button class="btn ghost" id="parentBackBtn" type="button">← 回到怪獸學院</button>'+
+'';
+section.insertBefore(bar,section.firstChild);
+var demoNote=document.createElement("p");demoNote.className="parent-demo-note";
+demoNote.innerHTML='這是<b>示範版面</b>：九個分類先給你看，每區用示範說明呈現，不顯示孩子的真實資料、設定也不會存檔。正式使用請用家長密碼解鎖。'+
+ ' <button class="btn ghost" id="parentDemoExit" type="button" style="margin-left:6px">離開示範</button>';
+if(secHead&&secHead.nextSibling)section.insertBefore(demoNote,secHead.nextSibling);
+else section.appendChild(demoNote);
+
+var tabs=document.createElement("div");tabs.className="parent-tabs";tabs.id="parentTabs";
+tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","家長專區分類");
+CATS.forEach(function(c){
+ var b=document.createElement("button");b.type="button";b.className="parent-tab";
+ b.textContent=c.label;b.setAttribute("role","tab");
+ b.setAttribute("data-parent-cat",c.key);b.setAttribute("aria-selected","false");
+ b.addEventListener("click",function(){showCat(c.key,true)});
+ tabs.appendChild(b);
+});
+section.insertBefore(tabs,demoNote.nextSibling);
+
+var catEls={};
+CATS.forEach(function(c){
+ var d=document.createElement("div");d.className="parent-cat cat-off";
+ d.id="parentCat-"+c.key;d.setAttribute("data-parent-cat-panel",c.key);
+ d.innerHTML='<div class="parent-cat-head"><h3>'+c.label+'</h3><p>'+c.desc+'</p></div>';
+ section.appendChild(d);catEls[c.key]=d;
+});
+var DEMO_SAMPLE={
+ overview:["練習報告（示範）","各科答對率、最近練習與錯題本數量會出現在這裡。例如：數學答對率 82%、最弱科目國語、錯題本剩 6 題（示範數字）。下方還有積分總覽、加入主畫面步驟、家長指南與常見問題。"],
+ detail:["試題對錯明細（示範）","最近作答的每一題：科目、單元、題目、孩子的答案與正確答案，可篩選科目與對錯。家長也能在這裡指定弱點專練的年級、科目與單元，孩子首頁會出現專練入口。"],
+ monthly:["學習月報（示範）","選月份看答題數、答對率、練習天數、連續天數與競賽成績，並和上月比較。可複製月報貼到 LINE，或下載列印。"],
+ reward:["獎勵機制（示範）","新增多條規則：例如答對 50 題 → 週末多玩 30 分鐘、連續 5 天 → 選一本故事書。孩子達成時跳慶祝並記成待兌換，家長給了獎勵再標記已兌換。"],
+ eye:["護眼與設定（示範）","設定玩幾分鐘、休息幾分鐘（預設玩 20 分鐘、休息 5 分鐘），時間到全屏鎖住提醒休息，家長可用密碼提前解鎖。雲端串接代碼也在這一區。"],
+ bank:["題庫與更新（示範）","各年級 × 科目的題數統計表，最薄的格子會標記出來優先補題；下方是最近的更新優化項目，讓家長知道內容有什麼變化。"],
+ calendar:["行事曆節慶（示範）","節慶主題依台灣行事曆自動換裝，家長可先預覽每個節慶或固定顯示；也能新增學校活動、考試日等自訂行程，顯示在首頁怪獸行事曆。"],
+ msg:["留言統計（示範）","全站訪客統計（只計次數、不收集個人資料）與本機統計；也能留言給怪獸學院回報題目問題或建議。"],
+ security:["密碼安全（示範）","產生／複製／還原進度碼，換裝置把進度搬過去；家長密碼更新與立即上鎖也在這裡。密碼只以雜湊存在裝置、不存明文。"]
+};
+CATS.forEach(function(c){
+ var sm=document.createElement("div");sm.className="parent-demo-sample";
+ sm.innerHTML="<h4>"+DEMO_SAMPLE[c.key][0]+"</h4><p>"+DEMO_SAMPLE[c.key][1]+"</p>"+
+  "<p>正式使用時，這裡會顯示孩子的真實資料；示範版面不顯示真實資料，設定也不會存檔。</p>";
+ catEls[c.key].appendChild(sm);
+});
+function move(key,el){if(el&&catEls[key])catEls[key].appendChild(el)}
+
+/* 總覽：練習報告／積分／加入主畫面／指南／問答／免責重點 */
+move("overview",closest($("parentReport"),".panel"));
+var points=$("pointsOverview");
+if(points){
+ var wrap=document.createElement("div");wrap.className="progress-code";
+ var h4=points.previousElementSibling;
+ if(h4&&h4.tagName==="H4")wrap.appendChild(h4);
+ wrap.appendChild(points);move("overview",wrap);
+}
+move("overview",closest($("a2hsOpen"),".panel"));
+var details=section.querySelectorAll("details.parent-box");
+for(var i=0;i<details.length;i++){
+ var t=details[i].textContent||"";
+ if(details[i].id==="updateLog")move("bank",details[i]);
+ else move("overview",details[i]);
+}
+/* 學習明細 */
+move("detail",blockOf("answerLogList"));
+move("detail",$("weakAssignSettings"));
+/* 月報：標題＋月份選單＋報告＋複製下載，收成一盒 */
+var monthlyWrap=document.createElement("div");monthlyWrap.className="progress-code";
+var mh=null,heads=section.querySelectorAll("h4");
+for(var j=0;j<heads.length;j++)if((heads[j].textContent||"").trim()==="學習月報")mh=heads[j];
+if(mh){var mhBox=closest(mh,".progress-code");monthlyWrap.appendChild(mh);if(mhBox&&!mhBox.children.length)mhBox.remove()}
+var mSel=$("monthlySelect");if(mSel)monthlyWrap.appendChild(closest(mSel,".admin-grid")||mSel);
+if($("monthlyReport"))monthlyWrap.appendChild($("monthlyReport"));
+var mAct=$("copyMonthly");if(mAct)monthlyWrap.appendChild(closest(mAct,".qactions")||mAct);
+move("monthly",monthlyWrap);
+/* 獎勵／護眼與設定／題庫／行事曆節慶／留言統計／密碼安全 */
+move("reward",blockOf("ruleSave"));
+move("eye",$("eyeCareSettings"));
+move("eye",$("cloudParentBox"));
+move("bank",$("bankMatrixBox"));
+move("calendar",$("festSettings"));
+move("calendar",$("calSettings"));
+move("msg",$("visitStatsBox"));
+move("msg",$("parentMsgBox"));
+move("security",blockOf("progressCode"));
+move("security",blockOf("parentCodeNew"));
+/* 原「家長後台」外框已搬空，收起來 */
+var admin=$("parentAdmin");if(admin)admin.style.display="none";
+
+/* ── 長頁入口卡（取代原本一長串） ── */
+var entry=document.createElement("div");entry.className="parent-entry-card";
+entry.innerHTML='<p>家長後台已經另開一頁，並分成九個分類，不用再往下滑找。點進去先輸入家長密碼，再從上方分類籤選要看的：</p>'+
+ '<ul class="parent-entry-chips">'+CATS.map(function(c){return "<li>"+c.label+"</li>"}).join("")+"</ul>"+
+ '<button class="btn solid" id="parentEntryOpen" type="button">進入家長專區</button>';
+section.insertBefore(entry,tabs);
+
+/* 鎖定畫面加示範入口 */
+var lockBox=section.querySelector(".lock-box");
+if(lockBox){
+ var demoBtn=document.createElement("button");
+ demoBtn.className="btn ghost";demoBtn.type="button";demoBtn.id="parentDemoOpen";
+ demoBtn.textContent="先看示範版面（不用密碼）";
+ var row=document.createElement("div");row.className="lock-row";row.appendChild(demoBtn);
+ lockBox.appendChild(row);
+ demoBtn.addEventListener("click",function(){setDemo(true);showCat(currentCat,false)});
+}
+
+/* 導覽列加家長專區入口 */
+var navIn=document.querySelector(".nav-in");
+if(navIn&&!navIn.querySelector("[data-parent-nav]")){
+ var a=document.createElement("a");a.href="#parents";a.setAttribute("data-parent-nav","1");
+ a.innerHTML='<span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-heart-house"/></svg></span>家長專區';
+ navIn.appendChild(a);
+}
+
+/* ── 開關頁面 ── */
+var currentCat="overview",savedScroll=0,openedFromGate=false;
+function syncLocked(){document.body.classList.toggle("parent-is-locked",section.classList.contains("locked"))}
+syncLocked();
+if(window.MutationObserver)new MutationObserver(syncLocked).observe(section,{attributes:true,attributeFilter:["class"]});
+function setDemo(on){document.body.classList.toggle("parent-demo",!!on);syncLocked()}
+function showCat(key,scroll){
+ if(catKeys.indexOf(key)<0)key="overview";
+ currentCat=key;
+ CATS.forEach(function(c){
+  catEls[c.key].classList.toggle("cat-off",c.key!==key);
+ });
+ var bs=tabs.querySelectorAll(".parent-tab");
+ for(var i=0;i<bs.length;i++){
+  var on=bs[i].getAttribute("data-parent-cat")===key;
+  bs[i].classList.toggle("on",on);bs[i].setAttribute("aria-selected",on?"true":"false");
+  if(on&&bs[i].scrollIntoView)bs[i].scrollIntoView({block:"nearest",inline:"nearest"});
+ }
+ if(document.body.classList.contains("parent-page")){
+  try{var q=new URLSearchParams(window.location.search);
+   q.set("parent",key==="overview"?"1":key);
+   if(document.body.classList.contains("parent-demo"))q.set("demo","1");else q.delete("demo");
+   history.replaceState(null,"",window.location.pathname+"?"+q.toString())}catch(e){}
+ }
+ if(scroll)window.scrollTo(0,0);
+}
+function openParent(cat,demo){
+ if(!document.body.classList.contains("parent-page")){
+  savedScroll=window.scrollY||0;
+  openedFromGate=document.body.classList.contains("gate-open");
+ }
+ document.body.classList.add("parent-page");
+ document.body.classList.remove("gate-open");
+ var gate=$("gate");if(gate)gate.classList.add("hidden");
+ var modal=$("entryModal");if(modal)modal.classList.add("hidden");
+ if(demo||window.__previewMode)setDemo(true);
+ syncLocked();showCat(cat||currentCat,false);
+ window.scrollTo(0,0);
+}
+function closeParent(){
+ document.body.classList.remove("parent-page");
+ setDemo(false);
+ try{var q2=new URLSearchParams(window.location.search);
+  q2.delete("parent");q2.delete("demo");
+  var qs=q2.toString();
+  history.replaceState(null,"",window.location.pathname+(qs?"?"+qs:""))}catch(e){}
+ var hasProfile=(typeof profile!=="undefined"&&profile&&profile.pet);
+ if(!hasProfile&&!window.__previewMode&&openedFromGate){
+  document.body.classList.add("gate-open");
+  var gate=$("gate");if(gate)gate.classList.remove("hidden");
+  var modal=$("entryModal");if(modal)modal.classList.remove("hidden");
+  window.scrollTo(0,0);
+ }else{
+  window.scrollTo(0,savedScroll||0);
+ }
+ openedFromGate=false;
+}
+window.__openParentPage=openParent;
+$("parentBackBtn").addEventListener("click",closeParent);
+$("parentEntryOpen").addEventListener("click",function(){openParent("overview",false)});
+var demoExit=$("parentDemoExit");
+if(demoExit)demoExit.addEventListener("click",function(){
+ if(window.__previewMode){closeParent()}else{setDemo(false);window.scrollTo(0,0)}
+});
+var leave=$("parentLockLeave");
+if(leave)leave.onclick=function(){closeParent()};
+var pp=$("ppReport");
+if(pp)pp.onclick=function(){var p=$("petPanel");if(p)p.classList.add("hidden");openParent("overview",false)};
+document.addEventListener("click",function(e){
+ var a=e.target&&e.target.closest?e.target.closest('a[href="#parents"]'):null;
+ if(a){e.preventDefault();openParent("overview",false)}
+});
+/* 示範模式唯讀：分類籤、返回、展開說明可用，設定按鈕不存檔 */
+document.addEventListener("click",function(e){
+ if(!document.body.classList.contains("parent-demo"))return;
+ if(!document.body.classList.contains("parent-page"))return;
+ var t=e.target;
+ if(!t||!t.closest||!t.closest("#parents"))return;
+ if(t.closest(".parent-tab")||t.closest("#parentBackBtn")||t.closest("#parentDemoExit")||
+    t.closest("summary")||t.closest("#a2hsOpen")||t.closest("#copyReport")||t.closest("#copyMonthly"))return;
+ var btn=t.closest("button,a");
+ if(btn){e.preventDefault();e.stopImmediatePropagation();
+  if(typeof toast==="function")toast("示範版面先給你看，正式使用請用家長密碼解鎖");}
+},true);
+
+/* ── 直達參數與 #parents ── */
+function fromUrl(){
+ var q;try{q=new URLSearchParams(window.location.search)}catch(e){q=null}
+ var p=q?q.get("parent"):null;
+ if(p!==null){
+  var demo=q.get("demo")==="1"||p==="demo";
+  openParent(catKeys.indexOf(p)>=0?p:"overview",demo);
+  return true;
+ }
+ if(window.location.hash==="#parents"){openParent("overview",false);return true}
+ return false;
+}
+window.addEventListener("hashchange",function(){
+ if(window.location.hash==="#parents"&&!document.body.classList.contains("parent-page"))
+  openParent("overview",false);
+});
+fromUrl();
+})();
+</script>
+<script>
+/* ═══════════ 節慶主題進站保留（正式開始與預覽一致） ═══════════
+   聖誕季（12/1–12/25）等節慶自動主題不因建檔消失：正式開始／預覽進站後
+   重新套用節慶（雪、燈串、聖誕樹圖、怪獸聖誕帽、活動卡、每日限定題），
+   首頁 hero 也顯示節慶徽章（原本只有進站卡有，進站後看起來像活動不見）。 */
+(function(){
+function $(id){return document.getElementById(id)}
+/* 活動卡移到主內容最上方，進站就看得到（預覽與正式一致） */
+var card=$("festCard"),main=document.querySelector("main");
+if(card&&main&&main.firstChild!==card)main.insertBefore(card,main.firstChild);
+/* hero 節慶徽章 */
+var heroBadge=$("heroFestBadge");
+if(!heroBadge){
+ var slogan=document.querySelector(".hero .slogan");
+ if(slogan){
+  heroBadge=document.createElement("p");
+  heroBadge.className="xmas-badge fest-badge";heroBadge.id="heroFestBadge";
+  heroBadge.setAttribute("aria-hidden","true");
+  heroBadge.style.margin="12px auto 0";
+  slogan.parentNode.insertBefore(heroBadge,slogan.nextSibling);
+ }
+}
+function syncBadge(){
+ var b=$("festBadge");
+ if(heroBadge&&b)heroBadge.textContent=b.textContent;
+}
+function reapplyFest(mode){
+ if(typeof applyFest!=="function"||typeof festAutoId!=="function")return;
+ if(typeof festPreview!=="undefined"&&festPreview)return; /* 家長預覽其他主題時不打斷 */
+ applyFest(festAutoId());
+ syncBadge();
+ var small=$("heroSmall");
+ if(!small)return;
+ if(mode==="preview"){
+  var g=window.__previewGrade||3;
+  small.textContent="預覽模式 · "+g+" 年級 · 姊姊陪你體驗";
+ }else if(typeof festCurrent!=="undefined"&&festCurrent&&typeof FEST!=="undefined"&&FEST[festCurrent]
+     &&typeof profile!=="undefined"&&profile&&profile.pet){
+  small.textContent=FEST[festCurrent].greet+"，"+profile.name+"！"+profile.grade+" 年級 · 課後複習";
+ }
+}
+window.__reapplyFest=reapplyFest;
+var gateStart=$("gateStart");
+if(gateStart)gateStart.addEventListener("click",function(){
+ setTimeout(function(){reapplyFest("formal")},0);
+});
+var previewStart=$("previewStart");
+if(previewStart)previewStart.addEventListener("click",function(){
+ setTimeout(function(){reapplyFest("preview")},0);
+});
+/* 已建檔直接進站（不用再選）也保留節慶 */
+if(typeof profile!=="undefined"&&profile&&profile.pet){
+ var gate=$("gate");
+ if(!gate||gate.classList.contains("hidden"))reapplyFest("formal");
+ else syncBadge();
+}else syncBadge();
+})();
 </script>
 </body>
 </html>
