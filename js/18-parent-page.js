@@ -15,6 +15,7 @@ var CATS=[
  {key:"overview",label:"總覽",desc:"孩子的練習報告、積分與家長進階版方案。"},
  {key:"detail",label:"學習",desc:"作答明細、弱點專練與學習月報。"},
  {key:"reward",label:"獎勵",desc:"設定獎勵規則，孩子達成時跳慶祝並記成待兌換。"},
+ {key:"letter",label:"敲敲話",desc:"把平常不好意思說的話寫成一封信，孩子上線時小怪獸會通知有信來了。"},
  {key:"eye",label:"設定",desc:"護眼時間、節慶主題、行事曆、進度備份與家長密碼。"},
  {key:"msg",label:"說明",desc:"使用指南、常見問題、題庫更新、使用統計與留言。"}
 ];
@@ -81,7 +82,7 @@ bar.innerHTML='<button class="btn ghost" id="parentBackBtn" type="button">← �
 '';
 section.insertBefore(bar,section.firstChild);
 var demoNote=document.createElement("p");demoNote.className="parent-demo-note";
-demoNote.innerHTML='這是<b>示範版面</b>：五個分類先給你看，每區用示範說明呈現，不顯示孩子的真實資料、設定也不會存檔。正式使用請用家長密碼解鎖。'+
+demoNote.innerHTML='這是<b>示範版面</b>：六個分類先給你看，每區用示範說明呈現，不顯示孩子的真實資料、設定也不會存檔。正式使用請用家長密碼解鎖。'+
  ' <button class="btn ghost" id="parentDemoExit" type="button" style="margin-left:6px">離開示範</button>';
 if(secHead&&secHead.nextSibling)section.insertBefore(demoNote,secHead.nextSibling);
 else section.appendChild(demoNote);
@@ -109,6 +110,7 @@ var DEMO_SAMPLE={
  detail:["學習（示範）","基本明細免費：最近作答的每一題包含科目、單元、題目、孩子的答案與正確答案，可篩選科目與對錯。弱點專練排程為家長進階版功能，正式版面平常以模糊預覽＋鎖頭呈現，輸入有效試閱碼可免費試閱 7 天解鎖；訂閱與收款尚未開放。"],
  monthly:["學習月報（示範）","月報詳細分析（答題數、答對率、練習天數、連續天數、競賽成績、跨月比較、複製與下載列印）規劃為家長進階版功能，平常顯示模糊鎖定預覽，輸入有效試閱碼可免費試閱 7 天完整使用；訂閱與收款尚未開放。"],
  reward:["獎勵機制（示範）","獎勵機制免費使用：可設定多條獎勵規則（連續天數、答題數、競賽分數等條件）、套用快速範本；孩子達成時跳慶祝並記成「待兌換」，家長給了獎勵後再標記已兌換。"],
+ letter:["敲敲話（示範）","寫一封信給孩子：選署名（媽媽、爸爸…）、用快速開頭或自己寫，按「寄出信件」。孩子下次打開怪獸學院，小怪獸會跳出來說「有信來了」，孩子讀完可以回一個心情（謝謝你、好開心、抱抱、我會加油），家長在寄件清單看得到已讀時間與回應。"],
  eye:["設定（示範）","護眼設定免費：設定玩幾分鐘、休息幾分鐘（預設玩 20 分鐘、休息 5 分鐘），時間到全屏鎖住提醒休息，家長可用密碼提前解鎖。雲端保存為家長進階版預覽，試閱期間可開啟查看，目前尚未連線、不會上傳。"],
  calendar:["行事曆節慶（示範）","節慶主題依台灣行事曆自動換裝，家長可先預覽每個節慶或固定顯示；也能新增學校活動、考試日等自訂行程，顯示在首頁怪獸行事曆。"],
  msg:["說明（示範）","使用指南、常見問題、題庫題數與更新紀錄都在這裡；再往下先顯示全站訪客統計數字（只計次數、不收集個人資料）與本機統計，下方接「留言給怪獸學院」表單：填名字和內容，按「送出留言」就直接送到站長，可回報題目問題或建議。"]
@@ -202,7 +204,7 @@ var admin=$("parentAdmin");if(admin)admin.style.display="none";
 
 /* ── 長頁入口卡（取代原本一長串） ── */
 var entry=document.createElement("div");entry.className="parent-entry-card";
-entry.innerHTML='<p>家長後台另開一頁，分成五個分類，不用再往下滑找。積分總覽、今日學習、基本明細、護眼設定與獎勵機制免費；家長進階版有試閱碼可免費試閱 7 天，訂閱與收款尚未開放。點進去先輸入家長密碼，再從上方分類籤選要看的：</p>'+
+entry.innerHTML='<p>家長後台另開一頁，分成六個分類，不用再往下滑找。積分總覽、今日學習、基本明細、護眼設定與獎勵機制免費；家長進階版有試閱碼可免費試閱 7 天，訂閱與收款尚未開放。點進去先輸入家長密碼，再從上方分類籤選要看的：</p>'+
  '<ul class="parent-entry-chips">'+CATS.map(function(c){return "<li>"+c.label+"</li>"}).join("")+"</ul>"+
  '<button class="btn solid" id="parentEntryOpen" type="button">進入家長專區</button>';
 section.insertBefore(entry,tabs);

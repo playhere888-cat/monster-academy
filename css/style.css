@@ -2517,3 +2517,4 @@ body.parent-page #parents .parent-cat>.panel h3[style]{font-size:17px!important;
 body.parent-page #parents .btn.solid-o{background:#fff;border:1.5px solid var(--pp-accent);color:var(--pp-accent)}
 body.parent-page #parents .bank-grade{white-space:nowrap;font-size:12px}
 body.parent-page #parents .parent-cat .a2hs-steps,body.parent-page #parents .parent-cat .panel .btn.solid{font-size:15px}
+@media(max-width:560px){body.parent-page #parents .parent-tab{font-size:14px}body.parent-page #parents .parent-tab .sub-tab-badge{font-size:0;padding:0;width:7px;height:7px;border-radius:50%;display:inline-block;vertical-align:6px;margin-left:2px;background:#e0a030}}
