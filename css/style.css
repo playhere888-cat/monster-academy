@@ -2537,3 +2537,7 @@ footer .foot-copy b{font-size:14.5px}
 .shop-filter[data-shop-filter="new"].on{background:#e0607a;border-color:#e0607a;color:#fff}
 
 #ppChange{white-space:nowrap;font-size:clamp(14px,4.2vw,16px)}
+
+.pet-panel .btn{width:calc(50% - 5px);display:inline-flex;vertical-align:top;border-radius:16px;min-height:64px;padding:10px 6px;font-size:15px;line-height:1.35;white-space:normal;text-align:center}
+.pet-panel .btn.solid-o{background:#fff;color:#1c5a50;border:2px solid #2e8b74;box-shadow:none}
+.pet-panel #ppChange{width:100%}
