@@ -25,7 +25,21 @@ function dedupeRound(qs){
   (qs||[]).forEach(function(q){
     if(q&&q.q&&!seen[q.q]){seen[q.q]=1;out.push(q)}
   });
-  return out;
+  return spreadSimilar(out);
+}
+/* 同一輪中句型相同的題目（例如連續兩題「○○的意思是？」）盡量不相鄰；只調順序，題目與題數不變 */
+function qPattern(t){
+  return String(t||"").replace(/「[^」]*」/g,"").replace(/[0-9.,\/]+/g,"").replace(/[A-Za-z'＿ ]+/g,"").slice(0,10);
+}
+function spreadSimilar(qs){
+  var a=qs.slice();
+  for(var i=1;i<a.length;i++){
+    if(qPattern(a[i].q)!==qPattern(a[i-1].q))continue;
+    for(var j=i+1;j<a.length;j++){
+      if(qPattern(a[j].q)!==qPattern(a[i-1].q)){var t=a[i];a[i]=a[j];a[j]=t;break}
+    }
+  }
+  return a;
 }
 function dueWrongPriority(g,subject,existing){
   if(typeof LS==="undefined")return [];
