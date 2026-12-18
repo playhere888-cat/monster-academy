@@ -1179,6 +1179,7 @@ footer .foot-ic{width:38px;height:38px;margin-right:0;vertical-align:0}
 .logo-lockup{justify-content:center;margin:2px 0 0}
 .gate-logo{justify-content:center}
 .hero .dots{justify-content:center}
+.hero .grade-pills{margin-left:auto;margin-right:auto}
 .hero .small{text-align:center}
 .hero h1{text-align:center}
 .hero .logo-sub{margin-left:auto;margin-right:auto}
@@ -2375,3 +2376,10 @@ html.a2hs-space body:not(.parent-page){padding-top:calc(58px + env(safe-area-ins
 .fold:has(#contestPlay:not(.hidden))>.fold-toggle{display:none}
 /* 手機橫放時高度很小：選單不固定，把空間留給題目 */
 @media(max-height:480px) and (orientation:landscape){nav{position:static!important}}
+/* 首頁標題區全部置中，標語、說明與標籤對齊同一條中線 */
+.hero>div:first-child{text-align:center}
+.slogan{display:block;width:max-content;max-width:100%;margin:14px auto 6px;text-align:center}
+.hero p.lead{margin:16px auto 24px;text-align:center;text-wrap:balance}
+.hero .grade-pills,.hero .chips{justify-content:center}
+.hero .dots{justify-content:center}
+.hero .grade-pills{margin-left:auto;margin-right:auto}
