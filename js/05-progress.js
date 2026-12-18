@@ -387,12 +387,12 @@ var out={};if(!obj||typeof obj!=="object")return out;
 Object.keys(obj).slice(0,80).forEach(function(k){out[str(k,40)]=num(obj[k])});
 return out;
 }
-/* 只留最近 400 個練習日；先排序再取尾端，確保今天一定留著 */
+/* 練習日保留約 11 年（4000 天）；先排序再取尾端，確保今天一定留著 */
 function recentDays(obj){
 var out={};if(!obj||typeof obj!=="object")return out;
 Object.keys(obj).filter(function(k){return /^\d{4}-\d{1,2}-\d{1,2}$/.test(k)}).sort(function(a,b){
 var x=a.split("-"),y=b.split("-");return x[0]-y[0]||x[1]-y[1]||x[2]-y[2];
-}).slice(-400).forEach(function(k){out[k]=num(obj[k])});
+}).slice(-4000).forEach(function(k){out[k]=num(obj[k])});
 return out;
 }
 var ps=data.petState||{};
