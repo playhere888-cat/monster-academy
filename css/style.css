@@ -484,8 +484,6 @@ body{background:linear-gradient(180deg,#dff2f7 0%,#eef8f1 46%,#fff8ea 100%);back
 .chips>span{background:#fff;border-color:#d7ecec;color:#3d6d72;font-size:15px}
 .bubble{background:#fff;border-color:#cfe6e2}
 .mascot-pet{position:relative;background:linear-gradient(165deg,#dff3fb,#e4f7ec);border:3px solid #fff}
-.mascot-pet::after{content:"";position:absolute;left:14%;right:14%;bottom:12px;height:6px;border-radius:999px;
-  background:repeating-linear-gradient(90deg,#9fd3c7 0 16px,transparent 16px 30px);opacity:.8}
 .mascot .tag{background:#1f6f5f;color:#fff}.mascot .tag b{color:#ffe3a8}
 .entry.green{background:linear-gradient(180deg,#35a184,#1f7a66)}
 .entry.orange{background:linear-gradient(180deg,#ffe9d2,#ffd9ba)}
