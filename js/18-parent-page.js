@@ -106,7 +106,7 @@ CATS.forEach(function(c){
  section.appendChild(d);catEls[c.key]=d;
 });
 var DEMO_SAMPLE={
- overview:["練習報告（示範）","各科答對率、最近練習與錯題本數量會出現在這裡。例如：數學答對率 82%、最弱科目國語、錯題本剩 6 題（示範數字）。下方還有積分總覽、加入主畫面步驟、家長指南與常見問題，再往下是題庫與更新（各年級 × 科目題數統計、最近更新優化項目）與密碼安全（進度碼備份還原、家長密碼更新與立即上鎖，密碼只以雜湊存在裝置、不存明文）。"],
+ overview:["練習報告（示範）","各科答對率、最近練習與錯題本數量會出現在這裡。例如：數學答對率 82%、最弱科目國語、錯題本剩 6 題（示範數字）。下方是積分總覽與家長進階版方案。"],
  detail:["學習（示範）","基本明細免費：最近作答的每一題包含科目、單元、題目、孩子的答案與正確答案，可篩選科目與對錯。弱點專練排程為家長進階版功能，正式版面平常以模糊預覽＋鎖頭呈現，輸入有效試閱碼可免費試閱 7 天解鎖；訂閱與收款尚未開放。"],
  monthly:["學習月報（示範）","月報詳細分析（答題數、答對率、練習天數、連續天數、競賽成績、跨月比較、複製與下載列印）規劃為家長進階版功能，平常顯示模糊鎖定預覽，輸入有效試閱碼可免費試閱 7 天完整使用；訂閱與收款尚未開放。"],
  reward:["獎勵機制（示範）","獎勵機制免費使用：可設定多條獎勵規則（連續天數、答題數、競賽分數等條件）、套用快速範本；孩子達成時跳慶祝並記成「待兌換」，家長給了獎勵後再標記已兌換。"],
@@ -128,7 +128,7 @@ function subHead(title,desc,key){
  catEls[key||"overview"].appendChild(d);
 }
 
-/* 總覽：練習報告／積分／加入主畫面／指南／問答／免責重點 */
+/* 總覽：練習報告／積分（加入主畫面在首頁最下方 #a2hsHome） */
 move("overview",closest($("parentReport"),".panel"));
 var points=$("pointsOverview");
 if(points){
@@ -139,7 +139,6 @@ if(points){
 }
 /* 說明：使用指南 */
 subHead("使用指南","","msg");
-move("msg",closest($("a2hsOpen"),".panel"));
 var details=section.querySelectorAll("details.parent-box"),updateLogEl=null;
 for(var i=0;i<details.length;i++){
  if(details[i].id==="updateLog")updateLogEl=details[i];
