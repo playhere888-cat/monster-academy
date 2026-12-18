@@ -2278,6 +2278,8 @@ min-height:96px;resize:vertical;box-sizing:border-box}
  background:#fff;font-family:inherit;font-size:18px;font-weight:900;color:var(--ink);cursor:pointer}
 .design-opt:hover{border-color:var(--amber)}
 .design-opt.on{border-color:var(--orange);background:#fff3da;box-shadow:0 8px 18px rgba(159,94,57,.18)}
+.eye-opt{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.eye-opt-ic{height:34px;width:auto;flex:none}
 .color-dot{display:inline-block;width:26px;height:26px;border-radius:50%;border:4px solid;
  vertical-align:-6px;margin-right:8px}
 .design-name-row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px}
@@ -2297,6 +2299,7 @@ min-height:96px;resize:vertical;box-sizing:border-box}
  .design-preview b{margin:0;font-size:24px;overflow-wrap:anywhere}
  .design-evo,.design-preview .ver-note{display:none}
  .design-opt{flex:0 0 calc(50% - 5px);padding:10px 8px;font-size:17px}
+ .eye-opt{gap:6px}.eye-opt-ic{height:27px}.eye-opt span{white-space:nowrap}
  .color-dot{width:22px;height:22px;margin-right:6px;vertical-align:-5px}
  .design-name-row{flex-wrap:nowrap}
  .design-name-row input{flex:1 1 0;font-size:20px;padding:10px 12px}
@@ -10546,9 +10549,11 @@ function customPetSVG(design,mood){
    4:[[58,98,11],[92,88,12],[124,88,12],[158,98,11]]};
  var eyeList=eyeSets[d.eyes].map(function(e){return[X(e[0]),e[1],e[2]]});
  var eyesOpen=eyeList.map(function(e){
-   return '<circle cx="'+e[0]+'" cy="'+e[1]+'" r="'+e[2]+'" fill="#fffaf0"'+O+'/>'
-     +'<circle cx="'+e[0]+'" cy="'+(e[1]+2)+'" r="'+Math.max(3.5,e[2]*0.42)+'" fill="'+INK+'"/>'
-     +'<circle cx="'+(e[0]+e[2]*0.16)+'" cy="'+(e[1]-e[2]*0.18)+'" r="'+Math.max(1.6,e[2]*0.15)+'" fill="#fffaf0"/>';
+   var pr=Math.max(4,e[2]*0.52);
+   return '<circle cx="'+e[0]+'" cy="'+e[1]+'" r="'+e[2]+'" fill="#ffffff"'+O+'/>'
+     +'<circle cx="'+e[0]+'" cy="'+(e[1]+e[2]*0.06)+'" r="'+pr+'" fill="#241f1a"/>'
+     +'<circle cx="'+(e[0]-pr*0.34)+'" cy="'+(e[1]-pr*0.4)+'" r="'+Math.max(1.8,pr*0.34)+'" fill="#ffffff"/>'
+     +'<circle cx="'+(e[0]+pr*0.36)+'" cy="'+(e[1]+pr*0.42)+'" r="'+Math.max(1,pr*0.16)+'" fill="#ffffff" opacity=".9"/>';
  }).join("");
  var eyesHappy=eyeList.map(function(e){
    return '<path d="M'+(e[0]-e[2]*0.85)+' '+(e[1]+e[2]*0.25)+' Q'+e[0]+' '+(e[1]-e[2]*0.95)+' '+(e[0]+e[2]*0.85)+' '+(e[1]+e[2]*0.25)+'" stroke="'+INK+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
@@ -10633,11 +10638,27 @@ petSVG=function(id,mood){
  return _origPetSVG(id,mood);
 };
 /* ── 設計器介面 ── */
+function eyeOptIcon(n){
+ var sets={1:[[26,17,15]],2:[[17,17,13],[43,17,13]],
+   3:[[30,11,10],[15,27,10],[45,27,10]],
+   4:[[11,17,9],[29,17,9],[47,17,9],[65,17,9]]};
+ var w=n===4?76:n===1?52:60;
+ return '<svg class="eye-opt-ic" viewBox="0 0 '+w+' 40" aria-hidden="true" focusable="false">'
+  +sets[n].map(function(e){
+    var pr=e[2]*0.52;
+    return '<circle cx="'+e[0]+'" cy="'+e[1]+'" r="'+e[2]+'" fill="#ffffff" stroke="#3a3630" stroke-width="3"/>'
+     +'<circle cx="'+e[0]+'" cy="'+e[1]+'" r="'+pr+'" fill="#241f1a"/>'
+     +'<circle cx="'+(e[0]-pr*0.34)+'" cy="'+(e[1]-pr*0.4)+'" r="'+(pr*0.34)+'" fill="#ffffff"/>'
+     +'<circle cx="'+(e[0]+pr*0.36)+'" cy="'+(e[1]+pr*0.42)+'" r="'+(pr*0.16)+'" fill="#ffffff"/>';
+  }).join("")+'</svg>';
+}
 function customOptionGroup(key,label){
  return '<div class="design-group"><h4>'+label+'</h4><div class="design-opts" data-design-key="'+key+'">'
   +CUSTOM_OPTS[key].map(function(o){
     if(key==="color")return '<button type="button" class="design-opt color-opt" data-design-val="'+o[0]+'" aria-pressed="false">'
       +'<span class="color-dot" style="background:'+o[2]+';border-color:'+o[3]+'"></span>'+o[1]+'</button>';
+    if(key==="eyes")return '<button type="button" class="design-opt eye-opt" data-design-val="'+o[0]+'" aria-pressed="false">'
+      +eyeOptIcon(o[0])+'<span>'+o[1]+'</span></button>';
     return '<button type="button" class="design-opt" data-design-val="'+o[0]+'" aria-pressed="false">'+o[1]+'</button>';
   }).join("")+'</div></div>';
 }
@@ -10672,7 +10693,7 @@ function renderDesigner(){
  });
  var nameInput=$("designName");
  if(nameInput&&document.activeElement!==nameInput)nameInput.value=customDraft.name;
- $("designPreview").innerHTML=customPetSVG(customDraft,"happy");
+ $("designPreview").innerHTML=customPetSVG(customDraft,"idle");
  $("designPreviewName").textContent=customDraft.name||"我的怪獸";
  /* 進化預覽：五階段都套用同一隻自訂怪獸 */
  var savedDesign=customDesign;
