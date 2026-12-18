@@ -107,19 +107,5 @@ HTMLElement.prototype.focus=function(){
   return _focus.apply(this,arguments);
 };
 
-/* 每頁底部：快速換頁 */
-function pagerHTML(){
-  return '<nav class="pg-pager" aria-label="換頁">'
-    +'<a href="#top">首頁</a><a href="#quiz">練習</a><a href="#challenge">挑戰</a>'
-    +'<a href="#monsterPlus">大冒險</a><a href="#grades">複習重點</a><a href="#flash">字卡</a>'
-    +'<a href="#worksheet">學習單</a></nav>';
-}
-var pager=document.createElement("div");
-pager.className="pg-pager-wrap";pager.id="pgPager";
-pager.innerHTML=pagerHTML();
-main.appendChild(pager);
-var _pageOfBlock=pageOfBlock;
-pageOfBlock=function(el){return el.id==="pgPager"?current:_pageOfBlock(el)};
-
 goHash(location.hash==="#parents"?"":location.hash)||showPage("home");
 })();
