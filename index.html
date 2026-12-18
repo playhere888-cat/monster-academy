@@ -1428,18 +1428,50 @@ a.learn-chip:hover{border-color:var(--green2)}
 .progress-code{margin-top:20px;border-top:2px dashed var(--line);padding-top:18px;text-align:left}
 .progress-code textarea{width:100%;min-height:84px;font-family:inherit;font-size:14px;border:2.5px solid var(--line);
   border-radius:18px;padding:12px 16px;background:var(--paper);color:var(--ink);resize:vertical}
-.eye-rest{position:fixed;inset:0;z-index:360;background:rgba(28,80,80,.5);display:grid;place-items:center;
-  padding:20px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.eye-rest{position:fixed;inset:0;z-index:400;background:rgba(23,64,58,.66);display:grid;place-items:center;
+  padding:20px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  overflow-y:auto;overscroll-behavior:contain}
 .eye-rest.hidden{display:none}
-.eye-card{background:var(--paper);border-radius:32px;box-shadow:var(--shadow);max-width:440px;width:100%;
-  padding:30px 28px;text-align:center}
-.eye-card .eye-ic{width:84px;height:84px;margin:0 auto 10px;border-radius:28px;background:var(--mint);display:grid;place-items:center}
-.eye-card .eye-ic svg{width:58px;height:58px}
-.eye-card h3{font-size:27px;color:var(--green)}
-.eye-card p{color:#3d5c63;font-weight:700}
-.eye-card .eye-steps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 20px}
-.eye-card .eye-steps span{background:var(--mint);color:var(--green);font-weight:900;border-radius:999px;padding:7px 16px}
-.eye-card .qactions{justify-content:center}
+body.eye-locked{overflow:hidden}
+.eye-card{background:var(--paper);border-radius:32px;box-shadow:var(--shadow);max-width:460px;width:100%;
+  padding:28px 28px 24px;text-align:center;margin:auto}
+.eye-alert{display:inline-flex;align-items:center;gap:8px;background:#fdf0e7;color:var(--orange-d);
+  border:2px solid #f0c9a8;font-weight:900;border-radius:999px;padding:6px 18px;font-size:15px}
+.eye-alert svg{width:22px;height:22px}
+.eye-pet{width:172px;margin:6px auto 2px;border-radius:30px;padding:8px 18px 2px;position:relative;
+  background:linear-gradient(165deg,#dff3fb,#e4f7ec)}
+.eye-pet .eye-zzz{position:absolute;top:2px;right:14px;z-index:2;font-family:"Baloo 2",sans-serif;font-weight:800;
+  color:var(--green2);font-size:22px;letter-spacing:2px;animation:eyeZzz 2.6s ease-in-out infinite}
+@keyframes eyeZzz{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-6px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.eye-pet .eye-zzz{animation:none}}
+.eye-card h3{font-size:28px;color:var(--green);margin-top:8px}
+.eye-card p{color:#3d5c63;font-weight:700;margin:8px 0 0}
+.eye-count{font-family:"Baloo 2","Noto Sans TC",sans-serif;font-size:56px;font-weight:800;
+  color:var(--green);line-height:1.15;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.eye-count-label{color:var(--muted);font-weight:900;font-size:14px;margin:0}
+.eye-bar{height:16px;border-radius:999px;background:#e3efec;overflow:hidden;margin:14px 0 4px}
+.eye-bar i{display:block;height:100%;border-radius:999px;width:0;
+  background:linear-gradient(90deg,var(--green2),var(--amber));transition:width 1s linear}
+.eye-tip{min-height:30px;font-weight:900;color:var(--orange-d);font-size:18px;margin:12px 0 2px}
+.eye-card .eye-steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 4px}
+.eye-card .eye-steps span{background:var(--mint);color:var(--green);font-weight:900;border-radius:999px;
+  padding:7px 16px;opacity:.55;transition:opacity .3s}
+.eye-card .eye-steps span.on{opacity:1;outline:2.5px solid var(--green2)}
+.eye-parent{border-top:2px dashed var(--line);margin-top:18px;padding-top:16px}
+.eye-parent p{font-size:14px;color:var(--muted);margin:0 0 10px}
+.eye-parent .lock-row{margin-top:0}
+.eye-parent .lock-row input{font-size:18px;min-height:52px;width:min(190px,100%)}
+.eye-parent-msg{font-size:14px;font-weight:900;color:#b94a44;min-height:22px;margin:8px 0 0}
+.eye-set-row{display:grid;grid-template-columns:1fr 104px;gap:14px;align-items:end}
+.eye-set-row input[type="range"]{width:100%;accent-color:var(--green2);min-height:52px;margin:0}
+.eye-status{display:inline-block;background:var(--mint);color:var(--green);font-weight:900;
+  border-radius:999px;padding:6px 16px;font-size:14.5px}
+@media(max-width:640px){
+  .eye-card{padding:22px 18px 18px}
+  .eye-count{font-size:46px}
+  .eye-pet{width:148px}
+  .eye-set-row{grid-template-columns:1fr 92px;gap:10px}
+}
 @media(max-width:640px){
   .report-cols{grid-template-columns:1fr}
   .subj-bar{grid-template-columns:52px 1fr 96px;gap:8px;font-size:14px}
@@ -1955,15 +1987,25 @@ html.xmas .a2hs-bar{background:#1e5c4a}
   </div>
 </div>
 
-<div class="eye-rest hidden" id="eyeRest" role="dialog" aria-modal="true" aria-labelledby="eyeTitle">
+<!-- 護眼休息鎖定：家長後台設定玩／休息分鐘數，時間到全屏鎖住倒數，結束自動解鎖 -->
+<div class="eye-rest hidden" id="eyeRest" role="alertdialog" aria-modal="true" aria-labelledby="eyeTitle" aria-describedby="eyeDesc">
   <div class="eye-card">
-    <div class="eye-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-eye"/></svg></div>
-    <h3 id="eyeTitle">眼睛休息一下</h3>
-    <p>你已經連續學習 20 分鐘了！看看遠方、眨眨眼睛、站起來動一動，休息完再回來，怪獸會等你。</p>
-    <div class="eye-steps"><span>看遠方 20 秒</span><span>眨眨眼</span><span>喝口水</span></div>
-    <div class="qactions">
-      <button class="btn solid" id="eyeOk" type="button">休息好了，繼續學習</button>
-      <button class="btn ghost" id="eyeSnooze" type="button">再等 5 分鐘</button>
+    <span class="eye-alert"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#ic-shield"/></svg>休息安全提醒</span>
+    <div class="eye-pet" id="eyePet" role="img" aria-label="休息中的小怪獸"><span class="eye-zzz" aria-hidden="true">Z z z</span></div>
+    <h3 id="eyeTitle">眼睛休息時間到囉！</h3>
+    <p id="eyeDesc">你已經玩了一段時間，先讓眼睛休息一下。倒數結束就會自動打開，怪獸會在這裡等你。</p>
+    <div class="eye-count" id="eyeCount" aria-live="off">5:00</div>
+    <p class="eye-count-label">休息倒數，結束自動解鎖</p>
+    <div class="eye-bar" aria-hidden="true"><i id="eyeBarFill"></i></div>
+    <p class="eye-tip" id="eyeTip">看看遠方，讓眼睛放鬆</p>
+    <div class="eye-steps" id="eyeSteps" aria-hidden="true"><span>看遠方 20 秒</span><span>眨眨眼睛</span><span>站起來伸展</span><span>喝口水</span></div>
+    <div class="eye-parent" id="eyeParentZone">
+      <p>家長可以輸入家長密碼，提前結束休息。</p>
+      <div class="lock-row">
+        <input id="eyeParentCode" type="password" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="家長密碼" placeholder="家長密碼">
+        <button class="btn solid-o" id="eyeParentUnlock" type="button">家長提前解鎖</button>
+      </div>
+      <p class="eye-parent-msg" id="eyeParentMsg" role="status"></p>
     </div>
   </div>
 </div>
@@ -2520,7 +2562,7 @@ html.xmas .a2hs-bar{background:#1e5c4a}
   <section class="sec" id="parents">
     <div class="sec-head">
       <h2><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-heart-house"/></svg></span>家長專區</h2>
-      <p>看孩子的練習報告與弱點科目、學習月報，設定獎勵機制，也能保存進度碼。</p>
+      <p>看孩子的練習報告與弱點科目、學習月報，設定獎勵機制與護眼時間，也能保存進度碼。</p>
     </div>
     <div class="panel parent-lock-wrap hidden" id="parentLock">
       <div class="lock-box">
@@ -2575,7 +2617,7 @@ html.xmas .a2hs-bar{background:#1e5c4a}
       </div>
       <div class="progress-code">
         <h4 style="margin:0 0 6px;color:var(--green);font-size:17px">保存進度（進度碼）</h4>
-        <p style="margin:0 0 12px;color:var(--muted);font-weight:700">離開前先產生進度碼並複製保存；下次開啟或換裝置時，把進度碼貼回來按「還原進度」，年級、名字、小怪獸、星星、進化、闖關、錯題、報告、月報、獎勵規則與徽章都會回來。請勿把進度碼分享給陌生人。</p>
+        <p style="margin:0 0 12px;color:var(--muted);font-weight:700">離開前先產生進度碼並複製保存；下次開啟或換裝置時，把進度碼貼回來按「還原進度」，年級、名字、小怪獸、星星、進化、闖關、錯題、報告、月報、獎勵規則、徽章與護眼設定都會回來。請勿把進度碼分享給陌生人。</p>
         <textarea id="progressCode" aria-label="進度碼" placeholder="進度碼會出現在這裡，也可以把之前保存的進度碼貼進來"></textarea>
         <div class="qactions" style="margin-top:12px">
           <button class="btn solid" id="makeCode" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-wand"/></svg></span>產生進度碼</button>
@@ -2586,7 +2628,7 @@ html.xmas .a2hs-bar{background:#1e5c4a}
     </div>
     <div class="panel" style="margin-bottom:18px" id="parentAdmin">
       <h3 style="color:var(--green);font-size:22px;margin-bottom:6px"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-heart-house"/></svg></span>家長後台</h3>
-      <p style="margin:0 0 16px;color:var(--muted);font-weight:700">學習月報和獎勵機制都在這裡設定，孩子端會看到進行中的目標與進度。</p>
+      <p style="margin:0 0 16px;color:var(--muted);font-weight:700">學習月報、獎勵機制和護眼時間都在這裡設定，孩子端會看到進行中的目標與進度。</p>
       <div id="adminBody">
         <h4 style="color:var(--green);font-size:19px;margin:0 0 10px">積分總覽</h4>
         <div id="pointsOverview"></div>
@@ -2673,6 +2715,35 @@ html.xmas .a2hs-bar{background:#1e5c4a}
           </div>
           <p class="type-note" id="ruleFormMsg" style="margin-top:10px"></p>
           <div id="ruleList" style="margin-top:16px"></div>
+        </div>
+        <div class="progress-code" id="eyeCareSettings">
+          <h4 style="color:var(--green);font-size:19px;margin:0 0 6px"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-eye"/></svg></span>護眼時間設定</h4>
+          <p style="margin:0 0 14px;color:var(--muted);font-weight:700">設定孩子玩幾分鐘、休息幾分鐘。時間一到，前台會全屏鎖住並跳出休息安全提醒，倒數結束自動解鎖；休息期間孩子不能操作，家長可用家長密碼提前解鎖。計時存在這台裝置，重新整理頁面不會歸零；設定會跟著進度碼一起保存。</p>
+          <div class="admin-grid">
+            <div class="admin-field"><label>啟用狀態</label>
+              <label class="admin-check"><input id="eyeEnabled" type="checkbox" checked>啟用護眼休息鎖定</label></div>
+            <div class="admin-field"><label>目前狀態</label>
+              <div style="min-height:52px;display:flex;align-items:center"><span class="eye-status" id="eyeStatus">尚未開始計時</span></div></div>
+          </div>
+          <div class="eye-set-row" style="margin-top:6px">
+            <div class="admin-field"><label for="eyePlayRange">玩幾分鐘就休息（5–60 分鐘）</label>
+              <input id="eyePlayRange" type="range" min="5" max="60" step="1" value="20" aria-label="玩幾分鐘就休息"></div>
+            <div class="admin-field"><label for="eyePlayMin">分鐘</label>
+              <input id="eyePlayMin" type="number" min="5" max="60" step="1" value="20" inputmode="numeric"></div>
+          </div>
+          <div class="eye-set-row">
+            <div class="admin-field"><label for="eyeRestRange">休息幾分鐘（1–30 分鐘）</label>
+              <input id="eyeRestRange" type="range" min="1" max="30" step="1" value="5" aria-label="休息幾分鐘"></div>
+            <div class="admin-field"><label for="eyeRestMin">分鐘</label>
+              <input id="eyeRestMin" type="number" min="1" max="30" step="1" value="5" inputmode="numeric"></div>
+          </div>
+          <div class="qactions" style="margin-top:14px">
+            <button class="btn solid" id="eyeSave" type="button">儲存護眼設定</button>
+            <button class="btn ghost" id="eyeRestNow" type="button">立即開始休息</button>
+            <button class="btn ghost" id="eyeResetTimer" type="button">重新計時</button>
+          </div>
+          <p class="type-note" id="eyeFormMsg" style="margin-top:10px" role="status"></p>
+          <p class="type-note" style="margin-top:6px">小提醒：計時只算畫面打開、孩子正在使用的時間；切換到其他 App 或關掉頁面不會累積。計時比賽、競賽模擬進行中不會中途鎖定，會等這一回合結束才開始休息。儲存新設定後，計時會從現在重新開始。</p>
         </div>
         <div class="progress-code">
           <h4 style="color:var(--green);font-size:19px;margin:0 0 6px">家長密碼</h4>
@@ -2768,7 +2839,7 @@ html.xmas .a2hs-bar{background:#1e5c4a}
 
       <h3 class="faq-group">健康與時間</h3>
       <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>每天玩多久合適？有護眼提醒嗎？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
-        <p class="faq-a">建議每天 <b>15 分鐘左右</b>、一週五天，短而規律比一次玩很久有效。連續玩滿 20 分鐘，畫面會跳出護眼提醒，請孩子看遠方、眨眨眼睛、站起來動一動，休息完再回來。低年級的畫面也特別放大字體和按鈕，減少眼睛負擔。</p></details>
+        <p class="faq-a">建議每天 <b>15 分鐘左右</b>、一週五天，短而規律比一次玩很久有效。家長可以在家長後台的「護眼時間設定」調整玩幾分鐘、休息幾分鐘（預設玩 20 分鐘、休息 5 分鐘，也可以關閉）：時間一到，畫面會全屏鎖住跳出休息提醒並倒數，請孩子看遠方、眨眨眼睛、站起來動一動，倒數結束自動解鎖；家長也可以輸入家長密碼提前解鎖。計時存在裝置裡，重新整理頁面不會歸零。低年級的畫面也特別放大字體和按鈕，減少眼睛負擔。</p></details>
     </details>
     <details class="parent-box"><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-shield"/></svg></span>免責聲明重點（點開）</summary>
       <div class="faq-a" style="padding:4px 2px 2px">
@@ -2816,7 +2887,7 @@ html.xmas .a2hs-bar{background:#1e5c4a}
             <li><b>考前衝刺日期是常見時程估計。</b>期中、期末日期依台灣國小常見時程推估（期中約 11 月／4 月、期末約 1 月／6 月），每校不同，請以學校公告為準，並可在衝刺專區手動改成自己學校的日期。</li>
             <li><b>進度存在這台裝置的瀏覽器。</b>學習進度保存在裝置瀏覽器中，不上傳雲端；換裝置、換瀏覽器或清除瀏覽資料，進度可能遺失。請定期在家長專區產生「進度碼」自行備份，貼回來即可還原，也請勿把進度碼分享給陌生人。</li>
             <li><b>不收集真名等個人資料。</b>怪獸學院不需要註冊，也不收集真實姓名、學校、班級、座號或聯絡方式；「我的名字」請用小名或暱稱，不要填寫個人資料。</li>
-            <li><b>建議家長陪同，注意螢幕時間。</b>建議家長陪孩子一起使用、一起看錯題與報告；每天約 15 分鐘、短而規律即可，連續使用滿 20 分鐘會出現護眼提醒，請休息、看遠方、活動身體後再繼續。</li>
+            <li><b>建議家長陪同，注意螢幕時間。</b>建議家長陪孩子一起使用、一起看錯題與報告；每天約 15 分鐘、短而規律即可。家長可在家長後台設定護眼時間（預設玩 20 分鐘、休息 5 分鐘），時間到畫面會鎖住提醒休息，倒數結束自動解鎖，請休息、看遠方、活動身體後再繼續。</li>
             <li><b>外部連結由該站負責。</b>頁面中的外部連結（如康軒版本查詢、教育部課綱）連往第三方網站，其內容、正確性與隱私政策由該站負責，怪獸學院不為其背書；點開前請家長先確認。</li>
           </ol>
         </div>
@@ -5642,22 +5713,7 @@ function renderTypeQuestion(){
   }
 }
 
-/* ── 護眼提醒：連續使用 20 分鐘休息一下 ── */
-var EYE_LIMIT=20*60,eyeSeconds=0,eyeSnoozeUntil=0;
-function showEyeRest(){
-  var el=$("eyeRest");if(!el)return;
-  el.classList.remove("hidden");
-  var btn=$("eyeOk");if(btn)btn.focus();
-}
-function hideEyeRest(){$("eyeRest").classList.add("hidden")}
-setInterval(function(){
-  if(document.hidden)return;
-  if(!$("eyeRest").classList.contains("hidden"))return;
-  if(!$("gate").classList.contains("hidden"))return; /* 還在選年級畫面不計時 */
-  eyeSeconds+=10;
-  var busy=(typeof speedTimer!=="undefined"&&speedTimer)||window.__timedPlaying;
-  if(eyeSeconds>=EYE_LIMIT&&Date.now()>=eyeSnoozeUntil&&!busy)showEyeRest();
-},10000);
+/* ── 護眼休息鎖定已改由頁尾「護眼時間設定」模組處理（家長可調玩／休息分鐘數）── */
 
 /* ── 接上既有流程：紀錄答案、講解卡、朗讀、報告更新 ── */
 var _origAnswer=answer;
@@ -5767,10 +5823,7 @@ $("restoreCode").onclick=function(){
   try{restoreProgress($("progressCode").value)}
   catch(e){toast("進度碼不正確，請確認有完整貼上")}
 };
-$("eyeOk").onclick=function(){eyeSeconds=0;hideEyeRest();toast("眼睛休息好了，繼續加油！")};
-$("eyeSnooze").onclick=function(){
-  eyeSnoozeUntil=Date.now()+5*60*1000;hideEyeRest();
-};
+/* 舊版護眼提醒按鈕已移除，休息鎖定由頁尾護眼模組接管 */
 var ppReport=$("ppReport");
 if(ppReport)ppReport.onclick=function(){
   $("petPanel").classList.add("hidden");
@@ -7965,6 +8018,346 @@ checkRewards(true);
       if(!document.body.classList.contains("gate-open")){mo.disconnect();setTimeout(run,600);}});
     mo.observe(document.body,{attributes:true,attributeFilter:["class"]});
   }
+})();
+</script>
+
+<script>
+"use strict";
+/* ═══════════ 護眼時間設定（家長後台）＋休息鎖定 ═══════════
+   玩 N 分鐘 → 前台全屏鎖住休息 M 分鐘，跳休息安全提醒倒數，
+   結束自動解鎖；家長可用家長密碼提前解鎖。設定併入進度碼，
+   計時狀態存這台裝置，重新整理不會歸零。取代舊版固定 20 分鐘提醒。 */
+var EYE_KEY="monsterAcademyEyeCare";
+var EYE_TIPS=["看看遠方，讓眼睛放鬆","眨眨眼睛，眼睛不乾乾","站起來伸展一下身體","喝口水，活動活動"];
+function eyeClamp(v,lo,hi,def){
+  var n=Math.round(Number(v));
+  if(!isFinite(n))n=def;
+  return Math.min(hi,Math.max(lo,n));
+}
+function eyeNormCfg(c){
+  c=c&&typeof c==="object"?c:{};
+  return{enabled:c.enabled!==false,
+    playMin:eyeClamp(c.playMin,5,60,20),
+    restMin:eyeClamp(c.restMin,1,30,5)};
+}
+LS.eyeCare=eyeNormCfg(LS.eyeCare);
+/* eyeState：phase 為 play／rest；playSec 本輪已玩秒數；restEndsAt 休息結束時間 */
+var eyeState={phase:"play",playSec:0,restEndsAt:0,restTotalSec:0,updatedAt:Date.now()};
+var eyeLocked=false,eyeTipIdx=-1,eyeLastTick=Date.now(),eyeSaveCounter=0;
+
+function eyeLoad(){
+  try{
+    var raw=localStorage.getItem(EYE_KEY);if(!raw)return;
+    var d=JSON.parse(raw);if(!d||typeof d!=="object")return;
+    if(d.cfg)LS.eyeCare=eyeNormCfg(d.cfg);
+    eyeState.phase=d.phase==="rest"?"rest":"play";
+    eyeState.playSec=Math.max(0,Number(d.playSec)||0);
+    eyeState.restEndsAt=Number(d.restEndsAt)||0;
+    eyeState.restTotalSec=Math.max(0,Number(d.restTotalSec)||0);
+    eyeState.updatedAt=Number(d.updatedAt)||Date.now();
+  }catch(e){}
+}
+function eyeSave(){
+  eyeState.updatedAt=Date.now();
+  try{localStorage.setItem(EYE_KEY,JSON.stringify({
+    cfg:LS.eyeCare,phase:eyeState.phase,playSec:Math.floor(eyeState.playSec),
+    restEndsAt:eyeState.restEndsAt,restTotalSec:eyeState.restTotalSec,
+    updatedAt:eyeState.updatedAt}))}catch(e){}
+}
+function eyeBusy(){
+  /* 計時比賽／競賽模擬進行中不中途鎖定，等這一回合結束 */
+  return (typeof speedTimer!=="undefined"&&!!speedTimer)||!!window.__timedPlaying;
+}
+function eyeGateOpen(){
+  var g=$("gate");
+  return document.body.classList.contains("gate-open")||(g&&!g.classList.contains("hidden"));
+}
+function eyeFmtClock(sec){
+  sec=Math.max(0,Math.ceil(sec));
+  var m=Math.floor(sec/60),s=sec%60;
+  return m+":"+(s<10?"0":"")+s;
+}
+function eyeFmtMin(sec){
+  sec=Math.max(0,Math.floor(sec));
+  var m=Math.floor(sec/60),s=sec%60;
+  if(m<=0)return s+" 秒";
+  return m+" 分"+(s?" "+s+" 秒":"");
+}
+var eyeAudioCtx=null;
+function eyeChime(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    if(!eyeAudioCtx)eyeAudioCtx=new AC();
+    if(eyeAudioCtx.state==="suspended")eyeAudioCtx.resume();
+    var t=eyeAudioCtx.currentTime;
+    [659.25,523.25].forEach(function(freq,i){
+      var o=eyeAudioCtx.createOscillator(),g=eyeAudioCtx.createGain();
+      o.type="sine";o.frequency.value=freq;
+      g.gain.setValueAtTime(0.0001,t+i*0.22);
+      g.gain.exponentialRampToValueAtTime(0.12,t+i*0.22+0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+i*0.22+0.5);
+      o.connect(g);g.connect(eyeAudioCtx.destination);
+      o.start(t+i*0.22);o.stop(t+i*0.22+0.55);
+    });
+  }catch(e){}
+}
+function eyeRenderPet(){
+  var box=$("eyePet");if(!box)return;
+  var zzz='<span class="eye-zzz" aria-hidden="true">Z z z</span>';
+  if(typeof profile!=="undefined"&&profile.pet&&typeof petStageHTML==="function"){
+    var lv=1;try{lv=currentPetLevel()}catch(e){}
+    box.innerHTML=zzz+petStageHTML(profile.pet.id,"happy",lv);
+    box.setAttribute("aria-label","休息中的"+(profile.pet.alt||"小怪獸"));
+  }else{
+    box.innerHTML=zzz+'<svg viewBox="0 0 64 64" style="width:96px;height:96px;display:block;margin:10px auto" aria-hidden="true" focusable="false"><use href="#ic-eye"/></svg>';
+    box.setAttribute("aria-label","休息中的小怪獸");
+  }
+}
+function eyeShowLock(){
+  var el=$("eyeRest");if(!el)return;
+  eyeLocked=true;eyeTipIdx=-1;
+  eyeRenderPet();
+  $("eyeDesc").textContent="你已經玩了 "+LS.eyeCare.playMin+" 分鐘，先讓眼睛休息 "+
+    LS.eyeCare.restMin+" 分鐘。倒數結束就會自動打開，怪獸會在這裡等你。";
+  $("eyeParentMsg").textContent="";
+  $("eyeParentCode").value="";
+  $("eyeParentZone").classList.toggle("hidden",!LS.parentCodeHash);
+  el.classList.remove("hidden");
+  document.body.classList.add("eye-locked");
+  eyeUpdateLockUI();
+  var card=el.querySelector(".eye-card");
+  if(card){
+    card.setAttribute("tabindex","-1");
+    try{card.focus({preventScroll:true})}catch(e){card.focus()}
+  }
+}
+function eyeHideLock(){
+  eyeLocked=false;
+  var el=$("eyeRest");if(el)el.classList.add("hidden");
+  document.body.classList.remove("eye-locked");
+}
+function eyeStartRest(){
+  eyeState.phase="rest";
+  eyeState.restTotalSec=LS.eyeCare.restMin*60;
+  eyeState.restEndsAt=Date.now()+eyeState.restTotalSec*1000;
+  eyeState.playSec=0;
+  eyeSave();eyeShowLock();eyeRenderStatus();eyeChime();
+}
+function eyeEndRest(byParent){
+  eyeState.phase="play";eyeState.playSec=0;
+  eyeState.restEndsAt=0;eyeState.restTotalSec=0;
+  eyeSave();eyeHideLock();eyeRenderStatus();
+  toast(byParent?"家長已提前解鎖，休息結束":"休息時間結束，眼睛亮晶晶，繼續學習！");
+  if(!byParent)eyeChime();
+}
+function eyeUpdateLockUI(){
+  var left=Math.max(0,(eyeState.restEndsAt-Date.now())/1000);
+  $("eyeCount").textContent=eyeFmtClock(left);
+  var total=eyeState.restTotalSec||LS.eyeCare.restMin*60;
+  var pct=total?Math.min(100,Math.max(0,(1-left/total)*100)):100;
+  $("eyeBarFill").style.width=pct+"%";
+  var idx=Math.floor(Math.max(0,total-left)/10)%EYE_TIPS.length;
+  if(idx!==eyeTipIdx){
+    eyeTipIdx=idx;
+    $("eyeTip").textContent=EYE_TIPS[idx];
+    var chips=$("eyeSteps").children;
+    for(var i=0;i<chips.length;i++)chips[i].classList.toggle("on",i===idx);
+  }
+}
+function eyeTick(){
+  var now=Date.now();
+  var dt=Math.min(5,Math.max(0,(now-eyeLastTick)/1000));
+  eyeLastTick=now;
+  if(!LS.eyeCare.enabled){
+    if(eyeLocked){
+      eyeState.phase="play";eyeState.playSec=0;eyeState.restEndsAt=0;
+      eyeSave();eyeHideLock();
+    }
+    eyeRenderStatus();
+    return;
+  }
+  if(eyeState.phase==="rest"){
+    if(now>=eyeState.restEndsAt){eyeEndRest(false);return}
+    if(!eyeLocked)eyeShowLock();
+    else eyeUpdateLockUI();
+    eyeRenderStatus();
+    return;
+  }
+  /* 玩耍計時：畫面打開、過了選年級門才累積 */
+  if(!document.hidden&&!eyeGateOpen()){
+    eyeState.playSec+=dt;
+    if(++eyeSaveCounter>=5){eyeSaveCounter=0;eyeSave()}
+    if(eyeState.playSec>=LS.eyeCare.playMin*60&&!eyeBusy()){
+      eyeStartRest();return;
+    }
+  }
+  eyeRenderStatus();
+}
+setInterval(eyeTick,1000);
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden)eyeSave();else eyeTick(); /* 回到畫面立刻刷新倒數／解鎖 */
+});
+window.addEventListener("pagehide",eyeSave);
+window.addEventListener("focus",eyeTick);
+/* 鎖定期間鍵盤不能操作到後面的畫面，Tab 焦點留在鎖定卡片內 */
+document.addEventListener("keydown",function(e){
+  if(!eyeLocked)return;
+  var el=$("eyeRest");if(!el)return;
+  if(el.contains(e.target)){
+    if(e.key==="Tab"){
+      var list=[];
+      el.querySelectorAll("input,button").forEach(function(x){
+        if(!x.disabled&&x.getClientRects().length)list.push(x);
+      });
+      if(!list.length){e.preventDefault();return}
+      var first=list[0],last=list[list.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+    }
+    return;
+  }
+  e.preventDefault();e.stopPropagation();
+},true);
+
+/* ── 家長後台護眼設定表單 ── */
+function eyeSyncFormDisabled(){
+  var off=!$("eyeEnabled").checked;
+  ["eyePlayRange","eyePlayMin","eyeRestRange","eyeRestMin","eyeRestNow"]
+    .forEach(function(id){$(id).disabled=off});
+}
+function eyeRenderForm(){
+  if(!$("eyeEnabled"))return;
+  $("eyeEnabled").checked=!!LS.eyeCare.enabled;
+  $("eyePlayRange").value=LS.eyeCare.playMin;
+  $("eyePlayMin").value=LS.eyeCare.playMin;
+  $("eyeRestRange").value=LS.eyeCare.restMin;
+  $("eyeRestMin").value=LS.eyeCare.restMin;
+  eyeSyncFormDisabled();
+}
+function eyeRenderStatus(){
+  var el=$("eyeStatus");if(!el)return;
+  var text;
+  if(!LS.eyeCare.enabled)text="已關閉，不會鎖定休息";
+  else if(eyeState.phase==="rest")
+    text="休息中，還剩 "+eyeFmtClock((eyeState.restEndsAt-Date.now())/1000);
+  else{
+    var left=LS.eyeCare.playMin*60-eyeState.playSec;
+    text=left<=0?"這一回合結束後開始休息"
+      :"已玩 "+eyeFmtMin(eyeState.playSec)+"，還剩 "+eyeFmtMin(left)+" 休息";
+  }
+  if(el.textContent!==text)el.textContent=text;
+}
+function eyeApplyForm(){
+  LS.eyeCare={enabled:$("eyeEnabled").checked,
+    playMin:eyeClamp($("eyePlayMin").value,5,60,20),
+    restMin:eyeClamp($("eyeRestMin").value,1,30,5)};
+  eyeRenderForm();
+  return LS.eyeCare;
+}
+function eyeBindPair(rangeId,numId,lo,hi,def){
+  var r=$(rangeId),n=$(numId);if(!r||!n)return;
+  r.addEventListener("input",function(){n.value=r.value});
+  n.addEventListener("input",function(){r.value=eyeClamp(n.value,lo,hi,def)});
+  n.addEventListener("change",function(){
+    n.value=eyeClamp(n.value,lo,hi,def);r.value=n.value;
+  });
+}
+eyeBindPair("eyePlayRange","eyePlayMin",5,60,20);
+eyeBindPair("eyeRestRange","eyeRestMin",1,30,5);
+$("eyeEnabled").addEventListener("change",eyeSyncFormDisabled);
+$("eyeSave").onclick=function(){
+  var cfg=eyeApplyForm();
+  eyeState.phase="play";eyeState.playSec=0;
+  eyeState.restEndsAt=0;eyeState.restTotalSec=0;
+  eyeSave();eyeHideLock();eyeRenderStatus();
+  $("eyeFormMsg").textContent=cfg.enabled
+    ?"已儲存：玩 "+cfg.playMin+" 分鐘、休息 "+cfg.restMin+" 分鐘，計時從現在重新開始。"
+    :"已儲存：護眼休息鎖定已關閉，孩子可以連續使用。";
+  toast("護眼設定已儲存");
+};
+$("eyeRestNow").onclick=function(){
+  var cfg=eyeApplyForm();
+  if(!cfg.enabled){
+    $("eyeFormMsg").textContent="護眼休息鎖定目前是關閉的，先啟用並儲存，再開始休息。";
+    return;
+  }
+  eyeSave();
+  $("eyeFormMsg").textContent="已用目前設定開始休息：休息 "+cfg.restMin+" 分鐘，倒數結束自動解鎖。";
+  eyeStartRest();
+};
+$("eyeResetTimer").onclick=function(){
+  eyeState.phase="play";eyeState.playSec=0;
+  eyeState.restEndsAt=0;eyeState.restTotalSec=0;
+  eyeSave();eyeHideLock();eyeRenderStatus();
+  $("eyeFormMsg").textContent="計時已重新開始。";
+  toast("護眼計時已重新開始");
+};
+
+/* ── 鎖定畫面：家長密碼提前解鎖 ── */
+function eyeTryParentUnlock(){
+  var code=$("eyeParentCode").value.trim();
+  if(typeof parentCodeMatches==="function"&&parentCodeMatches(code)){
+    $("eyeParentCode").value="";
+    parentUnlocked=true; /* 家長已驗證，家長專區一併解鎖 */
+    if(typeof renderAdminLock==="function")renderAdminLock();
+    eyeEndRest(true);
+  }else{
+    $("eyeParentMsg").textContent="家長密碼不正確，再試一次。";
+    $("eyeParentCode").select();
+  }
+}
+$("eyeParentUnlock").onclick=eyeTryParentUnlock;
+$("eyeParentCode").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();eyeTryParentUnlock()}
+});
+$("gateStart").addEventListener("click",function(){
+  if(eyeLocked)eyeRenderPet();
+  eyeRenderStatus();
+});
+
+/* ── 併入家長專區解鎖渲染與進度碼 ── */
+var _eyeRenderAdminLock=renderAdminLock;
+renderAdminLock=function(){
+  _eyeRenderAdminLock();
+  eyeRenderForm();eyeRenderStatus();
+};
+var _eyeEncodeProgress=encodeProgress;
+encodeProgress=function(){
+  var data=decodeProgress(_eyeEncodeProgress());
+  data.eyeCare=eyeNormCfg(LS.eyeCare);
+  return encodeRawProgress(data);
+};
+var _eyeRestoreProgress=restoreProgress;
+restoreProgress=function(code){
+  var data=null;
+  try{data=decodeProgress(code)}catch(e){}
+  _eyeRestoreProgress(code);
+  if(data&&data.eyeCare){
+    LS.eyeCare=eyeNormCfg(data.eyeCare);
+    eyeState.phase="play";eyeState.playSec=0;
+    eyeState.restEndsAt=0;eyeState.restTotalSec=0;
+    eyeSave();eyeHideLock();eyeRenderForm();eyeRenderStatus();
+  }
+};
+
+/* ── 初始化：接續上次計時（重新整理不歸零）── */
+(function eyeInit(){
+  eyeLoad();
+  var now=Date.now();
+  if(!LS.eyeCare.enabled){
+    eyeState.phase="play";eyeState.playSec=0;eyeState.restEndsAt=0;
+  }else if(eyeState.phase==="rest"){
+    if(now>=eyeState.restEndsAt){
+      eyeState.phase="play";eyeState.playSec=0;eyeState.restEndsAt=0;
+    }
+    /* 還在休息：eyeTick 會立刻跳出鎖定畫面接續倒數 */
+  }else if(now-eyeState.updatedAt>=LS.eyeCare.restMin*60000){
+    /* 離開的時間已超過休息分鐘數，視同休息過了，重新計時 */
+    eyeState.playSec=0;
+  }
+  eyeSave();
+  eyeRenderForm();eyeRenderStatus();
+  eyeTick();
 })();
 </script>
 
