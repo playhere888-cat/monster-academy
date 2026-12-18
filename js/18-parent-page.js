@@ -11,11 +11,11 @@ function closest(el,sel){while(el&&el!==document){if(el.matches&&el.matches(sel)
 function blockOf(id){var el=$(id);return el?closest(el,".progress-code")||closest(el,".panel"):null}
 
 var CATS=[
- {key:"overview",label:"總覽",desc:"練習報告、積分總覽、加入主畫面、家長指南與常見問題；下方還有題庫與更新、密碼安全。"},
- {key:"detail",label:"學習明細",desc:"每一題的對錯明細，還有家長指定的弱點專練。"},
- {key:"monthly",label:"月報",desc:"本月答題、答對率與上月比較，可複製或下載列印。"},
- {key:"reward",label:"獎勵",desc:"設定獎勵規則，孩子達成後在這裡標記兌換。"},
- {key:"eye",label:"護眼與設定",desc:"護眼休息時間、雲端串接代碼等設定。"},
+ {key:"overview",label:"總覽",desc:"免費的練習報告、積分總覽與今日學習，家長進階版方案與免費試閱碼填寫也在這裡；下方還有加入主畫面、家長指南、題庫與更新、密碼安全。"},
+ {key:"detail",label:"學習明細",desc:"基本對錯明細免費看；弱點專練排程為家長進階版功能，有試閱碼可免費試閱 7 天。"},
+ {key:"monthly",label:"月報",desc:"月報詳細分析為家長進階版功能：有試閱碼可免費試閱 7 天完整查看，訂閱與收款尚未開放。"},
+ {key:"reward",label:"獎勵",desc:"獎勵進階為家長進階版功能：有試閱碼可免費試閱 7 天；已設定的目標照常進行。"},
+ {key:"eye",label:"護眼與設定",desc:"護眼設定免費使用；雲端保存為家長進階版預覽（試閱期間可開啟查看），目前不會上傳。"},
  {key:"calendar",label:"行事曆節慶",desc:"節慶主題預覽／固定，與行事曆自訂行程。"},
  {key:"msg",label:"留言統計",desc:"先看全站訪客統計數字，下方就是留言表單，填好按「送出留言」直接送到站長。"}
 ];
@@ -106,10 +106,10 @@ CATS.forEach(function(c){
 });
 var DEMO_SAMPLE={
  overview:["練習報告（示範）","各科答對率、最近練習與錯題本數量會出現在這裡。例如：數學答對率 82%、最弱科目國語、錯題本剩 6 題（示範數字）。下方還有積分總覽、加入主畫面步驟、家長指南與常見問題，再往下是題庫與更新（各年級 × 科目題數統計、最近更新優化項目）與密碼安全（進度碼備份還原、家長密碼更新與立即上鎖，密碼只以雜湊存在裝置、不存明文）。"],
- detail:["試題對錯明細（示範）","最近作答的每一題：科目、單元、題目、孩子的答案與正確答案，可篩選科目與對錯。家長也能在這裡指定弱點專練的年級、科目與單元，孩子首頁會出現專練入口。"],
- monthly:["學習月報（示範）","選月份看答題數、答對率、練習天數、連續天數與競賽成績，並和上月比較。可複製月報貼到 LINE，或下載列印。"],
- reward:["獎勵機制（示範）","新增多條規則：例如答對 50 題 → 週末多玩 30 分鐘、連續 5 天 → 選一本故事書。孩子達成時跳慶祝並記成待兌換，家長給了獎勵再標記已兌換。"],
- eye:["護眼與設定（示範）","設定玩幾分鐘、休息幾分鐘（預設玩 20 分鐘、休息 5 分鐘），時間到全屏鎖住提醒休息，家長可用密碼提前解鎖。雲端串接代碼也在這一區。"],
+ detail:["試題對錯明細（示範）","基本明細免費：最近作答的每一題包含科目、單元、題目、孩子的答案與正確答案，可篩選科目與對錯。弱點專練排程為家長進階版功能，正式版面平常以模糊預覽＋鎖頭呈現，輸入有效試閱碼可免費試閱 7 天解鎖；訂閱與收款尚未開放。"],
+ monthly:["學習月報（示範）","月報詳細分析（答題數、答對率、練習天數、連續天數、競賽成績、跨月比較、複製與下載列印）規劃為家長進階版功能，平常顯示模糊鎖定預覽，輸入有效試閱碼可免費試閱 7 天完整使用；訂閱與收款尚未開放。"],
+ reward:["獎勵機制（示範）","獎勵進階（多條規則、快速範本與兌換管理）規劃為家長進階版功能，平常顯示模糊鎖定預覽，輸入有效試閱碼可免費試閱 7 天完整使用；訂閱與收款尚未開放，已設定的獎勵目標仍照常進行。"],
+ eye:["護眼與設定（示範）","護眼設定免費：設定玩幾分鐘、休息幾分鐘（預設玩 20 分鐘、休息 5 分鐘），時間到全屏鎖住提醒休息，家長可用密碼提前解鎖。雲端保存為家長進階版預覽，試閱期間可開啟查看，目前尚未連線、不會上傳。"],
  calendar:["行事曆節慶（示範）","節慶主題依台灣行事曆自動換裝，家長可先預覽每個節慶或固定顯示；也能新增學校活動、考試日等自訂行程，顯示在首頁怪獸行事曆。"],
  msg:["留言統計（示範）","這一頁先顯示全站訪客統計數字（只計次數、不收集個人資料）與本機統計，下方接「留言給怪獸學院」表單：填名字和內容，按「送出留言」就直接送到站長，可回報題目問題或建議。"]
 };
@@ -173,7 +173,7 @@ var admin=$("parentAdmin");if(admin)admin.style.display="none";
 
 /* ── 長頁入口卡（取代原本一長串） ── */
 var entry=document.createElement("div");entry.className="parent-entry-card";
-entry.innerHTML='<p>家長後台已經另開一頁，並分成七個分類，不用再往下滑找。點進去先輸入家長密碼，再從上方分類籤選要看的：</p>'+
+entry.innerHTML='<p>家長後台已經另開一頁，並分成七個分類，不用再往下滑找。積分總覽、今日學習、基本明細與護眼設定免費；家長進階版有試閱碼可免費試閱 7 天，訂閱與收款尚未開放。點進去先輸入家長密碼，再從上方分類籤選要看的：</p>'+
  '<ul class="parent-entry-chips">'+CATS.map(function(c){return "<li>"+c.label+"</li>"}).join("")+"</ul>"+
  '<button class="btn solid" id="parentEntryOpen" type="button">進入家長專區</button>';
 section.insertBefore(entry,tabs);
@@ -267,7 +267,7 @@ document.addEventListener("click",function(e){
  if(!document.body.classList.contains("parent-page"))return;
  var t=e.target;
  if(!t||!t.closest||!t.closest("#parents"))return;
- if(t.closest(".parent-tab")||t.closest("#parentBackBtn")||t.closest("#parentDemoExit")||
+ if(t.closest(".parent-tab")||t.closest("#parentBackBtn")||t.closest("#parentDemoExit")||t.closest(".sub-plan")||t.closest(".sub-demo-lock")||
     t.closest("summary")||t.closest("#a2hsOpen")||t.closest("#copyReport")||t.closest("#copyMonthly"))return;
  var btn=t.closest("button,a");
  if(btn){e.preventDefault();e.stopImmediatePropagation();
