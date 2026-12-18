@@ -2535,3 +2535,5 @@ footer .foot-copy b{font-size:14.5px}
 .shop-new{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#e0607a;color:#fff;font-weight:900;font-size:12.5px;padding:3px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .shop-filter[data-shop-filter="new"]{border-color:#e0607a;color:#c2445f}
 .shop-filter[data-shop-filter="new"].on{background:#e0607a;border-color:#e0607a;color:#fff}
+
+#ppChange{white-space:nowrap;font-size:clamp(14px,4.2vw,16px)}
