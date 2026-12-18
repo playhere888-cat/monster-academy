@@ -2408,3 +2408,15 @@ a.path-step:active{transform:scale(.98)}
 @media(max-width:480px){.pg-subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0 4px}.pg-sub{padding:8px 4px;font-size:15px}}
 @media(max-width:860px){.nav-in{flex-wrap:nowrap}.nav-in a{flex:1 1 0;min-width:0}}
 @media(max-width:360px){.nav-in a{font-size:11.5px}.nav-in .nav-ic{width:24px;height:24px}}
+/* ═══ 分頁後的排版整理 ═══ */
+/* 頁尾：選單已有各頁入口，「快速前往」不再重複；複習內容說明只放首頁 */
+footer .cols>div:nth-child(2){display:none}
+footer .cols{grid-template-columns:minmax(0,1fr)!important}
+html[data-page]:not([data-page="home"]) footer .seo-note{display:none}
+/* 手機首頁：小怪獸介紹文字收起來，標題更快出現 */
+@media(max-width:640px){#petDesc{display:none}}
+/* 小標籤第二行置中 */
+@media(max-width:480px){
+  .pg-subs{display:flex;flex-wrap:wrap;justify-content:center}
+  .pg-sub{flex:0 0 calc((100% - 14px)/3)}
+}
