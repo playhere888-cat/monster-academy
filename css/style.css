@@ -2518,3 +2518,7 @@ body.parent-page #parents .btn.solid-o{background:#fff;border:1.5px solid var(--
 body.parent-page #parents .bank-grade{white-space:nowrap;font-size:12px}
 body.parent-page #parents .parent-cat .a2hs-steps,body.parent-page #parents .parent-cat .panel .btn.solid{font-size:15px}
 @media(max-width:560px){body.parent-page #parents .parent-tab{font-size:14px}body.parent-page #parents .parent-tab .sub-tab-badge{font-size:0;padding:0;width:7px;height:7px;border-radius:50%;display:inline-block;vertical-align:6px;margin-left:2px;background:#e0a030}}
+/* 折扣碼／公開測試提示：放在頁尾最上方 */
+footer .foot-notes{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid rgba(128,128,128,.3)}
+footer .foot-notes .slogan-note{margin:0;color:inherit;font-size:15px;font-weight:700}
+footer .foot-notes .slogan-note.test{margin:0;background:rgba(255,255,255,.65);color:#1f6f5f}
