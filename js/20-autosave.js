@@ -1,0 +1,39 @@
+"use strict";
+/* ═══ 自動存檔／開頁還原 ═══
+   每 3 秒與離開頁面時存檔，內容沒變就不重寫；預覽模式一律不存。 */
+(function(){
+  var KEY="monster-academy-progress-v1",last="";
+  /* 舊版會把預覽狀態誤存成「預覽小朋友」：沒有學習紀錄的就清掉 */
+  function isEmptyPreview(code){
+    try{
+      var d=decodeProgress(code);
+      return d.profile.name==="預覽小朋友"&&!(d.petState&&d.petState.xp)&&!(d.learn&&d.learn.history&&d.learn.history.length);
+    }catch(e){return false}
+  }
+  try{
+    var saved=localStorage.getItem(KEY);
+    if(saved&&isEmptyPreview(saved)){localStorage.removeItem(KEY);saved=null}
+    if(saved){
+      window.__autoRestoring=true;
+      restoreProgress(saved);
+    }
+  }catch(e){
+    console.warn("進度還原失敗",e);
+    /* 還原失敗先備份，避免被之後的新進度蓋掉 */
+    try{if(saved)localStorage.setItem(KEY+"-backup",saved)}catch(e2){}
+  }
+  window.__autoRestoring=false;
+  document.documentElement.classList.remove("has-save");
+  function save(){
+    if(window.__previewMode||!profile.grade||!profile.name||!profile.pet)return;
+    try{
+      var code=encodeProgress();
+      if(code===last)return;
+      localStorage.setItem(KEY,code);last=code;
+    }catch(e){}
+  }
+  setInterval(save,3000);
+  window.addEventListener("pagehide",save);
+  window.addEventListener("beforeunload",save);
+  document.addEventListener("visibilitychange",function(){if(document.hidden)save()});
+})();

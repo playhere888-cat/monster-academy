@@ -1,0 +1,52 @@
+/* 加入主畫面跑馬燈：進站（過設定門）後跑一次自動消失；點開看步驟；已從主畫面開啟就不提醒 */
+(function(){
+  var bar=document.getElementById("a2hsBar"),track=document.getElementById("a2hsTrack"),
+      panel=document.getElementById("a2hsPanel");
+  if(!bar||!track||!panel)return;
+  var KEY="monsterAcademyA2hsUntil",DAY=864e5,timer=null,done=false;
+  function store(days){try{localStorage.setItem(KEY,String(Date.now()+days*DAY));}catch(e){}}
+  function muted(){try{return Date.now()<(+localStorage.getItem(KEY)||0);}catch(e){return false;}}
+  var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+  var ua=navigator.userAgent||"";
+  var mine=/iPhone|iPad|iPod/.test(ua)?"a2hsIos":(/Android/.test(ua)?"a2hsAndroid":null);
+  if(mine){var col=document.getElementById(mine);
+    if(col){col.classList.add("mine");
+      var tag=document.createElement("span");tag.className="mine-tag";tag.textContent="你這台";
+      col.querySelector("h4").appendChild(tag);}}
+  function hideBar(){bar.classList.add("hidden");track.classList.remove("run");
+    document.documentElement.classList.remove("a2hs-on");
+    if(timer){clearTimeout(timer);timer=null;}}
+  function finish(days){if(done)return;done=true;hideBar();store(days);}
+  function openPanel(){finish(30);panel.classList.remove("hidden");
+    var ok=document.getElementById("a2hsOk");if(ok)ok.focus();}
+  function run(){
+    if(done||standalone||muted())return;
+    bar.classList.remove("hidden");
+    document.documentElement.classList.add("a2hs-on");
+    var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(reduced){timer=setTimeout(function(){finish(14);},14000);return;}
+    var dist=window.innerWidth+track.scrollWidth;
+    var secs=Math.max(14,Math.min(32,dist/110));
+    track.style.animationDuration=secs+"s";
+    /* 強制重排後再啟動，確保從右邊跑進來 */
+    void track.offsetWidth;
+    track.classList.add("run");
+    timer=setTimeout(function(){finish(14);},secs*1000+500);
+  }
+  track.addEventListener("animationend",function(){finish(14);});
+  document.getElementById("a2hsView").addEventListener("click",openPanel);
+  document.getElementById("a2hsChip").addEventListener("click",openPanel);
+  document.getElementById("a2hsClose").addEventListener("click",function(){finish(30);});
+  document.getElementById("a2hsOk").addEventListener("click",function(){panel.classList.add("hidden");});
+  var openBtn=document.getElementById("a2hsOpen");
+  if(openBtn)openBtn.addEventListener("click",function(){done=true;hideBar();panel.classList.remove("hidden");});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape")panel.classList.add("hidden");});
+  if(!document.body.classList.contains("gate-open")){
+    setTimeout(run,600);
+  }else if(window.MutationObserver){
+    var mo=new MutationObserver(function(){
+      if(!document.body.classList.contains("gate-open")){mo.disconnect();setTimeout(run,600);}});
+    mo.observe(document.body,{attributes:true,attributeFilter:["class"]});
+  }
+})();

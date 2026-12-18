@@ -1,0 +1,39 @@
+# 怪獸學院
+
+國小 1–6 年級免費課業複習網站：<https://playhere888-cat.github.io/monster-academy/>
+
+純靜態網頁，不需要編譯，推上 `main` 後由 GitHub Pages 發布。
+
+## 檔案
+
+| 位置 | 內容 |
+|---|---|
+| `index.html` | 頁面結構、SEO 資訊、功能圖示、首屏入口程式（必須最早執行，所以留在頁內） |
+| `css/style.css` | 全站樣式 |
+| `js/01-question-bank.js` | 題庫、字卡、數學出題器 |
+| `js/02-core-quiz.js` | 共用工具、練習挑戰、字卡、速算、學習單 |
+| `js/03-pets.js` | 怪獸養成、進站建檔 |
+| `js/04-challenge.js` | 闖關、計時、每日挑戰 |
+| `js/05-progress.js` | 進度碼、錯題本、家長報告 |
+| `js/06-training.js` | 每日目標、認知遊戲 |
+| `js/07-contest.js` | 競賽模擬 |
+| `js/08-speak-report-admin.js` | 英文口說、月報、獎勵、家長密碼 |
+| `js/09-add-to-home.js` | 加入主畫面提示 |
+| `js/10-eye-care.js` | 護眼休息鎖定 |
+| `js/11-festival.js` | 節慶主題、行事曆 |
+| `js/12-stats-message.js` | 訪客統計、留言 |
+| `js/13-pet-designer.js` | 自行設計怪獸 |
+| `js/14-adventure.js` | 教怪獸、世界地圖、星星商店、證書、弱點專練 |
+| `js/15-trial.js` | 試玩 3 題 |
+| `js/16-question-dedup.js` | 出題去重 |
+| `js/17-preview.js` | 預覽模式 |
+| `js/18-parent-page.js` | 家長專區分類頁 |
+| `js/19-festival-entry.js` | 進站後保留節慶主題 |
+| `js/20-autosave.js` | 自動存檔、開頁還原 |
+| `img/` | 插圖與圖示 |
+
+## 修改時注意
+
+- JS 依編號順序載入，後面的檔案會擴充前面的函式，不要調換順序。
+- 改了 CSS 或 JS，請把 `index.html` 裡的 `?v=日期` 全部換成新的，使用者才會立刻拿到新版。
+- 整個資料夾要一起上傳，只傳 `index.html` 會缺樣式和功能。
