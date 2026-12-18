@@ -3633,6 +3633,20 @@ body.preview-on .pet-widget{bottom:calc(162px + max(env(safe-area-inset-bottom,0
 <p class="type-note" style="margin-top:8px">為了不灌水，全站數字不會自動載入；按上方按鈕讀取時，計數服務會把這次讀取也算入 1 次，建議一天看一次就好。若讀取失敗，會自動改顯示下方本機統計。</p>
 <div id="visitStats"></div>
 </div>
+<div class="progress-code" id="parentMsgBox">
+<h4 style="color:var(--green);font-size:19px;margin:0 0 6px">留言給怪獸學院</h4>
+<p class="visit-note">題目有誤、功能建議或使用心得都歡迎留言：填好名字和內容，按「送出留言」就直接送到站長。請不要填孩子的全名、學校班級等個人資料。</p>
+<div class="admin-grid">
+<div class="admin-field" style="grid-column:1/-1"><label for="msgName">姓名或暱稱</label>
+<input id="msgName" type="text" maxlength="20" placeholder="例如：小明媽媽"></div>
+<div class="admin-field" style="grid-column:1/-1"><label for="msgBody">留言內容</label>
+<textarea id="msgBody" maxlength="600" placeholder="例如：3 年級自然有一題答案好像有誤，題目是……"></textarea></div>
+</div>
+<div class="qactions" style="margin-top:12px">
+<button class="btn solid" id="msgSend" type="button">送出留言</button>
+</div>
+<p class="type-note" id="msgStatus" style="margin-top:10px" role="status"></p>
+</div>
 <div class="progress-code" id="cloudParentBox">
 <h4 style="color:var(--green);font-size:19px;margin:0 0 6px">雲端家長後台（串接預留）</h4>
 <p class="visit-note">目前家長後台是同台裝置版：孩子在哪台裝置練習，就用那台看報告。之後串接雲端後，孩子裝置用「串接代碼」把紀錄傳到雲端，家長在任何裝置輸入同一組代碼就能即時看試題對錯與積分。現在先產生並保存代碼，<b>尚未連線、不會上傳</b>。</p>
@@ -3647,20 +3661,6 @@ body.preview-on .pet-widget{bottom:calc(162px + max(env(safe-area-inset-bottom,0
 </div>
 <p class="cloud-status" id="cloudParentStatus" role="status"></p>
 <p class="type-note" style="margin-top:8px">請把代碼當密碼保管，不要公開分享。雲端串接完成前，跨裝置搬移進度請繼續用「總覽」下方「密碼安全」的進度碼。</p>
-</div>
-<div class="progress-code" id="parentMsgBox">
-<h4 style="color:var(--green);font-size:19px;margin:0 0 6px">留言給怪獸學院</h4>
-<p class="visit-note">題目有誤、功能建議或使用心得都歡迎留言：填好名字和內容，按「送出留言」就直接送到站長。請不要填孩子的全名、學校班級等個人資料。</p>
-<div class="admin-grid">
-<div class="admin-field" style="grid-column:1/-1"><label for="msgName">姓名或暱稱</label>
-<input id="msgName" type="text" maxlength="20" placeholder="例如：小明媽媽"></div>
-<div class="admin-field" style="grid-column:1/-1"><label for="msgBody">留言內容</label>
-<textarea id="msgBody" maxlength="600" placeholder="例如：3 年級自然有一題答案好像有誤，題目是……"></textarea></div>
-</div>
-<div class="qactions" style="margin-top:12px">
-<button class="btn solid" id="msgSend" type="button">送出留言</button>
-</div>
-<p class="type-note" id="msgStatus" style="margin-top:10px" role="status"></p>
 </div>
         <div class="progress-code">
           <h4 style="color:var(--green);font-size:19px;margin:0 0 6px">試題對錯明細</h4>
@@ -3847,6 +3847,7 @@ body.preview-on .pet-widget{bottom:calc(162px + max(env(safe-area-inset-bottom,0
     <details class="parent-box" id="updateLog" open><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>更新優化項目（最近更新）</summary>
       <p style="margin:4px 0 0;color:var(--muted);font-weight:700">怪獸學院持續更新中，這裡列最近的更新與優化，讓家長知道孩子玩到的內容有什麼變化。</p>
       <ul class="update-list">
+        <li><span class="update-date">2026/12/18</span><div><b>留言表單移到留言統計下方</b><p>「留言給怪獸學院」表單固定放在家長專區「留言統計」分類裡：先看訪客統計數字，往下滑就是留言表單，填好按「送出留言」直接送到站長。表單只在這一處出現，其他分類不再重複。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>留言簡化：直接送出</b><p>家長專區「留言統計」改成直接留言：填名字和內容，按「送出留言」就送到站長，送出成功會顯示提示。移除留言接收端點、儲存端點、產生留言訊息、複製訊息、用 Email 寄出與產生的訊息等複雜按鈕和說明；訪客統計數字照常顯示。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>家長專區分類籤精簡</b><p>上方分類籤太多，精簡成七個：總覽、學習明細、月報、獎勵、護眼與設定、行事曆節慶、留言統計，手機全部看得完、不用左右滑。「題庫與更新」與「密碼安全」移到「總覽」頁面下方，往下滑就看得到，內容和功能不變。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>家長專區獨立頁面＋分類導覽</b><p>家長後台不再擠在長頁最下方：點「家長專區」會另開一頁，上方分類籤分成總覽、學習明細、月報、獎勵、護眼與設定、行事曆節慶、留言統計（題庫與更新、密碼安全在總覽下方），點哪類只看哪類，不用一直往下滑。進站網址加 ?parent=1 可直達家長專區（仍需家長密碼）；預覽模式可先看示範版面。另修正正式開始後聖誕活動不見：進站後雪、燈串、聖誕樹、怪獸聖誕帽與活動卡都保留，與預覽一致。</p></div></li>
@@ -12957,7 +12958,7 @@ var CATS=[
  {key:"reward",label:"獎勵",desc:"設定獎勵規則，孩子達成後在這裡標記兌換。"},
  {key:"eye",label:"護眼與設定",desc:"護眼休息時間、雲端串接代碼等設定。"},
  {key:"calendar",label:"行事曆節慶",desc:"節慶主題預覽／固定，與行事曆自訂行程。"},
- {key:"msg",label:"留言統計",desc:"全站訪客統計與留言給怪獸學院。"}
+ {key:"msg",label:"留言統計",desc:"先看全站訪客統計數字，下方就是留言表單，填好按「送出留言」直接送到站長。"}
 ];
 var catKeys=CATS.map(function(c){return c.key});
 
@@ -13051,7 +13052,7 @@ var DEMO_SAMPLE={
  reward:["獎勵機制（示範）","新增多條規則：例如答對 50 題 → 週末多玩 30 分鐘、連續 5 天 → 選一本故事書。孩子達成時跳慶祝並記成待兌換，家長給了獎勵再標記已兌換。"],
  eye:["護眼與設定（示範）","設定玩幾分鐘、休息幾分鐘（預設玩 20 分鐘、休息 5 分鐘），時間到全屏鎖住提醒休息，家長可用密碼提前解鎖。雲端串接代碼也在這一區。"],
  calendar:["行事曆節慶（示範）","節慶主題依台灣行事曆自動換裝，家長可先預覽每個節慶或固定顯示；也能新增學校活動、考試日等自訂行程，顯示在首頁怪獸行事曆。"],
- msg:["留言統計（示範）","全站訪客統計（只計次數、不收集個人資料）與本機統計；也能留言給怪獸學院回報題目問題或建議。"]
+ msg:["留言統計（示範）","這一頁先顯示全站訪客統計數字（只計次數、不收集個人資料）與本機統計，下方接「留言給怪獸學院」表單：填名字和內容，按「送出留言」就直接送到站長，可回報題目問題或建議。"]
 };
 CATS.forEach(function(c){
  var sm=document.createElement("div");sm.className="parent-demo-sample";
