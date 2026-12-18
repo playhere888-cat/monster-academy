@@ -2543,3 +2543,8 @@ footer .foot-copy b{font-size:14.5px}
 .pet-panel #ppChange{width:100%}
 
 .pet-panel .btn{justify-content:center;align-items:center;gap:6px}
+
+.pet-panel .btn{flex-direction:column;gap:4px;font-size:16px}
+.pet-panel .btn small{font-size:12.5px;font-weight:700;color:#5b7a72}
+.pet-panel .btn .btn-ic svg{width:26px;height:26px}
+.pet-panel #ppChange{flex-direction:row}
