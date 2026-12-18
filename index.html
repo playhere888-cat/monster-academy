@@ -309,7 +309,7 @@ window.__gatePick=function(kind,val,btn){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261218f">
+<link rel="stylesheet" href="css/style.css?v=20261218g">
 </head>
 <body class="gate-open">
 <svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
@@ -807,12 +807,13 @@ window.__gatePick=function(kind,val,btn){
   </section>
 
   <!-- 課外競賽模擬專區 -->
-  <section class="sec" id="contest">
+  <section class="sec fold folded" id="contest">
     <div class="sec-head">
       <h2><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-trophy"/></svg></span>課外競賽模擬專區</h2>
       <p>競賽模擬（卓越盃型）、競賽模擬（超越盃型）、競賽模擬（OMC型），三種題型一次練！依你的年級出題、計時作答，考完看各單元強弱。</p>
     </div>
-    <div class="panel">
+    <button class="btn solid fold-toggle" type="button" aria-expanded="false" aria-controls="contestPanel" data-fold="contest" data-open-text="打開競賽模擬"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-trophy"/></svg></span><span class="fold-text">打開競賽模擬</span></button>
+    <div class="panel" id="contestPanel">
       <div class="contest-note"><b>非官方原創模擬：</b>這裡的題目全部是怪獸學院原創題，依照各競賽的題型與配分方式設計，名稱僅作練習類型說明，<b>不是歷屆試題，也與主辦單位無關</b>。報名與考試月份為往年大致時間，實際日期請以各競賽官網公告為準。參考來源：<a href="https://www.comma.study/2026/03/02/%e3%80%90%e5%9c%8b%e5%b0%8f%e9%91%91%e5%ae%9a%e3%80%91115%e5%ad%b8%e5%b9%b4%e5%9c%8b%e5%b0%8f%e8%b3%87%e5%84%aa%e9%91%91%e5%ae%9a%e6%95%b8%e5%ad%b8%e7%ab%b6%e8%b3%bd/" target="_blank" rel="noopener noreferrer">國小數學競賽整理</a>、<a href="https://uptogo.com.tw/%e6%95%99%e8%82%b2/%e5%8d%93%e8%b6%8a%e7%9b%83%e8%80%83%e4%bb%80%e9%ba%bc%ef%bc%9f/" target="_blank" rel="noopener noreferrer">競賽題型參考介紹</a>。</div>
       <div id="contestSetup">
         <p class="diff-line" id="contestGradeLine"></p>
@@ -901,12 +902,13 @@ window.__gatePick=function(kind,val,btn){
 
 
   <!-- 考前衝刺專區 -->
-  <section class="sec" id="sprint">
+  <section class="sec fold folded" id="sprint">
     <div class="sec-head">
       <h2><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>考前衝刺專區</h2>
       <p>跟著學校期中考、期末考的節奏複習：範圍總複習、模擬考卷、錯題加強，還有考前一週每日計畫。</p>
     </div>
-    <div class="panel">
+    <button class="btn solid fold-toggle" type="button" aria-expanded="false" aria-controls="sprintPanel" data-fold="sprint" data-open-text="打開考前衝刺"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span><span class="fold-text">打開考前衝刺</span></button>
+    <div class="panel" id="sprintPanel">
       <div id="sprintSetup">
         <div class="sprint-count" id="sprintCount"></div>
         <p style="color:var(--muted);font-weight:700;margin:0">考試日期依台灣國小常見時程估計（上學期期中約 11 月上旬、期末約 1 月中旬；下學期期中約 4 月中旬、期末約 6 月下旬），<b>實際日期以學校公告為準</b>。家長可以在下方設定自己學校的考試日期，覆寫自動判斷；考前 3 週，首頁會自動出現醒目的衝刺入口，考後自動收起。</p>
@@ -1518,7 +1520,7 @@ window.__gatePick=function(kind,val,btn){
     <details class="parent-box" id="updateLog" open><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>更新優化項目（最近更新）</summary>
       <p style="margin:4px 0 0;color:var(--muted);font-weight:700">怪獸學院持續更新中，這裡列最近的更新與優化，讓家長知道孩子玩到的內容有什麼變化。</p>
       <ul class="update-list">
-        <li><span class="update-date">2026/12/18</span><div><b>開啟更快、選單更精簡</b><p>首次開啟的下載量減少約七成。主選單平常顯示 5 項，按「更多」展開全部；行事曆先列最近 3 個月，按「看全年」再展開；手機右下角怪獸縮成頭像，不擋答案。</p></div></li>
+        <li><span class="update-date">2026/12/18</span><div><b>開啟更快、選單更精簡</b><p>首次開啟的下載量減少約七成。主選單平常顯示 5 項，按「更多」展開全部；行事曆先列最近 3 個月，按「看全年」再展開；競賽模擬與考前衝刺點了才打開；手機右下角怪獸縮成頭像，不擋答案。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>進度與護眼修正</b><p>連續練習天數長期保留，不會在 80 天後歸零；重新整理不會跳過護眼休息；預覽模式不再誤存進度；每日目標題數會跟著年級調整。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>留言表單移到留言統計下方</b><p>「留言給怪獸學院」表單固定放在家長專區「留言統計」分類裡：先看訪客統計數字，往下滑就是留言表單，填好按「送出留言」直接送到站長。表單只在這一處出現，其他分類不再重複。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>留言簡化：直接送出</b><p>家長專區「留言統計」改成直接留言：填名字和內容，按「送出留言」就送到站長，送出成功會顯示提示。移除留言接收端點、儲存端點、產生留言訊息、複製訊息、用 Email 寄出與產生的訊息等複雜按鈕和說明；訪客統計數字照常顯示。</p></div></li>
@@ -1694,26 +1696,26 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </footer>
 
-<script src="js/01-question-bank.js?v=20261218f"></script>
+<script src="js/01-question-bank.js?v=20261218g"></script>
 
-<script src="js/02-core-quiz.js?v=20261218f"></script>
-<script src="js/03-pets.js?v=20261218f"></script>
-<script src="js/04-challenge.js?v=20261218f"></script>
-<script src="js/05-progress.js?v=20261218f"></script>
+<script src="js/02-core-quiz.js?v=20261218g"></script>
+<script src="js/03-pets.js?v=20261218g"></script>
+<script src="js/04-challenge.js?v=20261218g"></script>
+<script src="js/05-progress.js?v=20261218g"></script>
 
-<script src="js/06-training.js?v=20261218f"></script>
+<script src="js/06-training.js?v=20261218g"></script>
 
-<script src="js/07-contest.js?v=20261218f"></script>
+<script src="js/07-contest.js?v=20261218g"></script>
 
-<script src="js/08-speak-report-admin.js?v=20261218f"></script>
+<script src="js/08-speak-report-admin.js?v=20261218g"></script>
 
-<script src="js/09-add-to-home.js?v=20261218f"></script>
+<script src="js/09-add-to-home.js?v=20261218g"></script>
 
-<script src="js/10-eye-care.js?v=20261218f"></script>
+<script src="js/10-eye-care.js?v=20261218g"></script>
 
-<script src="js/11-festival.js?v=20261218f"></script>
+<script src="js/11-festival.js?v=20261218g"></script>
 
-<script src="js/12-stats-message.js?v=20261218f"></script>
+<script src="js/12-stats-message.js?v=20261218g"></script>
 
 
 <!-- 自行設計怪獸 -->
@@ -1746,13 +1748,13 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </div>
 
-<script src="js/13-pet-designer.js?v=20261218f"></script>
+<script src="js/13-pet-designer.js?v=20261218g"></script>
 
-<script src="js/14-adventure.js?v=20261218f"></script>
+<script src="js/14-adventure.js?v=20261218g"></script>
 
-<script src="js/15-trial.js?v=20261218f"></script>
-<script src="js/16-question-dedup.js?v=20261218f"></script>
-<script src="js/17-preview.js?v=20261218f"></script>
-<script src="js/18-parent-page.js?v=20261218f"></script>
-<script src="js/19-festival-entry.js?v=20261218f"></script>
-<script src="js/20-autosave.js?v=20261218f"></script></body></html>
+<script src="js/15-trial.js?v=20261218g"></script>
+<script src="js/16-question-dedup.js?v=20261218g"></script>
+<script src="js/17-preview.js?v=20261218g"></script>
+<script src="js/18-parent-page.js?v=20261218g"></script>
+<script src="js/19-festival-entry.js?v=20261218g"></script>
+<script src="js/20-autosave.js?v=20261218g"></script></body></html>

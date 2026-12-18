@@ -1005,5 +1005,31 @@ $("wsDownload").addEventListener("click",function(){
   window.addEventListener("resize",function(){if(isOpen())setOpen(false)});
 })();
 
+/* 競賽模擬／考前衝刺平常收合；點按鈕或從選單、首頁連結進來就自動打開 */
+(function(){
+  function setFold(id,open){
+    var sec=$(id),btn=sec&&sec.querySelector(".fold-toggle");
+    if(!btn)return;
+    sec.classList.toggle("folded",!open);
+    btn.classList.toggle("solid",!open);btn.classList.toggle("ghost",open);
+    btn.setAttribute("aria-expanded",open?"true":"false");
+    btn.querySelector(".fold-text").textContent=open?"收起":btn.dataset.openText;
+  }
+  function openFromHash(hash){
+    var id=String(hash||"").slice(1);
+    if((id==="contest"||id==="sprint")&&$(id).classList.contains("folded"))setFold(id,true);
+  }
+  document.querySelectorAll(".fold-toggle").forEach(function(btn){
+    btn.addEventListener("click",function(){setFold(btn.dataset.fold,$(btn.dataset.fold).classList.contains("folded"))});
+  });
+  /* 用 capture：先展開，瀏覽器再捲到正確位置 */
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest('a[href="#contest"],a[href="#sprint"]');
+    if(a)openFromHash(a.getAttribute("href"));
+  },true);
+  window.addEventListener("hashchange",function(){openFromHash(location.hash)});
+  openFromHash(location.hash);
+})();
+
 /* ═══════════ 初始化 ═══════════ */
 syncAllGrades(3);

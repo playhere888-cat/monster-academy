@@ -2367,3 +2367,9 @@ html.a2hs-space body:not(.parent-page){padding-top:calc(58px + env(safe-area-ins
   .pet-pill-art{width:54px;height:54px}
   .pet-pill>span:not(.pet-pill-art){display:none}
 }
+/* 收合區塊：競賽模擬、考前衝刺 */
+.fold-toggle{display:flex;margin:0 auto 18px;justify-content:center;min-height:56px}
+.fold.folded>.panel{display:none}
+.fold.folded .fold-toggle{margin-bottom:0}
+/* 作答中不能收起，避免計時還在跑卻看不到題目 */
+.fold:has(#contestPlay:not(.hidden))>.fold-toggle{display:none}
