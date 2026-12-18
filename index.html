@@ -212,7 +212,7 @@ if(active){
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#eaf6f7; --paper:#ffffff; --ink:#24424a; --muted:#5a767c;
+  --cream:#eaf6f7; --paper:#ffffff; --ink:#24424a; --muted:#3f626b;
   --green:#1f6f5f; --green2:#2e8b74; --mint:#dff3e8;
   --orange:#c85a32; --orange-d:#a84a28; --amber:#dd9a2e; --terra:#b85c48;
   --pink:#f2c4bb; --line:#cfe6e2; --shadow:0 14px 32px rgba(58,110,120,.13);
@@ -378,7 +378,7 @@ nav{position:sticky;top:14px;z-index:50;display:flex;justify-content:center;padd
 .face .sub{font-size:19px;font-weight:700;color:var(--orange-d);margin-top:8px}
 .face.back .sub{color:#ecd9ae}
 .face .hint{position:absolute;bottom:16px;font-size:13px;color:var(--muted);font-weight:700}
-.face.back .hint{color:rgba(255,255,255,.75)}
+.face.back .hint{color:rgba(255,255,255,.94)}
 .flash-side{background:var(--mint);border-radius:24px;padding:20px}
 .flash-side h4{margin:0 0 6px;color:var(--green);font-weight:900}
 .flash-side p{margin:0 0 14px;font-size:14.5px;color:#3d5c63}
@@ -407,7 +407,7 @@ nav{position:sticky;top:14px;z-index:50;display:flex;justify-content:center;padd
 .ws-words .w{border:1.5px dashed #d3c9a6;border-radius:16px;padding:14px 16px}
 .ws-words .w b{font-size:24px;color:var(--green)}
 .ws-words .w span{display:block;color:var(--muted);font-size:14px;font-weight:700}
-.ws-words .trace{letter-spacing:.5em;color:#b3a37e;font-size:22px;margin-top:6px}
+.ws-words .trace{letter-spacing:.5em;color:#7a6a45;font-size:22px;margin-top:6px}
 
 /* ── parents ── */
 .tips{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:22px}
@@ -750,7 +750,7 @@ footer a{color:#a84a28}
 .legal .legal-intro,.legal ol,.legal ul{color:#33565e}
 .legal h4{color:#a84a28}
 .legal .sources li{background:#fff}
-.legal .sources span{color:#5a767c}
+.legal .sources span{color:#3f626b}
 
 /* 進站：一步一件事、大按鈕、注音輔助 */
 .gate{background:linear-gradient(180deg,#dff2f7,#eef8f1 55%,#fff8ea)}
@@ -759,10 +759,10 @@ footer a{color:#a84a28}
   font-weight:900;color:#1c5a50;font-size:16px}
 .gate-steps span{display:inline-flex;align-items:center;gap:7px;background:#e4f5ec;border-radius:999px;padding:7px 16px 7px 8px}
 .gate-steps b{font-family:"Baloo 2";background:#e07a4f;color:#fff;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px}
-.gate-steps i{font-style:normal;color:#8fb8b2}
+.gate-steps i{font-style:normal;color:#3f626b}
 .gate-sub{font-size:18px}
 .gate-step h3{font-size:21px;flex-wrap:wrap}
-.zhu{font-size:13px;font-weight:700;color:#7d9aa0;letter-spacing:.06em}
+.zhu{font-size:13px;font-weight:700;color:#3f626b;letter-spacing:.06em}
 .gate-grades{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .gate-grades button{font-size:21px;padding:16px 8px;min-height:64px;border-color:#cfe6e2;background:#fff}
 .gate-grades button.on{background:#1f7a66;border-color:#1f7a66;color:#fff}
@@ -773,7 +773,7 @@ footer a{color:#a84a28}
 .pet-opt.on .pet-art{background:linear-gradient(165deg,#ffeecf,#ffe0d2)}
 .pet-opt b{font-size:19px}
 .gate-start{font-size:23px;padding:19px}
-.start-zhu{text-align:center;color:#7d9aa0;font-weight:700;letter-spacing:.3em;margin-top:8px;font-size:14px}
+.start-zhu{text-align:center;color:#3f626b;font-weight:700;letter-spacing:.3em;margin-top:8px;font-size:14px}
 
 /* 挑戰三張大卡片 */
 .mode-tab{padding:22px 14px 20px;border-color:#d7ecec;background:#fff;border-radius:28px}
@@ -1034,7 +1034,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 /* 進化軌道與下一階段預覽（寵物面板） */
 .evo-track{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0 10px}
 .evo-step{background:#eef6f4;border:2px solid #d7ecec;border-radius:14px;padding:7px 2px;text-align:center;
-  font-size:12px;font-weight:900;color:#5a767c;line-height:1.35}
+  font-size:12px;font-weight:900;color:#3f626b;line-height:1.35}
 .evo-step b{display:block;font-size:12.5px;color:#1c5a50}
 .evo-step.done{background:#e4f5ec;border-color:#9fd3c7}
 .evo-step.now{background:#fff0d6;border-color:#f0b84a;color:#7c5310;box-shadow:0 6px 14px rgba(224,122,79,.18)}
@@ -2446,6 +2446,70 @@ body.in-parents .pet-widget{opacity:0;pointer-events:none;transform:translateY(1
 }
 @media(prefers-reduced-motion:reduce){.ship-meter i{transition:none}}
 
+
+/* ── P0：訪客入口／試玩／成人驗證 ── */
+.guest-entry{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0 auto 26px}
+.guest-entry .btn{min-height:58px;font-size:19px}
+.guest-note{text-align:center;color:var(--muted);font-weight:700;margin:-14px auto 24px}
+.guest-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:120;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;
+  background:#fff;border:2.5px solid #f0b84a;border-radius:999px;padding:10px 14px 10px 22px;
+  box-shadow:0 14px 32px rgba(36,66,74,.25);max-width:calc(100vw - 24px);font-weight:900;color:var(--green)}
+.guest-bar .btn{padding:10px 22px;font-size:16px}
+.trial-modal{position:fixed;inset:0;z-index:260;background:rgba(28,80,80,.5);display:grid;place-items:center;
+  padding:16px 16px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto}
+.trial-card{background:#fff;border-radius:32px;box-shadow:var(--shadow);max-width:640px;width:100%;padding:28px;text-align:center}
+.trial-card h3{color:var(--green);font-size:26px;font-weight:900;margin:0 0 8px}
+.trial-card p{color:var(--muted);font-weight:700;margin:0 auto 18px;max-width:30em}
+.trial-grades{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:8px}
+.trial-grades button{border:2.5px solid var(--line);background:#fff;color:var(--green);font-weight:900;
+  font-size:18px;border-radius:999px;padding:12px 22px;min-height:52px}
+.trial-grades button.on{background:#1f7a66;border-color:#1f7a66;color:#fff}
+.trial-q{font-size:clamp(22px,4vw,28px);font-weight:900;color:var(--ink);margin:14px 0 18px;line-height:1.5;text-align:left}
+.trial-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
+.trial-meta{font-weight:900;color:var(--green);text-align:left}
+.trial-fb{margin-top:16px;border-radius:18px;padding:14px 18px;font-weight:700;text-align:left;display:none}
+.trial-fb.show{display:block}.trial-fb.good{background:#dcf3e4;color:#1c5a50}.trial-fb.bad{background:#ffedd9;color:#7c4520}
+.trial-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.adult-verify{margin-top:14px;background:#fff6e6;border:2px dashed #d99a2b;border-radius:18px;padding:16px}
+.adult-verify label{display:block;font-weight:900;color:#7c5310;margin-bottom:10px}
+.adult-verify .lock-row{justify-content:flex-start}
+.adult-verify input{font-family:inherit;font-size:20px;font-weight:900;color:var(--ink);border:2.5px solid var(--line);
+  border-radius:16px;padding:12px 16px;min-height:54px;width:150px;max-width:100%}
+@media(max-width:560px){.trial-opts{grid-template-columns:1fr}.trial-card{padding:22px 18px}
+  .guest-bar{border-radius:26px;text-align:center}}
+/* ── P0：桌機加寬容器、雙欄利用空間 ── */
+@media(min-width:1200px){
+  .wrap{max-width:1320px;padding-left:32px;padding-right:32px}
+  .hero{grid-template-columns:1.2fr .8fr;gap:52px;padding-top:64px}
+  .mascot-pet{width:min(400px,82vw)}
+  .entries{gap:28px}
+  .grades{gap:22px}
+  .units{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .panel{padding:36px}
+  .flash-wrap{grid-template-columns:1fr 340px;gap:32px}
+  .gate-card{max-width:min(920px,100%)}
+  .ws-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 36px}
+  .tips{gap:22px}
+  footer .cols{gap:56px}
+}
+@media print{.guest-bar,.trial-modal{display:none!important}.ws-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.bank-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;text-align:center}
+.bank-grid>div{background:#eef7f4;border-radius:12px;padding:9px 2px;font-weight:900;color:var(--ink);font-size:15px;overflow-wrap:anywhere}
+.bank-grid>.bank-head{background:var(--green);color:#fff;font-size:14px}
+.bank-grid>.bank-grade{background:var(--mint);color:var(--green)}
+.bank-grid>.bank-thin{background:#ffe7d6;color:#8a4b2a;outline:2.5px solid #e07a4f}
+.bank-grid>.bank-total{background:#fff3da;color:#7c5310}
+.bank-note{margin:12px 0 0;color:var(--muted);font-weight:700}
+@media(max-width:560px){.bank-grid{gap:4px}.bank-grid>div{font-size:13px;padding:7px 1px;border-radius:9px}.bank-grid>.bank-head{font-size:12.5px}}
+
+#previewGrades{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.guest-bar{width:max-content;max-width:min(720px,calc(100vw - 24px))}
+body.preview-on{padding-bottom:230px}
+body.preview-on .pet-widget{bottom:calc(222px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:721px){body.preview-on{padding-bottom:170px}
+body.preview-on .pet-widget{bottom:calc(162px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
 </style>
 </head>
 <body class="gate-open">
@@ -2531,6 +2595,11 @@ body.in-parents .pet-widget{opacity:0;pointer-events:none;transform:translateY(1
     <div class="logo-lockup gate-logo"><span class="logo-word"><span class="lw">怪</span><span class="lw">獸</span><span class="lw">學</span><span class="lw">院</span><span class="logo-spark" aria-hidden="true">★</span></span></div>
     <h2 id="gateTitle" class="gate-sub gate-oneline">選年級・寫名字・挑怪獸，開始玩！</h2>
     <p class="xmas-badge fest-badge" id="festBadge" aria-hidden="true">★ 怪獸星球聖誕季 ★</p>
+    <div class="guest-entry">
+      <button class="btn solid-o" id="previewStart" type="button">預覽體驗</button>
+      <button class="btn solid" id="formalStart" type="button">正式開始</button>
+    </div>
+    <p class="guest-note">預覽體驗不用填資料：怪獸姊姊陪你，各模式都能點進去試玩、切換年級看難度，預覽不保存進度。喜歡再按「正式開始」填年級、名字、選怪獸。</p>
 
     <div class="gate-step">
       <h3><span class="sn">1</span><span class="step-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-stairs"/></svg></span>你讀幾年級？<span class="zhu">ㄋㄧˇ ㄉㄨˊ ㄐㄧˇ ㄋㄧㄢˊ ㄐㄧˊ</span></h3>
@@ -2539,8 +2608,8 @@ body.in-parents .pet-widget{opacity:0;pointer-events:none;transform:translateY(1
     </div>
 
     <div class="gate-step">
-      <h3><span class="sn">2</span><span class="step-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-name-tag"/></svg></span>我的名字<span class="zhu">ㄨㄛˇ ㄉㄜ˙ ㄇㄧㄥˊ ㄗˋ</span></h3>
-      <p class="ver-note" style="margin:-4px 0 10px">可以用小名，不用填真實姓名喔。</p>
+      <h3><span class="sn">2</span><span class="step-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-name-tag"/></svg></span>我的名字<span class="zhu">ㄨㄛˇ ㄉㄜ˙ ㄇㄧㄥˊ ㄗˋ</span><span style="font-size:13px;background:var(--mint);color:var(--green);border-radius:999px;padding:3px 12px;font-weight:700">可後填</span></h3>
+      <p class="ver-note" style="margin:-4px 0 10px">可以用小名，不用填真實姓名；也可以先跳過，之後再補填喔。</p>
       <div class="name-row">
         <input id="gateName" type="text" maxlength="8" placeholder="例如：小星星、阿哲、咪咪" aria-label="我的名字" autocomplete="off">
         <button class="btn ghost" id="gateRandomName" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-dice"/></svg></span>幫我想一個</button>
@@ -2571,8 +2640,18 @@ body.in-parents .pet-widget{opacity:0;pointer-events:none;transform:translateY(1
 
     <button class="btn solid gate-start" id="gateStart" type="button" disabled><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-rocket"/></svg></span>開始學習</button>
     <div class="start-zhu" aria-hidden="true">ㄎㄞ ㄕˇ ㄒㄩㄝˊ ㄒㄧˊ</div>
-    <p class="gate-hint" id="gateHint">還差：選年級、填我的名字、選小怪獸</p>
+    <p class="gate-hint" id="gateHint">還差：選年級、選小怪獸（名字可後填）</p>
   </div>
+</div>
+
+<div class="trial-modal hidden" id="trialModal" role="dialog" aria-modal="true" aria-labelledby="trialTitle">
+  <div class="trial-card"><div id="trialBody"></div></div>
+</div>
+<div class="guest-bar hidden" id="guestBar">
+  <span id="guestBarText">預覽模式・姊姊陪你體驗，進度不會保存</span>
+  <span class="trial-grades" id="previewGrades" aria-label="預覽切換年級" style="margin:0"></span>
+  <button class="btn ghost" id="guestBarTrial" type="button">試玩 3 題</button>
+  <button class="btn solid" id="guestBarJoin" type="button">正式開始</button>
 </div>
 
 <!-- 寵物陪學小工具 -->
@@ -3329,8 +3408,15 @@ body.in-parents .pet-widget{opacity:0;pointer-events:none;transform:translateY(1
               <button class="btn solid-o" id="parentForgotByCode" type="button">用進度碼解鎖並重設密碼</button>
             </div>
             <p style="font-weight:900;color:var(--green);margin:16px 0 6px">方式二：直接重置密碼</p>
-            <p style="color:var(--muted);font-weight:700;margin:0 0 10px">重置只會清除家長密碼，學習進度、星星、錯題和獎勵紀錄都保留；重置後要重新設定新密碼。</p>
-            <div class="lock-row">
+            <p style="color:var(--muted);font-weight:700;margin:0 0 10px">重置只會清除家長密碼，學習進度、星星、錯題和獎勵紀錄都保留；重置後要重新設定新密碼。為避免孩子自己重置，請先完成成人驗證。</p>
+            <div class="adult-verify">
+              <label for="adultVerifyInput">成人驗證：<span id="adultVerifyQ"></span> = ?</label>
+              <div class="lock-row">
+                <input id="adultVerifyInput" type="text" inputmode="numeric" autocomplete="off" aria-label="成人驗證答案" placeholder="答案">
+                <button class="btn ghost" id="adultVerifyNew" type="button">換一題</button>
+              </div>
+            </div>
+            <div class="lock-row" style="margin-top:14px">
               <button class="btn ghost" id="parentResetCode" type="button">重置家長密碼</button>
             </div>
           </div>
@@ -3364,6 +3450,11 @@ body.in-parents .pet-widget{opacity:0;pointer-events:none;transform:translateY(1
       <div id="adminBody">
         <h4 style="color:var(--green);font-size:19px;margin:0 0 10px">積分總覽</h4>
         <div id="pointsOverview"></div>
+        <div class="progress-code" id="bankMatrixBox">
+          <h4 style="color:var(--green);font-size:19px;margin:0 0 6px">題庫題數（各年級 × 科目）</h4>
+          <p style="margin:0 0 12px;color:var(--muted);font-weight:700">固定題庫即時統計（同題只計一次）；數學另有程式生成題、國語與英文另有字卡衍生題，不計入下表。標記的是目前最薄的格子，每週補題優先補這裡。</p>
+          <div id="bankMatrix"></div>
+        </div>
 
         <div class="progress-code" id="weakAssignSettings">
           <h4 style="color:var(--green);font-size:19px;margin:0 0 6px">弱點專練指定</h4>
@@ -4095,11 +4186,18 @@ JSON.stringify({level:window.__adapt.level}))}catch(e){}}
 function qDiffOf(q){var d=Array.isArray(q)?q[4]:q&&q.diff;
 return d>=1&&d<=3?d:2}
 function recentQHas(text){return window.__recentQ.indexOf(text)>=0}
+function recentRightPenalty(text){
+var list=window.__recentRightQ||[],now=Date.now();
+for(var i=list.length-1;i>=0;i--){
+if(list[i]&&list[i].q===text){
+var age=now-(list[i].t||0);
+return age<3*86400000?100:age<7*86400000?40:age<14*86400000?15:0;}}
+return 0;}
 function preferFresh(list){
 var lv=window.__adapt?window.__adapt.level:2;
 return list.slice().sort(function(a,b){
-var sa=(recentQHas(a.q||a[0])?10:0)+Math.abs(qDiffOf(a)-lv)*3;
-var sb=(recentQHas(b.q||b[0])?10:0)+Math.abs(qDiffOf(b)-lv)*3;
+var sa=recentRightPenalty(a.q||a[0])+(recentQHas(a.q||a[0])?10:0)+Math.abs(qDiffOf(a)-lv)*3;
+var sb=recentRightPenalty(b.q||b[0])+(recentQHas(b.q||b[0])?10:0)+Math.abs(qDiffOf(b)-lv)*3;
 return sa-sb;});
 }
 var BANK_PLUS_ZH={"1": "朋友|一起玩、互相幫助的人;學校|學習和上課的地方;勇敢|不害怕、敢去做;快樂|心裡很高興;乾淨|沒有灰塵和垃圾;漂亮|看起來很好看;仔細|很小心、不馬虎;幫助|替別人出力;分享|把東西分給別人一起用;禮貌|對人有禮、懂規矩;排隊|一個接一個站好等候;洗手|用水和肥皂清潔雙手;閱讀|看書、讀文章;畫畫|用筆畫出圖案;唱歌|用聲音唱出歌曲;跑步|快速地向前跑;睡覺|閉上眼睛休息;吃飯|吃食物填飽肚子;回家|回到自己住的地方;早安|早上見面打招呼的話", "2": "專心|注意力集中不分心;努力|用心去做、不偷懶;誠實|說真話、不騙人;合作|大家一起完成事情;觀察|仔細看並注意變化;整理|把東西收好放整齊;保護|照顧不讓受傷害;節約|不浪費、省著用;健康|身體強壯沒有生病;安全|沒有危險;溫暖|讓人覺得暖和舒服;明亮|光線充足、看得清楚;安靜|沒有吵鬧聲音;熱鬧|人多又充滿聲音;慢慢|速度不快;飛快|速度非常快;故事|講述事情的內容;問題|需要回答或解決的事;答案|對問題的回覆;方法|做事情的辦法", "3": "堅持|不放棄一直做下去;勇氣|面對困難不退縮的力量;智慧|聰明判斷事情的能力;好奇|想知道新事物;探索|去尋找和研究;發現|找到以前不知道的事;解釋|說明讓人明白;比較|看兩樣東西相同和不同;分類|依種類分開整理;順序|事情先後的次序;原因|事情發生的理由;結果|事情最後的情形;計畫|事先安排要做的事;目標|想要達到的目的;練習|反覆做讓自己更熟練;進步|比以前更好;失敗|沒有成功;成功|達成目標;耐心|不急躁慢慢等待;負責|把自己該做的事做好", "4": "迫不及待|急著想做、等不及;井然有序|整齊有秩序;全神貫注|精神完全集中;興高采烈|非常高興興奮;小心翼翼|非常謹慎小心;津津有味|吃得或看得很有興趣;恍然大悟|忽然完全明白;垂頭喪氣|失望、沒有精神;得意洋洋|非常得意自滿;依依不捨|捨不得離開;千方百計|想盡各種方法;日積月累|長時間慢慢累積;循序漸進|按照步驟慢慢前進;一絲不苟|做事非常認真仔細;廢寢忘食|專心到忘記吃飯睡覺;堅持不懈|一直努力不放鬆;寬容|能原諒和包容別人;謙虛|不自誇、願意學習;勤奮|努力不懶惰;創造|做出新的東西或想法", "5": "鍥而不捨|堅持到底不放棄;三心二意|不專心、拿不定主意;半途而廢|事情做一半就放棄;畫蛇添足|多做不必要的事;亡羊補牢|出錯後及時補救;守株待兔|不努力只等好運;掩耳盜鈴|自己騙自己;自相矛盾|說法前後不一致;井底之蛙|見識狹小的人;對牛彈琴|對不懂的人講道理是白費;雪中送炭|在別人困難時幫助他;錦上添花|好上加好;雪上加霜|困難上再加困難;雨後春筍|新事物大量出現;蒸蒸日上|一天比一天興旺;川流不息|來往不斷像流水;滔滔不絕|話說個不停;目不轉睛|眼睛盯著不移開;聚精會神|精神高度集中;深思熟慮|仔細深入思考", "6": "溫故知新|複習舊知識得到新體會;不亦樂乎|不也是很快樂嗎;三人行必有我師|別人身上有值得學習之處;己所不欲勿施於人|自己不想要的不要加給別人;見賢思齊|看到好榜樣想向他學習;學海無涯|知識像海一樣沒有邊際;逆水行舟|不努力就會退步;破釜沉舟|下定決心不退縮;胸有成竹|做事前已有把握;運籌帷幄|在後方策劃指揮;捨本逐末|忽略根本、追求枝節;本末倒置|把主要和次要弄反;標新立異|故意提出新奇主張引人注意;推陳出新|去掉舊的、創造新的;日新月異|進步變化很快;突飛猛進|進步非常快速;承先啟後|繼承前人、開啟後來;發揚光大|使好的傳統更興盛;任重道遠|責任重大、路途遙遠;刻舟求劍|不懂變通、死守舊方法"};
@@ -4288,6 +4386,67 @@ window.__bankTotal++;window.__bankByDiff[q[4]]++;});
 });});
 })();
 
+
+
+/* ═══════════ 題庫擴充 v3：2026-12-18 每年級每科再加 10 題（共 280 題）═══════════
+原創詞彙／事實／情境題，標難度（1 易／2 中／3 難）、附解析；
+併入時以題目文字去重，與既有題庫不重複。週一排程照常（首次 1 年級）。 */
+var BANK_V3_ZH={
+"1":"花朵|植物開的花;樹木|高大的植物;河水|河流裡的水;山坡|山傾斜的地方;雲朵|天空中的雲;風車|靠風轉動的玩具或裝置;玩具|小朋友玩的東西;餅乾|烤製的小點心;牛奶|牛產的白色飲品;雞蛋|母雞生的蛋",
+"2":"禮物|送給別人的東西;季節|一年分成的春夏秋冬;春天|天氣變暖、百花開的季節;夏天|天氣炎熱的季節;秋天|天氣轉涼、樹葉變黃的季節;冬天|天氣寒冷的季節;鄰居|住在附近的人;市場|買賣東西的地方;公園|大家散步玩耍的公共場所;教室|上課學習的房間",
+"3":"資料|用來參考的資訊;訊息|傳達的消息;環境|周圍的自然與生活條件;資源|可以利用的物資或條件;文化|一個地方的生活方式與習俗;歷史|過去發生的事情;地理|研究地形與地方位置的學問;實驗|動手操作來驗證想法;紀錄|把事情寫下來保存;討論|大家一起交換意見",
+"4":"井井有條|整齊有秩序;欣欣向榮|生機蓬勃、發展很好;鳥語花香|形容春天景色美好;山明水秀|山水景色優美;風和日麗|天氣晴朗溫和;雨過天晴|雨停了天氣放晴;七上八下|心裡慌亂不安;左顧右盼|向左右兩邊看;東張西望|到處張望;歡天喜地|非常高興",
+"5":"孜孜不倦|勤奮努力不疲倦;按部就班|依照步驟順序進行;腳踏實地|做事踏實不浮誇;力爭上游|努力爭取進步;奮發圖強|振作精神努力向上;自強不息|自己努力不停歇;厚積薄發|累積深厚才發揮出來;滴水穿石|堅持不懈終能成功;繩鋸木斷|力量雖小堅持也能成功;愚公移山|比喻堅持不懈完成難事",
+"6":"審時度勢|觀察時機衡量情勢;量力而行|依自己的能力做事;見機行事|看準時機採取行動;當機立斷|把握時機果斷決定;遠見卓識|眼光遠大見識高明;博古通今|通曉古今知識;學貫中西|學問貫通中國與西方;洞若觀火|看得非常清楚明白;明察秋毫|觀察細微非常敏銳;一目了然|一眼就看得很清楚"};
+var BANK_V3_EN={
+"1":"pig|豬;cow|牛;duck|鴨子;frog|青蛙;bear|熊;hen|母雞;bee|蜜蜂;ant|螞蟻;fox|狐狸;owl|貓頭鷹",
+"2":"kitchen|廚房;bedroom|臥室;bathroom|浴室;sofa|沙發;clock|時鐘;phone|電話;key|鑰匙;box|盒子;cup|杯子;hat|帽子",
+"3":"giraffe|長頸鹿;zebra|斑馬;panda|熊貓;koala|無尾熊;shark|鯊魚;whale|鯨魚;snake|蛇;horse|馬;sheep|綿羊;goat|山羊",
+"4":"baker|麵包師傅;pilot|飛行員;sailor|水手;actor|演員;artist|藝術家;player|選手;runner|跑者;swimmer|游泳選手;reader|讀者;leader|領導者",
+"5":"careful|小心的;quiet|安靜的;loud|大聲的;quick|快速的;slow|緩慢的;strong|強壯的;weak|虛弱的;bright|明亮的;dark|黑暗的;clean|乾淨的",
+"6":"decision|決定;opinion|意見;advantage|優點、優勢;disadvantage|缺點、劣勢;opportunity|機會;experience|經驗;knowledge|知識;education|教育;communication|溝通;cooperation|合作"};
+var BANK_V3_FACT={
+"1|生活":"早上起床後，先做什麼比較好？|洗臉刷牙|直接吃糖果|玩手機|繼續睡到中午|起床洗臉刷牙，精神好又衛生。|1\n肚子餓了，應該吃什麼？|正餐食物|糖果吃到飽|不吃東西|喝汽水就好|吃正餐才有營養和力氣。|1\n下雨天出門，要帶什麼？|雨傘|太陽眼鏡|泳圈|風箏|下雨帶雨傘，才不會淋濕。|1\n太陽很大在戶外玩，可以戴什麼保護？|帽子|手套|圍巾|雨鞋|戴帽子遮陽，記得喝水休息。|1\n鞋子濕了，應該怎麼做？|換上乾的鞋子|繼續穿濕鞋跑步|把鞋子丟掉|光腳跑馬路|換乾鞋子比較舒服也不易跌倒。|2\n看到垃圾掉在地上，應該怎麼做？|撿起來丟進垃圾桶|踢到別人腳邊|假裝沒看到|踩過去|把垃圾丟進垃圾桶，環境才乾淨。|1\n和同學一起玩玩具，應該怎麼做？|輪流分享|全部自己拿|搶別人的|把玩具藏起來|輪流分享，大家都開心。|1\n吃東西前手髒了，要先做什麼？|洗手|摸臉|玩玩具|擦在衣服上|洗手後再吃，細菌不入口。|1\n睡覺前應該關掉什麼？|電燈|冰箱|鬧鐘|門鎖|關燈睡覺，睡得更好也省電。|2\n在外面迷路了，應該找誰幫忙？|警察或店員等大人|陌生人跟他走|自己亂跑|躲起來哭|迷路找警察或店員，請大人聯絡家人。|2",
+"2|生活":"一年有幾個月？|12個月|10個月|7個月|24個月|一年有12個月。|1\n一天有幾小時？|24小時|12小時|60小時|7小時|一天有24小時。|1\n在商店買東西，要付什麼給店員？|錢|玩具|作業|貼紙|買東西要付錢，記得確認找錢。|1\n在圖書館借書，要先做什麼？|登記借閱|直接帶走|撕下書頁|藏在書包|借書要登記，按時歸還。|2\n社區公園可以做什麼？|散步和運動|放火|亂丟垃圾|踩花圃|公園是大家運動休閒的地方，要愛護。|1\n垃圾車來了，垃圾應該怎麼處理？|交給清潔隊員|丟在路邊|丟進水溝|燒掉|垃圾交給清潔隊，環境才衛生。|2\n地震搖晃停止後，在教室應該怎麼做？|走樓梯到空曠處|搭電梯下樓|躲在吊燈下|跑回教室拿玩具|地震後走樓梯疏散到空曠處。|2\n颱風天不應該去哪裡？|海邊看浪|家裡|學校避難所|室內|颱風天遠離海邊和溪邊，待在室內最安全。|2\n洗完手要記得關什麼節約用水？|水龍頭|電燈|電視|窗戶|隨手關水龍頭，節約用水。|1\n搭捷運時，上下車的禮貌是？|先下後上|先上後下|推擠上車|站在門口不動|先下後上，上下車才順暢。|2",
+"3|自然":"蚯蚓通常住在哪裡？|土壤裡|樹上|水裡|天空|蚯蚓住在土壤裡，幫助鬆土。|1\n蜘蛛有幾隻腳？|8隻|6隻|4隻|10隻|蜘蛛有8隻腳，昆蟲有6隻腳。|1\n螞蟻用觸角做什麼？|探路和溝通|飛行|游泳|發光|螞蟻用觸角探路、傳遞訊息。|2\n蝸牛背上的殼有什麼作用？|保護身體|幫助飛行|儲存食物|發出聲音|殼能保護蝸牛柔軟的身體。|1\n植物開花之後，可能結出什麼？|果實和種子|葉子|根|樹枝|花受粉後可能結成果實，裡面有種子。|2\n月亮形狀的變化叫作什麼？|月相|日食|彩虹|潮汐|月亮圓缺變化稱為月相。|2\n風可以推動什麼轉動發電？|風力發電機|太陽能板|水壩|電池|風推動風力發電機的葉片發電。|2\n水在幾度會結冰？|0度|10度|50度|100度|水在0度以下會結冰。|2\n水蒸氣遇冷變成小水滴，這叫什麼？|凝結|蒸發|融化|燃燒|水蒸氣遇冷凝結成小水滴，形成雲霧。|3\n植物的葉子主要用來做什麼？|行光合作用製造養分|吸收水分|固定植物|傳播種子|葉子行光合作用，製造養分。|2",
+"3|社會":"郵差的工作是什麼？|送信和包裹|滅火|看病|教書|郵差負責遞送信件和包裹。|1\n消防員的工作是什麼？|滅火和救災|送信|種田|開公車|消防員滅火、救災救人。|1\n醫生的工作是什麼？|看病治療|捕魚|賣衣服|修理汽車|醫生診斷和治療疾病。|1\n農夫的工作是什麼？|種植農作物|教書|滅火|開飛機|農夫種植稻米和蔬菜。|1\n司機的工作是什麼？|駕駛車輛載客或載貨|煮菜|看病|種花|司機駕駛車輛，載送乘客或貨物。|2\n廚師的工作是什麼？|烹煮食物|送信|捕魚|教書|廚師在餐廳烹煮食物。|1\n店員的工作是什麼？|販賣商品服務客人|滅火|種田|駕駛飛機|店員在商店販賣商品、服務客人。|2\n警察的工作是什麼？|維護治安|煮菜|種稻|送信|警察維護社會治安、指揮交通。|1\n老師的工作是什麼？|教導學生|捕魚|滅火|賣東西|老師教導學生學習知識。|1\n漁夫的工作是什麼？|出海捕魚|教書|看病|開公車|漁夫出海捕撈魚蝦。|2",
+"4|自然":"蜘蛛有8隻腳，所以蜘蛛是什麼？|不是昆蟲|是昆蟲|是鳥類|是魚類|昆蟲6隻腳，蜘蛛8隻腳不是昆蟲。|2\n蝴蝶的成長順序是？|卵、幼蟲、蛹、成蟲|蛹、卵、成蟲|幼蟲、成蟲、卵|成蟲、蛹、幼蟲|蝴蝶是完全變態，經過卵、幼蟲、蛹、成蟲。|2\n青蛙小時候叫什麼？|蝌蚪|毛毛蟲|小魚|幼鳥|蝌蚪長大變成青蛙。|1\n植物的根有什麼功能？|吸收水分和養分|開花|製造種子|吸引昆蟲|根吸收水分養分並固定植物。|1\n水分從葉子散失到空氣中，叫什麼？|蒸散作用|光合作用|呼吸作用|凝結|植物透過葉子蒸散水分。|3\n空氣有什麼特性？|占空間但看不見|是固體|有固定形狀|不能流動|空氣看不見，但占空間、能流動。|2\n水的三態是？|冰、水、水蒸氣|冰、雪、雨|水、油、鹽|雲、霧、霜|水有固態冰、液態水、氣態水蒸氣。|2\n冰塊放在水裡會？|浮在水面|沉到底|溶解消失|變成油|冰的密度比水小，會浮在水面。|2\n油倒進水裡通常會？|浮在水面不溶解|溶解消失|沉到底|變成冰|油不溶於水，浮在水面上。|2\n把食鹽加入水中攪拌，食鹽會？|溶解在水中|浮在水面|變成冰|變成沙|食鹽會溶解在水中形成食鹽水。|1",
+"4|社會":"台北101位於哪個城市？|台北市|台中市|高雄市|台南市|台北101在台北市信義區。|1\n阿里山小火車位於哪個縣市？|嘉義縣|屏東縣|花蓮縣|台東縣|阿里山在嘉義縣，有森林小火車。|2\n太魯閣峽谷位於哪個縣？|花蓮縣|宜蘭縣|南投縣|苗栗縣|太魯閣國家公園在花蓮縣。|2\n墾丁位於台灣的哪一端？|最南端|最北端|最東端|最西端|墾丁在屏東縣，是台灣本島最南端一帶。|2\n澎湖是由許多什麼組成的？|島嶼|高山|沙漠|湖泊|澎湖是台灣海峽中的群島。|2\n金門位於台灣海峽的哪一側？|西側靠近大陸|東側太平洋|北邊外海|南邊巴士海峽|金門在台灣海峽西側，靠近福建。|3\n蘭嶼的原住民族主要是哪一族？|達悟族|泰雅族|布農族|排灣族|蘭嶼是達悟族的家鄉。|3\n綠島位於哪個縣的外海？|台東縣|花蓮縣|屏東縣|宜蘭縣|綠島在台東縣外海。|2\n日月潭位於哪個縣？|南投縣|嘉義縣|雲林縣|彰化縣|日月潭在南投縣魚池鄉。|2\n台灣最高的山玉山，位於哪一座山脈？|玉山山脈|中央山脈|雪山山脈|阿里山山脈|玉山位於玉山山脈，是台灣最高峰。|3",
+"5|自然":"光在空氣中通常怎麼傳播？|直線傳播|轉彎傳播|繞圈傳播|跳躍傳播|光通常沿直線傳播。|2\n光照到鏡子會發生什麼？|反射|消失|變成聲音|穿過去不變|鏡面使光反射，我們才能照鏡子。|1\n凸透鏡可以讓物體看起來？|放大|縮小消失|變色|倒立消失|凸透鏡有放大作用，放大鏡就是凸透鏡。|2\n聲音的高低由什麼決定？|振動頻率|音量大小|傳播距離|空氣顏色|頻率越高，音調越高。|2\n聲音的大小和什麼有關？|振動幅度|頻率|顏色|溫度|振幅越大，聲音越大。|3\n電磁鐵的磁力強弱和什麼有關？|電流和線圈圈數|電線顏色|電池形狀|天氣|電流越大、圈數越多，磁力通常越強。|2\n使用槓桿撬重物，支點靠近重物通常？|越省力|越費力|沒差別|無法撬動|支點靠近重物，施力臂較長較省力。|3\n使用定滑輪拉東西，主要改變的是？|施力方向|省一半力|增加速度|製造能量|定滑輪改變施力方向，不省力。|2\n斜面有什麼好處？|省力把東西推高|增加重量|製造能量|改變顏色|斜面是簡單機械，能省力。|1\n雙手快速摩擦會感覺？|變熱|變冷|變濕|沒感覺|摩擦會生熱。|1",
+"5|社會":"台灣總統的任期是幾年？|4年|2年|5年|6年|總統任期4年，連選得連任一次。|2\n制定法律的是哪一個機關？|立法院|行政院|司法院|考試院|立法院負責制定法律。|2\n審判案件的是誰？|法官|立法委員|縣市長|里長|法官依法審判案件。|1\n縣市長是地方的什麼？|行政首長|法官|立法委員|總統|縣市長是地方行政首長，由人民選出。|2\n最基層的行政單位首長是？|里長|縣長|市長|鄉鎮長|里是最基層行政單位，首長是里長。|2\n台灣投票選舉的年齡是幾歲？|20歲|18歲|16歲|25歲|年滿20歲有投票權。|2\n納稅是公民的什麼？|義務|權利|獎勵|可有可無|依法納稅是公民義務。|1\n接受國民教育是公民的？|權利也是義務|只有權利|只有義務|都不是|受國民教育是權利，也是義務。|3\n言論自由屬於公民的什麼？|基本權利|義務|特權|獎勵|言論自由受憲法保障。|2\n服兵役是符合資格公民的什麼？|義務|權利|獎勵|自由選擇而已|依法服兵役是公民義務。|3",
+"6|自然":"地球自轉一圈約需要多久？|一天|一年|一個月|一小時|地球自轉約24小時，造成晝夜。|1\n地球繞太陽一圈約需要多久？|一年|一天|一個月|一星期|地球公轉約一年，形成四季。|1\n月球繞地球一圈約需要多久？|約一個月|一天|一年|一小時|月球公轉約27.3天，月相週期約29.5天。|2\n太陽系有幾顆行星？|8顆|7顆|9顆|10顆|太陽系有八大行星。|2\n八大行星中體積最大的是？|木星|地球|火星|金星|木星是太陽系最大的行星。|1\n下列哪一個敘述正確？|恆星自己發光|行星自己發光|恆星繞地球|行星比恆星大|恆星自己發光發熱，行星反射恆星光。|2\n板塊擠壓可能造成什麼？|地震和造山|四季|月相|潮汐|板塊運動造成地震、火山和造山。|2\n火山熔岩流冷卻凝固後，會形成什麼？|岩石|土壤立刻|金屬|玻璃|熔岩冷卻凝固成岩石。|2\n大氣中的臭氧層能保護生物，主要是因為它能？|吸收紫外線|製造氧氣|擋雨水|產生風|臭氧層吸收大部分紫外線。|2\n燃燒煤炭和石油，會讓空氣中哪種氣體增加？|二氧化碳|氧氣|氮氣|臭氧|燃燒化石燃料排放二氧化碳。|2",
+"6|社會":"英國的首都是？|倫敦|巴黎|柏林|羅馬|英國首都是倫敦。|1\n法國的首都是？|巴黎|倫敦|馬德里|里斯本|法國首都是巴黎。|1\n澳洲的首都是？|坎培拉|雪梨|墨爾本|布里斯本|澳洲首都是坎培拉，不是雪梨。|3\n加拿大的首都是？|渥太華|多倫多|溫哥華|蒙特婁|加拿大首都是渥太華。|3\n埃及的首都是？|開羅|亞歷山卓|吉薩|盧克索|埃及首都是開羅。|2\n印度的首都是？|新德里|孟買|加爾各答|清奈|印度首都是新德里。|2\n泰國的首都是？|曼谷|清邁|普吉|芭達雅|泰國首都是曼谷。|1\n越南的首都是？|河內|胡志明市|峴港|順化|越南首都是河內。|2\n菲律賓的首都是？|馬尼拉|宿霧|達沃|碧瑤|菲律賓首都是馬尼拉。|2\n馬來西亞的首都是？|吉隆坡|檳城|新山|馬六甲|馬來西亞首都是吉隆坡。|2"};
+var BANK_V3_MATH={
+1:[[0,8,6],[1,15,7],[0,11,9],[3,7,8],[4,18,9],[2,7,6],[1,16,9],[0,14,5],[3,10,7],[4,19,8]],
+2:[[0,45,38],[1,86,39],[2,8,7],[3,100,64],[4,7,8],[0,57,35],[1,93,48],[2,9,6],[3,50,29],[4,8,6]],
+3:[[0,38,7],[1,84,6],[2,42,6],[3,14,9],[4,9,0],[0,56,8],[1,105,7],[2,54,9],[3,18,12],[4,8,0]],
+4:[[0,36,27],[1,552,8],[2,21,14],[3,56,37],[4,45,70],[0,74,28],[1,864,9],[2,27,16],[3,83,49],[4,62,58]],
+5:[[0,1,3,1,4],[1,36,6],[2,7,5,4],[3,9,12],[4,400,25],[0,3,5,1,5],[1,54,7],[2,11,6,5],[3,15,20],[4,600,30]],
+6:[[0,3,5,27],[1,1000,9],[2,8,0],[3,65,6],[4,34,56],[0,4,9,36],[1,2000,8.5],[2,11,0],[3,80,5],[4,47,63]]};
+(function mergeBankV3(){
+  var added=0;
+  for(var g=1;g<=6;g++){
+    var zh=plusPairs(BANK_V3_ZH,g,"zh"),en=plusPairs(BANK_V3_EN,g,"en"),ma=plusMath(g,BANK_V3_MATH[g]);
+    [zh,en,ma].forEach(function(list){list.forEach(function(q,i){q[4]=v2Diff(i,list.length)})});
+    var groups=[["國語",zh],["英文",en],["數學",ma]];
+    (g<=2?["生活"]:["自然","社會"]).forEach(function(s){
+      var list=BANK_V3_FACT[g+"|"+s].trim().split("\n").map(function(line){
+        var p=line.split("|");return[p[0],[p[1],p[2],p[3],p[4]],0,p[5],Number(p[6])||2];});
+      groups.push([s,list]);
+    });
+    groups.forEach(function(gr){
+      var subj=gr[0],list=gr[1];
+      if(!BANK[g][subj])BANK[g][subj]=[];
+      var seen={};BANK[g][subj].forEach(function(q){seen[q[0]]=1});
+      list.forEach(function(q){
+        if(seen[q[0]])return;seen[q[0]]=1;
+        BANK[g][subj].push(q);added++;
+        if(window.__bankTotal!==undefined){window.__bankTotal++;window.__bankByDiff[q[4]]++;}
+      });
+    });
+  }
+  window.__bankV3Added=added;
+})();
 
 /* ═══════════ 字卡資料 [正面, 正面小字, 背面, 背面小字] ═══════════ */
 var FLASH = {
@@ -4945,20 +5104,283 @@ function setWsGrade(g){
   buildPills($("wsKinds"),[{v:"math",t:"數學計算",ic:"subj-math"},{v:"chinese",t:"國語生字描寫",ic:"brush"},{v:"english",t:"英文單字",ic:"subj-english"}],wsKind,
     function(k){wsKind=k;setWsGrade(wsGrade);genWorksheet()},true);
 }
+/* 學習單應用題情境池：每個情境模板在一張學習單最多出現一次 */
+function wsScenarios(g){
+  function R(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+  function P(arr){return arr[Math.floor(Math.random()*arr.length)]}
+  var a,b,c,d;
+  var pool=[];
+  function add(q,ans){pool.push({q:q,a:String(ans)})}
+  if(g===1){
+    a=R(4,12);b=R(2,Math.min(8,20-a));add("籃子裡有 "+a+" 顆蘋果，媽媽又放進 "+b+" 顆，籃子裡現在有 ____ 顆蘋果。",a+b);
+    a=R(8,18);b=R(2,a-3);add("小華有 "+a+" 顆氣球，飛走了 "+b+" 顆，還剩下 ____ 顆。",a-b);
+    a=R(5,15);b=R(3,9);if(b===a)b++;add("排隊買票，前面有 "+a+" 人，後面有 "+b+" 人，加上自己，這一排共有 ____ 人。",a+b+1);
+    a=R(6,16);b=R(2,a-2);add("書架上層有 "+a+" 本書，下層比上層少 "+b+" 本，下層有 ____ 本書。",a-b);
+    b=P([10,20]);a=R(3,b-2);add("買一枝鉛筆 "+a+" 元，付了 "+b+" 元，老闆要找回 ____ 元。",b-a);
+    a=R(3,9);add("一盤有 "+a+" 顆草莓，兩盤合起來有 ____ 顆草莓。",a*2);
+    a=R(7,18);b=R(2,6);add("彩色筆一盒 "+a+" 支，借給同學 "+b+" 支，還剩 ____ 支。",a-b);
+    a=R(4,9);add("小明今年 "+a+" 歲，哥哥比他大 3 歲，哥哥今年 ____ 歲。",a+3);
+    a=P([10,20]);b=R(3,a-3);add("已經集了 "+b+" 張貼紙，還差 ____ 張就可以集滿 "+a+" 張。",a-b);
+    a=R(2,9);add("數數看："+a+"、"+(a+2)+"、"+(a+4)+"、____，空格應該填幾？",a+6);
+    a=R(9,18);b=R(3,8);add("一條繩子長 "+a+" 公分，剪掉 "+b+" 公分，還剩 ____ 公分。",a-b);
+    a=R(5,14);b=R(2,7);add("公園裡有 "+a+" 隻鴿子，又飛來 "+b+" 隻，現在有 ____ 隻鴿子。",a+b);
+    a=R(11,19);b=R(4,9);add("媽媽買了 "+a+" 顆橘子，全家吃掉 "+b+" 顆，還剩 ____ 顆。",a-b);
+    a=P([3,6,9,12]);add("時鐘的短針指著 "+a+"，長針指著 12，現在是 ____ 點。",a);
+  }else if(g===2){
+    a=R(24,68);b=R(15,90-a);add("圖書館上午借出 "+a+" 本書，下午借出 "+b+" 本，今天共借出 ____ 本書。",a+b);
+    a=R(45,95);b=R(18,a-15);add("一包貼紙有 "+a+" 張，用掉 "+b+" 張，還剩 ____ 張。",a-b);
+    a=R(3,8);b=R(3,9);add("一盒有 "+b+" 顆巧克力，買 "+a+" 盒共有 ____ 顆。",a*b);
+    a=P([50,100]);b=R(18,a-12);add("買一本筆記本 "+b+" 元，付 "+a+" 元，找回 ____ 元。",a-b);
+    a=R(2,6);b=R(4,9);add("每排坐 "+b+" 位小朋友，"+a+" 排共坐 ____ 位。",a*b);
+    a=R(15,45);b=R(12,40);add("一條緞帶長 "+a+" 公分，另一條長 "+b+" 公分，兩條接起來共 ____ 公分。",a+b);
+    a=R(2,5);add(a+" 個半小時等於 ____ 分鐘。",a*30);
+    a=R(3,9);b=R(4,9);c=R(2,9);add("一包餅乾 "+a+" 片，買 "+b+" 包再吃掉 "+c+" 片，還剩 ____ 片。",a*b-c);
+    a=R(28,86);b=R(12,40);if(b>=a)b=12;add("小安有 "+a+" 元，小玲有 "+b+" 元，小安比小玲多 ____ 元。",a-b);
+    a=R(2,9);b=R(3,9);add("把 "+(a*b)+" 顆糖平分給 "+a+" 位小朋友，每人分到 ____ 顆。",b);
+    a=R(12,38);b=R(11,35);add("買橡皮擦 "+a+" 元、尺 "+b+" 元，一共要付 ____ 元。",a+b);
+    a=P([100,200]);b=R(35,85);c=R(15,60);if(b+c>=a)c=15;add("帶 "+a+" 元買點心花了 "+b+" 元、飲料 "+c+" 元，還剩 ____ 元。",a-b-c);
+    a=R(3,8);add("一星期有 7 天，"+a+" 星期共有 ____ 天。",a*7);
+    a=R(14,60);b=R(5,25);add("鉛筆長 "+a+" 公分，剪短 "+b+" 公分後，剩下 ____ 公分。",a-b);
+    a=R(4,9);b=R(3,8);add("教室有 "+a+" 排桌子，每排 "+b+" 張，教室共有 ____ 張桌子。",a*b);
+    a=R(36,88);b=R(15,50);if(b>=a)b=15;add("操場跑一圈 "+a+" 公尺，已經跑了 "+b+" 公尺，還剩 ____ 公尺跑完一圈。",a-b);
+  }else if(g===3){
+    a=R(4,9);b=R(6,15);add("每箱裝 "+b+" 瓶果汁，"+a+" 箱共有 ____ 瓶。",a*b);
+    b=R(3,9);c=R(4,15);add("把 "+(b*c)+" 顆彈珠平分給 "+b+" 人，每人分到 ____ 顆。",c);
+    b=P([2,3,4,6]);a=R(2,9);add("一條繩子長 "+(a*b)+" 公分，它的 1/"+b+" 是 ____ 公分。",a);
+    a=R(6,18);b=R(4,14);add("長方形花圃長 "+a+" 公尺、寬 "+b+" 公尺，圍一圈籬笆需要 ____ 公尺。",2*(a+b));
+    a=R(2,6);b=R(10,50);add("看電影花了 "+a+" 小時 "+b+" 分鐘，一共是 ____ 分鐘。",a*60+b);
+    a=R(3,9);b=R(25,60);c=R(20,90);add("買 "+a+" 本練習本，每本 "+b+" 元，又買一枝筆 "+c+" 元，共付 ____ 元。",a*b+c);
+    a=R(2,8);b=R(100,900);add("從家裡到學校 "+a+" 公里 "+b+" 公尺，換算成公尺是 ____ 公尺。",a*1000+b);
+    a=R(2,9);b=R(100,800);add("一袋米重 "+a+" 公斤 "+b+" 公克，換算成公克是 ____ 公克。",a*1000+b);
+    a=R(2,6);b=R(100,900);add("水壺裝了 "+a+" 公升 "+b+" 毫升的水，換算成毫升是 ____ 毫升。",a*1000+b);
+    a=R(60,120);b=R(4,9);c=R(3,7);add("一本故事書有 "+a+" 頁，每天讀 "+b+" 頁，讀了 "+c+" 天，還剩 ____ 頁沒讀。",a-b*c);
+    a=R(1200,6800);b=R(900,4000);add("圖書館有 "+a+" 本書，又新進 "+b+" 本，現在共有 ____ 本。",a+b);
+    a=R(3000,9000);b=R(800,2500);add("操場一圈 "+a+" 公尺，已經跑了 "+b+" 公尺，還剩 ____ 公尺。",a-b);
+    a=R(3,9);add("一打鉛筆有 12 枝，"+a+" 打共有 ____ 枝。",a*12);
+    a=R(2,7);add(a+" 星期又 3 天，一共是 ____ 天。",a*7+3);
+    a=R(15,85);add("把 "+a+" 四捨五入到十位，大約是 ____。",Math.round(a/10)*10);
+    b=R(3,9);c=R(6,18);add("每排種 "+b+" 棵樹，種了 "+(b*c)+" 棵，一共種了 ____ 排。",c);
+    a=R(4,12);b=R(3,9);add("長方形地毯長 "+a+" 公分、寬 "+b+" 公分，面積是 ____ 平方公分。",a*b);
+    a=R(6,24);b=R(3,9);add("一盒有 "+a+" 顆糖，買 "+b+" 盒共有 ____ 顆。",a*b);
+  }else if(g===4){
+    a=R(6,20);b=R(5,16);add("長方形菜園長 "+a+" 公尺、寬 "+b+" 公尺，面積是 ____ 平方公尺。",a*b);
+    a=R(8,24);b=R(6,18);add("長方形操場長 "+a+" 公尺、寬 "+b+" 公尺，跑一圈是 ____ 公尺。",2*(a+b));
+    a=R(12,60);b=R(3,9);add("每箱蘋果 "+a+" 顆，買 "+b+" 箱共有 ____ 顆。",a*b);
+    b=R(4,9);c=R(16,80);add("把 "+(b*c)+" 張色紙平分給 "+b+" 個小組，每組分到 ____ 張。",c);
+    a=R(3,12);b=R(25,80);c=R(30,120);add("買 "+a+" 個麵包，每個 "+b+" 元，付了 "+(a*b+c)+" 元，找回 ____ 元。",c);
+    a=P([35,40,45,50,55,60,65,70]);add("三角形兩個角分別是 "+a+" 度和 60 度，第三個角是 ____ 度。",120-a);
+    a=R(2,9);b=R(3,8);add("一條緞帶長 "+a+" 公尺 "+(b*10)+" 公分，換算成公分是 ____ 公分。",a*100+b*10);
+    a=R(15,90);b=R(2,9);add("每瓶水 "+a+" 毫升，"+b+" 瓶共有 ____ 毫升。",a*b);
+    b=R(5,9);a=R(1,b-2);c=R(1,b-a-1);add("一條蛋糕吃了 "+a+"/"+b+"，又吃了 "+c+"/"+b+"，共吃了 ____（填分數）。",(a+c)+"/"+b);
+    a=R(120,480);b=R(3,9);add("汽車 "+b+" 小時行駛 "+(a*b)+" 公里，平均每小時行駛 ____ 公里。",a);
+    a=R(6,15);b=R(4,12);c=R(10,60);add("圖書館每層書架放 "+b+" 本書，"+a+" 層書架借出 "+c+" 本後，架上還剩 ____ 本。",a*b-c);
+    a=R(25,95);b=R(12,60);add("兩地相距 "+(a+b)+" 公里，已經走了 "+a+" 公里，還剩 ____ 公里。",b);
+    a=R(4,12);b=R(3,9);add("正方形邊長 "+a+" 公分，周長是 ____ 公分。",a*4);
+    a=R(3,9);b=R(12,40);add("每班 "+b+" 位學生，"+a+" 班共有 ____ 位學生。",a*b);
+    a=R(4,6);b=R(15,55);add("從上午 9 點開始上課，經過 "+a+" 小時 "+b+" 分鐘，是下午 ____ 點 "+b+" 分（只填幾點）。",9+a-12);
+    a=R(18,75);add("把 "+a*10+" 四捨五入到百位，大約是 ____。",Math.round(a*10/100)*100);
+    b=R(6,12);a=R(2,b-1);add("把 "+a+"/"+b+" 化成最簡分數是 ____（填分數）。",(function(x,y){var m=x,n=y;while(n){var t=m%n;m=n;n=t}return (x/m)+"/"+(y/m)})(a,b));
+    a=R(5,18);b=R(4,15);add("正方形地墊邊長 "+a+" 公分，面積是 ____ 平方公分。",a*a);
+  }else if(g===5){
+    a=R(3,12);b=R(3,10);c=R(2,9);add("長方體水箱長 "+a+" 公分、寬 "+b+" 公分、高 "+c+" 公分，體積是 ____ 立方公分。",a*b*c);
+    a=P([10,20,25,40,50,75]);b=R(2,12)*20;add("全校 "+b+" 人，參加社團的占 "+a+"%，參加社團有 ____ 人。",b*a/100);
+    a=R(60,95);b=R(60,95);c=R(60,95);if((a+b+c)%3)c+=3-(a+b+c)%3;add("三次測驗成績是 "+a+"、"+b+"、"+c+" 分，平均是 ____ 分。",(a+b+c)/3);
+    a=P([6,8,9,12]);b=P([4,6,8,10]);add("公車每 "+a+" 分鐘一班、另一線每 "+b+" 分鐘一班，兩線同時發車後，____ 分鐘後會再次同時發車。",(function(x,y){var m=x,n=y;while(n){var t=m%n;m=n;n=t}return x*y/m})(a,b));
+    a=R(4,15);b=R(3,12);add("三角形底 "+a+" 公分、高 "+b+" 公分，面積是 ____ 平方公分。",a*b/2);
+    a=R(6,16);b=R(4,12);c=R(3,9);add("梯形上底 "+a+" 公分、下底 "+(a+b)+" 公分、高 "+c+" 公分，面積是 ____ 平方公分。",(2*a+b)*c/2);
+    a=R(12,85)/10;if(a%1===0)a+=0.3;b=R(3,9);add("每公尺布料 "+fmt(a)+" 元，買 "+b+" 公尺要付 ____ 元。",fmt(a*b));
+    b=R(2,9);c=R(12,68)/10;if(c%1===0)c+=0.2;add("把 "+fmt(b*c)+" 公升果汁平分裝進 "+b+" 瓶，每瓶裝 ____ 公升。",fmt(c));
+    a=P([[1,2,1,3],[1,2,1,5],[2,3,1,4],[1,4,2,5],[3,4,1,3]]);add("一條繩子先用掉 "+a[0]+"/"+a[1]+" 公尺，又用掉 "+a[2]+"/"+a[3]+" 公尺，共用掉 ____ 公尺（填分數）。",(function(f){var l=f[1]*f[3];var m=l,n=0;var num=f[0]*f[3]+f[2]*f[1];var x=num,y=l;while(y){var t=x%y;x=y;y=t}return (num/x)+"/"+(l/x)})(a));
+    a=R(15,80);b=R(3,9);add("每箱重 "+a+" 公斤，"+b+" 箱共重 ____ 公斤。",a*b);
+    a=R(120,900);b=R(2,8);add("一桶水 "+a+" 毫升，"+b+" 桶共有 ____ 毫升。",a*b);
+    a=R(3,9);b=R(24,90);add("每班 "+b+" 人，"+a+" 班共有 ____ 人。",a*b);
+    a=P([12,18,24,30,36]);b=P([8,12,16,20]);add("把 "+a+" 顆糖和 "+b+" 顆巧克力平分裝袋、每袋一樣多，最多可裝 ____ 袋。",(function(x,y){while(y){var t=x%y;x=y;y=t}return x})(a,b));
+    a=R(2,6);b=R(20,55);add("跑步 "+a+" 小時 "+b+" 分鐘，一共跑了 ____ 分鐘。",a*60+b);
+    a=R(45,180);b=R(3,9);add("把 "+(a*b)+" 元平分給 "+b+" 人，每人分到 ____ 元。",a);
+    a=R(6,20);add("正方體邊長 "+a+" 公分，體積是 ____ 立方公分。",a*a*a);
+    a=R(25,95);b=R(2,9);add("每本書 "+a+" 元，買 "+b+" 本共 ____ 元。",a*b);
+    a=P([20,25,40,50]);b=R(4,20)*25;add("定價 "+b+" 元的文具打折後便宜了 "+a+"%，便宜了 ____ 元。",b*a/100);
+  }else{
+    a=R(2,9);b=R(2,9);if(b===a)b=a===9?8:a+1;c=R(3,14);add("甲、乙兩數的比是 "+a+"："+b+"，甲是 "+(a*c)+"，乙是 ____。",b*c);
+    a=R(2,9)*200;b=P([10,20,30,40,50]);add("定價 "+a+" 元的書打 "+(10-b/10)+" 折，售價是 ____ 元。",a*(100-b)/100);
+    a=R(3,15);add("圓形花圃半徑 "+a+" 公尺，繞一圈大約 ____ 公尺（圓周率用 3.14）。",fmt(2*3.14*a));
+    a=R(3,12);add("圓形池塘半徑 "+a+" 公尺，面積大約 ____ 平方公尺（圓周率用 3.14）。",fmt(3.14*a*a));
+    a=P([40,50,60,70,80,90]);b=R(2,7);add("汽車時速 "+a+" 公里，開 "+b+" 小時共行駛 ____ 公里。",a*b);
+    b=P([2,3,4,5,6]);a=b*R(30,60);add("騎車 "+b+" 小時共騎 "+a+" 公里，平均時速是 ____ 公里。",a/b);
+    a=R(2,6);b=R(3,9);c=R(4,10);add("做 "+a+" 個蛋糕要用 "+b+" 杯麵粉，做 "+(a*c)+" 個要用 ____ 杯。",b*c);
+    a=R(15,80);c=R(20,90);add("□ + "+a+" = "+(a+c)+"，□ 是 ____。",c);
+    b=R(3,9);c=R(20,90);add(b+" × □ = "+(b*c)+"，□ 是 ____。",c);
+    a=P([1000,2000,5000,10000,25000]);add("地圖比例尺 1："+a+"，地圖上 1 公分代表實際 ____ 公尺。",a/100);
+    a=R(60,98);b=R(60,98);c=R(60,98);if((a+b+c)%3)c+=3-(a+b+c)%3;add("三科成績 "+a+"、"+b+"、"+c+" 分，平均是 ____ 分。",(a+b+c)/3);
+    a=P([10,20,25,40,50]);b=R(4,20)*50;add("原價 "+b+" 元，漲價 "+a+"% 後是 ____ 元。",b*(100+a)/100);
+    a=R(3,12);b=R(4,15);add("長方形長 "+a+" 公尺、寬 "+b+" 公尺，面積是 ____ 平方公尺。",a*b);
+    a=R(2,9);b=R(15,60);add("每箱 "+b+" 瓶飲料，買 "+a+" 箱共有 ____ 瓶。",a*b);
+    b=R(4,12);c=R(25,90);add("把 "+(b*c)+" 元平分給 "+b+" 人，每人分到 ____ 元。",c);
+    a=P([2,3,4]);b=R(4,16)*5;add("一袋米的 "+a+"/5 是 "+(b*a/5)+" 公斤，這袋米原來有 ____ 公斤。",b);
+    a=R(3,10);b=R(3,9);c=R(2,8);add("長方體長 "+a+" 公分、寬 "+b+" 公分、高 "+c+" 公分，體積是 ____ 立方公分。",a*b*c);
+    a=R(120,600);b=R(15,90);add("全長 "+a+" 公里的路程已經走了 "+b+" 公里，還剩 ____ 公里。",a-b);
+  }
+  /* 擴充情境：讓題型類別去重後仍能補滿一張學習單 */
+  if(g===1){
+    a=P([6,8,10,12,14,16]);add(a+" 顆糖平分給 2 位小朋友，每人分到 ____ 顆。",a/2);
+    a=R(4,12);add("小明排隊排在第 "+a+" 個，他前面有 ____ 人。",a-1);
+    a=R(3,9);b=R(3,9);add("買貼紙 "+a+" 元、橡皮擦 "+b+" 元，一共要付 ____ 元。",a+b);
+    add("正方形有 ____ 個邊。",4);
+    a=R(6,15);b=R(2,6);add("樹上有 "+a+" 隻鳥，飛走 "+b+" 隻，樹上還剩 ____ 隻。",a-b);
+    a=R(4,11);b=R(3,8);add("書包裡有 "+a+" 枝筆，再放進 "+b+" 枝，書包裡有 ____ 枝筆。",a+b);
+    add("今天是星期三，再過 2 天是星期____。","五");
+    a=R(11,19);b=R(3,8);add("媽媽買了 "+a+" 顆蛋，打破 "+b+" 顆，還剩 ____ 顆。",a-b);
+  }else if(g===2){
+    a=R(3,9);b=R(3,9);add("□ × "+b+" = "+(a*b)+"，□ 是 ____。",a);
+    a=R(2,8);add(a+" 公尺等於 ____ 公分。",a*100);
+    a=R(3,8);add("一打鉛筆有 12 枝，"+a+" 打共有 ____ 枝。",a*12);
+    a=R(30,90);b=R(5,25);add("一本故事書有 "+a+" 頁，已經讀了 "+b+" 頁，還剩 ____ 頁。",a-b);
+    a=P([1,2,3]);add("下午 "+a+" 點再過 2 小時，是下午 ____ 點。",a+2);
+    add("面向東方站好，右手邊是____方。","南");
+    add("長方形有 ____ 個直角。",4);
+    a=R(35,85);b=R(20,60);if(b===a)b+=5;
+    add("小安有 "+a+" 張卡片，小玲有 "+b+" 張，卡片比較多的是____。",a>b?"小安":"小玲");
+  }else if(g===3){
+    a=R(21,99);add(a+" 是奇數還是偶數？____。",a%2?"奇數":"偶數");
+    a=R(11,59)/10;b=R(11,49)/10;add(fmt(a)+" + "+fmt(b)+" = ____。",fmt(a+b));
+    b=R(3,9);c=R(3,12);d=R(1,b-1);add((b*c+d)+" ÷ "+b+"，餘數是 ____。",d);
+    add("面向北方站好，右手邊是____方。","東");
+    a=R(100,900);add(a+" 的下一個數是 ____。",a+1);
+    a=R(2,6);add(a+" 公升的果汁裝進每瓶 500 毫升的瓶子，可以裝 ____ 瓶。",a*2);
+    add("三角形有 ____ 個角。",3);
+    a=R(12,48);b=R(3,9);add("每排坐 "+b+" 位，"+a+" 位小朋友大約需要 ____ 排才坐得下。",Math.ceil(a/b));
+  }else if(g===4){
+    var fc=P([[12,6],[18,6],[24,8],[30,8],[36,9]]);
+    add(fc[0]+" 的因數共有 ____ 個。",fc[1]);
+    a=R(3,9);add(a+" 的倍數中，最小的三位數是 ____。",Math.ceil(100/a)*a);
+    a=R(35,95)/10;b=R(11,34)/10;add(fmt(a)+" − "+fmt(b)+" = ____。",fmt(a-b));
+    a=R(20,80);add("兩個角合起來是直角，其中一個是 "+a+" 度，另一個是 ____ 度。",90-a);
+    a=R(2,9);add(a+" 萬等於 ____。",a*10000);
+    add("長方形的對邊互相____。","平行");
+    a=R(3,9);b=R(12,40);add("每班 "+b+" 位學生，"+a+" 班共有 ____ 位學生。",a*b);
+    a=R(120,480);b=R(3,9);add("把 "+(a*b)+" 張色紙平分給 "+b+" 個小組，每組分到 ____ 張。",a);
+  }else if(g===5){
+    a=R(4,15);b=R(3,12);add("平行四邊形底 "+a+" 公分、高 "+b+" 公分，面積是 ____ 平方公分。",a*b);
+    a=R(6,16);b=R(4,12);add("菱形兩條對角線長 "+a+" 公分和 "+b+" 公分，面積是 ____ 平方公分。",a*b/2);
+    add("正方形有 ____ 條對稱軸。",4);
+    a=R(18,32);b=R(2,8);add("早上氣溫 "+a+" 度，中午升高 "+b+" 度，中午氣溫是 ____ 度。",a+b);
+    a=R(2,9);b=R(2,9);add("座標點（"+a+"，"+b+"）的橫座標是 ____。",a);
+    a=R(50,90);b=R(30,70);c=R(20,60);add("四邊形三個角是 "+a+" 度、"+b+" 度、"+c+" 度，第四個角是 ____ 度。",360-a-b-c);
+    a=R(3,9);b=R(2,8);add("每箱重 "+a+" 公斤，"+b+" 箱共重 ____ 公斤。",a*b);
+    a=R(120,900);b=R(2,8);add("一桶水 "+a+" 毫升，"+b+" 桶共有 ____ 毫升。",a*b);
+  }else{
+    a=R(3,12);add("正方體邊長 "+a+" 公分，表面積是 ____ 平方公分。",6*a*a);
+    add("最小的質數是 ____。",2);
+    a=P([12,18,24,30]);b=P([8,12,16,20]);
+    add(a+" 和 "+b+" 的最大公因數是 ____。",(function(x,y){while(y){var t=x%y;x=y;y=t}return x})(a,b));
+    a=P([35,40,45,50,55,60]);add("三角形兩個角是 "+a+" 度和 70 度，第三個角是 ____ 度。",110-a);
+    add("等腰三角形有 ____ 條對稱軸。",1);
+    a=R(2,9);add(a+" 公升等於 ____ 毫升。",a*1000);
+    a=R(2,6);b=R(15,50);add(a+" 小時 "+b+" 分鐘等於 ____ 分鐘。",a*60+b);
+    a=R(1000,9000);add("本金 "+a+" 元，年利率 2%，存一年利息是 ____ 元。",a*2/100);
+  }
+  /* 擴充情境二：高年級題數多，確保類別去重後仍補滿 */
+  if(g===4){
+    add("面向南方站好，左手邊是____方。","東");
+    a=P([4,6,9,11]);add(a+" 月有 ____ 天。",30);
+    a=R(101,999);add(a+" 是奇數還是偶數？____。",a%2?"奇數":"偶數");
+    a=R(1000,9000);add(a+" 的下一個數是 ____。",a+1);
+    a=R(35,95)/10;b=R(15,90)/10;if(b===a)b+=0.5;
+    add(fmt(a)+" 和 "+fmt(b)+"，比較大的是 ____。",fmt(Math.max(a,b)));
+    b=R(4,9);c=R(6,15);d=R(1,b-1);add((b*c+d)+" ÷ "+b+"，餘數是 ____。",d);
+    add("等腰三角形有 ____ 條對稱軸。",1);
+    a=R(2,9);b=R(1,9);add("數字 "+(a*1000+b*100)+" 的千位數字是 ____。",a);
+    a=R(500,900);b=R(3,9);add("一本書 "+a+" 頁，每天讀 "+b*10+" 頁，讀了 "+b+" 天，還剩 ____ 頁。",a-b*b*10);
+    a=R(25,80);b=R(15,60);add("買文具花了 "+a+" 元、書花了 "+b+" 元，一共花了 ____ 元。",a+b);
+  }else if(g===5){
+    add("面向西方站好，右手邊是____方。","北");
+    a=R(1001,9999);add(a+" 是奇數還是偶數？____。",a%2?"奇數":"偶數");
+    a=R(10000,90000);add(a+" 的下一個數是 ____。",a+1);
+    b=R(4,9);c=R(12,25);d=R(1,b-1);add((b*c+d)+" ÷ "+b+"，餘數是 ____。",d);
+    a=R(2,9);b=R(1,9);add("數字 "+(a*10000+b*1000)+" 的萬位數字是 ____。",a);
+    a=R(500,900);b=R(4,9);add("一本書 "+a+" 頁，每天讀 "+b*10+" 頁，讀了 "+b+" 天，還剩 ____ 頁。",a-b*b*10);
+    a=R(120,480);b=R(80,360);add("買書花了 "+a+" 元、文具花了 "+b+" 元，一共花了 ____ 元。",a+b);
+    a=R(35,95);b=R(15,60);add("小安收集了 "+a+" 張卡片，送給同學 "+b+" 張，還剩 ____ 張。",a-b);
+    a=R(4,12);b=R(15,40);add("每排種 "+b+" 棵樹苗，種了 "+a+" 排，共種了 ____ 棵。",a*b);
+    a=R(6,15);b=R(3,9);add("做一個手工要 "+b+" 分鐘，做 "+a+" 個手工共要 ____ 分鐘。",a*b);
+  }else if(g===6){
+    add("面向東方站好，左手邊是____方。","北");
+    a=R(10001,99999);add(a+" 是奇數還是偶數？____。",a%2?"奇數":"偶數");
+    a=R(100000,900000);add(a+" 的下一個數是 ____。",a+1);
+    b=R(6,12);c=R(15,40);d=R(1,b-1);add((b*c+d)+" ÷ "+b+"，餘數是 ____。",d);
+    a=R(2,9);b=R(1,9);add("數字 "+(a*100000+b*10000)+" 的十萬位數字是 ____。",a);
+    a=R(800,1400);b=R(5,12);add("一本書 "+a+" 頁，每天讀 "+b*5+" 頁，讀了 "+b+" 天，還剩 ____ 頁。",a-b*b*5);
+    a=R(320,980);b=R(150,760);add("買書花了 "+a+" 元、文具花了 "+b+" 元，一共花了 ____ 元。",a+b);
+    a=R(85,240);b=R(30,120);add("小安收集了 "+a+" 張卡片，送給同學 "+b+" 張，還剩 ____ 張。",a-b);
+    a=R(6,18);b=R(24,60);add("每排種 "+b+" 棵樹苗，種了 "+a+" 排，共種了 ____ 棵。",a*b);
+    a=R(8,20);b=R(4,12);add("做一個手工要 "+b+" 分鐘，做 "+a+" 個手工共要 ____ 分鐘。",a*b);
+    a=R(18,32);b=R(3,9);add("早上氣溫 "+a+" 度，晚上下降 "+b+" 度，晚上氣溫是 ____ 度。",a-b);
+    a=R(3,12);b=R(3,12);add("座標點（"+a+"，"+b+"）的縱座標是 ____。",b);
+  }
+  return shuffle(pool);
+}
+function wsCategory(q){
+  if(/表面積/.test(q))return "surface-area";
+  if(/菱形/.test(q))return "rhombus";
+  if(/三角形/.test(q))return "triangle";
+  if(/梯形/.test(q))return "trapezoid";
+  if(/圓/.test(q))return "circle";
+  if(/長方形|正方形|平行四邊形|周長|面積/.test(q))return "rect-geometry";
+  if(/長方體|正方體|體積/.test(q))return "volume";
+  if(/\d+\/\d+|分數|最簡/.test(q))return "fraction";
+  if(/小時|分鐘|星期|時鐘|幾點/.test(q))return "time";
+  if(/公尺|公分|公里|公斤|公克|公升|毫升|平方公尺|公頃/.test(q))return "unit";
+  if(/找回|售價|定價|打.*折|%|利息/.test(q))return "money-percent";
+  if(/平分|每人分到|每組分到|每瓶裝/.test(q))return "sharing";
+  if(/平均/.test(q))return "average";
+  if(/最小公倍數|最大公因數|因數|倍數/.test(q))return "factor-multiple";
+  if(/比是|比例|比值|甲：乙|做.*個蛋糕/.test(q))return "ratio";
+  if(/時速|速率|行駛|騎車/.test(q))return "speed";
+  if(/四捨五入|大約是幾/.test(q))return "rounding";
+  if(/餘數/.test(q))return "remainder";
+  if(/□/.test(q))return "missing";
+  return null;
+}
+function wsTemplateKey(q){
+  return q.replace(/★/g,"").replace(/____/g,"#").replace(/幾/g,"#")
+    .replace(/\d+(\.\d+)?(\/\d+)?/g,"#").replace(/[？?]/g,"#")
+    .replace(/[，。：、\s]/g,"").replace(/#+$/,"");
+}
 function genWorksheet(){
   wsItems=[];
   if(wsKind==="math"){
-    var seen={},tries=0,target=diffOf(wsGrade).ws;
-    while(wsItems.length<target&&tries<target*40){
+    /* 同一模板（數字正規化後相同）每張最多 1 次：計算題與應用情境各取一部分 */
+    var seen={},seenTpl={},seenCat={},tries=0,target=diffOf(wsGrade).ws;
+    var calcTarget=Math.ceil(target/2);
+    while(wsItems.length<calcTarget&&tries<target*60){
       tries++;
-      var m=makeMath(wsGrade,wsItems.length<target/3?1:wsItems.length<target*2/3?2:3);
-      if(seen[m.q])continue;seen[m.q]=1;
+      var m=makeMath(wsGrade,wsItems.length<calcTarget/3?1:wsItems.length<calcTarget*2/3?2:3);
+      var tpl=wsTemplateKey(m.q),cat=wsCategory(m.q);
+      if(seen[m.q]||seenTpl[tpl]||(cat&&seenCat[cat]))continue;
+      seen[m.q]=1;seenTpl[tpl]=1;if(cat)seenCat[cat]=1;
       var qq=m.q.replace(/= \?$/,"= ____").replace(/是多少元？$/,"是 ____ 元")
         .replace(/是多少？$/,"是 ____").replace(/多少元？$/,"____ 元")
         .replace(/多少？$/,"____").replace(/幾/g,"____");
       if(qq.indexOf("____")<0)qq=qq.replace(/？$/,"")+"：____";
       wsItems.push({q:qq,a:m.ansText||fmt(m.ans)});
     }
+    var scenarios=wsScenarios(wsGrade);
+    for(var si=0;si<scenarios.length&&wsItems.length<target;si++){
+      var stpl=wsTemplateKey(scenarios[si].q),scat=wsCategory(scenarios[si].q);
+      if(seen[scenarios[si].q]||seenTpl[stpl]||(scat&&seenCat[scat]))continue;
+      seen[scenarios[si].q]=1;seenTpl[stpl]=1;if(scat)seenCat[scat]=1;
+      wsItems.push(scenarios[si]);
+    }
+    /* 情境池若仍不足（理論上不會），再以未用過模板的計算題補滿 */
+    tries=0;
+    while(wsItems.length<target&&tries<target*60){
+      tries++;
+      var m2=makeMath(wsGrade,2),tpl2=wsTemplateKey(m2.q),cat2=wsCategory(m2.q);
+      if(seen[m2.q]||seenTpl[tpl2]||(cat2&&seenCat[cat2]))continue;
+      seen[m2.q]=1;seenTpl[tpl2]=1;if(cat2)seenCat[cat2]=1;
+      wsItems.push({q:m2.q.replace(/= \?$/,"= ____"),a:m2.ansText||fmt(m2.ans)});
+    }
+    wsItems=shuffle(wsItems);
   }else{
     wsItems=FLASH[wsGrade][wsKind].map(function(c){
       return{front:c[0],sub:c[1],back:c[2],extra:c[3]};
@@ -5012,7 +5434,7 @@ $("wsDownload").addEventListener("click",function(){
   }
   var doc="<!doctype html><html lang='zh-Hant'><head><meta charset='utf-8'><title>"+worksheetTitle()+
     "</title><style>body{font-family:sans-serif;max-width:760px;margin:40px auto;padding:0 24px;line-height:2}h1{text-align:center}</style></head><body>"+
-    "<h1>"+worksheetTitle()+"</h1><p>姓名：＿＿＿＿＿＿　日期：＿＿月＿＿日　得分：＿＿＿＿</p><p>"+esc(worksheetNote())+"</p>"+body+"<script>(function(){var KEY="monster-academy-progress-v1";try{var saved=localStorage.getItem(KEY);if(saved&&typeof restoreProgress==="function"){restoreProgress(saved);}}catch(e){}function save(){try{if(typeof encodeProgress==="function"&&window.profile&&profile.grade&&profile.name&&profile.pet){localStorage.setItem(KEY,encodeProgress());}}catch(e){}}setInterval(save,3000);window.addEventListener("beforeunload",save);document.addEventListener("visibilitychange",function(){if(document.hidden)save();});})();</script></body></html>";
+    "<h1>"+worksheetTitle()+"</h1><p>姓名：＿＿＿＿＿＿　日期：＿＿月＿＿日　得分：＿＿＿＿</p><p>"+esc(worksheetNote())+"</p>"+body+"<script>(function(){var KEY="monster-academy-progress-v1";try{var saved=localStorage.getItem(KEY);if(saved&&typeof restoreProgress==="function"){restoreProgress(saved);}}catch(e){}function save(){try{if(typeof encodeProgress==="function"&&window.profile&&profile.grade&&profile.name&&profile.pet&&!window.previewMode){localStorage.setItem(KEY,encodeProgress());}}catch(e){}}setInterval(save,3000);window.addEventListener("beforeunload",save);document.addEventListener("visibilitychange",function(){if(document.hidden)save();});})();</script></body></html>";
   var blob=new Blob([doc],{type:"text/html;charset=utf-8"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
@@ -5738,11 +6160,10 @@ $("ppChange").addEventListener("click",function(){
 function gateCheck(){
   var name=$("gateName").value.trim(),missing=[];
   if(!gateSel.grade)missing.push("選年級");
-  if(!name)missing.push("填我的名字");
   if(!gateSel.pet)missing.push("選小怪獸");
   $("gateStart").disabled=missing.length>0;
-  $("gateHint").textContent=missing.length?("還差："+missing.join("、"))
-    :("準備好了，"+name+"！"+gateSel.pet.name+"會陪你複習 "+gateSel.grade+" 年級的功課。");
+  $("gateHint").textContent=missing.length?("還差："+missing.join("、")+"（名字可後填）")
+    :("準備好了"+(name?"，"+name:"")+"！"+gateSel.pet.name+"會陪你複習 "+gateSel.grade+" 年級的功課。"+(name?"":"名字之後再補填也可以。"));
   $("gateStart").innerHTML=iconSVG("rocket")+(missing.length?"開始學習":
     ("和"+gateSel.pet.name+"一起開始學習"));
 }
@@ -5779,7 +6200,7 @@ function openGate(){
   gateSel.grade=profile.grade||0;
   gateSel.pet=profile.pet;
   gateSel.versions=Object.assign({},profile.versions);
-  $("gateName").value=profile.name||"";
+  $("gateName").value=(profile.name&&profile.name!=="小朋友")?profile.name:"";
   $("gateCounty").value=profile.county||"";
   $("gateSchool").value=profile.school||"";
   if(profile.year)$("gateYear").value=profile.year;
@@ -5789,7 +6210,7 @@ function openGate(){
 }
 $("gateStart").addEventListener("click",function(){
   profile.grade=gateSel.grade;
-  profile.name=$("gateName").value.trim();
+  profile.name=$("gateName").value.trim()||"小朋友";
   profile.pet=gateSel.pet;
   profile.county=$("gateCounty").value;
   profile.school=$("gateSchool").value.trim();
@@ -5873,7 +6294,9 @@ if(s==="數學")return;
     if(s==="國語")out=out.concat(flashQuestions(g,"chinese",rng));
     if(s==="英文")out=out.concat(flashQuestions(g,"english",rng));
   });
-  return out;
+  var seenQ={},dedup=[];
+  out.forEach(function(q){if(!seenQ[q.q]){seenQ[q.q]=1;dedup.push(q)}});
+  return dedup;
 }
 function finalizeQ(q,g,rng){
   return finalizeBankQ(q,g||chGrade,rng);
@@ -6013,7 +6436,8 @@ function startDaily(){
 }
 $("chTimedStart").addEventListener("click",function(){
   ch.stage=0;ch.left=diffOf(chGrade).timed;
-  ch.pool=shuffle(poolFor(chGrade,chSubject));ch.poolPos=0;
+  ch.pool=preferFresh(shuffle(poolFor(chGrade,chSubject)));ch.poolPos=0;
+  window.__timedSeenReset=true;
   ch.qs=[nextTimedQ()];
   beginPlay("計時挑戰 · "+chGrade+" 年級難度 · "+subjLabel(chSubject,chGrade));
   window.__timedPlaying=true;
@@ -6039,7 +6463,7 @@ return finalizeQ(ch.pool[ch.poolPos++],chGrade);
 }
 return mathQuestion(chGrade,2);
 }
-  if(ch.poolPos>=ch.pool.length){ch.pool=shuffle(poolFor(chGrade,chSubject));ch.poolPos=0}
+  if(ch.poolPos>=ch.pool.length){ch.pool=preferFresh(shuffle(poolFor(chGrade,chSubject)));ch.poolPos=0}
   var q=finalizeQ(ch.pool[ch.poolPos++],chGrade);
   if(chSubject==="綜合"&&Math.random()<0.3)return mathQuestion(chGrade,2);
   return q;
@@ -11541,7 +11965,7 @@ function downloadCertPNG(ms){
   x.fillText(ms.title,800,600);
   x.fillStyle="#24424a";x.font="700 48px 'Noto Sans TC',sans-serif";
   x.fillText(ms.desc,800,700);
-  x.font="500 42px 'Noto Sans TC',sans-serif";x.fillStyle="#5a767c";
+  x.font="500 42px 'Noto Sans TC',sans-serif";x.fillStyle="#3f626b";
   x.fillText("快樂學習，學習好快樂",800,810);
   var today=new Date();
   x.font="700 40px 'Noto Sans TC',sans-serif";x.fillStyle="#1f6f5f";
@@ -11917,5 +12341,439 @@ fillWeakParentForm(true);
 plusRender();
 </script>
 
+<script>
+"use strict";
+/* ═══ P0：訪客試玩 3 題／先逛逛，玩完引導建檔（名字可後填）═══ */
+var trialGrade=3,trialQs=[],trialIdx=0,trialScore=0,trialAnswered=false;
+function trialPickQuestions(g){
+  var subs=shuffle(subjectsOf(g)),out=[],seen={};
+  subs.forEach(function(subj){
+    if(out.length>=3)return;
+    var bank=shuffle((BANK[g]&&BANK[g][subj])||[]);
+    for(var i=0;i<bank.length;i++){
+      if(seen[bank[i][0]])continue;seen[bank[i][0]]=1;
+      out.push(finalizeBankQ({q:bank[i][0],opts:bank[i][1],ans:bank[i][2],ex:bank[i][3],subj:subj},g));
+      break;
+    }
+  });
+  while(out.length<3){
+    var mq=mathQuestion(g,2);
+    if(seen[mq.q])continue;seen[mq.q]=1;out.push(mq);
+  }
+  return shuffle(out);
+}
+function trialRenderSetup(){
+  var grades=[1,2,3,4,5,6].map(function(g){
+    return '<button type="button" data-trial-grade="'+g+'"'+(g===trialGrade?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+g+' 年級</button>';
+  }).join("");
+  $("trialBody").innerHTML=
+    '<h3 id="trialTitle">先試玩 3 題</h3>'+
+    '<p>不用建檔、不用填名字。選一個年級，馬上玩 3 題看看，喜歡再建檔保存進度。</p>'+
+    '<div class="trial-grades" aria-label="試玩年級">'+grades+'</div>'+
+    '<div class="trial-actions">'+
+    '<button class="btn solid" id="trialStart" type="button">開始試玩</button>'+
+    '<button class="btn ghost" id="trialClose" type="button">先不用</button></div>';
+  $("trialBody").querySelectorAll("[data-trial-grade]").forEach(function(b){
+    b.onclick=function(){trialGrade=+b.getAttribute("data-trial-grade");trialRenderSetup()};
+  });
+  $("trialStart").onclick=function(){
+    trialQs=trialPickQuestions(trialGrade);trialIdx=0;trialScore=0;trialShowQ();
+  };
+  $("trialClose").onclick=function(){$("trialModal").classList.add("hidden")};
+}
+function trialShowQ(){
+  trialAnswered=false;
+  var q=trialQs[trialIdx];
+  $("trialBody").innerHTML=
+    '<div class="trial-meta">'+trialGrade+' 年級試玩 · 第 '+(trialIdx+1)+' / 3 題 · '+esc(q.subj)+'</div>'+
+    '<div class="trial-q">'+esc(q.q)+'</div>'+
+    '<div class="trial-opts">'+q.opts.map(function(opt,i){
+      return '<button type="button" class="opt" data-trial-opt="'+i+'"><span class="k">'+"ABCD"[i]+'</span><span>'+esc(opt)+'</span></button>';
+    }).join("")+'</div>'+
+    '<div class="trial-fb" id="trialFb" role="status"></div>'+
+    '<div class="trial-actions"><button class="btn solid hidden" id="trialNext" type="button">'+
+    (trialIdx===2?"看試玩結果":"下一題")+'</button></div>';
+  $("trialBody").querySelectorAll("[data-trial-opt]").forEach(function(b){
+    b.onclick=function(){
+      if(trialAnswered)return;trialAnswered=true;
+      var i=+b.getAttribute("data-trial-opt"),right=i===q.ans;
+      if(right)trialScore++;
+      $("trialBody").querySelectorAll("[data-trial-opt]").forEach(function(o,j){
+        o.disabled=true;
+        if(j===q.ans)o.classList.add("right");
+        else if(j===i)o.classList.add("wrong");
+      });
+      var fb=$("trialFb");
+      fb.className="trial-fb show "+(right?"good":"bad");
+      fb.innerHTML="<b>"+(right?"答對了，好棒！":"差一點，正確答案是「"+esc(q.opts[q.ans])+"」。")+"</b> "+esc(q.ex);
+      var next=$("trialNext");next.classList.remove("hidden");next.focus();
+      next.onclick=function(){
+        if(trialIdx<2){trialIdx++;trialShowQ()}else trialShowResult();
+      };
+    };
+  });
+}
+function trialShowResult(){
+  var msg=trialScore===3?"3 題全對，太厲害了！":trialScore>=1?"答對 "+trialScore+" 題，玩得不錯！":"沒關係，建檔後小怪獸會陪你慢慢練。";
+  $("trialBody").innerHTML=
+    '<h3 id="trialTitle">'+msg+'</h3>'+
+    '<p>建檔後可以保存星星、錯題和怪獸進化，名字之後再填也可以。也可以先逛逛其他功能。</p>'+
+    '<div class="trial-actions">'+
+    '<button class="btn solid" id="trialJoin" type="button">建檔保存進度</button>'+
+    '<button class="btn solid-o" id="trialAgain" type="button">再試玩 3 題</button>'+
+    '<button class="btn ghost" id="trialBrowse" type="button">先逛逛</button></div>';
+  $("trialJoin").onclick=function(){
+    $("trialModal").classList.add("hidden");
+    gateSel.grade=trialGrade;
+    openGate();
+    gateSel.grade=trialGrade;buildGate();buildVersionSelects();gateCheck();
+  };
+  $("trialAgain").onclick=function(){
+    trialQs=trialPickQuestions(trialGrade);trialIdx=0;trialScore=0;trialShowQ();
+  };
+  $("trialBrowse").onclick=function(){
+    $("trialModal").classList.add("hidden");guestBrowse(trialGrade);
+  };
+}
+function openTrial(){
+  trialGrade=(typeof gateSel!=="undefined"&&gateSel.grade)||currentGrade||3;
+  trialRenderSetup();
+  $("trialModal").classList.remove("hidden");
+  var start=$("trialStart");if(start)start.focus();
+}
+function guestBrowse(g){
+  if(profile.pet){ /* 已建檔者只是關閉建檔畫面，不進訪客模式 */
+    $("gate").classList.add("hidden");document.body.classList.remove("gate-open");return;
+  }
+  $("gate").classList.add("hidden");
+  document.body.classList.remove("gate-open");
+  syncAllGrades(g||gateSel.grade||currentGrade||3);
+  $("heroSmall").textContent="訪客模式 · "+currentGrade+" 年級 · 先逛逛看";
+  $("guestBar").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+  toast("訪客模式：先逛逛，喜歡再點下方建檔保存進度");
+}
+
+
+$("guestBarTrial").addEventListener("click",openTrial);
+
+$("gateStart").addEventListener("click",function(){$("guestBar").classList.add("hidden")});
+$("trialModal").addEventListener("click",function(e){
+  if(e.target===this)this.classList.add("hidden");
+});
+
+/* ═══ P0：家長密碼重置成人驗證（兩位數乘法）═══ */
+var adultVerifyAns=null,adultResetArmed=false;
+function newAdultVerify(){
+  var a=12+Math.floor(Math.random()*78);      /* 12–89 */
+  var b=11+Math.floor(Math.random()*89);      /* 11–99 */
+  adultVerifyAns=a*b;
+  var q=$("adultVerifyQ");if(q)q.textContent=a+" × "+b;
+  var input=$("adultVerifyInput");if(input)input.value="";
+  adultResetArmed=false;
+  var btn=$("parentResetCode");if(btn)btn.textContent="重置家長密碼";
+}
+$("adultVerifyNew").addEventListener("click",function(){
+  newAdultVerify();
+  $("adminLockMsg").textContent="已換一題，請家長本人計算後再重置。";
+  $("adultVerifyInput").focus();
+});
+$("parentForgotToggle").onclick=function(){
+  $("parentForgotZone").classList.toggle("hidden");
+  if(!$("parentForgotZone").classList.contains("hidden"))newAdultVerify();
+};
+$("parentResetCode").onclick=function(){
+  var val=parseInt($("adultVerifyInput").value.trim(),10);
+  if(!adultResetArmed){
+    if(adultVerifyAns===null||val!==adultVerifyAns){
+      $("adminLockMsg").textContent="成人驗證答案不正確，請家長本人計算 "+$("adultVerifyQ").textContent+" 後再重置。學習進度不會被刪除。";
+      newAdultVerify();
+      $("adultVerifyInput").focus();
+      return;
+    }
+    adultResetArmed=true;
+    this.textContent="驗證通過，確定重置？再點一次（不刪學習進度）";
+    $("adminLockMsg").textContent="成人驗證通過。重置只會清除家長密碼，學習進度、星星、錯題和獎勵紀錄都保留。確定請再點一次。";
+    return;
+  }
+  adultResetArmed=false;
+  this.textContent="重置家長密碼";
+  clearParentPassword();
+  $("parentForgotZone").classList.add("hidden");
+  $("adminLockMsg").textContent="家長密碼已重置，學習進度完整保留。請設定一組新家長密碼。";
+  renderAdminLock();
+  newAdultVerify();
+  $("parentSetupCode").focus();
+};
+newAdultVerify();
+</script>
+<script>
+"use strict";
+/* ═══ 出題去重：近期答對暫時排除／降權、同一輪不重複、錯題間隔優先 ═══ */
+window.__recentRightQ=[];
+try{
+  var __rr=JSON.parse(localStorage.getItem("ma-recent-right-q")||"[]");
+  if(Array.isArray(__rr))window.__recentRightQ=__rr.filter(function(x){
+    return x&&typeof x.q==="string"&&typeof x.t==="number";
+  }).slice(-200);
+}catch(e){}
+function saveRecentRight(){
+  try{localStorage.setItem("ma-recent-right-q",JSON.stringify(window.__recentRightQ.slice(-200)))}catch(e){}
+}
+var _dedupRecordAnswer=recordAnswer;
+recordAnswer=function(q,right,source,grade,detail){
+  _dedupRecordAnswer(q,right,source,grade,detail);
+  if(q&&q.q){
+    window.__recentRightQ=window.__recentRightQ.filter(function(x){return x.q!==q.q});
+    if(right)window.__recentRightQ.push({q:q.q,t:Date.now()});
+    if(window.__recentRightQ.length>200)window.__recentRightQ=window.__recentRightQ.slice(-200);
+    saveRecentRight();
+  }
+};
+function dedupeRound(qs){
+  var seen={},out=[];
+  (qs||[]).forEach(function(q){
+    if(q&&q.q&&!seen[q.q]){seen[q.q]=1;out.push(q)}
+  });
+  return out;
+}
+function dueWrongPriority(g,subject,existing){
+  if(typeof LS==="undefined")return [];
+  var seen={};existing.forEach(function(q){seen[q.q]=1});
+  var due=(typeof dueReviews==="function"?dueReviews():[]).slice()
+    .sort(function(a,b){return a.due-b.due});
+  var wrong=(LS.wrong||[]).slice()
+    .sort(function(a,b){return (a.last||0)-(b.last||0)});
+  var out=[];
+  due.concat(wrong).forEach(function(item){
+    if(out.length>=2||!item||!item.q||seen[item.q])return;
+    if(item.grade&&+item.grade!==g)return;
+    var subj=typeof normSubj==="function"?normSubj(item.subj):item.subj;
+    if(subject&&subject!=="綜合"&&subj!==subject)return;
+    if(!item.opts||item.opts.length<2)return;
+    seen[item.q]=1;
+    out.push(finalizeBankQ({q:item.q,opts:item.opts.slice(),ans:item.ans,
+      ex:item.ex||"",subj:subj||subject,diff:2},g));
+  });
+  return out;
+}
+function withDueWrong(qs,g,subject){
+  qs=dedupeRound(qs);
+  var due=dueWrongPriority(g,subject,qs);
+  if(!due.length||!qs.length)return qs;
+  /* 到期錯題優先排入本輪（最多 2 題），總題數不變 */
+  return due.concat(qs.slice(0,Math.max(0,qs.length-due.length)));
+}
+if(typeof buildQuiz==="function"){
+  var _dedupBuildQuiz=buildQuiz;
+  buildQuiz=function(){
+    return withDueWrong(_dedupBuildQuiz(),quizGrade,quizSubject);
+  };
+}
+if(typeof drawQuestions==="function"){
+  var _dedupDrawQuestions=drawQuestions;
+  drawQuestions=function(g,subject,count,stageNo){
+    return withDueWrong(_dedupDrawQuestions(g,subject,count,stageNo),g,subject);
+  };
+}
+if(typeof nextTimedQ==="function"){
+  var _dedupNextTimedQ=nextTimedQ,timedSeen={};
+  nextTimedQ=function(){
+    if(window.__timedSeenReset){window.__timedSeenReset=false;timedSeen={}}
+    var q=_dedupNextTimedQ(),tries=0;
+    while(q&&timedSeen[q.q]&&tries<12){q=_dedupNextTimedQ();tries++}
+    if(q)timedSeen[q.q]=1;
+    return q;
+  };
+}
+/* 進度碼併入近期答對紀錄（向後相容：舊進度碼沒有此欄位也能還原） */
+if(typeof encodeProgress==="function"&&typeof decodeProgress==="function"&&
+   typeof encodeRawProgress==="function"){
+  var _dedupEncodeProgress=encodeProgress;
+  encodeProgress=function(){
+    var data=decodeProgress(_dedupEncodeProgress());
+    data.recentRightQ=window.__recentRightQ.slice(-200);
+    return encodeRawProgress(data);
+  };
+  var _dedupRestoreProgress=restoreProgress;
+  restoreProgress=function(code){
+    var data=null;
+    try{data=decodeProgress(code)}catch(e){}
+    _dedupRestoreProgress(code);
+    if(data&&Array.isArray(data.recentRightQ)){
+      window.__recentRightQ=data.recentRightQ.filter(function(x){
+        return x&&typeof x.q==="string"&&typeof x.t==="number";
+      }).slice(-200);
+      saveRecentRight();
+    }
+  };
+}
+
+/* ═══ 家長後台：各年級 × 科目題數表（最薄格子標記）═══ */
+function renderBankMatrix(){
+  var el=$("bankMatrix");if(!el)return;
+  var subjects=["國語","數學","英文","生活","自然","社會"];
+  var counts={},min=Infinity,total=0;
+  for(var g=1;g<=6;g++){
+    counts[g]={};
+    subjectsOf(g).forEach(function(s){
+      var seen={},n=0;
+      ((BANK[g]&&BANK[g][s])||[]).forEach(function(q){
+        if(!seen[q[0]]){seen[q[0]]=1;n++}
+      });
+      counts[g][s]=n;total+=n;
+      if(n<min)min=n;
+    });
+  }
+  var thin=[];
+  var html='<div class="bank-grid" role="table" aria-label="各年級各科目題數">'+
+    '<div class="bank-head">年級</div>'+
+    subjects.map(function(s){return '<div class="bank-head">'+s+'</div>'}).join("")+
+    '<div class="bank-head">合計</div>';
+  for(var gg=1;gg<=6;gg++){
+    var rowTotal=0;
+    html+='<div class="bank-grade">'+gg+' 年級</div>';
+    subjects.forEach(function(s){
+      var n=counts[gg][s];
+      if(n===undefined){html+='<div aria-label="無此科目">—</div>';return}
+      rowTotal+=n;
+      var isThin=n===min;
+      if(isThin)thin.push(gg+" 年級"+s+"（"+n+" 題）");
+      html+='<div'+(isThin?' class="bank-thin" title="目前最薄，優先補題"':"")+'>'+n+(isThin?" ★":"")+'</div>';
+    });
+    html+='<div class="bank-total">'+rowTotal+'</div>';
+  }
+  html+='</div><p class="bank-note">固定題庫共 '+total+' 題。最薄格子：'+
+    esc(thin.join("、"))+'，每週補題優先補這裡。</p>';
+  el.innerHTML=html;
+}
+renderBankMatrix();
+if(typeof renderAdminLock==="function"){
+  var _bankRenderAdminLock=renderAdminLock;
+  renderAdminLock=function(){_bankRenderAdminLock();renderBankMatrix()};
+}
+</script>
+<script>
+"use strict";
+/* ═══ 預覽操作模式：不用填資料完整體驗，預設姊姊、年級可切換、不存進度 ═══ */
+window.__previewMode=false;
+var previewToastAt=0;
+function previewNote(){
+  var now=Date.now();
+  if(now-previewToastAt<4000)return;
+  previewToastAt=now;
+  toast("預覽模式：體驗不會保存進度，正式開始後星星和錯題都會保存");
+}
+/* 預覽不存進度：答題紀錄與怪獸獎勵都不寫入 */
+var _previewRecordAnswer=recordAnswer;
+recordAnswer=function(q,right,source,grade,detail){
+  if(window.__previewMode){previewNote();return}
+  _previewRecordAnswer(q,right,source,grade,detail);
+};
+if(window.award){
+  var _previewAward=window.award;
+  window.award=function(xp,coins,stars,label,quiet){
+    if(window.__previewMode){if(label)previewNote();return}
+    _previewAward(xp,coins,stars,label,quiet);
+  };
+}
+function renderPreviewGrades(){
+  var box=$("previewGrades");if(!box)return;
+  box.innerHTML=[1,2,3,4,5,6].map(function(g){
+    return '<button type="button" data-preview-grade="'+g+'"'+
+      (g===currentGrade?' class="on" aria-pressed="true"':' aria-pressed="false"')+
+      ' style="padding:8px 14px;min-height:44px;font-size:15px">'+g+' 年級</button>';
+  }).join("");
+  box.querySelectorAll("[data-preview-grade]").forEach(function(b){
+    b.onclick=function(){
+      var g=+b.getAttribute("data-preview-grade");
+      syncAllGrades(g);
+      profile.grade=g;
+      $("heroSmall").textContent="預覽模式 · "+g+" 年級 · 姊姊陪你體驗";
+      $("foxBubble").textContent="預覽模式：這是 "+g+" 年級的難度，各模式都點進去玩玩看！";
+      renderPreviewGrades();
+      toast("已切換到 "+g+" 年級難度（預覽不保存）");
+    };
+  });
+}
+function enterPreview(){
+  if(profile.pet&&!window.__previewMode){
+    /* 已正式建檔：直接回到站內，不進預覽 */
+    $("gate").classList.add("hidden");
+    document.body.classList.remove("gate-open");
+    return;
+  }
+  window.__previewMode=true;
+  document.body.classList.add("preview-on");
+  var g=(typeof gateSel!=="undefined"&&gateSel.grade)||currentGrade||3;
+  profile.grade=g;
+  profile.name="預覽小朋友";
+  profile.pet=PETS[0]; /* 預設姊姊 */
+  $("gate").classList.add("hidden");
+  document.body.classList.remove("gate-open");
+  syncAllGrades(g);
+  $("heroSmall").textContent="預覽模式 · "+g+" 年級 · 姊姊陪你體驗";
+  $("foxBubble").textContent="嗨！我是姊姊，這是預覽模式，各模式都點進去玩玩看，喜歡再正式開始！";
+  var heroPet=$("foxImg");
+  heroPet.title="點姊姊說話";
+  heroPet.setAttribute("aria-label","陪學小怪獸姊姊，點一下聽打氣話");
+  $("petTag").innerHTML="預覽模式 · 陪學小怪獸 <b>姊姊</b>";
+  $("petDesc").textContent=profile.pet.desc;
+  if(typeof syncLivePets==="function")syncLivePets();
+  $("petWidget").classList.remove("hidden");
+  if(typeof renderPet==="function")renderPet();
+  $("guestBarText").textContent="預覽模式・姊姊陪你體驗，進度不會保存";
+  $("guestBar").classList.remove("hidden");
+  renderPreviewGrades();
+  window.scrollTo({top:0,behavior:"smooth"});
+  toast("預覽模式開始：各模式都能試玩，年級可切換看難度");
+}
+function exitPreviewToFormal(){
+  var g=currentGrade||3;
+  window.__previewMode=false;
+  document.body.classList.remove("preview-on");
+  $("guestBar").classList.add("hidden");
+  $("petWidget").classList.add("hidden");
+  profile.name="";
+  profile.pet=null;
+  profile.grade=0;
+  openGate();
+  gateSel.grade=g;gateSel.pet=null;
+  buildGate();buildVersionSelects();gateCheck();
+  $("gateName").value="";
+  window.scrollTo({top:0,behavior:"smooth"});
+  toast("正式開始：填年級、名字（可後填）、選怪獸，進度就會保存");
+}
+$("previewStart").addEventListener("click",enterPreview);
+$("formalStart").addEventListener("click",function(){
+  if(window.__previewMode){exitPreviewToFormal();return}
+  var step=document.querySelector(".gate-step");
+  if(step)step.scrollIntoView({behavior:"smooth",block:"start"});
+  var first=document.querySelector("#gateGrades button");
+  if(first)first.focus();
+});
+/* 預覽列「正式開始」取代舊建檔入口行為 */
+$("guestBarJoin").onclick=function(){
+  if(window.__previewMode)exitPreviewToFormal();
+  else{
+    $("guestBar").classList.add("hidden");
+    openGate();
+    gateSel.grade=currentGrade;buildGate();buildVersionSelects();gateCheck();
+  }
+};
+$("gateStart").addEventListener("click",function(){
+  window.__previewMode=false;
+  document.body.classList.remove("preview-on");
+  $("guestBar").classList.add("hidden");
+});
+/* 預覽時不產生進度碼，避免把預覽狀態存下來 */
+document.addEventListener("click",function(e){
+  if(window.__previewMode&&e.target&&e.target.closest&&e.target.closest("#makeCode")){
+    e.preventDefault();e.stopImmediatePropagation();
+    toast("預覽模式不保存進度；正式開始建檔後就能產生進度碼");
+  }
+},true);
+</script>
 </body>
 </html>
+
