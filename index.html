@@ -2169,6 +2169,49 @@ html.a2hs-on #quizPlay,html.a2hs-on #quizResult{scroll-margin-top:154px}
 @media(prefers-reduced-motion:reduce){nav{transition:none}}
 @media print{nav{display:none!important}}
 
+
+/* ── 本機統計／雲端預留／留言 ── */
+.admin-field textarea{width:100%;font-family:inherit;font-size:17px;font-weight:700;
+padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);
+min-height:96px;resize:vertical;box-sizing:border-box}
+.admin-field textarea:focus{outline:3px solid var(--mint);border-color:var(--green2)}
+.visit-note{margin:0 0 14px;color:var(--muted);font-weight:700}
+.cloud-status{font-weight:900;color:var(--orange-d);margin:10px 0 0}
+.msg-output{white-space:pre-wrap;word-break:break-word}
+
+/* ── 自行設計怪獸 ── */
+.designer{position:fixed;inset:0;z-index:360;background:rgba(46,64,58,.55);
+ display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 14px 90px}
+.designer.hidden{display:none}
+.designer-card{background:var(--paper);border-radius:28px;max-width:860px;width:100%;
+ padding:22px;box-shadow:var(--shadow)}
+.designer-card h3{color:var(--green);font-size:26px;margin:0 0 4px}
+.designer-lead{color:var(--muted);font-weight:700;margin:0 0 16px}
+.design-layout{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start}
+.design-preview{position:sticky;top:10px;text-align:center;
+ background:linear-gradient(165deg,#e2f3f7,#e2f5e9);border-radius:24px;padding:14px}
+.design-preview .pet-art{max-width:230px;margin:0 auto}
+.design-preview b{display:block;font-size:22px;color:var(--green);margin-top:6px}
+.design-evo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:12px}
+.design-evo-step{text-align:center;font-size:11px;color:var(--muted);font-weight:700}
+.design-evo-step b{display:block;font-size:12px;color:var(--green);margin:0}
+.design-evo-step .pet-art{max-width:52px;margin:0 auto}
+.design-group{margin-bottom:16px}
+.design-group h4{color:var(--green);font-size:19px;margin:0 0 8px}
+.design-opts{display:flex;flex-wrap:wrap;gap:10px}
+.design-opt{min-height:56px;padding:10px 18px;border:3px solid var(--line);border-radius:18px;
+ background:#fff;font-family:inherit;font-size:18px;font-weight:900;color:var(--ink);cursor:pointer}
+.design-opt:hover{border-color:var(--amber)}
+.design-opt.on{border-color:var(--orange);background:#fff3da;box-shadow:0 8px 18px rgba(159,94,57,.18)}
+.color-dot{display:inline-block;width:26px;height:26px;border-radius:50%;border:4px solid;
+ vertical-align:-6px;margin-right:8px}
+.design-name-row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px}
+.design-name-row input{flex:1 1 160px;min-width:0;min-height:60px;font-family:inherit;font-size:22px;
+ font-weight:900;padding:10px 16px;border:3px solid var(--line);border-radius:18px;color:var(--ink)}
+.design-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.design-actions .btn{min-height:60px;font-size:19px}
+@media(max-width:720px){.design-layout{grid-template-columns:1fr}
+ .design-preview{position:static}.design-opt{flex:1 1 42%}}
 </style>
 <meta property="og:title" content="怪獸學院｜國小1–6年級課業複習"><meta property="og:description" content="選年級、挑怪獸，闖關複習國語數學英文自然社會。錯題本、每日挑戰、競賽模擬、考前衝刺，免費免註冊。"><meta property="og:image" content="https://playhere888-cat.github.io/monster-academy/og-cover.jpg"><meta property="og:url" content="https://playhere888-cat.github.io/monster-academy/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"></head>
 <body class="gate-open">
@@ -2273,7 +2316,8 @@ html.a2hs-on #quizPlay,html.a2hs-on #quizResult{scroll-margin-top:154px}
     <div class="gate-step">
       <h3><span class="sn">3</span><span class="step-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-paw"/></svg></span>選一隻小怪獸<span class="zhu">ㄒㄩㄢˇ ㄧˋ ㄓ ㄒㄧㄠˇ ㄍㄨㄞˋ ㄕㄡˋ</span></h3>
       <div class="pet-grid" id="gatePets"></div>
-      <p class="ver-note" style="margin:12px 0 0;text-align:center">小怪獸會跟著你升級進化：幼年 → 成長 → 進化 → 閃亮 → 學院守護者，長大還會得到徽章、圍巾、翅膀和皇冠！</p>
+      <div style="text-align:center;margin-top:14px"><button class="btn solid-o" id="designOpenGate" type="button" style="min-height:60px;font-size:19px">自己設計一隻怪獸</button></div>
+      <p class="ver-note" style="margin:12px 0 0;text-align:center">也可以選上面第 7 隻「我的怪獸」，再按設計按鈕改身體、眼睛、觸角和配件。小怪獸會跟著你升級進化：幼年 → 成長 → 進化 → 閃亮 → 學院守護者，長大還會得到徽章、圍巾、翅膀和皇冠！</p>
     </div>
 
     <details class="gate-step" id="gateSchoolBox">
@@ -2318,6 +2362,7 @@ html.a2hs-on #quizPlay,html.a2hs-on #quizResult{scroll-margin-top:154px}
     <div class="evo-next" id="evoNext"></div>
     <button class="btn solid-o" id="ppFeed" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-cookie"/></svg></span>餵點心（10 金幣 · +15 經驗）</button>
     <button class="btn ghost" id="ppReport" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-heart-house"/></svg></span>家長報告與進度碼</button>
+    <button class="btn solid-o" id="designOpenPanel" type="button">設計我的怪獸</button>
     <button class="btn ghost" id="ppChange" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-swap"/></svg></span>換年級／名字／小怪獸</button>
     <ul class="pet-earn">
       <li><span class="earn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-clipboard"/></svg></span>答對一題：+10 經驗、+2 金幣</li>
@@ -3025,10 +3070,65 @@ html.a2hs-on #quizPlay,html.a2hs-on #quizResult{scroll-margin-top:154px}
     </div>
     <div class="panel" style="margin-bottom:18px" id="parentAdmin">
       <h3 style="color:var(--green);font-size:22px;margin-bottom:6px"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-heart-house"/></svg></span>家長後台</h3>
-      <p style="margin:0 0 16px;color:var(--muted);font-weight:700">學習月報、獎勵機制、護眼時間、節慶主題和行事曆行程都在這裡設定，孩子端會看到進行中的目標與進度。</p>
+      <p style="margin:0 0 16px;color:var(--muted);font-weight:700">本機訪客統計、學習月報、獎勵機制、護眼時間、節慶主題、行事曆行程和留言都在這裡，孩子端會看到進行中的目標與進度。</p>
       <div id="adminBody">
         <h4 style="color:var(--green);font-size:19px;margin:0 0 10px">積分總覽</h4>
         <div id="pointsOverview"></div>
+
+<div class="progress-code" id="visitStatsBox">
+<h4 style="color:var(--green);font-size:19px;margin:0 0 6px">訪客統計（本機）</h4>
+<p class="visit-note">這是<b>這台裝置</b>的本機統計：造訪次數、練習天數，以及各年級／各科目的使用分布，只存在這台裝置，不會上傳。想看所有訪客的全站統計，需要另外串接雲端計數服務（下方預留設定欄位）。</p>
+<div id="visitStats"></div>
+<div class="admin-grid" style="margin-top:14px">
+<div class="admin-field"><label for="cloudCounterField">雲端全站統計設定（預留）</label>
+<input id="cloudCounterField" type="text" maxlength="120" placeholder="之後串接時填計數服務代碼或網址"></div>
+</div>
+<div class="qactions" style="margin-top:12px">
+<button class="btn ghost" id="cloudCounterSave" type="button">儲存預留設定</button>
+</div>
+<p class="cloud-status" id="cloudCounterStatus" role="status"></p>
+<p class="type-note" style="margin-top:8px">目前尚未串接雲端計數服務：填了也只會存在這台裝置，不會送出任何資料。串接後，這裡會改顯示全站造訪與年級分布。</p>
+</div>
+<div class="progress-code" id="cloudParentBox">
+<h4 style="color:var(--green);font-size:19px;margin:0 0 6px">雲端家長後台（串接預留）</h4>
+<p class="visit-note">目前家長後台是同台裝置版：孩子在哪台裝置練習，就用那台看報告。之後串接雲端後，孩子裝置用「串接代碼」把紀錄傳到雲端，家長在任何裝置輸入同一組代碼就能即時看試題對錯與積分。現在先產生並保存代碼，<b>尚未連線、不會上傳</b>。</p>
+<div class="admin-grid">
+<div class="admin-field"><label for="cloudParentCode">串接代碼</label>
+<input id="cloudParentCode" type="text" maxlength="24" placeholder="例如：MA-AB12CD34" autocomplete="off"></div>
+</div>
+<div class="qactions" style="margin-top:12px">
+<button class="btn solid-o" id="cloudCodeGen" type="button">產生串接代碼</button>
+<button class="btn ghost" id="cloudCodeSave" type="button">儲存代碼</button>
+<button class="btn ghost" id="cloudCodeCopy" type="button">複製代碼</button>
+</div>
+<p class="cloud-status" id="cloudParentStatus" role="status"></p>
+<p class="type-note" style="margin-top:8px">請把代碼當密碼保管，不要公開分享。雲端串接完成前，跨裝置搬移進度請繼續用上方「進度碼」。</p>
+</div>
+<div class="progress-code" id="parentMsgBox">
+<h4 style="color:var(--green);font-size:19px;margin:0 0 6px">留言給怪獸學院</h4>
+<p class="visit-note">題目有誤、功能建議或使用心得都歡迎留言。目前雲端接收尚未串接：填好後會產生一則可複製的訊息，也可以用 Email 寄出；請不要填孩子的全名、學校班級等個人資料。</p>
+<div class="admin-grid">
+<div class="admin-field"><label for="msgName">姓名或暱稱</label>
+<input id="msgName" type="text" maxlength="20" placeholder="例如：小明媽媽"></div>
+<div class="admin-field"><label for="msgKind">留言類型</label>
+<select id="msgKind">
+<option value="題目回報">題目回報</option>
+<option value="功能建議">功能建議</option>
+<option value="使用心得">使用心得</option>
+<option value="其他">其他</option>
+</select></div>
+<div class="admin-field" style="grid-column:1/-1"><label for="msgBody">留言內容</label>
+<textarea id="msgBody" maxlength="600" placeholder="例如：3 年級自然有一題答案好像有誤，題目是……"></textarea></div>
+</div>
+<div class="qactions" style="margin-top:12px">
+<button class="btn solid" id="msgMake" type="button">產生留言訊息</button>
+<button class="btn ghost" id="msgCopy" type="button">複製訊息</button>
+<a class="btn ghost" id="msgMail" href="mailto:?subject=%E6%80%AA%E7%8D%B8%E5%AD%B8%E9%99%A2%E7%95%99%E8%A8%80">用 Email 寄出</a>
+</div>
+<p class="type-note" id="msgStatus" style="margin-top:10px" role="status"></p>
+<div class="admin-field" style="margin-top:8px"><label for="msgOutput">產生的訊息（可複製貼到 LINE 或 Email）</label>
+<textarea id="msgOutput" class="msg-output" readonly placeholder="按「產生留言訊息」後，訊息會出現在這裡"></textarea></div>
+</div>
         <div class="progress-code">
           <h4 style="color:var(--green);font-size:19px;margin:0 0 6px">試題對錯明細</h4>
           <p style="margin:0 0 14px;color:var(--muted);font-weight:700">最近作答的每一題都在這裡：科目、單元、題目、孩子的答案和正確答案。可以篩選科目與對錯，陪孩子一起看錯在哪裡。</p>
@@ -3645,11 +3745,149 @@ var BANK_EXTRA={
 ["選舉時，候選人提出政見讓選民比較，這屬於民主政治的哪個精神？",["世襲","人民作主、理性選擇","武力競爭","抽籤決定"],1,"民主政治強調人民作主，透過政見比較理性投票。"]]}
 };
 Object.keys(BANK_EXTRA).forEach(function(g){
-  Object.keys(BANK_EXTRA[g]).forEach(function(subj){
-    if(!BANK[g][subj])BANK[g][subj]=[];
-    BANK[g][subj]=BANK[g][subj].concat(BANK_EXTRA[g][subj]);
-  });
+Object.keys(BANK_EXTRA[g]).forEach(function(subj){
+if(!BANK[g][subj])BANK[g][subj]=[];
+BANK[g][subj]=BANK[g][subj].concat(BANK_EXTRA[g][subj]);
 });
+});
+
+/* ═══════════ 題庫擴充：每年級每科新增 20 題固定原創題（含講解）═══════════
+國語／英文以原創詞彙表出題，生活／自然／社會為原創事實題，
+數學為固定情境題（與程式生成題混合）；全部併入 BANK 統一抽題。 */
+window.__recentQ=[];
+try{var __rq=JSON.parse(localStorage.getItem("ma-recent-q")||"[]");
+if(Array.isArray(__rq))window.__recentQ=__rq.slice(-120);}catch(e){}
+function recentQHas(text){return window.__recentQ.indexOf(text)>=0}
+function preferFresh(list){
+return list.slice().sort(function(a,b){
+return (recentQHas(a.q||a[0])?1:0)-(recentQHas(b.q||b[0])?1:0);});
+}
+var BANK_PLUS_ZH={"1": "朋友|一起玩、互相幫助的人;學校|學習和上課的地方;勇敢|不害怕、敢去做;快樂|心裡很高興;乾淨|沒有灰塵和垃圾;漂亮|看起來很好看;仔細|很小心、不馬虎;幫助|替別人出力;分享|把東西分給別人一起用;禮貌|對人有禮、懂規矩;排隊|一個接一個站好等候;洗手|用水和肥皂清潔雙手;閱讀|看書、讀文章;畫畫|用筆畫出圖案;唱歌|用聲音唱出歌曲;跑步|快速地向前跑;睡覺|閉上眼睛休息;吃飯|吃食物填飽肚子;回家|回到自己住的地方;早安|早上見面打招呼的話", "2": "專心|注意力集中不分心;努力|用心去做、不偷懶;誠實|說真話、不騙人;合作|大家一起完成事情;觀察|仔細看並注意變化;整理|把東西收好放整齊;保護|照顧不讓受傷害;節約|不浪費、省著用;健康|身體強壯沒有生病;安全|沒有危險;溫暖|讓人覺得暖和舒服;明亮|光線充足、看得清楚;安靜|沒有吵鬧聲音;熱鬧|人多又充滿聲音;慢慢|速度不快;飛快|速度非常快;故事|講述事情的內容;問題|需要回答或解決的事;答案|對問題的回覆;方法|做事情的辦法", "3": "堅持|不放棄一直做下去;勇氣|面對困難不退縮的力量;智慧|聰明判斷事情的能力;好奇|想知道新事物;探索|去尋找和研究;發現|找到以前不知道的事;解釋|說明讓人明白;比較|看兩樣東西相同和不同;分類|依種類分開整理;順序|事情先後的次序;原因|事情發生的理由;結果|事情最後的情形;計畫|事先安排要做的事;目標|想要達到的目的;練習|反覆做讓自己更熟練;進步|比以前更好;失敗|沒有成功;成功|達成目標;耐心|不急躁慢慢等待;負責|把自己該做的事做好", "4": "迫不及待|急著想做、等不及;井然有序|整齊有秩序;全神貫注|精神完全集中;興高采烈|非常高興興奮;小心翼翼|非常謹慎小心;津津有味|吃得或看得很有興趣;恍然大悟|忽然完全明白;垂頭喪氣|失望、沒有精神;得意洋洋|非常得意自滿;依依不捨|捨不得離開;千方百計|想盡各種方法;日積月累|長時間慢慢累積;循序漸進|按照步驟慢慢前進;一絲不苟|做事非常認真仔細;廢寢忘食|專心到忘記吃飯睡覺;堅持不懈|一直努力不放鬆;寬容|能原諒和包容別人;謙虛|不自誇、願意學習;勤奮|努力不懶惰;創造|做出新的東西或想法", "5": "鍥而不捨|堅持到底不放棄;三心二意|不專心、拿不定主意;半途而廢|事情做一半就放棄;畫蛇添足|多做不必要的事;亡羊補牢|出錯後及時補救;守株待兔|不努力只等好運;掩耳盜鈴|自己騙自己;自相矛盾|說法前後不一致;井底之蛙|見識狹小的人;對牛彈琴|對不懂的人講道理是白費;雪中送炭|在別人困難時幫助他;錦上添花|好上加好;雪上加霜|困難上再加困難;雨後春筍|新事物大量出現;蒸蒸日上|一天比一天興旺;川流不息|來往不斷像流水;滔滔不絕|話說個不停;目不轉睛|眼睛盯著不移開;聚精會神|精神高度集中;深思熟慮|仔細深入思考", "6": "溫故知新|複習舊知識得到新體會;不亦樂乎|不也是很快樂嗎;三人行必有我師|別人身上有值得學習之處;己所不欲勿施於人|自己不想要的不要加給別人;見賢思齊|看到好榜樣想向他學習;學海無涯|知識像海一樣沒有邊際;逆水行舟|不努力就會退步;破釜沉舟|下定決心不退縮;胸有成竹|做事前已有把握;運籌帷幄|在後方策劃指揮;捨本逐末|忽略根本、追求枝節;本末倒置|把主要和次要弄反;標新立異|故意提出新奇主張引人注意;推陳出新|去掉舊的、創造新的;日新月異|進步變化很快;突飛猛進|進步非常快速;承先啟後|繼承前人、開啟後來;發揚光大|使好的傳統更興盛;任重道遠|責任重大、路途遙遠;刻舟求劍|不懂變通、死守舊方法"};
+var BANK_PLUS_EN={"1": "cat|貓;dog|狗;bird|鳥;fish|魚;sun|太陽;moon|月亮;star|星星;water|水;milk|牛奶;egg|蛋;cake|蛋糕;ball|球;car|車子;bus|公車;tree|樹;flower|花;book|書;pen|筆;bag|書包;school|學校", "2": "mother|媽媽;father|爸爸;sister|姊妹;brother|兄弟;friend|朋友;teacher|老師;student|學生;pencil|鉛筆;ruler|尺;eraser|橡皮擦;desk|桌子;chair|椅子;apple|蘋果;banana|香蕉;orange|柳橙;grape|葡萄;elephant|大象;monkey|猴子;tiger|老虎;lion|獅子", "3": "library|圖書館;breakfast|早餐;lunch|午餐;dinner|晚餐;weather|天氣;sunny|晴朗的;rainy|下雨的;cloudy|多雲的;windy|有風的;Monday|星期一;Tuesday|星期二;Wednesday|星期三;Thursday|星期四;Friday|星期五;Saturday|星期六;Sunday|星期日;happy|快樂的;hungry|肚子餓的;thirsty|口渴的;tired|疲倦的", "4": "subject|科目;Chinese|國語;math|數學;English|英文;science|自然科學;music|音樂;art|美術;usually|通常;always|總是;sometimes|有時;never|從不;because|因為;together|一起;delicious|美味的;homework|家庭作業;classroom|教室;playground|操場;hospital|醫院;station|車站;market|市場", "5": "yesterday|昨天;tomorrow|明天;future|未來;doctor|醫生;nurse|護理師;farmer|農夫;singer|歌手;dancer|舞者;writer|作家;famous|有名的;important|重要的;exercise|運動;visit|拜訪;travel|旅行;country|國家;city|城市;village|鄉村;mountain|山;river|河流;ocean|海洋", "6": "airport|機場;passport|護照;ticket|票;luggage|行李;hotel|旅館;museum|博物館;theater|劇院;expensive|昂貴的;cheap|便宜的;healthy|健康的;graduate|畢業;remember|記得;forget|忘記;different|不同的;same|相同的;culture|文化;language|語言;direction|方向;straight|直的;turn|轉彎"};
+var BANK_PLUS_FACT={"1|生活": "過馬路前，應該先做什麼？|左右看有沒有車|閉上眼睛跑|低頭玩玩具|往後退|過馬路要停、看、聽，確定安全再走。\n看到陌生人給糖果，應該怎麼做？|不拿，告訴大人|馬上吃掉|跟他回家|把地址告訴他|陌生人的東西不要拿，要告訴老師或家人。\n打噴嚏時應該怎麼做？|用手帕或手肘遮住口鼻|對著同學噴|大聲喊叫|不用遮|遮住口鼻可以減少細菌傳播。\n玩完玩具後應該怎麼做？|收好放回原位|丟在地上|藏起來|踩壞它|收拾玩具是負責任的好習慣。\n上廁所後要做什麼？|洗手|直接吃東西|摸臉|跑出去玩|如廁後洗手，細菌不入口。\n排隊時應該怎麼做？|一個接一個站好|推擠前面的人|插隊到最前面|大聲吵鬧|排隊守秩序，大家都公平。\n同學跌倒了，應該怎麼做？|扶他起來並告訴老師|笑他|假裝沒看見|推他一下|幫助同學並請老師協助最安全。\n天氣很熱口渴時，應該喝什麼？|白開水|汽水喝到飽|不喝水|喝海水|白開水最能補充水分又健康。\n早餐為什麼要吃？|給身體能量上學|讓肚子痛|可以不用刷牙|吃越多越好|吃早餐有精神，學習更專心。\n睡前應該做什麼？|刷牙、準備睡覺|玩手機到半夜|吃很多糖果|大聲唱歌|睡前刷牙、早點休息，身體才健康。\n紅燈亮時，行人應該？|停下來等|快跑過去|慢慢走過去|閉眼走|紅燈停、綠燈行。\n垃圾分類時，寶特瓶屬於哪一類？|塑膠類回收|廚餘|一般垃圾|紙類|寶特瓶是塑膠類，可以回收再利用。\n看到火災濃煙，應該怎麼做？|低姿勢離開並告訴大人|躲進衣櫃|回去拿玩具|站在原地看|火災要盡快離開並求助大人。\n在泳池邊應該怎麼做？|慢慢走、不奔跑|追逐打鬧|跳進深水區|推同學下水|池邊濕滑，奔跑容易跌倒。\n借了同學的鉛筆，用完應該？|還給同學並說謝謝|自己留著|弄斷它|丟進垃圾桶|借東西要歸還並道謝。\n植物的葉子變黃垂下來，可能需要什麼？|澆水|糖果|玩具|電視|植物缺水會垂下來，要適量澆水。\n冬天手很冷，戴什麼可以保暖？|手套|太陽眼鏡|泳帽|口罩|手套能讓手保暖。\n過生日吹蠟燭前，大家會唱什麼？|生日快樂歌|國歌|校歌|搖籃曲|生日時唱生日快樂歌祝福壽星。\n在圖書館應該怎麼做？|輕聲說話、愛護書本|大聲跑跳|撕書頁|吃零食掉滿地|圖書館要安靜，書本要愛護。\n牙齒痛時應該告訴誰？|爸爸媽媽或老師|誰都不說|同學的小狗|玩具熊|牙痛要告訴大人，盡快看牙醫。", "2|生活": "種子發芽需要哪些條件？|水、空氣和適當溫度|糖果和玩具|黑暗和冰塊|吵鬧聲|種子需要水、空氣和適當溫度才能發芽。\n社區裡生病看醫生的地方是？|診所或醫院|郵局|消防局|圖書館|生病要到診所或醫院看醫生。\n寄信和寄包裹要去哪裡？|郵局|醫院|市場|學校|郵局負責寄信和包裹。\n消防車的顏色通常是？|紅色|綠色|紫色|粉紅色|消防車通常是醒目的紅色。\n一年中白天最長的節氣附近是？|夏至|冬至|春分|秋分|夏至前後白天最長、夜晚最短。\n月亮的形狀會變化，主要是因為？|太陽照亮月亮的角度不同|月亮自己變形|雲把月亮吃掉|星星擋住月亮|月相變化和太陽照射角度有關。\n影子通常出現在物體的哪一邊？|背對光源的一邊|面向光源的一邊|物體裡面|隨便哪邊|光被擋住，影子在背光的一側。\n磁鐵可以吸住哪一種東西？|鐵釘|橡皮擦|木頭|塑膠尺|磁鐵能吸引鐵做的東西。\n水加熱到沸騰會變成？|水蒸氣|冰|雪|鹽|水沸騰會產生水蒸氣。\n冰放在室溫下會？|融化成水|變成石頭|變成火|消失不見|冰受熱融化成水。\n社區公園裡應該怎麼做？|愛護花草、不亂丟垃圾|折樹枝|踩花圃|把垃圾丟進池塘|公園是大家的，要愛護環境。\n買東西付錢後，店員找的錢要？|數一數再收好|丟掉|不看就走|送給陌生人|找錢要確認金額再收好。\n搭公車時應該？|排隊上車、坐好扶穩|推擠上車|在車上跑跳|把頭伸出窗外|搭車守秩序並注意安全。\n颱風天應該怎麼做？|待在家裡、注意警報|去海邊看浪|到溪邊玩水|在樹下躲雨|颱風天避免外出，注意安全警報。\n地震時在教室應該先？|躲在桌子下保護頭部|跑到窗邊看|站在吊燈下|搭電梯下樓|地震先掩護頭部，搖晃停了再疏散。\n洗手要洗多久比較好？|搓洗約20秒|碰一下水就好|不用肥皂|洗一秒|用肥皂搓洗約20秒才乾淨。\n早餐店買豆漿，老闆說20元，你給50元，找多少？|30元|20元|40元|70元|50減20等於30元。\n時鐘長針指著6，短針在3和4中間，是幾點幾分？|3點30分|6點15分|4點30分|3點6分|長針指6是30分，短針過3是3點30分。\n一星期有幾天？|7天|5天|10天|30天|一星期有7天。\n保護眼睛的好方法是？|看書保持距離、適時休息|躺著看書|在暗處看書|一直盯著螢幕|保持距離並讓眼睛休息最護眼。", "3|自然": "植物進行光合作用需要什麼？|陽光、水和二氧化碳|月光和糖|風和石頭|聲音|光合作用需要陽光、水和二氧化碳，製造養分並放出氧氣。\n昆蟲的身體分成哪三部分？|頭、胸、腹|頭和尾巴|上半身和下半身|殼和腳|昆蟲身體分頭、胸、腹，有六隻腳。\n蝴蝶的一生順序是？|卵、幼蟲、蛹、成蟲|蛹、卵、成蟲、幼蟲|幼蟲、卵、蛹、成蟲|成蟲、蛹、幼蟲、卵|完全變態昆蟲經過卵、幼蟲、蛹、成蟲。\n磁鐵的同極相遇會？|互相排斥|互相吸引|黏在一起|沒有反應|磁鐵同極相斥、異極相吸。\n聲音是靠什麼傳播的？|物體振動|光線|磁力|影子|聲音由物體振動產生，經介質傳播。\n太陽從哪個方向升起？|東方|西方|南方|北方|太陽東升西落。\n一天中影子最短的時候大約是？|中午|清晨|傍晚|半夜|中午太陽最高，影子最短。\n水的三態不包括哪一個？|火焰|冰|水|水蒸氣|水的三態是固態冰、液態水、氣態水蒸氣。\n哪一種動物是哺乳類？|蝙蝠|企鵝|青蛙|鯊魚|蝙蝠會哺乳，是哺乳類。\n植物的根主要功能是？|吸收水分和養分|開花|製造種子|吸引昆蟲|根吸收水分養分並固定植物。\n空氣中含量最多的氣體是？|氮氣|氧氣|二氧化碳|氫氣|空氣中氮氣約占78%。\n測量溫度要用什麼工具？|溫度計|尺|天平|量杯|溫度計用來測量溫度。\n電池的正負極接反，燈泡通常會？|不亮或無法正常工作|更亮|變成彩色|爆炸|電路要正確連接，燈泡才會亮。\n浮在水面上的物體，受到水的什麼力？|浮力|磁力|摩擦力|電力|水給物體向上的浮力。\n哪一個是可再生能源？|太陽能|煤炭|石油|天然氣|太陽能取之不盡，是可再生能源。\n月亮本身會發光嗎？|不會，反射太陽光|會，自己發光|只有滿月會|靠星星照亮|月亮反射太陽光，我們才看得到。\n種子傳播方式中，蒲公英靠什麼？|風|水|動物吃下|自己走路|蒲公英種子輕，靠風傳播。\n人體最大的器官是？|皮膚|心臟|肝臟|肺|皮膚是人體最大的器官。\n下雨前雲通常變成什麼顏色？|灰暗|鮮紅|金黃|透明|積雨雲厚，顏色較灰暗。\n觀察實驗結果應該怎麼做？|仔細記錄下來|憑感覺猜|只記喜歡的|不用記錄|實驗要確實記錄觀察結果。", "4|自然": "電路中開關的作用是？|控制電流通斷|製造電力|改變電池顏色|增加電線長度|開關控制電路通或斷。\n串聯電池越多，燈泡通常？|越亮|越暗|不變|熄滅|電壓增加，燈泡通常更亮，但要注意安全。\n月相從新月到滿月大約需要？|約15天|約3天|約30天|約60天|月相週期約29.5天，新月到滿月約一半。\n地球自轉造成什麼現象？|晝夜交替|四季變化|月相變化|潮汐|地球自轉一圈約一天，造成晝夜。\n地球公轉和地軸傾斜造成？|四季變化|晝夜交替|地震|颱風|公轉加地軸傾斜形成四季。\n昆蟲有幾隻腳？|6隻|4隻|8隻|10隻|昆蟲有6隻腳，蜘蛛有8隻不是昆蟲。\n植物蒸散作用主要透過哪個部位？|葉子|根|花|種子|水分主要從葉子氣孔散失。\n聲音在真空中可以傳播嗎？|不可以|可以更快|可以變大聲|看情況|聲音需要介質，真空不能傳聲。\n摩擦力太小會發生什麼？|容易滑倒|走得更穩|東西黏住|沒有影響|摩擦力小容易打滑。\n水溶液中，食鹽水是？|中性|強酸性|強鹼性|有毒|食鹽水接近中性。\n酸性溶液遇到藍色石蕊試紙會變？|紅色|藍色|綠色|黑色|酸使藍色石蕊變紅。\n地層中發現貝殼化石，表示該地曾經是？|海洋或湖泊|沙漠高山|火山口|冰原|貝類生活在水中，該地曾被水覆蓋。\n颱風形成的主要能量來自？|溫暖的海水|冷空氣|地震|月亮|颱風在溫暖海面形成並增強。\n保護水資源的方法是？|節約用水、不污染河川|把垃圾丟進河裡|浪費水|排放廢水|節水和防污染能保護水資源。\n光線遇到鏡子會？|反射|消失|變成聲音|穿過去不變|鏡面使光反射。\n彩虹的形成和什麼有關？|陽光經過水滴折射分散|月亮發光|雲的顏色|風吹顏料|陽光經水滴折射和反射形成彩虹。\n人體呼吸吸入的主要氣體是？|氧氣|二氧化碳|氮氣|氫氣|呼吸吸入氧氣，呼出較多二氧化碳。\n種子萌發不需要哪一個條件？|陽光|水|空氣|適當溫度|萌發初期不需要陽光，需要水、空氣、適溫。\n槓桿原理中，支點離重物越近通常？|越省力|越費力|沒差別|無法撬動|支點靠近重物，施力臂較長較省力。\n量測液體體積常用？|量筒|溫度計|天平|尺|量筒測量液體體積。", "5|自然": "小蘇打水溶液呈什麼性？|鹼性|酸性|中性|強酸性|小蘇打是鹼性物質。\n醋的酸鹼性是？|酸性|鹼性|中性|沒有酸鹼性|醋含醋酸，呈酸性。\n影子長短和太陽高度的關係是？|太陽越高影子越短|太陽越高影子越長|無關|影子永遠一樣長|太陽高度角大，影子短。\n恆星和行星的差別是？|恆星自己發光|行星自己發光|恆星繞地球轉|行星比恆星大|恆星能自己發光發熱。\n太陽系中最大的行星是？|木星|地球|火星|金星|木星是太陽系最大的行星。\n力的單位是？|牛頓|公尺|公斤|秒|力的單位是牛頓。\n物體運動速度越快，動能通常？|越大|越小|不變|變成位能|速度越快動能越大。\n聲音的高低稱為？|音調|音量|音色|回音|音調由頻率決定。\n頻率越高，聲音聽起來？|越高|越低|越小聲|越慢|頻率越高音調越高。\n植物的葉綠素主要作用是？|吸收陽光進行光合作用|吸收水分|固定植物|傳播種子|葉綠素吸收光能。\n生態系中生產者通常是？|綠色植物|老虎|細菌|真菌|植物製造食物，是生產者。\n食物鏈中草被兔子吃，兔子被狐狸吃，狐狸是？|消費者|生產者|分解者|植物|動物是消費者。\n全球暖化的主要溫室氣體之一是？|二氧化碳|氧氣|氮氣|氬氣|二氧化碳是重要溫室氣體。\n電磁鐵磁力強弱和什麼有關？|電流大小和線圈圈數|電線顏色|電池形狀|天氣|電流越大、圈數越多，磁力通常越強。\n水循環的順序包含？|蒸發、凝結、降水|燃燒、爆炸、冷卻|融化、結冰、燃燒|只有下雨|水循環包括蒸發、凝結、降水和逕流。\n岩石受熱脹冷縮和風化會變成？|土壤的來源之一|金屬|塑膠|玻璃|岩石風化形成土壤成分。\n人體消化食物的主要器官之一是？|胃|肺|心臟|腎臟|胃能攪拌並初步消化食物。\n遺傳特徵主要由什麼決定？|基因|天氣|食物顏色|運動量|基因決定許多遺傳特徵。\n地震規模越大表示？|釋放能量越多|震央越遠|一定沒災害|時間越短|規模表示地震釋放能量大小。\n實驗時只改變一個因素，目的是？|公平比較結果|讓實驗更快|少寫紀錄|增加變數|控制變因才能公平比較。", "6|自然": "地球繞太陽一圈約需要？|一年|一天|一個月|一星期|地球公轉週期約一年。\n月球繞地球一圈約？|一個月|一天|一年|一小時|月球公轉約27.3天，月相週期約29.5天。\n電流的單位是？|安培|伏特|歐姆|瓦特|電流單位是安培，電壓是伏特。\n電阻越大，相同電壓下電流？|越小|越大|不變|變成零電壓|電阻阻礙電流，電阻大電流小。\n發電機的原理是？|磁場變化產生電流|燃燒產生光|水變成電|電池充電|電磁感應使發電機產生電流。\n生物多樣性重要原因是？|維持生態平衡|讓動物變少|增加污染|減少食物|多樣性有助生態穩定。\n外來種入侵可能造成？|本土生物受威脅|生態更平衡|沒有影響|植物長更快一定好|外來種可能排擠本土物種。\n酸雨主要和什麼污染有關？|硫氧化物和氮氧化物|噪音|光害|塑膠|燃燒排放的硫、氮氧化物形成酸雨。\n臭氧層的作用是？|吸收紫外線|製造氧氣|擋住雨水|產生風|臭氧層吸收大部分紫外線。\n板塊運動可能造成？|地震和火山|四季|月相|潮汐|板塊擠壓造成地震、火山和造山。\n化石燃料燃燒會增加？|二氧化碳|氧氣|氮氣|臭氧|燃燒化石燃料排放二氧化碳。\n槓桿、滑輪屬於？|簡單機械|電器|光學儀器|化學反應|槓桿和滑輪是簡單機械。\n定滑輪的主要作用是？|改變施力方向|省一半力|增加速度兩倍|製造能量|定滑輪改變方向，不省力。\n動滑輪通常可以？|省力|改變顏色|省距離|不用施力|動滑輪可省力但費距離。\n人體神經系統的指揮中心是？|腦|心臟|肺|胃|腦是神經系統中樞。\n血液循環的動力來自？|心臟|肺|肝臟|腎臟|心臟推動血液循環。\n植物繁殖方式中，扦插屬於？|無性繁殖|有性繁殖|孢子繁殖|種子繁殖|扦插不經種子，是無性繁殖。\n黴菌在什麼環境容易生長？|溫暖潮濕|乾燥寒冷|真空|強光高溫|黴菌喜歡溫暖潮濕。\n測量物體質量常用？|天平|量筒|溫度計|碼錶|天平測量質量。\n科學探究的第一步通常是？|提出問題|公布結論|做廣告|猜答案不用驗證|探究從觀察和提出問題開始。", "3|社會": "台灣最高的山是？|玉山|阿里山|陽明山|合歡山|玉山是台灣最高峰。\n台灣四面環海，東邊是？|太平洋|台灣海峽|南海|東海|台灣東臨太平洋。\n地圖上北方通常在哪一邊？|上方|下方|左方|右方|地圖通常上北下南。\n學校附近的便利商店屬於哪種場所？|商店|醫院|郵局|消防局|便利商店是販賣商品的商店。\n社區居民共同使用的設施是？|公園|私人臥室|個人書包|自家廚房|公園是公共設施。\n原住民族的傳統節慶中，豐年祭主要和什麼有關？|感謝豐收|慶祝下雪|紀念地震|慶祝開學|豐年祭感謝祖靈與豐收。\n台灣的首都（中央政府所在地）是？|台北市|台中市|高雄市|台南市|中央政府位於台北市。\n搭捷運時應該？|排隊、禮讓需要的人|推擠搶位|大聲講電話|吃味道重的食物|搭乘大眾運輸要守秩序並禮讓。\n認識家鄉可以透過？|地圖、訪問長輩、實地觀察|只看廣告|猜測|不查資料|多種方法能認識家鄉。\n農夫種植稻米需要？|水田和陽光|海水|雪地|沙漠|水稻需要充足水分和陽光。\n漁民出海捕魚要注意？|天氣和海象|月亮顏色|山高|雲的形狀而已|出海要注意天氣海象安全。\n傳統市場和超市的差別之一是？|市場多為攤位、超市貨架自取|市場不能買菜|超市沒有食物|市場只賣衣服|兩者販售方式不同。\n保護古蹟的原因是？|保存歷史文化|讓它更快壞掉|占土地|不用參觀|古蹟保存歷史與文化記憶。\n過年時家人團聚吃的飯稱為？|年夜飯|早餐|下午茶|消夜|除夕年夜飯象徵團圓。\n端午節吃的食物是？|粽子|月餅|湯圓|年糕|端午節吃粽子、划龍舟。\n中秋節的習俗是？|賞月吃月餅|包粽子|放天燈求豐收|掃墓|中秋賞月、吃月餅和柚子。\n清明節主要習俗是？|掃墓祭祖|賞月|划龍舟|貼春聯|清明掃墓慎終追遠。\n使用公共圖書館應該？|愛護書籍、按時歸還|撕頁做記號|大聲吵鬧|把書帶走不還|借書要愛護並按時歸還。\n地圖的比例尺用途是？|換算實際距離|看天氣|找顏色|量溫度|比例尺表示圖上與實際距離關係。\n班級選班長用投票，表現什麼精神？|民主|世襲|武力|抽籤|投票選舉是民主精神。", "4|社會": "台灣西部平原適合什麼活動？|農業和居住|滑雪|採礦為主|捕鯨|平原地勢平坦適合農耕居住。\n台灣東部地形多為？|山地和海岸|大平原|沙漠|高原草原|東部多山地與海岸地形。\n颱風警報發布時應該？|做好防颱準備|去海邊玩|登山露營|放風箏|颱風來前要防颱並避免外出。\n水庫的主要功能是？|蓄水供水和防洪|製造海水|養鯨魚|發電唯一功能|水庫蓄水、防洪，也可發電。\n台灣早期移民多來自？|中國大陸福建、廣東|歐洲|非洲|南極|早期漢人多來自閩粵地區。\n荷蘭人曾在台灣建立什麼？|熱蘭遮城|台北101|故宮|中正紀念堂|荷治時期建熱蘭遮城（安平古堡）。\n鄭成功來台後驅逐了誰？|荷蘭人|日本人|西班牙人|英國人|鄭成功驅逐荷蘭人。\n清代台灣重要的出口產品有？|糖、茶、樟腦|石油、汽車|手機|鑽石|清代糖茶樟腦是重要出口。\n日本統治台灣時期修建了？|鐵路和水利設施|捷運|高速公路|高鐵|日治時期建設鐵路、水利等。\n台灣光復是在哪一年？|1945年|1911年|1895年|2000年|1945年第二次世界大戰結束，台灣光復。\n地方政府首長如市長由誰選出？|市民投票|皇帝指派|抽籤|學校決定|地方首長由人民選舉。\n法律的主要目的是？|維護社會秩序和權利|讓人隨便做|增加吵架|只管小孩|法律保障權利並維護秩序。\n消費者買到瑕疵品可以？|向店家反映、依法求償|自己忍耐不能說|丟掉發票|罵人|消費者有權要求處理瑕疵品。\n節約能源的方法是？|隨手關燈、使用大眾運輸|整天開冷氣|浪費水|多用一次性用品|節能減碳從日常做起。\n台灣的原住民族目前官方認定有幾族？|16族|5族|10族|30族|目前官方認定16族。\n客家文化特色之一是？|客家話和花布|雪屋|騎馬射箭|海女文化|客家話、花布、擂茶是特色。\n閩南語又稱為？|台語|客語|原住民族語|英語|閩南語在台灣常稱台語。\n地圖圖例的用途是？|說明符號代表什麼|裝飾|量距離|看方向|圖例解釋地圖符號。\n經緯線中，緯線表示？|南北位置|東西位置|高度|深度|緯度表示南北位置。\n台灣位於哪個氣候帶？|亞熱帶到熱帶|寒帶|極地|沙漠氣候|台灣屬亞熱帶，南部偏熱帶。", "5|社會": "台灣海峽位於台灣的哪一邊？|西邊|東邊|北邊|南邊|台灣西隔台灣海峽與大陸相望。\n中央山脈的走向大致是？|南北走向|東西走向|圓形|沒有方向|中央山脈南北縱貫台灣。\n台灣地震頻繁的原因是？|位於板塊交界|颱風多|下雨多|人口多|台灣在歐亞與菲律賓海板塊交界。\n清代台灣建省首任巡撫是？|劉銘傳|鄭成功|沈葆楨|蔣經國|劉銘傳是台灣建省首任巡撫。\n牡丹社事件發生在哪個時期？|清代|荷治時期|日治後期|民國後|牡丹社事件在1874年清代。\n台灣民主國成立於？|1895年|1945年|1911年|1683年|1895年割台後成立台灣民主國。\n二二八事件發生於？|1947年|1895年|1945年|1979年|二二八事件在1947年。\n台灣經濟起飛時期重要產業是？|加工出口業|採礦業|捕鯨業|造紙業|加工出口帶動經濟成長。\n科學園區主要發展什麼產業？|高科技產業|農業|漁業|礦業|新竹科學園區發展半導體等高科技。\n民主政治中，人民監督政府的方法是？|選舉、輿論和依法陳情|暴力|不投票不關心|造謠|人民透過選舉與監督機制參與政治。\n憲法是國家的？|根本大法|普通校規|公司章程|交通規則|憲法是國家根本大法。\n三權分立指的是？|行政、立法、司法|中央、地方、學校|總統、縣長、里長|軍、警、消|三權分立避免權力集中。\n通貨膨脹指的是？|物價普遍上漲|物價下跌|貨幣消失|失業率為零|通膨是物價普遍持續上漲。\n供需法則中，需求增加供給不變，價格通常？|上漲|下跌|不變|變零|需求增加價格通常上漲。\n自由貿易的好處之一是？|商品選擇更多|一定沒缺點|國內產業不受影響|價格必漲|貿易增加選擇但也帶來競爭。\n文化資產保存的意義是？|傳承歷史記憶|阻礙發展而已|只供拍照|不用維護|保存文化資產傳承記憶。\n台灣世界遺產潛力點之一是？|太魯閣|台北車站|夜市|高速公路|太魯閣是世界遺產潛力點。\n原住民族傳統領域的議題和什麼有關？|土地與文化權利|天氣|交通|貨幣|傳統領域涉及土地與文化權。\n少子化對社會的影響是？|學生減少、勞動力壓力|人口暴增|學校爆滿|老人變少|少子化造成人口結構改變。\n高齡化社會需要重視？|長照與醫療|只蓋遊樂場|減少醫院|不用退休金|高齡化需要長照與醫療支持。", "6|社會": "地球上最大的海洋是？|太平洋|大西洋|印度洋|北冰洋|太平洋是最大海洋。\n世界人口最多的洲是？|亞洲|歐洲|非洲|南美洲|亞洲人口最多。\n聯合國成立的主要目的是？|維護世界和平與合作|統治各國|賣商品|辦運動會|聯合國促進和平與國際合作。\n奧林匹克運動會每幾年舉辦一次？|4年|2年|5年|10年|夏季奧運每4年一次。\n公民權利中，投票權屬於？|參政權|財產權|受教權|工作權|投票是參政權。\n納稅是公民的？|義務|權利而已|可有可無|獎勵|依法納稅是公民義務。\n法治社會強調？|依法而治、人人守法|權力者說了算|不用法律|只靠道德|法治強調法律之前人人平等。\n媒體識讀的重要方法是？|查證來源、分辨事實與意見|只看標題|轉傳謠言|相信所有影片|要查證來源並分辨事實意見。\n全球化帶來的挑戰之一是？|文化衝擊與產業競爭|完全沒影響|各國更封閉|貿易消失|全球化帶來機會也帶來競爭。\n氣候變遷的因應方法是？|節能減碳、發展再生能源|多燒煤炭|砍伐森林|浪費能源|減碳與再生能源是主要因應。\n台灣的友邦與國際參與面臨挑戰，主要和什麼有關？|中國外交壓力|天氣|人口太少|沒有產品|台灣國際參與受中國壓力影響。\n東南亞國家協會簡稱？|東協|歐盟|聯合國|世貿|東協是東南亞國家協會。\n歐洲聯盟的共同貨幣主要是？|歐元|美元|日圓|英鎊|多數歐盟國家使用歐元。\n美國的首都是？|華盛頓特區|紐約|洛杉磯|芝加哥|美國首都是華盛頓特區。\n日本的首都是？|東京|大阪|京都|名古屋|日本首都是東京。\n韓國的首都是？|首爾|釜山|仁川|大邱|韓國首都是首爾。\n地圖上赤道是？|0度緯線|0度經線|北極圈|南回歸線|赤道是0度緯線。\n本初子午線是？|0度經線|0度緯線|赤道|日期變更線|本初子午線為0度經線。\n時區的劃分主要依據？|經度|緯度|高度|人口|地球自轉使各地時間依經度不同。\n文化多樣性的價值是？|豐富人類生活、互相學習|造成統一|消滅差異|不用尊重|多樣文化值得尊重與學習。"};
+function plusPairs(data,g,kind){
+var items=data[g].split(";").map(function(s){var p=s.split("|");return[p[0],p[1]]});
+return items.map(function(it,i){
+var wrong=[1,7,13].map(function(off){return items[(i+off)%items.length]});
+if(kind==="zh"){
+var ask=["「"+it[0]+"」的意思最接近哪一個？",
+"下列哪一個是「"+it[0]+"」的意思？",
+"「"+it[0]+"」可以用來形容或說明什麼？"][i%3];
+return[ask,[it[1]].concat(wrong.map(function(w){return w[1]})),0,
+"「"+it[0]+"」的意思是："+it[1]+"。記住這個詞，下次閱讀時就看得懂了。"];
+}
+if(i%2===0)return[it[0]+" 的中文意思是什麼？",
+[it[1]].concat(wrong.map(function(w){return w[1]})),0,
+it[0]+" 是「"+it[1]+"」。大聲唸三次，記得更牢。"];
+return["「"+it[1]+"」用英文怎麼說？",
+[it[0]].concat(wrong.map(function(w){return w[0]})),0,
+"「"+it[1]+"」的英文是 "+it[0]+"。"];
+});
+}
+function plusFact(key){
+return BANK_PLUS_FACT[key].trim().split("\n").map(function(line){
+var p=line.split("|");
+return[p[0],[p[1],p[2],p[3],p[4]],0,p[5]];
+});
+}
+function _gcd(x,y){while(y){var t=x%y;x=y;y=t}return x}
+function plusMathOpts(ans,step){
+var out=[ans],cand=[ans+step,ans-step,ans+step*2,ans-step*2,ans+step*3];
+cand.forEach(function(v){v=Math.round(v*100)/100;
+if(out.length<4&&v>=0&&out.indexOf(v)<0)out.push(v);});
+return out.map(function(v){return String(Math.round(v*100)/100)});
+}
+function plusMathQ(q,ans,ex,step){
+var opts=plusMathOpts(ans,step|| (Math.abs(ans)>=100?10:Math.abs(ans)>=20?2:1));
+return[q,opts,0,ex];
+}
+var BANK_PLUS_MATH_ROWS={
+1:[[0,7,5],[0,9,8],[0,12,6],[0,15,4],[1,13,5],[1,18,9],[1,11,4],[1,20,7],
+[2,6,9],[2,8,7],[2,5,11],[2,9,6],[3,8,5],[3,14,6],[3,10,9],[3,16,3],
+[4,17,5],[4,12,8],[4,19,10],[4,15,6]],
+2:[[0,47,36],[0,58,27],[0,64,29],[0,39,45],[1,82,37],[1,95,48],[1,73,26],[1,90,54],
+[2,7,8],[2,6,9],[2,8,4],[2,9,3],[3,50,23],[3,100,68],[3,100,45],[3,50,19],
+[4,5,6],[4,4,9],[4,7,5],[4,3,8]],
+3:[[0,36,7],[0,48,6],[0,57,8],[0,69,4],[1,96,8],[1,84,7],[1,75,5],[1,108,9],
+[2,24,4],[2,35,5],[2,48,6],[2,27,3],[3,12,7],[3,15,9],[3,8,6],[3,14,5],
+[4,3,0],[4,5,0],[4,2,0],[4,6,0]],
+4:[[0,34,26],[0,47,18],[0,56,23],[0,68,15],[1,336,7],[1,425,5],[1,512,8],[1,648,9],
+[2,16,9],[2,18,7],[2,24,6],[2,15,12],[3,37,28],[3,56,19],[3,84,35],[3,29,47],
+[4,50,60],[4,35,75],[4,80,40],[4,65,55]],
+5:[[0,1,2,1,3],[0,2,3,1,4],[0,3,4,1,6],[0,2,5,1,3],[1,36,7],[1,48,6],[1,27,9],[1,65,4],
+[2,8,5,4],[2,12,6,3],[2,9,7,5],[2,15,4,6],[3,8,12],[3,9,15],[3,12,18],[3,10,14],
+[4,240,25],[4,360,20],[4,500,40],[4,180,50]],
+6:[[0,3,5,24],[0,4,7,28],[0,5,8,35],[0,7,9,42],[1,800,8],[1,1200,7],[1,600,9],[1,1500,6],
+[2,5,0],[2,10,0],[2,7,0],[2,12,0],[3,60,3],[3,45,4],[3,70,5],[3,55,6],
+[4,18,47],[4,26,58],[4,39,64],[4,57,83]]
+};
+function plusMath(g){
+return BANK_PLUS_MATH_ROWS[g].map(function(r){
+var ty=r[0],a=r[1],b=r[2];
+if(g===1){
+if(ty===0)return plusMathQ(a+" + "+b+" =?",a+b,a+" 加 "+b+"，合起來是 "+(a+b)+"。");
+if(ty===1)return plusMathQ(a+" − "+b+" =?",a-b,"從 "+a+" 拿走 "+b+"，剩下 "+(a-b)+"。");
+if(ty===2)return plusMathQ("□ + "+b+" = "+(a+b)+"，□ 是多少？",a,(a+b)+" − "+b+" = "+a+"，所以 □ 是 "+a+"。");
+if(ty===3)return plusMathQ("小怪獸有 "+a+" 顆星星，又得到 "+b+" 顆，現在有幾顆？",a+b,a+" + "+b+" = "+(a+b)+" 顆。");
+return plusMathQ("籃子裡有 "+a+" 顆蘋果，吃掉 "+b+" 顆，還剩幾顆？",a-b,a+" − "+b+" = "+(a-b)+" 顆。");
+}
+if(g===2){
+if(ty===0)return plusMathQ(a+" + "+b+" =?",a+b,"個位、十位分別相加，"+a+" + "+b+" = "+(a+b)+"。");
+if(ty===1)return plusMathQ(a+" − "+b+" =?",a-b,a+" − "+b+" = "+(a-b)+"，個位不夠減要借位。");
+if(ty===2)return plusMathQ(a+" × "+b+" =?",a*b,"九九乘法："+a+" × "+b+" = "+(a*b)+"。");
+if(ty===3)return plusMathQ("買文具 "+b+" 元，付 "+a+" 元，找回多少元？",a-b,a+" − "+b+" = "+(a-b)+" 元。");
+return plusMathQ("一盒有 "+b+" 顆糖，"+a+" 盒共有幾顆？",a*b,a+" × "+b+" = "+(a*b)+" 顆。");
+}
+if(g===3){
+if(ty===0)return plusMathQ(a+" × "+b+" =?",a*b,a+" × "+b+" = "+(a*b)+"，先乘個位再乘十位。");
+if(ty===1)return plusMathQ(a+" ÷ "+b+" =?",a/b,"想乘法："+b+" × "+(a/b)+" = "+a+"，商是 "+(a/b)+"。");
+if(ty===2)return plusMathQ(a+" 的 1/"+b+" 是多少？",a/b,"把 "+a+" 平分成 "+b+" 份，每份是 "+(a/b)+"。");
+if(ty===3)return plusMathQ("長方形長 "+a+" 公分、寬 "+b+" 公分，周長是幾公分？",2*(a+b),"周長 = (長＋寬) × 2 = "+(2*(a+b))+" 公分。");
+return plusMathQ(a+" 小時 = 幾分鐘？",a*60,"1 小時 = 60 分鐘，"+a+" × 60 = "+(a*60)+" 分鐘。");
+}
+if(g===4){
+if(ty===0)return plusMathQ(a+" × "+b+" =?",a*b,a+" × "+b+" = "+(a*b)+"。");
+if(ty===1)return plusMathQ(a+" ÷ "+b+" =?",a/b,b+" × "+(a/b)+" = "+a+"，商是 "+(a/b)+"。");
+if(ty===2)return plusMathQ("長方形長 "+a+" 公分、寬 "+b+" 公分，面積是幾平方公分？",a*b,"面積 = 長 × 寬 = "+(a*b)+" 平方公分。");
+if(ty===3)return plusMathQ((a/10)+" + "+(b/10)+" =?",(a+b)/10,"小數點對齊相加，得 "+((a+b)/10)+"。",0.1);
+return plusMathQ("三角形兩個角是 "+a+" 度和 "+b+" 度，第三個角是幾度？",180-a-b,"內角和 180 度，180 − "+a+" − "+b+" = "+(180-a-b)+" 度。");
+}
+if(g===5){
+if(ty===0){var lcm=b*r[4]/_gcd(b,r[4]),num=a*(lcm/b)+r[3]*(lcm/r[4]);
+return[a+"/"+b+" + "+r[3]+"/"+r[4]+" =?",
+[num+"/"+lcm,(num+1)+"/"+lcm,(num-1)+"/"+lcm,(a+r[3])+"/"+(b+r[4])],0,
+"先通分成分母 "+lcm+"，相加得 "+num+"/"+lcm+"。"];}
+if(ty===1)return plusMathQ((a/10)+" × "+b+" =?",a*b/10,"先算 "+a+" × "+b+" 再點回小數點，得 "+(a*b/10)+"。",0.1);
+if(ty===2)return plusMathQ("長方體長 "+a+" 公分、寬 "+b+" 公分、高 "+r[3]+" 公分，體積是幾立方公分？",a*b*r[3],"體積 = 長 × 寬 × 高 = "+(a*b*r[3])+" 立方公分。");
+if(ty===3){var l=a*b/_gcd(a,b);
+return plusMathQ(a+" 和 "+b+" 的最小公倍數是多少？",l,"列出倍數找最小共同倍數，是 "+l+"。");}
+return plusMathQ(a+" 的 "+b+"% 是多少？",a*b/100,a+" × "+b+"% = "+(a*b/100)+"。");
+}
+if(ty===0)return plusMathQ("甲：乙 = "+a+"："+b+"，甲是 "+r[3]+"，乙是多少？",b*(r[3]/a),
+"甲放大了 "+(r[3]/a)+" 倍，乙也放大同樣倍數："+b+" × "+(r[3]/a)+" = "+(b*(r[3]/a))+"。");
+if(ty===1)return plusMathQ("定價 "+a+" 元，打 "+b+" 折後是多少元？",a*b/10,
+"打 "+b+" 折就是付 "+(b*10)+"%："+a+" × "+(b/10)+" = "+(a*b/10)+" 元。");
+if(ty===2)return plusMathQ("圓的半徑是 "+a+" 公分，圓周長大約是幾公分？（圓周率用 3.14）",
+Math.round(2*3.14*a*100)/100,"圓周長 = 直徑 × 3.14 = "+(2*a)+" × 3.14 = "+(Math.round(2*3.14*a*100)/100)+" 公分。",0.01);
+if(ty===3)return plusMathQ("汽車時速 "+a+" 公里，開 "+b+" 小時共行駛幾公里？",a*b,
+"距離 = 速率 × 時間 = "+a+" × "+b+" = "+(a*b)+" 公里。");
+return plusMathQ("□ + "+a+" = "+(a+b)+"，□ 是多少？",b,
+"等號兩邊同減 "+a+"：□ = "+(a+b)+" − "+a+" = "+b+"。");
+});
+}
+(function mergeBankPlus(){
+for(var g=1;g<=6;g++){
+if(!BANK[g])BANK[g]={};
+BANK[g]["國語"]=(BANK[g]["國語"]||[]).concat(plusPairs(BANK_PLUS_ZH,g,"zh"));
+BANK[g]["英文"]=(BANK[g]["英文"]||[]).concat(plusPairs(BANK_PLUS_EN,g,"en"));
+BANK[g]["數學"]=(BANK[g]["數學"]||[]).concat(plusMath(g));
+var factSubj=g<=2?["生活"]:["自然","社會"];
+factSubj.forEach(function(s){
+BANK[g][s]=(BANK[g][s]||[]).concat(plusFact(g+"|"+s));
+});
+}
+})();
+
 
 /* ═══════════ 字卡資料 [正面, 正面小字, 背面, 背面小字] ═══════════ */
 var FLASH = {
@@ -4072,16 +4310,18 @@ function buildQuiz(){
   var d=diffOf(quizGrade),qs=[],i;
   /* 難度在回合內漸進：前段暖身、中段標準、後段進階（不超綱） */
   function diffAt(idx,total){return idx<total/3?1:idx<total*2/3?2:3}
-  if(quizSubject==="數學"){
-    var seenM={};
-    for(i=0;i<d.quizMath;i++)qs.push(mathQuestionUnique(quizGrade,diffAt(i,d.quizMath),seenM));
-    return qs;
-  }
+ if(quizSubject==="數學"){
+var seenM={},fixedQuizN=Math.ceil(d.quizMath/2);
+preferFresh(shuffle(poolFor(quizGrade,"數學"))).slice(0,fixedQuizN)
+.forEach(function(q){seenM[q.q]=1;qs.push(finalizeBankQ(q,quizGrade))});
+while(qs.length<d.quizMath)
+qs.push(mathQuestionUnique(quizGrade,diffAt(qs.length,d.quizMath),seenM));
+return shuffle(qs);
+}
   if(quizSubject==="綜合"){
     var mathN=Math.max(2,Math.round(d.quizMixed/3)),bankN=d.quizMixed-mathN;
-    subjectsOf(quizGrade).forEach(function(s){
-      if(s==="數學")return;
-      shuffle(BANK[quizGrade][s]).slice(0,3).forEach(function(q){
+ subjectsOf(quizGrade).forEach(function(s){
+preferFresh(shuffle(BANK[quizGrade][s])).slice(0,3).forEach(function(q){
         qs.push({q:q[0],opts:q[1],ans:q[2],ex:q[3],subj:s});
       });
     });
@@ -4090,7 +4330,7 @@ function buildQuiz(){
     for(i=0;i<mathN;i++)qs.push(mathQuestionUnique(quizGrade,diffAt(i,mathN),seenX));
     return shuffle(qs);
   }
-  return shuffle(BANK[quizGrade][quizSubject]).slice(0,d.quizSubj).map(function(q){
+  return preferFresh(shuffle(BANK[quizGrade][quizSubject])).slice(0,d.quizSubj).map(function(q){
     return finalizeBankQ({q:q[0],opts:q[1],ans:q[2],ex:q[3],subj:quizSubject},quizGrade);
   });
 }
@@ -5225,9 +5465,9 @@ function flashQuestions(g,kind,rng){
 function poolFor(g,subject,rng){
   var out=[];
   var subs=subject==="綜合"?subjectsOf(g):[subject];
-  subs.forEach(function(s){
-    if(s==="數學")return;
-    BANK[g][s].forEach(function(q){out.push({q:q[0],opts:q[1].slice(),ans:q[2],ex:q[3],subj:s})});
+ subs.forEach(function(s){
+(BANK[g][s]||[]).forEach(function(q){out.push({q:q[0],opts:q[1].slice(),ans:q[2],ex:q[3],subj:s})});
+if(s==="數學")return;
     if(s==="國語")out=out.concat(flashQuestions(g,"chinese",rng));
     if(s==="英文")out=out.concat(flashQuestions(g,"english",rng));
   });
@@ -5239,16 +5479,22 @@ function finalizeQ(q,g,rng){
 function stageDiff(stageNo){return stageNo<=2?1:stageNo<=4?2:3}
 function drawQuestions(g,subject,count,stageNo){
   var qs=[],i,diff=stageDiff(stageNo||3);
-  if(subject==="數學"){
-    var seenS={};
-    for(i=0;i<count;i++)qs.push(mathQuestionUnique(g,diff,seenS));
-    return qs;
-  }
-  var key=g+"-"+subject;
-  if(!usedPool[key])usedPool[key]={};
-  var pool=poolFor(g,subject);
-  var fresh=pool.filter(function(q){return !usedPool[key][q.q]});
-  if(fresh.length<count){usedPool[key]={};fresh=pool}
+ var key=g+"-"+subject;
+if(!usedPool[key])usedPool[key]={};
+if(subject==="數學"){
+/* 固定情境題與程式生成題各約一半混合，固定題避免短期重複 */
+var seenS={},fixedN=Math.ceil(count/2);
+var fixedPool=preferFresh(shuffle(poolFor(g,"數學")))
+.filter(function(q){return !usedPool[key][q.q]});
+fixedPool.slice(0,fixedN).forEach(function(q){
+usedPool[key][q.q]=1;seenS[q.q]=1;qs.push(finalizeQ(q,g));});
+while(qs.length<count)qs.push(mathQuestionUnique(g,diff,seenS));
+return shuffle(qs);
+}
+var pool=poolFor(g,subject);
+var fresh=pool.filter(function(q){return !usedPool[key][q.q]&&!recentQHas(q.q)});
+if(fresh.length<count)fresh=pool.filter(function(q){return !usedPool[key][q.q]});
+if(fresh.length<count){usedPool[key]={};fresh=preferFresh(pool)}
   var picked=shuffle(fresh).slice(0,count);
   picked.forEach(function(q){usedPool[key][q.q]=1});
   qs=picked.map(function(q){return finalizeQ(q,g)});
@@ -5383,7 +5629,14 @@ $("chTimedStart").addEventListener("click",function(){
   },100);
 });
 function nextTimedQ(){
-  if(chSubject==="數學")return mathQuestion(chGrade,2);
+if(chSubject==="數學"){
+window.__timedMathFlip=!window.__timedMathFlip;
+if(window.__timedMathFlip){
+if(ch.poolPos>=ch.pool.length){ch.pool=preferFresh(shuffle(poolFor(chGrade,"數學")));ch.poolPos=0}
+return finalizeQ(ch.pool[ch.poolPos++],chGrade);
+}
+return mathQuestion(chGrade,2);
+}
   if(ch.poolPos>=ch.pool.length){ch.pool=shuffle(poolFor(chGrade,chSubject));ch.poolPos=0}
   var q=finalizeQ(ch.pool[ch.poolPos++],chGrade);
   if(chSubject==="綜合"&&Math.random()<0.3)return mathQuestion(chGrade,2);
@@ -9555,6 +9808,608 @@ setInterval(function(){
     else{festRenderCard();window.__renderCalendar()}
   }
 },60000);
+</script>
+
+<script>
+"use strict";
+/* ═══════════ 本機訪客統計／雲端串接預留／家長留言 ═══════════
+統計與預留設定只存在這台裝置（localStorage）並併入進度碼；
+雲端全站統計、雲端家長後台與留言接收待外部服務串接，不上傳資料。 */
+var VISIT_KEY="ma-visit-stats",CLOUD_KEY="ma-cloud-settings";
+function visitLoad(){
+var v={visits:0,first:0,last:0,days:{},grades:{},subjects:{}};
+try{var raw=JSON.parse(localStorage.getItem(VISIT_KEY)||"null");
+if(raw&&typeof raw==="object"){
+v.visits=Math.max(0,Number(raw.visits)||0);
+v.first=Number(raw.first)||0;v.last=Number(raw.last)||0;
+["days","grades","subjects"].forEach(function(k){
+if(raw[k]&&typeof raw[k]==="object")v[k]=raw[k];});
+}}catch(e){}
+return v;
+}
+var visitStats=visitLoad();
+function visitSave(){
+try{localStorage.setItem(VISIT_KEY,JSON.stringify(visitStats))}catch(e){}
+}
+(function countVisit(){
+visitStats.visits++;
+if(!visitStats.first)visitStats.first=Date.now();
+visitStats.last=Date.now();
+visitStats.days[dayKeyOf(new Date())]=1;
+visitSave();
+})();
+function cloudLoad(){
+var c={counter:"",parentCode:""};
+try{var raw=JSON.parse(localStorage.getItem(CLOUD_KEY)||"null");
+if(raw&&typeof raw==="object"){
+c.counter=String(raw.counter||"").slice(0,120);
+c.parentCode=String(raw.parentCode||"").slice(0,24);
+}}catch(e){}
+return c;
+}
+var cloudSettings=cloudLoad();
+function cloudSave(){
+try{localStorage.setItem(CLOUD_KEY,JSON.stringify(cloudSettings))}catch(e){}
+}
+function visitBars(rows){
+var max=1;rows.forEach(function(r){if(r[1]>max)max=r[1]});
+return rows.map(function(r){
+var pct=Math.round(r[1]/max*100);
+return '<div class="subj-bar"><span>'+esc(r[0])+'</span>'+
+'<span class="track"><span class="fill" style="display:block;width:'+pct+'%"></span></span>'+
+'<span class="val">'+r[1]+' 次</span></div>';
+}).join("");
+}
+function renderVisitStats(){
+var el=$("visitStats");if(!el)return;
+var practiceDays={};
+Object.keys(LS.days||{}).forEach(function(k){practiceDays[k]=1});
+Object.keys(visitStats.days||{}).forEach(function(k){practiceDays[k]=1});
+var totalAnswers=0;
+Object.keys(LS.stats||{}).forEach(function(s){totalAnswers+=LS.stats[s].total||0});
+var html='<div class="report-grid">'+
+'<div class="report-stat"><b>'+visitStats.visits+'</b><span>本機造訪次數</span></div>'+
+'<div class="report-stat"><b>'+Object.keys(practiceDays).length+' 天</b><span>練習／造訪天數</span></div>'+
+'<div class="report-stat"><b>'+totalAnswers+'</b><span>累計答題數</span></div>'+
+'<div class="report-stat"><b>'+(visitStats.last?fmtTime(visitStats.last):"—")+'</b><span>最近造訪</span></div></div>';
+var gradeRows=[];
+for(var g=1;g<=6;g++)gradeRows.push([g+" 年級",Number(visitStats.grades[g])||0]);
+html+='<h5 style="color:var(--green);font-size:16px;margin:6px 0 4px">各年級使用分布（答題次數）</h5>'+
+(gradeRows.some(function(r){return r[1]>0})?visitBars(gradeRows)
+:'<div class="empty-note">還沒有答題紀錄，孩子練習後這裡會出現年級分布。</div>');
+var subjRows=["國語","數學","英文","生活","自然","社會"].map(function(s){
+return[s,Math.max(Number(visitStats.subjects[s])||0,
+(LS.stats[s]&&LS.stats[s].total)||0)];
+});
+html+='<h5 style="color:var(--green);font-size:16px;margin:14px 0 4px">各科目使用分布（答題次數）</h5>'+
+(subjRows.some(function(r){return r[1]>0})?visitBars(subjRows)
+:'<div class="empty-note">還沒有答題紀錄，孩子練習後這裡會出現科目分布。</div>');
+el.innerHTML=html;
+}
+function renderCloudSettings(){
+var cf=$("cloudCounterField"),pc=$("cloudParentCode");
+if(cf&&document.activeElement!==cf)cf.value=cloudSettings.counter;
+if(pc&&document.activeElement!==pc)pc.value=cloudSettings.parentCode;
+var cs=$("cloudCounterStatus");
+if(cs)cs.textContent=cloudSettings.counter
+?"預留設定已保存（尚未串接雲端計數服務，不會上傳）。"
+:"尚未設定雲端計數服務，目前顯示本機統計。";
+var ps=$("cloudParentStatus");
+if(ps)ps.textContent=cloudSettings.parentCode
+?"串接代碼已保存（雲端尚未連線，紀錄仍只存在這台裝置）。"
+:"尚未產生串接代碼，目前使用同台裝置家長後台。";
+}
+/* 答題時累積年級／科目分布，並記住最近題目避免短期重複 */
+var _visitRecordAnswer=recordAnswer;
+recordAnswer=function(q,right,source,grade,detail){
+_visitRecordAnswer(q,right,source,grade,detail);
+var g=Math.min(6,Math.max(1,Number(grade)||currentGrade||3));
+visitStats.grades[g]=(Number(visitStats.grades[g])||0)+1;
+var s=normSubj(q&&q.subj);
+if(s&&s!=="綜合")visitStats.subjects[s]=(Number(visitStats.subjects[s])||0)+1;
+visitStats.days[dayKeyOf(new Date())]=1;
+visitSave();
+if(q&&q.q){
+window.__recentQ=window.__recentQ.filter(function(x){return x!==q.q});
+window.__recentQ.push(q.q);
+if(window.__recentQ.length>120)window.__recentQ=window.__recentQ.slice(-120);
+try{localStorage.setItem("ma-recent-q",JSON.stringify(window.__recentQ))}catch(e){}
+}
+if(!LS.parentCodeHash||parentUnlocked)renderVisitStats();
+};
+if(typeof renderAdminLock==="function"){
+var _visitRenderAdminLock=renderAdminLock;
+renderAdminLock=function(){
+_visitRenderAdminLock();
+renderVisitStats();renderCloudSettings();
+};
+}
+/* 進度碼併入本機統計、預留設定與最近題目 */
+if(typeof encodeProgress==="function"&&typeof decodeProgress==="function"
+&&typeof encodeRawProgress==="function"){
+var _visitEncodeProgress=encodeProgress;
+encodeProgress=function(){
+var data=decodeProgress(_visitEncodeProgress());
+data.visitStats=visitStats;
+data.cloudSettings=cloudSettings;
+data.recentQ=window.__recentQ.slice(-120);
+return encodeRawProgress(data);
+};
+var _visitRestoreProgress=restoreProgress;
+restoreProgress=function(code){
+var data=null;
+try{data=decodeProgress(code)}catch(e){}
+_visitRestoreProgress(code);
+if(data){
+if(data.visitStats&&typeof data.visitStats==="object"){
+var incoming=data.visitStats;
+visitStats.visits=Math.max(visitStats.visits,Number(incoming.visits)||0);
+["grades","subjects"].forEach(function(k){
+if(incoming[k]&&typeof incoming[k]==="object")
+Object.keys(incoming[k]).slice(0,12).forEach(function(key){
+visitStats[k][key]=Math.max(Number(visitStats[k][key])||0,
+Number(incoming[k][key])||0);});
+});
+if(incoming.days&&typeof incoming.days==="object")
+Object.keys(incoming.days).slice(0,366).forEach(function(key){
+if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(key))visitStats.days[key]=1;});
+visitSave();
+}
+if(data.cloudSettings&&typeof data.cloudSettings==="object"){
+cloudSettings.counter=String(data.cloudSettings.counter||"").slice(0,120);
+cloudSettings.parentCode=String(data.cloudSettings.parentCode||"").slice(0,24);
+cloudSave();
+}
+if(Array.isArray(data.recentQ)){
+window.__recentQ=data.recentQ.filter(function(x){return typeof x==="string"})
+.slice(-120);
+try{localStorage.setItem("ma-recent-q",JSON.stringify(window.__recentQ))}catch(e){}
+}
+renderVisitStats();renderCloudSettings();
+}
+};
+}
+/* 預留設定與留言事件 */
+$("cloudCounterSave").onclick=function(){
+cloudSettings.counter=$("cloudCounterField").value.trim().slice(0,120);
+cloudSave();renderCloudSettings();
+toast(cloudSettings.counter?"預留設定已保存，串接時會用這組設定":"預留設定已清除");
+};
+$("cloudCodeGen").onclick=function(){
+var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",code="MA-";
+for(var i=0;i<8;i++)code+=chars[Math.floor(Math.random()*chars.length)];
+$("cloudParentCode").value=code;
+cloudSettings.parentCode=code;cloudSave();renderCloudSettings();
+toast("串接代碼已產生並保存，請妥善保管");
+};
+$("cloudCodeSave").onclick=function(){
+var code=$("cloudParentCode").value.trim().toUpperCase().slice(0,24);
+if(code&&!/^[A-Z0-9-]{4,24}$/.test(code)){
+$("cloudParentStatus").textContent="代碼請用英文字母、數字和「-」，長度 4–24。";
+return;
+}
+cloudSettings.parentCode=code;$("cloudParentCode").value=code;
+cloudSave();renderCloudSettings();
+toast(code?"串接代碼已保存":"串接代碼已清除");
+};
+$("cloudCodeCopy").onclick=function(){
+var code=$("cloudParentCode").value.trim()||cloudSettings.parentCode;
+if(!code){toast("先產生串接代碼再複製");return}
+if(navigator.clipboard)navigator.clipboard.writeText(code).then(
+function(){toast("串接代碼已複製")},
+function(){$("cloudParentCode").select();toast("請長按代碼手動複製")});
+else{$("cloudParentCode").select();toast("請長按代碼手動複製")}
+};
+function buildParentMessage(){
+var name=$("msgName").value.trim().slice(0,20);
+var kind=$("msgKind").value;
+var body=$("msgBody").value.trim().slice(0,600);
+if(!body){
+$("msgStatus").textContent="請先填留言內容，再產生訊息。";
+$("msgBody").focus();return "";
+}
+var gradeLine=(typeof profile!=="undefined"&&profile.grade)
+?"孩子年級："+profile.grade+" 年級\n":"";
+var text="\n"+
+"姓名／暱稱："+(name||"（未填）")+"\n"+gradeLine+
+"留言內容：\n"+body+"\n"+
+"（雲端接收尚未串接，此訊息由家長自行複製或寄出）";
+$("msgOutput").value=text;
+$("msgMail").href="mailto:?subject="+encodeURIComponent("怪獸學院留言・"+kind)+
+"&body="+encodeURIComponent(text);
+$("msgStatus").textContent="訊息已產生：可以複製貼到 LINE，或點「用 Email 寄出」選收件人寄出。";
+return text;
+}
+$("msgMake").onclick=buildParentMessage;
+$("msgBody").addEventListener("input",function(){
+if($("msgOutput").value)buildParentMessage();
+});
+$("msgCopy").onclick=function(){
+var text=$("msgOutput").value.trim()||buildParentMessage();
+if(!text)return;
+if(navigator.clipboard)navigator.clipboard.writeText(text).then(
+function(){toast("留言訊息已複製")},
+function(){$("msgOutput").select();toast("請長按訊息手動複製")});
+else{$("msgOutput").select();toast("請長按訊息手動複製")}
+};
+renderVisitStats();renderCloudSettings();
+</script>
+
+
+<!-- 自行設計怪獸 -->
+<div class="designer hidden" id="designer" role="dialog" aria-modal="true" aria-labelledby="designerTitle">
+  <div class="designer-card">
+    <h3 id="designerTitle">設計我的怪獸</h3>
+    <p class="designer-lead">點大按鈕選身體、顏色、眼睛、觸角、嘴巴、手臂、尾巴、花紋和配件，右邊會馬上變給你看。設計好幫牠取名字，牠就會陪你學習、升級進化！</p>
+    <div class="design-layout">
+      <div class="design-preview">
+        <div id="designPreview" role="img" aria-label="自訂怪獸預覽"></div>
+        <b id="designPreviewName">我的怪獸</b>
+        <div class="design-evo" id="designEvo" aria-label="進化階段預覽"></div>
+        <p class="ver-note" style="margin:10px 0 0">進化預覽：幼年 → 成長 → 進化 → 閃亮 → 學院守護者</p>
+      </div>
+      <div>
+        <div class="design-group"><h4>幫怪獸取名字</h4>
+          <div class="design-name-row">
+            <input id="designName" type="text" maxlength="8" placeholder="例如：小泡泡" aria-label="怪獸名字" autocomplete="off">
+            <button class="btn ghost" id="designRandomName" type="button" style="min-height:60px;font-size:18px">幫我想名字</button>
+          </div>
+        </div>
+        <div id="designGroups"></div>
+        <div class="design-actions">
+          <button class="btn solid" id="designSave" type="button">就選牠，存成我的怪獸</button>
+          <button class="btn ghost" id="designRandom" type="button">隨機變身</button>
+          <button class="btn ghost" id="designClose" type="button">先不要</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ═══════════ 自行設計怪獸：身體／顏色／眼睛／觸角／嘴巴／手臂／尾巴／花紋／配件 ═══════════
+   自訂怪獸加入 PETS 成為第 7 隻，可與既有 6 隻切換；
+   進化階段、節慶配件、心情表情都沿用 petStageHTML，設計併入進度碼。 */
+var CUSTOM_OPTS={
+ shape:[["round","圓圓身體"],["tall","高高身體"],["wide","胖胖身體"],["drop","水滴身體"]],
+ color:[["cream","奶油粉","#f7e6d6","#d98a76"],["mint","薄荷綠","#dff0dc","#4a9e7f"],
+   ["sky","天空藍","#dceefb","#5d9db8"],["lavender","薰衣草紫","#ece4f5","#8a76b8"],
+   ["lemon","檸檬黃","#fbf0c8","#d9a83c"],["peach","水蜜桃","#fde3d3","#e07a4f"],
+   ["rose","玫瑰粉","#fbe0e6","#c25e7e"],["aqua","湖水綠","#d8f0ea","#2e8b74"]],
+ eyes:[[1,"1 隻眼睛"],[2,"2 隻眼睛"],[3,"3 隻眼睛"],[4,"4 隻眼睛"]],
+ antenna:[["none","沒有觸角"],["one","1 根觸角"],["two","2 根觸角"],["horn","小尖角"],["curl","捲捲觸角"]],
+ mouth:[["smile","微笑嘴"],["fang","小尖牙"],["big","大嘴巴"],["cat","貓咪嘴"],["round","圓圓嘴"]],
+ arms:[[0,"沒有手臂"],[2,"2 隻手臂"],[4,"4 隻手臂"]],
+ tail:[["none","沒有尾巴"],["long","長尾巴"],["curl","捲尾巴"],["spike","尖尾巴"],["fluffy","毛球尾巴"]],
+ pattern:[["none","乾淨沒花紋"],["spots","圓斑點"],["stripes","條紋"],["stars","小星星"],["hearts","小愛心"]],
+ accessory:[["none","沒有配件"],["bow","蝴蝶結"],["hat","小帽子"],["glasses","眼鏡"],["flower","小花"],["necklace","星星項鍊"]]
+};
+var CUSTOM_DEFAULT={name:"我的怪獸",shape:"round",color:"mint",eyes:2,antenna:"two",
+ mouth:"fang",arms:2,tail:"curl",pattern:"spots",accessory:"bow"};
+function sanitizeCustom(d){
+ d=(d&&typeof d==="object")?d:{};
+ var out={name:String(d.name||CUSTOM_DEFAULT.name).slice(0,8)||CUSTOM_DEFAULT.name};
+ ["shape","antenna","mouth","tail","pattern","accessory"].forEach(function(k){
+   var ok=CUSTOM_OPTS[k].some(function(o){return o[0]===d[k]});
+   out[k]=ok?d[k]:CUSTOM_DEFAULT[k];
+ });
+ out.color=CUSTOM_OPTS.color.some(function(o){return o[0]===d.color})?d.color:CUSTOM_DEFAULT.color;
+ out.eyes=[1,2,3,4].indexOf(Number(d.eyes))>=0?Number(d.eyes):2;
+ out.arms=[0,2,4].indexOf(Number(d.arms))>=0?Number(d.arms):2;
+ return out;
+}
+var customDesign=sanitizeCustom(null);
+try{customDesign=sanitizeCustom(JSON.parse(localStorage.getItem("ma-custom-pet")||"null"))}catch(e){}
+var customDraft=Object.assign({},customDesign);
+function customColor(d){
+ for(var i=0;i<CUSTOM_OPTS.color.length;i++)
+   if(CUSTOM_OPTS.color[i][0]===d.color)return CUSTOM_OPTS.color[i];
+ return CUSTOM_OPTS.color[0];
+}
+function customPetObject(){
+ var c=customColor(customDesign);
+ return{id:"custom",name:customDesign.name,trait:"我自己設計的怪獸",
+  alt:"孩子自己設計的"+c[1]+"怪獸"+customDesign.name+"插畫",
+  desc:customDesign.name+"是孩子親手設計的怪獸："+c[1]+"的身體、"+customDesign.eyes+
+   " 隻眼睛，是獨一無二的陪學夥伴。答對題目牠會開心跳舞，升級進化還會得到徽章、圍巾、翅膀和皇冠！"};
+}
+var customPetEntry=customPetObject();
+PETS.push(customPetEntry);
+function refreshCustomPetEntry(){
+ var fresh=customPetObject();
+ ["name","trait","alt","desc"].forEach(function(k){customPetEntry[k]=fresh[k]});
+ if(profile.pet&&profile.pet.id==="custom")profile.pet=customPetEntry;
+ if(gateSel.pet&&gateSel.pet.id==="custom")gateSel.pet=customPetEntry;
+}
+function customBodyPath(shape){
+ if(shape==="tall")return "M72 84 Q70 40 107 38 Q144 40 142 84 L146 166 Q146 196 118 198 L96 198 Q68 196 68 166 Z";
+ if(shape==="wide")return "M30 128 Q26 76 80 62 Q140 50 178 76 Q198 104 188 150 Q178 190 128 197 Q66 202 42 176 Q28 156 30 128 Z";
+ if(shape==="drop")return "M107 34 Q128 66 150 96 Q172 128 164 160 Q154 196 107 198 Q60 196 50 160 Q42 128 64 96 Q86 66 107 34 Z";
+ return "M44 122 Q40 70 88 56 Q142 44 172 76 Q190 104 182 148 Q172 190 124 197 Q68 202 50 172 Q40 150 44 122 Z";
+}
+function customPetSVG(design,mood){
+ var d=sanitizeCustom(design),col=customColor(d),body=col[2],accent=col[3];
+ var INK="#3a3630";
+ var O=' stroke="'+INK+'" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"';
+ var o2=' stroke="'+INK+'" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"';
+ var uid=++__petUid;
+ var topY=d.shape==="tall"||d.shape==="drop"?38:d.shape==="wide"?58:54;
+ var wideF=d.shape==="tall"?0.72:d.shape==="wide"?1.12:1;
+ function X(x){return Math.round(107+(x-107)*wideF)}
+ /* 尾巴（身體後面） */
+ var tail="";
+ if(d.tail==="long")tail='<path d="M158 164 C196 172 206 140 196 116" stroke="'+INK+'" stroke-width="21" fill="none" stroke-linecap="round"/>'
+   +'<path d="M158 164 C196 172 206 140 196 116" stroke="'+accent+'" stroke-width="13" fill="none" stroke-linecap="round"/>';
+ else if(d.tail==="curl")tail='<path d="M156 162 C192 170 204 146 196 126 C190 110 172 110 170 124 C168 136 180 140 186 132" stroke="'+INK+'" stroke-width="19" fill="none" stroke-linecap="round"/>'
+   +'<path d="M156 162 C192 170 204 146 196 126 C190 110 172 110 170 124 C168 136 180 140 186 132" stroke="'+accent+'" stroke-width="11" fill="none" stroke-linecap="round"/>';
+ else if(d.tail==="spike")tail='<path d="M152 150 L204 128 L172 176 L196 186 L148 190 Z" fill="'+accent+'"'+O+'/>';
+ else if(d.tail==="fluffy")tail='<path d="M156 166 Q188 172 194 150" stroke="'+INK+'" stroke-width="15" fill="none" stroke-linecap="round"/>'
+   +'<circle cx="196" cy="142" r="17" fill="'+accent+'"'+O+'/><circle cx="186" cy="130" r="11" fill="'+accent+'"'+o2+'/><circle cx="206" cy="132" r="10" fill="'+accent+'"'+o2+'/>';
+ /* 觸角 */
+ function antennaAt(x,tx,ty){
+   return '<g class="ear"><path d="M'+x+' '+(topY+8)+' Q'+((x+tx)/2)+' '+(ty+16)+' '+tx+' '+ty+'" stroke="'+INK+'" stroke-width="6" fill="none" stroke-linecap="round"/>'
+     +'<circle cx="'+tx+'" cy="'+(ty-7)+'" r="12" fill="'+accent+'"'+o2+'/>'
+     +'<circle cx="'+(tx-4)+'" cy="'+(ty-11)+'" r="3.2" fill="#fffaf0" opacity=".75"/></g>';
+ }
+ var antenna="";
+ if(d.antenna==="one")antenna=antennaAt(107,107,topY-24);
+ else if(d.antenna==="two")antenna=antennaAt(X(82),X(66),topY-20)+antennaAt(X(132),X(150),topY-20);
+ else if(d.antenna==="horn")antenna='<path d="M'+X(84)+' '+(topY+10)+' L'+X(92)+' '+(topY-26)+' L'+X(106)+' '+(topY+6)+' Z" fill="'+accent+'"'+O+'/>'
+   +'<path d="M'+X(108)+' '+(topY+6)+' L'+X(122)+' '+(topY-26)+' L'+X(130)+' '+(topY+10)+' Z" fill="'+accent+'"'+O+'/>';
+ else if(d.antenna==="curl")antenna='<g class="ear"><path d="M107 '+(topY+8)+' Q102 '+(topY-16)+' 120 '+(topY-22)+' Q136 '+(topY-24)+' 134 '+(topY-10)+' Q132 '+(topY+1)+' 123 '+(topY-3)+'" stroke="'+INK+'" stroke-width="6" fill="none" stroke-linecap="round"/>'
+   +'<circle cx="121" cy="'+(topY-24)+'" r="10" fill="'+accent+'"'+o2+'/></g>';
+ /* 手臂 */
+ function armAt(side,y){
+   var x1=side<0?X(52):X(162),x2=side<0?X(52)-30:X(162)+30;
+   return '<g class="arm '+(side<0?"armL":"armR")+'"><path d="M'+x1+' '+(y-9)+' Q'+((x1+x2)/2)+' '+(y-16)+' '+x2+' '+(y-8)
+     +' Q'+(x2+side*9)+' '+y+' '+x2+' '+(y+9)+' Q'+((x1+x2)/2)+' '+(y+14)+' '+x1+' '+(y+9)+' Z" fill="'+accent+'"'+O+'/>'
+     +'<path d="M'+x2+' '+(y-4)+' l'+(side*8)+' -5 M'+x2+' '+(y+4)+' l'+(side*8)+' 5" stroke="'+INK+'" stroke-width="3.6" fill="none" stroke-linecap="round"/></g>';
+ }
+ var arms="";
+ if(d.arms>=2)arms+=armAt(-1,142)+armAt(1,142);
+ if(d.arms>=4)arms+=armAt(-1,112)+armAt(1,112);
+ /* 花紋（裁切在身體內） */
+ var pattern="";
+ if(d.pattern==="spots")pattern=[[64,92,9],[152,88,11],[70,164,12],[148,162,9],[107,182,8],[86,70,6],[132,70,7]]
+   .map(function(s){return '<circle cx="'+X(s[0])+'" cy="'+s[1]+'" r="'+s[2]+'" fill="'+accent+'" opacity=".55"/>'}).join("");
+ else if(d.pattern==="stripes")pattern=[86,112,138,164].map(function(y){
+   return '<path d="M20 '+y+' Q107 '+(y+16)+' 194 '+y+'" stroke="'+accent+'" stroke-width="11" fill="none" opacity=".45"/>'}).join("");
+ else if(d.pattern==="stars")pattern=[[66,96],[150,92],[76,166],[142,164],[107,76]].map(function(s){
+   return '<path transform="translate('+X(s[0])+','+s[1]+')" d="M0 -13 l3.8 7.8 8.6 1.2 -6.2 6 1.5 8.5 -7.7 -4 -7.6 4 1.4 -8.5 -6.2 -6 8.6 -1.2Z" fill="'+accent+'" opacity=".6"/>'}).join("");
+ else if(d.pattern==="hearts")pattern=[[66,98],[150,94],[78,166],[140,164],[107,78]].map(function(s){
+   return '<path transform="translate('+X(s[0])+','+s[1]+')" d="M0 10 Q-16 -2 -11 -12 Q-6 -20 0 -12 Q6 -20 11 -12 Q16 -2 0 10Z" fill="'+accent+'" opacity=".6"/>'}).join("");
+ /* 眼睛 */
+ var eyeSets={1:[[107,98,30]],2:[[82,102,16],[132,102,16]],
+   3:[[64,106,13],[107,90,15],[150,106,13]],
+   4:[[58,98,11],[92,88,12],[124,88,12],[158,98,11]]};
+ var eyeList=eyeSets[d.eyes].map(function(e){return[X(e[0]),e[1],e[2]]});
+ var eyesOpen=eyeList.map(function(e){
+   return '<circle cx="'+e[0]+'" cy="'+e[1]+'" r="'+e[2]+'" fill="#fffaf0"'+O+'/>'
+     +'<circle cx="'+e[0]+'" cy="'+(e[1]+2)+'" r="'+Math.max(3.5,e[2]*0.42)+'" fill="'+INK+'"/>'
+     +'<circle cx="'+(e[0]+e[2]*0.16)+'" cy="'+(e[1]-e[2]*0.18)+'" r="'+Math.max(1.6,e[2]*0.15)+'" fill="#fffaf0"/>';
+ }).join("");
+ var eyesHappy=eyeList.map(function(e){
+   return '<path d="M'+(e[0]-e[2]*0.85)+' '+(e[1]+e[2]*0.25)+' Q'+e[0]+' '+(e[1]-e[2]*0.95)+' '+(e[0]+e[2]*0.85)+' '+(e[1]+e[2]*0.25)+'" stroke="'+INK+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+ }).join("");
+ var brows='<path class="brows-cheer" d="M'+X(62)+' 72 L'+X(152)+' 79" stroke="'+INK+'" stroke-width="5" fill="none" stroke-linecap="round"/>'
+   +'<path class="brows-oops" d="M'+X(62)+' 79 L'+X(152)+' 72" stroke="'+INK+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+ /* 嘴巴 */
+ var mouthIdle="",mouthOpen="";
+ if(d.mouth==="smile"){
+   mouthIdle='<path d="M84 138 Q107 156 130 138" stroke="'+INK+'" stroke-width="5.5" fill="none" stroke-linecap="round"/>';
+   mouthOpen='<path d="M80 134 Q107 168 134 134 Q107 146 80 134Z" fill="#8a5a4a"'+O+'/><ellipse cx="107" cy="150" rx="13" ry="6" fill="#d97b6c"/>';
+ }else if(d.mouth==="cat"){
+   mouthIdle='<path d="M88 138 Q98 150 107 140 Q116 150 126 138" stroke="'+INK+'" stroke-width="5.5" fill="none" stroke-linecap="round"/>';
+   mouthOpen='<path d="M84 134 Q96 154 107 144 Q118 154 130 134 Q118 142 107 138 Q96 142 84 134Z" fill="#8a5a4a"'+O+'/>';
+ }else if(d.mouth==="round"){
+   mouthIdle='<circle cx="107" cy="144" r="11" fill="#8a5a4a"'+O+'/>';
+   mouthOpen='<circle cx="107" cy="146" r="16" fill="#8a5a4a"'+O+'/><ellipse cx="107" cy="154" rx="8" ry="5" fill="#d97b6c"/>';
+ }else{
+   var w=d.mouth==="big"?76:52,h=w*0.62,cx=107,cy=134;
+   mouthIdle='<path d="M'+(cx-w/2)+' '+cy+' Q'+cx+' '+(cy+h*0.35)+' '+(cx+w/2)+' '+cy
+     +' Q'+(cx+w*0.34)+' '+(cy+h)+' '+cx+' '+(cy+h)+' Q'+(cx-w*0.34)+' '+(cy+h)+' '+(cx-w/2)+' '+cy+' Z" fill="#8a5a4a"'+O+'/>'
+     +'<path d="M'+(cx-w*0.26)+' '+(cy+h*0.14)+' L'+(cx-w*0.08)+' '+(cy+h*0.2)+' L'+(cx-w*0.18)+' '+(cy+h*0.52)+' Z'
+     +' M'+(cx+w*0.08)+' '+(cy+h*0.2)+' L'+(cx+w*0.26)+' '+(cy+h*0.14)+' L'+(cx+w*0.18)+' '+(cy+h*0.52)+' Z" fill="#fffaf0" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>'
+     +'<ellipse cx="'+cx+'" cy="'+(cy+h*0.8)+'" rx="'+(w*0.24)+'" ry="'+(h*0.2)+'" fill="#d97b6c"/>';
+   mouthOpen='<path d="M'+(cx-w*0.58)+' '+(cy-3)+' Q'+cx+' '+(cy+h*0.4)+' '+(cx+w*0.58)+' '+(cy-3)
+     +' Q'+(cx+w*0.42)+' '+(cy+h*1.35)+' '+cx+' '+(cy+h*1.35)+' Q'+(cx-w*0.42)+' '+(cy+h*1.35)+' '+(cx-w*0.58)+' '+(cy-3)+' Z" fill="#8a5a4a"'+O+'/>'
+     +'<ellipse cx="'+cx+'" cy="'+(cy+h*1.05)+'" rx="'+(w*0.28)+'" ry="'+(h*0.26)+'" fill="#d97b6c" stroke="'+INK+'" stroke-width="3"/>';
+ }
+ var mouth='<g class="mouth-idle">'+mouthIdle+'</g><g class="mouth-open">'+mouthOpen+'</g>'
+   +'<g class="mouth-eat"><ellipse cx="107" cy="146" rx="11" ry="15" fill="#8a5a4a"'+o2+'/>'
+   +'<ellipse cx="107" cy="153" rx="6" ry="8" fill="#d97b6c"/></g>'
+   +'<path class="mouth-oops" d="M90 152 Q107 138 124 152" stroke="'+INK+'" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
+ /* 配件 */
+ var acc="";
+ if(d.accessory==="bow")acc='<g transform="translate('+X(152)+','+(topY+2)+') rotate(14)">'
+   +'<path d="M0 0 L-26 -14 Q-32 0 -26 14 Z M0 0 L26 -14 Q32 0 26 14 Z" fill="#e07a9a"'+O+'/>'
+   +'<circle cx="0" cy="0" r="8" fill="#c25e7e"'+o2+'/></g>';
+ else if(d.accessory==="hat")acc='<g><path d="M76 '+(topY+12)+' Q80 '+(topY-24)+' 107 '+(topY-26)+' Q134 '+(topY-24)+' 138 '+(topY+12)+' Q107 '+(topY+22)+' 76 '+(topY+12)+' Z" fill="'+accent+'"'+O+'/>'
+   +'<ellipse cx="107" cy="'+(topY+14)+'" rx="46" ry="10" fill="'+accent+'"'+O+'/>'
+   +'<path d="M80 '+(topY+2)+' Q107 '+(topY+12)+' 134 '+(topY+2)+'" stroke="#fffaf0" stroke-width="6" fill="none"/></g>';
+ else if(d.accessory==="glasses")acc='<g fill="none" stroke="'+INK+'" stroke-width="5">'
+   +'<circle cx="'+X(82)+'" cy="102" r="24"/><circle cx="'+X(132)+'" cy="102" r="24"/>'
+   +'<path d="M'+(X(82)+24)+' 98 Q107 90 '+(X(132)-24)+' 98"/></g>';
+ else if(d.accessory==="flower"){
+   var petals="";
+   for(var fi=0;fi<5;fi++){var ang=fi*72*Math.PI/180;
+     petals+='<circle cx="'+(Math.cos(ang)*11).toFixed(1)+'" cy="'+(Math.sin(ang)*11).toFixed(1)+'" r="10" fill="#f2a7bb"'+o2+'/>';}
+   acc='<g transform="translate('+X(158)+','+(topY+16)+')">'+petals
+     +'<circle cx="0" cy="0" r="7" fill="#f0b84a"'+o2+'/></g>';
+ }else if(d.accessory==="necklace")acc='<path d="M76 158 Q107 186 138 158" stroke="#d9a83c" stroke-width="5" fill="none" stroke-linecap="round"/>'
+   +'<path transform="translate(107,182)" d="M0 -13 l3.8 7.8 8.6 1.2 -6.2 6 1.5 8.5 -7.7 -4 -7.6 4 1.4 -8.5 -6.2 -6 8.6 -1.2Z" fill="#f0b84a"'+o2+'/>';
+ var feet='<path d="M62 192 L62 205 Q50 206 51 213 Q52 219 62 219 L92 219 Q98 219 96 211 L90 192 Z" fill="'+accent+'"'+O+'/>'
+   +'<path d="M124 192 L118 211 Q116 219 122 219 L152 219 Q162 219 163 213 Q164 206 152 205 L152 192 Z" fill="'+accent+'"'+O+'/>';
+ var snack='<g class="snack"><circle cx="107" cy="168" r="15" fill="#d9a86c" stroke="'+INK+'" stroke-width="4"/>'
+   +'<circle cx="102" cy="163" r="2.8" fill="#8a5a3b"/><circle cx="112" cy="160" r="2.4" fill="#8a5a3b"/>'
+   +'<circle cx="113" cy="174" r="2.8" fill="#8a5a3b"/><circle cx="103" cy="176" r="2.4" fill="#8a5a3b"/></g>';
+ var sparkles='<g class="sparkles" fill="#d9b06c">'
+   +'<path d="M24 52 L27 62 L37 65 L27 68 L24 78 L21 68 L11 65 L21 62 Z"/>'
+   +'<path d="M192 34 L195 43 L204 46 L195 49 L192 58 L189 49 L180 46 L189 43 Z"/>'
+   +'<circle cx="36" cy="92" r="3.2"/><circle cx="186" cy="76" r="2.8"/></g>';
+ return '<span class="pet-art" data-mood="'+(mood||"idle")+'" aria-hidden="true">'
+   +'<svg viewBox="0 0 214 226" focusable="false">'
+   +'<defs><filter id="crayonWobble'+uid+'" x="-6%" y="-6%" width="112%" height="112%">'
+   +'<feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="11" result="n"/>'
+   +'<feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter>'
+   +'<clipPath id="customBodyClip'+uid+'"><path d="'+customBodyPath(d.shape)+'"/></clipPath></defs>'
+   +'<ellipse cx="107" cy="219" rx="66" ry="8" fill="#d9dcc4" opacity=".75"/>'
+   +'<g filter="url(#crayonWobble'+uid+')">'
+   +tail+antenna+feet
+   +'<path d="'+customBodyPath(d.shape)+'" fill="'+body+'"'+O+'/>'
+   +'<g clip-path="url(#customBodyClip'+uid+')">'+pattern
+   +'<ellipse cx="107" cy="176" rx="34" ry="20" fill="#fffaf0" opacity=".55"/></g>'
+   +'<ellipse cx="'+X(60)+'" cy="128" rx="9" ry="5.5" fill="#e8a294" opacity=".55"/>'
+   +'<ellipse cx="'+X(154)+'" cy="128" rx="9" ry="5.5" fill="#e8a294" opacity=".55"/>'
+   +brows+'<g class="eyes-open">'+eyesOpen+'</g><g class="eyes-happy">'+eyesHappy+'</g>'
+   +mouth+arms+acc+snack
+   +'</g>'+sparkles+'</svg></span>';
+}
+var _origPetSVG=petSVG;
+petSVG=function(id,mood){
+ if(id==="custom")return customPetSVG(customDesign,mood);
+ return _origPetSVG(id,mood);
+};
+/* ── 設計器介面 ── */
+function customOptionGroup(key,label){
+ return '<div class="design-group"><h4>'+label+'</h4><div class="design-opts" data-design-key="'+key+'">'
+  +CUSTOM_OPTS[key].map(function(o){
+    if(key==="color")return '<button type="button" class="design-opt color-opt" data-design-val="'+o[0]+'" aria-pressed="false">'
+      +'<span class="color-dot" style="background:'+o[2]+';border-color:'+o[3]+'"></span>'+o[1]+'</button>';
+    return '<button type="button" class="design-opt" data-design-val="'+o[0]+'" aria-pressed="false">'+o[1]+'</button>';
+  }).join("")+'</div></div>';
+}
+function buildDesigner(){
+ var box=$("designGroups");if(!box||box.dataset.built)return;
+ box.dataset.built="1";
+ box.innerHTML=customOptionGroup("shape","身體形狀")+customOptionGroup("color","身體顏色")
+  +customOptionGroup("eyes","眼睛")+customOptionGroup("antenna","觸角")
+  +customOptionGroup("mouth","嘴巴")+customOptionGroup("arms","手臂")
+  +customOptionGroup("tail","尾巴")+customOptionGroup("pattern","花紋")
+  +customOptionGroup("accessory","配件");
+ box.querySelectorAll("[data-design-key]").forEach(function(group){
+   var key=group.dataset.designKey;
+   group.querySelectorAll("[data-design-val]").forEach(function(btn){
+     btn.onclick=function(){
+       var v=btn.dataset.designVal;
+       customDraft[key]=(key==="eyes"||key==="arms")?Number(v):v;
+       renderDesigner();
+     };
+   });
+ });
+}
+function renderDesigner(){
+ buildDesigner();
+ document.querySelectorAll("[data-design-key]").forEach(function(group){
+   var key=group.dataset.designKey;
+   group.querySelectorAll("[data-design-val]").forEach(function(btn){
+     var on=String(customDraft[key])===btn.dataset.designVal;
+     btn.classList.toggle("on",on);
+     btn.setAttribute("aria-pressed",on?"true":"false");
+   });
+ });
+ var nameInput=$("designName");
+ if(nameInput&&document.activeElement!==nameInput)nameInput.value=customDraft.name;
+ $("designPreview").innerHTML=customPetSVG(customDraft,"happy");
+ $("designPreviewName").textContent=customDraft.name||"我的怪獸";
+ /* 進化預覽：五階段都套用同一隻自訂怪獸 */
+ var savedDesign=customDesign;
+ customDesign=Object.assign({},customDraft);
+ $("designEvo").innerHTML=EVO_STAGES.map(function(e){
+   return '<div class="design-evo-step">'+petStageHTML("custom","idle",e.lv)
+     +'<b>Lv.'+e.lv+'</b><span>'+e.name+'</span></div>';
+ }).join("");
+ customDesign=savedDesign;
+}
+function openDesigner(){
+ customDraft=Object.assign({},customDesign);
+ $("designer").classList.remove("hidden");
+ document.body.classList.add("gate-open");
+ renderDesigner();
+ $("designName").focus();
+}
+function closeDesigner(){
+ $("designer").classList.add("hidden");
+ if($("gate").classList.contains("hidden"))document.body.classList.remove("gate-open");
+}
+function saveCustomDesign(){
+ customDraft.name=$("designName").value.trim().slice(0,8)||"我的怪獸";
+ customDesign=sanitizeCustom(customDraft);
+ try{localStorage.setItem("ma-custom-pet",JSON.stringify(customDesign))}catch(e){}
+ refreshCustomPetEntry();
+ gateSel.pet=customPetEntry;
+ buildGate();gateCheck();
+ closeDesigner();
+ if(profile.pet){
+   profile.pet=customPetEntry;
+   document.querySelectorAll("[data-pet-live]").forEach(function(el){
+     el.dataset.petId="";el.dataset.petLevel="";});
+   $("petTag").innerHTML="陪學小怪獸 <b>"+esc(customDesign.name)+"</b> · 點我聽打氣話";
+   $("petDesc").textContent=customPetEntry.desc;
+   $("foxBubble").textContent="嗨，"+profile.name+"！我是"+customDesign.name+"，你親手設計的怪獸，今天一起複習吧！";
+   var heroPet=$("foxImg");
+   heroPet.title="點"+customDesign.name+"說話";
+   heroPet.setAttribute("aria-label","陪學小怪獸"+customDesign.name+"，點一下聽打氣話");
+   renderPet();
+ }
+ toast(customDesign.name+" 設計完成！已經選好牠陪你學習 ★");
+}
+var CUSTOM_RANDOM_NAMES=["小泡泡","阿捲","星星獸","小薄荷","咕嚕","小彩虹","阿圓","跳跳","小月亮","布丁獸","小旋風","糖糖獸"];
+$("designOpenGate").onclick=openDesigner;
+$("designOpenPanel").onclick=function(){$("petPanel").classList.add("hidden");openDesigner()};
+$("designClose").onclick=closeDesigner;
+$("designSave").onclick=saveCustomDesign;
+$("designRandom").onclick=function(){
+ var keys=["shape","color","eyes","antenna","mouth","arms","tail","pattern","accessory"];
+ keys.forEach(function(k){
+   var opts=CUSTOM_OPTS[k];
+   customDraft[k]=opts[Math.floor(Math.random()*opts.length)][0];
+ });
+ renderDesigner();
+};
+$("designRandomName").onclick=function(){
+ customDraft.name=CUSTOM_RANDOM_NAMES[Math.floor(Math.random()*CUSTOM_RANDOM_NAMES.length)];
+ $("designName").value=customDraft.name;renderDesigner();
+};
+$("designName").addEventListener("input",function(){
+ customDraft.name=this.value.slice(0,8);
+ $("designPreviewName").textContent=customDraft.name||"我的怪獸";
+});
+$("designer").addEventListener("click",function(e){if(e.target===this)closeDesigner()});
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape"&&!$("designer").classList.contains("hidden"))closeDesigner();
+});
+/* ── 設計併入進度碼；還原時先套用設計再走原本流程 ── */
+if(typeof encodeProgress==="function"&&typeof decodeProgress==="function"
+    &&typeof encodeRawProgress==="function"){
+ var _customEncodeProgress=encodeProgress;
+ encodeProgress=function(){
+   var data=decodeProgress(_customEncodeProgress());
+   data.customPet=customDesign;
+   return encodeRawProgress(data);
+ };
+ var _customRestoreProgress=restoreProgress;
+ restoreProgress=function(code){
+   var data=null;
+   try{data=decodeProgress(code)}catch(e){}
+   if(data&&data.customPet){
+     customDesign=sanitizeCustom(data.customPet);
+     try{localStorage.setItem("ma-custom-pet",JSON.stringify(customDesign))}catch(e){}
+     refreshCustomPetEntry();
+   }
+   _customRestoreProgress(code);
+   refreshCustomPetEntry();
+   buildGate();gateCheck();
+   if(profile.pet&&profile.pet.id==="custom"){
+     document.querySelectorAll("[data-pet-live]").forEach(function(el){
+       el.dataset.petId="";el.dataset.petLevel="";});
+     renderPet();
+   }
+ };
+}
+refreshCustomPetEntry();
+buildGate();gateCheck();
 </script>
 
 </body>
