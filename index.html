@@ -151,12 +151,66 @@ if(active){
    主程式未就緒時先記下選擇＋立刻給回饋，就緒後自動接續執行。 */
 window.__pendingEntry="";
 window.__entryReady=false;
+window.__previewGrade=3;
+window.__pendingTrial=false;
 try{if(localStorage.getItem("monster-academy-progress"))document.documentElement.classList.add("has-save")}catch(e){}
+/* 預覽先行進站：點下立刻關彈窗、進站內看姊姊與各模式，不等整頁程式載完；
+   主程式就緒後再補齊怪獸面板、年級同步與試玩綁定。手機載入慢也不會沒反應。 */
+window.__previewGradeTap=function(g,btn){
+  window.__previewGrade=g;
+  var box=document.getElementById("previewGrades");
+  if(box){var bs=box.querySelectorAll("button");
+    for(var i=0;i<bs.length;i++){var on=+bs[i].getAttribute("data-preview-grade")===g;
+      bs[i].classList.toggle("on",on);bs[i].setAttribute("aria-pressed",on?"true":"false")}}
+  var hs=document.getElementById("heroSmall");
+  if(hs)hs.textContent="預覽模式 · "+g+" 年級 · 姊姊陪你體驗";
+  if(window.__entryReady&&window.__previewGradeApply)window.__previewGradeApply(g);
+};
+window.__previewShell=function(){
+  if(window.__pendingGate&&window.__pendingGate.grade)window.__previewGrade=window.__pendingGate.grade;
+  window.__previewMode=true;
+  var m=document.getElementById("entryModal");if(m)m.classList.add("hidden");
+  var gate=document.getElementById("gate");if(gate)gate.classList.add("hidden");
+  if(document.body){document.body.classList.remove("gate-open");document.body.classList.add("preview-on")}
+  var bar=document.getElementById("guestBar");if(bar)bar.classList.remove("hidden");
+  var box=document.getElementById("previewGrades");
+  if(box&&!box.children.length){
+    var html="";
+    for(var g=1;g<=6;g++)html+='<button type="button" data-preview-grade="'+g+'"'
+      +(g===window.__previewGrade?' class="on" aria-pressed="true"':' aria-pressed="false"')
+      +' style="padding:8px 14px;min-height:44px;font-size:15px" onclick="__previewGradeTap('+g+',this)">'+g+' 年級</button>';
+    box.innerHTML=html;
+  }
+  var hs=document.getElementById("heroSmall");
+  if(hs)hs.textContent="預覽模式 · "+window.__previewGrade+" 年級 · 姊姊陪你體驗";
+  var fb=document.getElementById("foxBubble");
+  if(fb)fb.textContent="嗨！我是姊姊，這是預覽模式，各模式都點進去玩玩看，喜歡再正式開始！";
+  window.scrollTo(0,0);
+};
+window.__guestJoinTap=function(){
+  if(window.__entryReady)return; /* 主程式已綁定 guestBarJoin */
+  window.__pendingEntry="formal";window.__previewMode=false;
+  var bar=document.getElementById("guestBar");if(bar)bar.classList.add("hidden");
+  var m=document.getElementById("entryModal");if(m)m.classList.add("hidden");
+  var gate=document.getElementById("gate");if(gate)gate.classList.remove("hidden");
+  if(document.body){document.body.classList.remove("preview-on");document.body.classList.add("gate-open")}
+  window.scrollTo(0,0);
+};
+window.__guestTrialTap=function(btn){
+  if(window.__entryReady)return; /* 主程式已綁定試玩 */
+  window.__pendingTrial=true;
+  if(btn)btn.textContent="準備中…";
+};
 window.__entryTap=function(kind){
-  if(window.__entryReady)return; /* 主程式已接手，交給它處理 */
+  if(window.__entryReady){
+    /* 就緒後 inline 也能直接執行，不只靠 addEventListener 單一綁定 */
+    if(kind==="preview"&&window.__enterPreview){window.__enterPreview();return}
+    if(kind==="formal"&&window.__formalEntry){window.__formalEntry();return}
+  }
   window.__pendingEntry=kind;
+  if(kind==="preview"){window.__previewShell();return}
   var pv=document.getElementById("previewStart"),fm=document.getElementById("formalStart");
-  if(pv)pv.textContent=kind==="preview"?"準備中…":"預覽體驗";
+  if(pv)pv.textContent="預覽體驗";
   if(fm)fm.textContent=kind==="formal"?"往下填資料 ↓":"正式開始";
   if(kind==="formal"){
     var modal=document.getElementById("entryModal");
@@ -2735,8 +2789,8 @@ body.preview-on .pet-widget{bottom:calc(162px + max(env(safe-area-inset-bottom,0
 <div class="guest-bar hidden" id="guestBar">
   <span id="guestBarText">預覽模式・姊姊陪你體驗，進度不會保存</span>
   <span class="trial-grades" id="previewGrades" aria-label="預覽切換年級" style="margin:0"></span>
-  <button class="btn ghost" id="guestBarTrial" type="button">試玩 3 題</button>
-  <button class="btn solid" id="guestBarJoin" type="button">正式開始</button>
+  <button class="btn ghost" id="guestBarTrial" type="button" onclick="__guestTrialTap(this)">試玩 3 題</button>
+  <button class="btn solid" id="guestBarJoin" type="button" onclick="__guestJoinTap()">正式開始</button>
 </div>
 
 <!-- 寵物陪學小工具 -->
@@ -3814,6 +3868,7 @@ body.preview-on .pet-widget{bottom:calc(162px + max(env(safe-area-inset-bottom,0
     <details class="parent-box" id="updateLog" open><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>更新優化項目（最近更新）</summary>
       <p style="margin:4px 0 0;color:var(--muted);font-weight:700">怪獸學院持續更新中，這裡列最近的更新與優化，讓家長知道孩子玩到的內容有什麼變化。</p>
       <ul class="update-list">
+        <li><span class="update-date">2026/12/18</span><div><b>預覽點擊修復</b><p>手機點「預覽體驗」改成立刻進站：不用等整頁載完，姊姊陪玩、年級可切換、各模式都能試玩；正式開始也一樣立刻反應。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>預覽體驗模式上線</b><p>進站先跳出視窗選「預覽體驗」或「正式開始」：預覽不用填資料，怪獸姊姊陪玩，各模式都能試玩、也能切換年級看難度，預覽不保存進度；喜歡再正式開始填年級、名字、選怪獸。首頁維持原本版面。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>題庫擴充至 1,287 題，目標 3,000 題</b><p>今天新增約 280 題；之後每週一、週四各加約 250 題（每週約 500 題），約一個月達 3,000 題，達標後改為每週持續更新。出題加入去重與「近期答對降權」，孩子比較不會一直遇到同一題；學習單也不再重複同一模板。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>怪獸星球大冒險</b><p>新增教怪獸小老師模式、星星商店 14 件配件、12 個成就證書（可下載列印）＋怪獸的信、世界地圖（收集星星碎片修復飛船、逐區解鎖），以及家長指定弱點專練。</p></div></li>
@@ -12772,7 +12827,8 @@ if(typeof renderAdminLock==="function"){
 <script>
 "use strict";
 /* ═══ 預覽操作模式：不用填資料完整體驗，預設姊姊、年級可切換、不存進度 ═══ */
-window.__previewMode=false;
+if(typeof $!=="function")window.$=function(id){return document.getElementById(id)};
+if(typeof window.__previewMode==="undefined")window.__previewMode=false;
 var previewToastAt=0;
 function previewNote(){
   var now=Date.now();
@@ -12816,9 +12872,14 @@ function renderPreviewGrades(){
   });
 }
 function hideEntryModal(){var m=$("entryModal");if(m)m.classList.add("hidden")}
+var __lastEnterPreview=0;
 function enterPreview(){
+  var now=Date.now();
+  if(now-__lastEnterPreview<800)return; /* inline＋listener 同一次點擊只執行一次 */
+  __lastEnterPreview=now;
   hideEntryModal();
-  if(profile.pet&&!window.__previewMode){
+  var hasProfile=(typeof profile!=="undefined"&&profile);
+  if(hasProfile&&profile.pet&&!window.__previewMode){
     /* 已正式建檔：直接回到站內，不進預覽 */
     $("gate").classList.add("hidden");
     document.body.classList.remove("gate-open");
@@ -12826,20 +12887,25 @@ function enterPreview(){
   }
   window.__previewMode=true;
   document.body.classList.add("preview-on");
-  var g=(typeof gateSel!=="undefined"&&gateSel.grade)||currentGrade||3;
-  profile.grade=g;
-  profile.name="預覽小朋友";
-  profile.pet=PETS[0]; /* 預設姊姊 */
+  var g=(window.__pendingGate&&window.__pendingGate.grade)||window.__previewGrade
+    ||(typeof gateSel!=="undefined"&&gateSel.grade)
+    ||(typeof currentGrade!=="undefined"&&currentGrade)||3;
+  window.__previewGrade=g;
+  if(hasProfile){
+    profile.grade=g;
+    profile.name="預覽小朋友";
+    if(typeof PETS!=="undefined"&&PETS&&PETS[0])profile.pet=PETS[0]; /* 預設姊姊 */
+  }
   $("gate").classList.add("hidden");
   document.body.classList.remove("gate-open");
   if(typeof syncAllGrades==="function")syncAllGrades(g);
   $("heroSmall").textContent="預覽模式 · "+g+" 年級 · 姊姊陪你體驗";
   $("foxBubble").textContent="嗨！我是姊姊，這是預覽模式，各模式都點進去玩玩看，喜歡再正式開始！";
   var heroPet=$("foxImg");
-  heroPet.title="點姊姊說話";
-  heroPet.setAttribute("aria-label","陪學小怪獸姊姊，點一下聽打氣話");
+  if(heroPet){heroPet.title="點姊姊說話";
+    heroPet.setAttribute("aria-label","陪學小怪獸姊姊，點一下聽打氣話")}
   $("petTag").innerHTML="預覽模式 · 陪學小怪獸 <b>姊姊</b>";
-  $("petDesc").textContent=profile.pet.desc;
+  if(hasProfile&&profile.pet&&profile.pet.desc)$("petDesc").textContent=profile.pet.desc;
   if(typeof syncLivePets==="function")syncLivePets();
   $("petWidget").classList.remove("hidden");
   if(typeof renderPet==="function")renderPet();
@@ -12902,13 +12968,25 @@ document.addEventListener("click",function(e){
     pToast("預覽模式不保存進度；正式開始建檔後就能產生進度碼");
   }
 },true);
+window.__enterPreview=enterPreview;
+window.__formalEntry=formalEntry;
+window.__previewGradeApply=function(g){
+  if(typeof syncAllGrades==="function")syncAllGrades(g);
+  if(typeof profile!=="undefined"&&profile)profile.grade=g;
+  var hs=$("heroSmall");if(hs)hs.textContent="預覽模式 · "+g+" 年級 · 姊姊陪你體驗";
+  var fb=$("foxBubble");if(fb)fb.textContent="預覽模式：這是 "+g+" 年級的難度，各模式都點進去玩玩看！";
+  renderPreviewGrades();
+};
 /* 主程式就緒：接手首屏入口，並執行載入期間先點下的選擇 */
 window.__entryReady=true;
 if(typeof profile!=="undefined"&&profile.pet&&$("gate").classList.contains("hidden"))hideEntryModal();
 $("previewStart").textContent="預覽體驗";
 $("formalStart").textContent="正式開始";
-if(window.__pendingEntry==="preview"){window.__pendingEntry="";enterPreview()}
+if(window.__pendingEntry==="preview"){window.__pendingEntry="";__lastEnterPreview=0;enterPreview()}
 else if(window.__pendingEntry==="formal"){window.__pendingEntry="";formalEntry()}
+if(window.__pendingTrial){window.__pendingTrial=false;
+  var tb=$("guestBarTrial");if(tb)tb.textContent="試玩 3 題";
+  if(typeof openTrial==="function")openTrial()}
 </script>
 </body>
 </html>
