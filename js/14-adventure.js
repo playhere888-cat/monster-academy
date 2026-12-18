@@ -111,9 +111,9 @@ function shopOverlayArt(id){
     case "gem-badge":return '<g><path d="M107 142 L132 164 L107 198 L82 164Z" fill="#5d9db8"'+o+'/>'
       +'<path d="M82 164 H132 M107 142 L96 164 L107 198 L118 164Z" fill="none" stroke="#dff3f7" stroke-width="4"/>'
       +'<circle cx="107" cy="142" r="7" fill="#f0b84a"'+o+'/></g>';
-    case "cape":return '<g><path d="M52 132 Q20 160 26 212 Q58 196 76 206 Q66 166 76 140Z" fill="#c2514a"'+o+'/>'
-      +'<path d="M162 132 Q194 160 188 212 Q156 196 138 206 Q148 166 138 140Z" fill="#c2514a"'+o+'/>'
-      +'<circle cx="107" cy="146" r="10" fill="#f0b84a"'+o+'/></g>';
+    case "cape":return "";
+    case "cape-back":return '<g><path d="M70 124 Q107 112 144 124 Q176 160 190 214 Q160 204 138 212 Q107 202 76 212 Q54 204 24 214 Q38 160 70 124Z" fill="#c2514a"'+o+'/>'
+      +'<path d="M76 212 Q86 176 82 140 M138 212 Q128 176 132 140" stroke="#9e3f39" stroke-width="4" fill="none" stroke-linecap="round"/></g>';
     case "balloon":return '<g><path d="M178 118 Q168 96 182 76" stroke="'+ink+'" stroke-width="4" fill="none" stroke-linecap="round"/>'
       +'<path d="M184 18 l8.5 17.5 19.2 2.6 -14 13.4 3.5 19 -17.2 -9.2 -17.2 9.2 3.5 -19 -14 -13.4 19.2 -2.6Z" fill="#e07a4f"'+o+'/>'
       +'<circle cx="176" cy="42" r="4" fill="#fff3da"/></g>';
@@ -137,11 +137,18 @@ function shopLayer(){
   });
   return parts?'<svg class="evo-layer shop-layer" viewBox="0 0 214 226" aria-hidden="true" focusable="false">'+parts+"</svg>":"";
 }
+/* 披風畫在怪獸身體後面，前面只留扣子 */
+function shopBackLayer(){
+  var eq=plusState().shop.equipped;
+  var on=Object.keys(eq).some(function(k){return eq[k]==="cape"});
+  return on?'<svg class="evo-layer shop-back" viewBox="0 0 214 226" aria-hidden="true" focusable="false">'+shopOverlayArt("cape-back")+"</svg>":"";
+}
 /* 商店配件疊到全站每一隻怪獸身上 */
 var _plusPetStageHTML=petStageHTML;
 petStageHTML=function(id,mood,level){
-  var html=_plusPetStageHTML(id,mood,level),layer=shopLayer();
+  var html=_plusPetStageHTML(id,mood,level),layer=shopLayer(),back=shopBackLayer();
   if(layer)html=html.replace(/<\/span>$/,layer+"</span>");
+  if(back)html=html.replace(/^(<span class="pet-art"[^>]*>)/,"$1"+back);
   return html;
 };
 window.petArtHTML=petStageHTML;
@@ -161,7 +168,7 @@ function renderShop(){
   var filters=[["all","全部"],["head","帽子"],["face","臉上"],["body","身上"],["fun","搞怪零件"]];
   var items=SHOP_ITEMS.filter(function(it){return shopFilter==="all"||it.slot===shopFilter});
   box.innerHTML='<div class="shop-top"><div class="shop-preview">'
-    +petStageHTML(pet.id,"happy",currentPetLevel())
+    +petStageHTML(pet.id,"idle",currentPetLevel())
     +"<b>"+esc(pet.name)+"</b><span>目前裝扮："+(equippedNames.length?esc(equippedNames.join("、")):"還沒有配件")+"</span>"
     +(equippedNames.length?'<div style="margin-top:10px"><button class="btn ghost" type="button" id="shopRemoveAll">全部卸下</button></div>':"")
     +'</div><div><div class="shop-balance">你有 ★ '+petState.stars+' 顆星星</div>'

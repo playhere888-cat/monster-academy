@@ -2385,3 +2385,8 @@ html.xmas .entry::before,html.fest-on:not(.xmas):not(.fest-solemn) .entry::befor
 .tb-progress .tb-sel{display:block;margin-top:8px;font-weight:900;color:var(--green)}
 .tb-progress select{width:100%;margin-top:5px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:10px 14px;background:var(--paper);min-height:48px}
 .tb-progress .tb-note{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+
+/* 商店披風在身體後面 */
+.pet-art>.shop-back{z-index:0}
+.pet-art>svg:not(.evo-layer){position:relative;z-index:1}
+.pet-art>.evo-layer:not(.shop-back){z-index:2}
