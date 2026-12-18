@@ -2257,22 +2257,24 @@ min-height:96px;resize:vertical;box-sizing:border-box}
  display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 14px 90px}
 .designer.hidden{display:none}
 .designer-card{background:var(--paper);border-radius:28px;max-width:860px;width:100%;
- padding:22px;box-shadow:var(--shadow)}
+ min-width:0;padding:22px;box-shadow:var(--shadow)}
 .designer-card h3{color:var(--green);font-size:26px;margin:0 0 4px}
 .designer-lead{color:var(--muted);font-weight:700;margin:0 0 16px}
-.design-layout{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start}
-.design-preview{position:sticky;top:10px;text-align:center;
+/* 欄寬用 minmax(0,…) 並讓子項 min-width:0，選項的最小內容寬度才不會把版面撐出卡片外 */
+.design-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
+.design-layout>*{min-width:0}
+.design-preview{position:sticky;top:10px;text-align:center;min-width:0;max-width:100%;
  background:linear-gradient(165deg,#e2f3f7,#e2f5e9);border-radius:24px;padding:14px}
 .design-preview .pet-art{max-width:230px;margin:0 auto}
 .design-preview b{display:block;font-size:22px;color:var(--green);margin-top:6px}
 .design-evo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:12px}
-.design-evo-step{text-align:center;font-size:11px;color:var(--muted);font-weight:700}
+.design-evo-step{text-align:center;font-size:11px;color:var(--muted);font-weight:700;min-width:0;overflow-wrap:anywhere}
 .design-evo-step b{display:block;font-size:12px;color:var(--green);margin:0}
 .design-evo-step .pet-art{max-width:52px;margin:0 auto}
 .design-group{margin-bottom:16px}
 .design-group h4{color:var(--green);font-size:19px;margin:0 0 8px}
 .design-opts{display:flex;flex-wrap:wrap;gap:10px}
-.design-opt{min-height:56px;padding:10px 18px;border:3px solid var(--line);border-radius:18px;
+.design-opt{min-height:56px;min-width:0;padding:10px 18px;border:3px solid var(--line);border-radius:18px;
  background:#fff;font-family:inherit;font-size:18px;font-weight:900;color:var(--ink);cursor:pointer}
 .design-opt:hover{border-color:var(--amber)}
 .design-opt.on{border-color:var(--orange);background:#fff3da;box-shadow:0 8px 18px rgba(159,94,57,.18)}
@@ -2281,10 +2283,60 @@ min-height:96px;resize:vertical;box-sizing:border-box}
 .design-name-row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px}
 .design-name-row input{flex:1 1 160px;min-width:0;min-height:60px;font-family:inherit;font-size:22px;
  font-weight:900;padding:10px 16px;border:3px solid var(--line);border-radius:18px;color:var(--ink)}
+.design-name-row .btn{min-width:0}
 .design-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.design-actions .btn{min-height:60px;font-size:19px}
-@media(max-width:720px){.design-layout{grid-template-columns:1fr}
- .design-preview{position:static}.design-opt{flex:1 1 42%}}
+.design-actions .btn{min-height:60px;min-width:0;font-size:19px}
+@media(max-width:720px){
+ .designer{padding:12px 10px 90px}
+ .designer-card{padding:18px 16px;border-radius:24px}
+ /* 手機改直向排列：預覽縮小固定在上方，往下滑選選項時仍看得到怪獸變化 */
+ .design-layout{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+ .design-preview{position:sticky;top:8px;z-index:5;display:flex;align-items:center;
+  justify-content:center;gap:14px;padding:10px 14px;box-shadow:0 10px 24px rgba(46,64,58,.16)}
+ .design-preview .pet-art{width:104px;max-width:104px;flex:none;margin:0}
+ .design-preview b{margin:0;font-size:24px;overflow-wrap:anywhere}
+ .design-evo,.design-preview .ver-note{display:none}
+ .design-opt{flex:0 0 calc(50% - 5px);padding:10px 8px;font-size:17px}
+ .color-dot{width:22px;height:22px;margin-right:6px;vertical-align:-5px}
+ .design-name-row{flex-wrap:nowrap}
+ .design-name-row input{flex:1 1 0;font-size:20px;padding:10px 12px}
+ .design-name-row .btn{flex:0 0 auto;padding:10px 14px;font-size:17px!important}
+ .design-actions .btn{flex:1 1 100%}
+}
+
+/* ── 家長後台版面修正：格線下限歸零、統計標籤不斷孤字、欄位不溢出 ── */
+.report-grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.report-stat{min-width:0;padding:16px 10px}
+.report-stat b{overflow-wrap:anywhere}
+.report-stat span{display:block;line-height:1.5;overflow-wrap:anywhere}
+.subj-bar{grid-template-columns:64px minmax(0,1fr) 118px}
+.subj-bar>*{min-width:0}
+.admin-grid{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.admin-field{min-width:0}
+.admin-field label{overflow-wrap:anywhere}
+.admin-field select,.admin-field input{min-width:0;max-width:100%}
+.admin-check{min-width:0}
+.admin-check input{flex:none}
+.fest-admin-grid{grid-template-columns:repeat(auto-fill,minmax(min(158px,100%),1fr))}
+.fest-admin-btn{min-width:0;overflow-wrap:anywhere}
+.cal-admin-item .ca-main{flex:1 1 180px;min-width:min(180px,100%)}
+.cal-admin-item .btn{min-width:0}
+#parents .qactions .btn{min-width:0}
+.lock-row input{min-width:0;max-width:100%}
+/* 桌機：行事曆備註欄加寬、新密碼欄不整排拉長 */
+@media(min-width:721px){
+ #calSettings .admin-grid .admin-field:nth-child(5){grid-column:span 2}
+ #parentAdmin .admin-grid .admin-field:only-child{max-width:440px}
+}
+/* 家長專區閱讀時收起右下怪獸膠囊，不壓住後台文字與按鈕 */
+.pet-widget{transition:opacity .25s ease,transform .25s ease}
+body.in-parents .pet-widget{opacity:0;pointer-events:none;transform:translateY(14px)}
+@media(prefers-reduced-motion:reduce){.pet-widget{transition:none}}
+@media(max-width:640px){
+ .subj-bar{grid-template-columns:52px minmax(0,1fr) 96px}
+ .fest-admin-grid{grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr))}
+ #parents .qactions .btn{flex:1 1 auto;justify-content:center}
+}
 </style>
 </head>
 <body class="gate-open">
@@ -6251,7 +6303,7 @@ var html='<div class="report-grid">'+
 '<div class="report-stat"><b>'+r.total+'</b><span>累計練習題數</span></div>'+
 '<div class="report-stat"><b>'+(r.total?acc+"%":"—")+'</b><span>整體答對率</span></div>'+
 '<div class="report-stat"><b>'+streakDays()+' 天</b><span>連續練習</span></div>'+
-'<div class="report-stat"><b>'+LS.wrong.length+' 題</b><span>錯題待重練（已學會 '+LS.learned+'）</span></div></div>';
+'<div class="report-stat"><b>'+LS.wrong.length+' 題</b><span>錯題待重練<br>已學會 '+LS.learned+' 題</span></div></div>';
 if(!r.total){
 html+='<div class="empty-note">還沒有練習紀錄。先陪孩子完成一回合練習或挑戰，這裡就會出現各科答對率和弱點科目。</div>';
 }else{
@@ -8193,13 +8245,13 @@ function renderPointsOverview(){
   });
   var petName=(typeof profile!=="undefined"&&profile.pet)?profile.pet.name:"小怪獸";
   var html='<div class="report-grid">'+
-    '<div class="report-stat"><b>'+petState.stars+'</b><span>星星（'+esc(petName)+' Lv.'+currentPetLevel()+'・經驗 '+petState.xp+'）</span></div>'+
+    '<div class="report-stat"><b>'+petState.stars+'</b><span>星星<br>'+esc(petName)+' Lv.'+currentPetLevel()+'・經驗 '+petState.xp+'</span></div>'+
     '<div class="report-stat"><b>'+streakDays()+' 天</b><span>連續練習</span></div>'+
     '<div class="report-stat"><b>'+stageStarsTotal()+'</b><span>闖關星星</span></div>'+
     '<div class="report-stat"><b>'+petState.coins+'</b><span>金幣</span></div>'+
     '<div class="report-stat"><b>'+r.correct+' / '+r.total+'</b><span>累計答對／答題'+(acc!=null?"（"+acc+"%）":"")+'</span></div>'+
-    '<div class="report-stat"><b>'+(bestContest?bestContest.pct+" 分":"—")+'</b><span>競賽模擬最佳'+
-      (bestContest?"（"+esc(contestDisplayName(bestContest))+"）":"（還沒有紀錄）")+'</span></div></div>';
+    '<div class="report-stat"><b>'+(bestContest?bestContest.pct+" 分":"—")+'</b><span>競賽模擬最佳<br>'+
+      (bestContest?esc(contestDisplayName(bestContest)):"還沒有紀錄")+'</span></div></div>';
   var order=["國語","數學","英文","生活","自然","社會"];
   var bars=order.filter(function(s){return LS.stats[s]}).map(function(s){
     var st=LS.stats[s],rate=st.total?Math.round(st.correct/st.total*100):0;
@@ -10048,7 +10100,7 @@ var html='<div class="report-grid">'+
 '<div class="report-stat"><b>'+Object.keys(practiceDays).length+' 天</b><span>練習／造訪天數</span></div>'+
 '<div class="report-stat"><b>'+totalAnswers+'</b><span>累計答題數</span></div>'+
 '<div class="report-stat"><b>'+(visitStats.last?fmtTime(visitStats.last):"—")+'</b><span>最近造訪</span></div>'+
-'<div class="report-stat"><b>'+(window.__bankTotal||0)+' 題</b><span>題庫總題數（易 '+(window.__bankByDiff?window.__bankByDiff[1]:0)+'／中 '+(window.__bankByDiff?window.__bankByDiff[2]:0)+'／難 '+(window.__bankByDiff?window.__bankByDiff[3]:0)+'，另有數學即時出題）</span></div></div>';
+'<div class="report-stat"><b>'+(window.__bankTotal||0)+' 題</b><span>題庫總題數<br>易 '+(window.__bankByDiff?window.__bankByDiff[1]:0)+'／中 '+(window.__bankByDiff?window.__bankByDiff[2]:0)+'／難 '+(window.__bankByDiff?window.__bankByDiff[3]:0)+'<br>另有數學即時出題</span></div></div>';
 var gradeRows=[];
 for(var g=1;g<=6;g++)gradeRows.push([g+" 年級",Number(visitStats.grades[g])||0]);
 html+='<h5 style="color:var(--green);font-size:16px;margin:6px 0 4px">各年級使用分布（答題次數）</h5>'+
@@ -10349,7 +10401,7 @@ renderVisitStats();renderCloudSettings();
 <div class="designer hidden" id="designer" role="dialog" aria-modal="true" aria-labelledby="designerTitle">
   <div class="designer-card">
     <h3 id="designerTitle">設計我的怪獸</h3>
-    <p class="designer-lead">點大按鈕選身體、顏色、眼睛、觸角、嘴巴、手臂、尾巴、花紋和配件，右邊會馬上變給你看。設計好幫牠取名字，牠就會陪你學習、升級進化！</p>
+    <p class="designer-lead">點大按鈕選身體、顏色、眼睛、觸角、嘴巴、手臂、尾巴、花紋和配件，怪獸會馬上變給你看。設計好幫牠取名字，牠就會陪你學習、升級進化！</p>
     <div class="design-layout">
       <div class="design-preview">
         <div id="designPreview" role="img" aria-label="自訂怪獸預覽"></div>
@@ -10719,6 +10771,14 @@ if(typeof encodeProgress==="function"&&typeof decodeProgress==="function"
 }
 refreshCustomPetEntry();
 buildGate();gateCheck();
+/* 家長專區在畫面中央時收起怪獸膠囊，避免壓住後台內容 */
+(function(){
+ var sec=$("parents");
+ if(!sec||!("IntersectionObserver" in window))return;
+ new IntersectionObserver(function(es){
+   document.body.classList.toggle("in-parents",es[0].isIntersecting);
+ },{rootMargin:"-35% 0px -35% 0px"}).observe(sec);
+})();
 </script>
 
 </body>
