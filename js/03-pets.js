@@ -303,8 +303,9 @@ function xpForLevel(level){ /* 累積到該等級所需的總經驗 */
   return total;
 }
 function evoLayer(stage){
-  var xmas=document.documentElement.classList.contains("xmas");
-  var fest=window.__festAccessory||null;
+  /* 節慶期間全站免費穿節慶造型；節慶過後只有在商店買下並穿上的造型才會出現 */
+  var fest=window.__festAccessory||(typeof window.__petFestOutfit==="function"?window.__petFestOutfit():null)||null;
+  var xmas=document.documentElement.classList.contains("xmas")||fest==="xmas";
   if(stage<=0&&!xmas&&!fest)return "";
   var parts="";
   if(stage>=2){ /* 圍巾 */

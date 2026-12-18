@@ -3,7 +3,7 @@
    教怪獸（孩子當老師）／世界地圖闖關（修復飛船）／星星商店裝扮／
    成就證書＋怪獸的信／家長指定弱點專練。全部原創玩法，狀態併入進度碼。 */
 function plusDefault(){
-  return{shop:{owned:[],equipped:{head:"",face:"",body:"",fun:""}},
+  return{shop:{owned:[],equipped:{head:"",face:"",body:"",fun:"",fest:""}},
     teach:{plays:0,points:0,total:0,full:0,best:0},
     certs:{read:[]},weak:null};
 }
@@ -13,7 +13,7 @@ function plusState(){
   if(!p.shop||typeof p.shop!=="object")p.shop=d.shop;
   if(!Array.isArray(p.shop.owned))p.shop.owned=[];
   if(!p.shop.equipped||typeof p.shop.equipped!=="object")p.shop.equipped=d.shop.equipped;
-  ["head","face","body","fun"].forEach(function(k){
+  ["head","face","body","fun","fest"].forEach(function(k){
     if(typeof p.shop.equipped[k]!=="string")p.shop.equipped[k]="";
   });
   if(!p.teach||typeof p.teach!=="object")p.teach=d.teach;
@@ -64,6 +64,19 @@ var SHOP_ITEMS=[
  {id:"wand",name:"魔法棒",slot:"fun",slotName:"搞怪零件",price:15,desc:"揮一下就有星星",color:"#f0b84a"},
  {id:"rocket",name:"迷你火箭",slot:"fun",slotName:"搞怪零件",price:22,desc:"背著小火箭出發",color:"#7fb6d9"}
 ];
+/* 節慶造型：節慶期間全站怪獸免費自動穿上；節慶結束後怪獸恢復原樣，造型改在商店販售 */
+var FEST_OUTFIT_IDS=["newyear","cny","lantern","children","qingming","mothers","dragonboat","fathers",
+  "zhongyuan","midautumn","teachers","national","halloween","dongzhi","xmas","eve"];
+if(typeof FEST==="object")FEST_OUTFIT_IDS.forEach(function(k){
+  if(!FEST[k])return;
+  SHOP_ITEMS.push({id:"fest-"+k,fest:k,name:FEST[k].name+"造型",slot:"fest",slotName:"節慶造型",price:15,
+    desc:"節慶期間免費穿，過節後可以買來收藏",color:FEST[k].a||"#c2514a"});
+});
+function festOutfitActive(it){return !!(it&&it.fest&&window.__festAccessory===it.fest)}
+window.__petFestOutfit=function(){
+  var id=plusState().shop.equipped.fest,it=shopItem(id);
+  return it&&it.fest?it.fest:null;
+};
 function shopItem(id){
   for(var i=0;i<SHOP_ITEMS.length;i++)if(SHOP_ITEMS[i].id===id)return SHOP_ITEMS[i];
   return null;
@@ -165,7 +178,7 @@ function renderShop(){
   var equippedNames=Object.keys(p.shop.equipped).map(function(k){
     var it=shopItem(p.shop.equipped[k]);return it?it.name:"";
   }).filter(Boolean);
-  var filters=[["all","全部"],["head","帽子"],["face","臉上"],["body","身上"],["fun","搞怪零件"]];
+  var filters=[["all","全部"],["head","帽子"],["face","臉上"],["body","身上"],["fun","搞怪零件"],["fest","節慶造型"]];
   var items=SHOP_ITEMS.filter(function(it){return shopFilter==="all"||it.slot===shopFilter});
   box.innerHTML='<div class="shop-top"><div class="shop-preview">'
     +petStageHTML(pet.id,"idle",currentPetLevel())
@@ -181,6 +194,10 @@ function renderShop(){
     +items.map(function(it){
       var owned=p.shop.owned.indexOf(it.id)>=0;
       var equipped=p.shop.equipped[it.slot]===it.id;
+      var freeNow=festOutfitActive(it);
+      if(freeNow&&!owned)return '<div class="shop-card equipped"><span class="shop-ic">'+shopIcon(it)+"</span>"
+        +"<h4>"+esc(it.name)+"</h4><p>"+esc(it.slotName)+"・現在是"+esc(FEST[it.fest].name)+"，全部怪獸免費穿戴中</p>"
+        +'<div class="shop-price">活動中免費</div><button class="btn ghost" type="button" disabled>節慶結束後開賣</button></div>';
       var btn=equipped?'<button class="btn ghost" type="button" data-shop-remove="'+it.id+'">卸下來</button>'
         :owned?'<button class="btn solid" type="button" data-shop-wear="'+it.id+'">穿上去</button>'
         :'<button class="btn solid-o" type="button" data-shop-buy="'+it.id+'"'+(petState.stars<it.price?" disabled":"")+">用 ★ "+it.price+" 買</button>";
@@ -222,7 +239,7 @@ function renderShop(){
   });
   var removeAll=$("shopRemoveAll");
   if(removeAll)removeAll.onclick=function(){
-    ["head","face","body","fun"].forEach(function(k){p.shop.equipped[k]=""});
+    ["head","face","body","fun","fest"].forEach(function(k){p.shop.equipped[k]=""});
     refreshPetArt();renderShop();toast("配件全部卸下來了");
   };
 }
@@ -874,7 +891,7 @@ function sanitizePlus(data){
   if(src.shop){
     p.shop.owned=(Array.isArray(src.shop.owned)?src.shop.owned:[])
       .filter(function(id){return !!shopItem(id)});
-    ["head","face","body","fun"].forEach(function(slot){
+    ["head","face","body","fun","fest"].forEach(function(slot){
       var id=src.shop.equipped&&src.shop.equipped[slot];
       var it=shopItem(id);
       p.shop.equipped[slot]=(it&&it.slot===slot&&p.shop.owned.indexOf(id)>=0)?id:"";
