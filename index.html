@@ -771,6 +771,14 @@ body{background:linear-gradient(180deg,#dff2f7 0%,#eef8f1 46%,#fff8ea 100%);back
 .parent-box summary{cursor:pointer;font-weight:900;color:#1c5a50;font-size:19px;padding:16px 0;min-height:52px;list-style:none}
 .parent-box summary::-webkit-details-marker{display:none}
 .parent-box .tips{margin-top:6px}
+/* 家長專區：更新優化項目 */
+.update-list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:12px}
+.update-list li{display:flex;gap:12px;align-items:flex-start;background:#f4faf7;border:2px solid #e3f0ee;border-radius:18px;padding:12px 14px}
+.update-date{flex:none;font-weight:900;color:#fff;background:var(--green,#1c7a63);border-radius:999px;padding:3px 10px;font-size:13.5px;margin-top:2px;white-space:nowrap}
+.update-list b{color:#1c5a50}
+.update-list p{margin:2px 0 0;color:var(--muted,#4a5a56);font-weight:700;line-height:1.65}
+@media(max-width:560px){.update-list li{flex-direction:column;gap:6px}}
+
 .faq-box{margin-top:18px}
 .faq-box .faq-lead{margin:0 0 6px;color:var(--muted);font-weight:700}
 .faq-group{margin:18px 0 4px;color:var(--green);font-size:16px;font-weight:900}
@@ -3803,6 +3811,17 @@ body.preview-on .pet-widget{bottom:calc(162px + max(env(safe-area-inset-bottom,0
       </div>
       <button class="btn solid" id="a2hsOpen" type="button">看加入步驟</button>
     </div>
+    <details class="parent-box" id="updateLog" open><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>更新優化項目（最近更新）</summary>
+      <p style="margin:4px 0 0;color:var(--muted);font-weight:700">怪獸學院持續更新中，這裡列最近的更新與優化，讓家長知道孩子玩到的內容有什麼變化。</p>
+      <ul class="update-list">
+        <li><span class="update-date">2026/12/18</span><div><b>預覽體驗模式上線</b><p>進站先跳出視窗選「預覽體驗」或「正式開始」：預覽不用填資料，怪獸姊姊陪玩，各模式都能試玩、也能切換年級看難度，預覽不保存進度；喜歡再正式開始填年級、名字、選怪獸。首頁維持原本版面。</p></div></li>
+        <li><span class="update-date">2026/12/18</span><div><b>題庫擴充至 1,287 題，目標 3,000 題</b><p>今天新增約 280 題；之後每週一、週四各加約 250 題（每週約 500 題），約一個月達 3,000 題，達標後改為每週持續更新。出題加入去重與「近期答對降權」，孩子比較不會一直遇到同一題；學習單也不再重複同一模板。</p></div></li>
+        <li><span class="update-date">2026/12/18</span><div><b>怪獸星球大冒險</b><p>新增教怪獸小老師模式、星星商店 14 件配件、12 個成就證書（可下載列印）＋怪獸的信、世界地圖（收集星星碎片修復飛船、逐區解鎖），以及家長指定弱點專練。</p></div></li>
+        <li><span class="update-date">2026/12/18</span><div><b>版面與載入修正</b><p>年級按鈕與 7 隻小怪獸改為頁面一開就顯示，不用等載入；按鈕一出現就能點。桌機版面加寬、低年級注音顏色加深更好讀；家長密碼重置加上成人驗證，避免孩子自己重置。</p></div></li>
+        <li><span class="update-date">2026/12/18</span><div><b>家長後台與學習功能</b><p>家長後台（密碼保護、作答明細、學習月報、獎勵機制、護眼時間鎖定）、競賽模擬（卓越盃型／超越盃型／OMC型，原創非官方）、考前衝刺、英文口說跟讀、台灣節慶自動版面與怪獸行事曆陸續上線；訪客統計與留言功能啟用。</p></div></li>
+        <li><span class="update-date">2026/12/18</span><div><b>免責聲明更新</b><p>頁尾「免責聲明與來源出處」已更新，補上預覽模式、怪獸星球大冒險、開放題庫來源與授權、競賽模擬非官方、進度存裝置、訪客統計與留言、護眼提醒、免費無廣告等說明。</p></div></li>
+      </ul>
+    </details>
     <details class="parent-box"><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>家長指南與每週計畫（點開）</summary><div class="tips">
       <div class="tip"><div class="n"><span class="tip-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-book-clock"/></svg></span></div><h3>先複習，再寫新作業</h3><p>回家先花 10 分鐘回想今天學校教的什麼，再開始寫作業，記憶會牢很多。寫不出來的題目先做記號，最後一起看解析。</p></div>
       <div class="tip"><div class="n"><span class="tip-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-magnifier"/></svg></span></div><h3>錯題比對題更寶貴</h3><p>練習結束後的錯題整理，隔天再做一次同類題。能把昨天的錯題答對，就是最有成就感的進步證明。</p></div>
@@ -3884,7 +3903,8 @@ body.preview-on .pet-widget{bottom:calc(162px + max(env(safe-area-inset-bottom,0
         <p style="margin:0 0 8px">題目都是原創；競賽模擬（卓越盃型）、競賽模擬（超越盃型）、競賽模擬（OMC型）是<b>非官方原創模擬</b>，名稱僅作練習類型說明，與主辦單位無關，不保證與正式考試相同。考前衝刺日期是常見時程估計，請以學校公告為準、可手動修改。</p>
         <p style="margin:0 0 8px">進度存在<b>這台裝置的瀏覽器</b>，換裝置用進度碼搬，清除瀏覽資料可能遺失，請定期備份進度碼。我們不收集真名等個人資料，名字請用暱稱。</p>
         <p style="margin:0 0 8px">英文口說跟讀需要家長陪同允許麥克風；怪獸學院不保存錄音，語音辨識由瀏覽器服務提供（例如 Chrome 會把聲音送到 Google 辨識），介意可改玩聽音選字。獎勵由家長自行兌現，家長密碼只以雜湊存在裝置、不存明文，請妥善保存。</p>
-        <p style="margin:0">建議家長陪同、每天約 15 分鐘並注意護眼休息。外部連結（如康軒查詢）內容由該站負責。完整版見頁尾<a href="#disclaimer">「免責聲明與來源出處」</a>。</p>
+        <p style="margin:0 0 8px">預覽體驗不保存進度；教怪獸、星星商店、成就證書與世界地圖是站內遊戲獎勵，星星與配件沒有現金價值，證書是鼓勵性質、不是官方證明。訪客統計只計次數不收集個人資料；留言會送到站長信箱，請勿填孩子全名、學校班級。</p>
+        <p style="margin:0">建議家長陪同、每天約 15 分鐘並注意護眼休息。外部連結（如康軒查詢）內容由該站負責。完整版見頁尾<a href="#disclaimer">「免責聲明與來源出處」</a>（2026/12/18 更新）。</p>
       </div>
     </details>
   </section>
@@ -3916,20 +3936,24 @@ body.preview-on .pet-widget{bottom:calc(162px + max(env(safe-area-inset-bottom,0
   <div class="wrap">
     <details class="legal" id="disclaimer">
       <summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-shield"/></svg></span>免責聲明與來源出處</summary>
-      <p class="legal-intro">使用怪獸學院前，請先了解以下說明。點上方標題可以收合或再次展開這一區。</p>
+      <p class="legal-intro">使用怪獸學院前，請先了解以下說明。點上方標題可以收合或再次展開這一區。（最後更新：2026 年 12 月 18 日）</p>
       <div class="legal-grid">
         <div>
           <h4><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-scale"/></svg></span>免責聲明</h4>
           <ol>
-            <li><b>免費的複習輔助工具，不保證成績。</b>怪獸學院是免費學習工具，題目、答案與解析僅供練習參考，不保證成績提升，也不取代學校教學；實際教學內容與考試範圍請以學校老師說明與課本為準。</li>
+            <li><b>免費的複習輔助工具，不保證成績。</b>怪獸學院是免費學習工具，<b>沒有廣告、沒有內購、不用註冊</b>，孩子不會點到要花錢的東西。題目、答案與解析僅供練習參考，不保證成績提升，也不取代學校教學；實際教學內容與考試範圍請以學校老師說明與課本為準。</li>
             <li><b>依 108 課綱通用概念，不對應特定版本。</b>課程架構參考台灣十二年國民基本教育 108 課綱的通用核心概念整理，不對應康軒、南一、翰林或其他出版社的特定版本，單元順序與學校進度可能不同。怪獸學院與各出版社及學校沒有隸屬或合作關係，文中版本與商標名稱僅用於分類說明。</li>
             <li><b>學校版本與進度以學校公告為準。</b>教科書版本查詢來源為康軒各校版本查詢，資料僅供參考，怪獸學院無法自動帶入結果，請自行查證後逐科確認；實際使用版本與教學進度以學校公告為準。</li>
-            <li><b>題目為原創整理。</b>版面與玩法結構參考 playlearn.tw 的遊戲與學習單概念，題目內容為怪獸學院原創整理，未複製該站或其他題庫；如發現題目或答案有誤，歡迎回報，我們會儘快修正。</li>
+            <li><b>題目為原創整理，開放題庫依授權使用。</b>版面與玩法結構參考 playlearn.tw 的遊戲與學習單概念，題目以怪獸學院原創整理為主，未複製該站題庫；部分題目參考或改編自開放授權題庫（如 CC BY、MIT、Apache 等授權），依各授權條款標示出處，<b>不使用任何出版社題庫</b>。題庫持續擴充與校對中，如發現題目或答案有誤，歡迎在家長專區留言回報，我們會儘快修正。</li>
             <li><b>競賽模擬專區是非官方原創模擬。</b>「競賽模擬（卓越盃型）」「競賽模擬（超越盃型）」「競賽模擬（OMC型）」依各競賽公開的題型與配分方式設計，題目為原創，未複製歷屆試題；競賽名稱僅作練習類型說明，與各主辦單位沒有隸屬或合作關係，不保證與正式考試內容、難度或結果相同。報名與考試日期以各競賽官網公告為準。</li>
             <li><b>考前衝刺日期是常見時程估計。</b>期中、期末日期依台灣國小常見時程推估（期中約 11 月／4 月、期末約 1 月／6 月），每校不同，請以學校公告為準，並可在衝刺專區手動改成自己學校的日期。</li>
             <li><b>進度存在這台裝置的瀏覽器。</b>學習進度保存在裝置瀏覽器中，不上傳雲端；換裝置、換瀏覽器或清除瀏覽資料，進度可能遺失。請定期在家長專區產生「進度碼」自行備份，貼回來即可還原，也請勿把進度碼分享給陌生人。</li>
             <li><b>不收集真名等個人資料。</b>怪獸學院不需要註冊，也不收集真實姓名、學校、班級、座號或聯絡方式；「我的名字」請用小名或暱稱，不要填寫個人資料。</li>
-            <li><b>建議家長陪同，注意螢幕時間。</b>建議家長陪孩子一起使用、一起看錯題與報告；每天約 15 分鐘、短而規律即可。家長可在家長後台設定護眼時間（預設玩 20 分鐘、休息 5 分鐘），時間到畫面會鎖住提醒休息，倒數結束自動解鎖，請休息、看遠方、活動身體後再繼續。</li>
+            <li><b>建議家長陪同，注意螢幕時間。</b>建議家長陪孩子一起使用、一起看錯題與報告；每天約 15 分鐘、短而規律即可，並注意保持適當距離與光線。家長可在家長後台設定護眼時間（預設玩 20 分鐘、休息 5 分鐘，也可以關閉），時間到畫面會鎖住提醒休息，倒數結束自動解鎖；請讓孩子看遠方、眨眨眼睛、站起來活動身體後再繼續，如有眼睛不適請立即休息並諮詢專業醫師。</li>
+            <li><b>預覽體驗模式不保存進度。</b>進站可先選「預覽體驗」不用填資料試玩（怪獸姊姊陪玩、可切換年級看難度），預覽期間的答題、星星與裝扮<b>不會保存</b>，離開或重新整理即消失；要保留進度請選「正式開始」填年級、名字、選怪獸後再玩。</li>
+            <li><b>怪獸星球大冒險是站內遊戲獎勵。</b>教怪獸小老師、星星商店、成就證書、世界地圖與弱點專練為站內遊戲與鼓勵機制：星星、碎片與配件<b>沒有現金價值，不可兌換、購買或轉讓</b>；成就證書與怪獸的信是站內鼓勵內容，<b>不是學校或官方的學歷、檢定或競賽證明</b>。家長設定的獎勵由家長自行兌現，怪獸學院不提供實體獎品。</li>
+            <li><b>訪客統計只計次數，留言請勿填個人資料。</b>全站訪客數字由免費計數服務 hits.sh 統計（每台裝置每天只計 1 次），只記錄次數，不收集姓名、學校或任何個人資料。家長專區的留言會經留言服務（sendm8）送到怪獸學院信箱再轉交站長，僅用於回覆與改進網站；留言時請勿填寫孩子的全名、學校、班級、座號或聯絡方式。</li>
+            <li><b>英文口說與家長設定。</b>英文口說跟讀需要家長陪同允許麥克風；怪獸學院不保存錄音，語音辨識由瀏覽器服務提供（例如 Chrome 會把聲音送到 Google 辨識成文字），介意可改玩聽音選字。家長密碼只以雜湊形式存在裝置、不存明文，請妥善保存；忘記時可用進度碼或經成人驗證重置，重置只清密碼、不刪學習進度。</li>
             <li><b>外部連結由該站負責。</b>頁面中的外部連結（如康軒版本查詢、教育部課綱）連往第三方網站，其內容、正確性與隱私政策由該站負責，怪獸學院不為其背書；點開前請家長先確認。</li>
           </ol>
         </div>
@@ -3943,6 +3967,10 @@ body.preview-on .pet-widget{bottom:calc(162px + max(env(safe-area-inset-bottom,0
             <li>
               <a href="https://www.knsh.com.tw/service/version" target="_blank" rel="noopener noreferrer">康軒各校版本查詢</a>
               <span>學校教科書版本查詢來源；資料僅供參考，實際版本以學校公告為準。</span>
+            </li>
+            <li>
+              <b style="color:#ffffff">開放授權題庫（CC BY／MIT／Apache 等）</b>
+              <span>部分題目參考或改編自開放授權題庫，依各授權條款標示出處；怪獸學院不使用出版社題庫。</span>
             </li>
             <li>
               <a href="https://playlearn.tw/" target="_blank" rel="noopener noreferrer">playlearn.tw</a>
