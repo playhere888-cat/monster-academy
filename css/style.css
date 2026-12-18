@@ -2033,7 +2033,6 @@ min-height:96px;resize:vertical;box-sizing:border-box}
 .admin-field textarea:focus{outline:3px solid var(--mint);border-color:var(--green2)}
 .visit-note{margin:0 0 14px;color:var(--muted);font-weight:700}
 .cloud-status{font-weight:900;color:var(--orange-d);margin:10px 0 0}
-.msg-output{white-space:pre-wrap;word-break:break-word}
 
 /* ── 自行設計怪獸 ── */
 .designer{position:fixed;inset:0;z-index:360;background:rgba(46,64,58,.55);
@@ -2330,3 +2329,41 @@ body.preview-on .pet-widget{bottom:calc(162px + max(env(safe-area-inset-bottom,0
   .nav-toggle{flex:1 1 100%;min-height:36px;padding:4px}
 }
 @media(prefers-reduced-motion:reduce){.nav-toggle i{transition:none}}
+
+/* ═══ 版面檢測修正（2026-12-18 第二輪）═══ */
+/* 加入主畫面橫幅出現時整頁下移，怪獸對話泡泡不再被選單蓋住 */
+html.a2hs-space body:not(.parent-page){padding-top:calc(58px + env(safe-area-inset-top,0px))}
+/* 按鈕裡的圖示與文字對齊 */
+.gcard button{display:flex;align-items:center;justify-content:center;gap:8px}
+.type-tab .btn-ic,.empty-note .btn-ic{vertical-align:middle;margin-right:5px}
+/* 字卡按鈕不把兩三個字拆成兩行；第 5 顆補滿整列 */
+.flash-btns{grid-template-columns:repeat(5,minmax(0,1fr))}
+.flash-btns .btn{white-space:nowrap}
+/* 小字放大、對比加深 */
+.week-dots i{width:22px;height:22px;font-size:12px}
+.cal-tag,.type-tab small,.pet-pill .pl,.cal-count span,.evo-step b{font-size:13px}
+.type-tab.on small{color:#3a565d}
+.cal-tag.t-exam{color:#a83c36}
+.concept-card h3 .cc-tag{color:#4a3208}
+.sprint-plan .sp-day{background:var(--orange-d)}
+.gcard button{background:color-mix(in srgb,var(--gc) 86%,#000)}
+@media(max-width:860px){
+  .flash-btns{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flash-btns .btn{padding:10px 6px}
+  .flash-btns .btn:last-child:nth-child(odd){grid-column:1/-1}
+  .nav-in a{font-size:13.5px}
+}
+@media(max-width:350px){.nav-in a{font-size:12.5px}#wsKinds .pill{padding-left:6px;padding-right:6px;gap:4px;font-size:15px}}
+@media(max-width:560px){
+  /* 學習單種類一排兩個，文字不擠成三行 */
+  #wsKinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #wsKinds .lab{grid-column:1/-1}
+  #wsKinds .pill{white-space:nowrap}
+}
+.cal-more{text-align:center;margin:18px 0 6px}
+/* 手機：怪獸浮籤縮成頭像，不蓋住答案；點一下照樣打開面板 */
+@media(max-width:640px){
+  .pet-pill{padding:4px;min-height:0;border-radius:50%}
+  .pet-pill-art{width:54px;height:54px}
+  .pet-pill>span:not(.pet-pill-art){display:none}
+}

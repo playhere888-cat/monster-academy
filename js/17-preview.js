@@ -108,7 +108,11 @@ function exitPreviewToFormal(){
   window.scrollTo({top:0,behavior:"smooth"});
   pToast("正式開始：填年級、名字（可後填）、選怪獸，進度就會保存");
 }
+var __lastFormalEntry=0;
 function formalEntry(){
+  var now=Date.now();
+  if(now-__lastFormalEntry<800)return; /* inline＋listener 同一次點擊只執行一次 */
+  __lastFormalEntry=now;
   hideEntryModal();
   if(window.__previewMode){exitPreviewToFormal();return}
   var gate=$("gate"),step=document.querySelector(".gate-step");
@@ -160,7 +164,7 @@ if(typeof profile!=="undefined"&&profile.pet&&$("gate").classList.contains("hidd
 $("previewStart").textContent="預覽體驗";
 $("formalStart").textContent="正式開始";
 if(window.__pendingEntry==="preview"){window.__pendingEntry="";__lastEnterPreview=0;enterPreview()}
-else if(window.__pendingEntry==="formal"){window.__pendingEntry="";formalEntry()}
+else if(window.__pendingEntry==="formal"){window.__pendingEntry="";__lastFormalEntry=0;formalEntry()}
 if(window.__pendingTrial){window.__pendingTrial=false;
   var tb=$("guestBarTrial");if(tb)tb.textContent="試玩 3 題";
   if(typeof openTrial==="function")openTrial()}

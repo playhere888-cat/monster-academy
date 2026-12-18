@@ -309,7 +309,7 @@ window.__gatePick=function(kind,val,btn){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261218d">
+<link rel="stylesheet" href="css/style.css?v=20261218f">
 </head>
 <body class="gate-open">
 <svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
@@ -1305,6 +1305,20 @@ window.__gatePick=function(kind,val,btn){
 <p class="type-note" style="margin-top:8px">為了不灌水，全站數字不會自動載入；按上方按鈕讀取時，計數服務會把這次讀取也算入 1 次，建議一天看一次就好。若讀取失敗，會自動改顯示下方本機統計。</p>
 <div id="visitStats"></div>
 </div>
+<div class="progress-code" id="parentMsgBox">
+<h4 style="color:var(--green);font-size:19px;margin:0 0 6px">留言給怪獸學院</h4>
+<p class="visit-note">題目有誤、功能建議或使用心得都歡迎留言：填好名字和內容，按「送出留言」就直接送到站長。請不要填孩子的全名、學校班級等個人資料。</p>
+<div class="admin-grid">
+<div class="admin-field" style="grid-column:1/-1"><label for="msgName">姓名或暱稱</label>
+<input id="msgName" type="text" maxlength="20" placeholder="例如：小明媽媽"></div>
+<div class="admin-field" style="grid-column:1/-1"><label for="msgBody">留言內容</label>
+<textarea id="msgBody" maxlength="600" placeholder="例如：3 年級自然有一題答案好像有誤，題目是……"></textarea></div>
+</div>
+<div class="qactions" style="margin-top:12px">
+<button class="btn solid" id="msgSend" type="button">送出留言</button>
+</div>
+<p class="type-note" id="msgStatus" style="margin-top:10px" role="status"></p>
+</div>
 <div class="progress-code" id="cloudParentBox">
 <h4 style="color:var(--green);font-size:19px;margin:0 0 6px">雲端家長後台（串接預留）</h4>
 <p class="visit-note">目前家長後台是同台裝置版：孩子在哪台裝置練習，就用那台看報告。之後串接雲端後，孩子裝置用「串接代碼」把紀錄傳到雲端，家長在任何裝置輸入同一組代碼就能即時看試題對錯與積分。現在先產生並保存代碼，<b>尚未連線、不會上傳</b>。</p>
@@ -1319,40 +1333,6 @@ window.__gatePick=function(kind,val,btn){
 </div>
 <p class="cloud-status" id="cloudParentStatus" role="status"></p>
 <p class="type-note" style="margin-top:8px">請把代碼當密碼保管，不要公開分享。雲端串接完成前，跨裝置搬移進度請繼續用「總覽」下方「密碼安全」的進度碼。</p>
-</div>
-<div class="progress-code" id="parentMsgBox">
-<h4 style="color:var(--green);font-size:19px;margin:0 0 6px">留言給怪獸學院</h4>
-<p class="visit-note">題目有誤、功能建議或使用心得都歡迎留言。留言接收<b>已啟用</b>：按「送出留言」會直接送到怪獸學院信箱，再轉交給站長；也可以產生訊息自行複製。請不要填孩子的全名、學校班級等個人資料。</p>
-<div class="admin-grid">
-<div class="admin-field"><label for="msgName">姓名或暱稱</label>
-<input id="msgName" type="text" maxlength="20" placeholder="例如：小明媽媽"></div>
-<div class="admin-field"><label for="msgKind">留言類型</label>
-<select id="msgKind">
-<option value="題目回報">題目回報</option>
-<option value="功能建議">功能建議</option>
-<option value="使用心得">使用心得</option>
-<option value="其他">其他</option>
-</select></div>
-<div class="admin-field" style="grid-column:1/-1"><label for="msgBody">留言內容</label>
-<textarea id="msgBody" maxlength="600" placeholder="例如：3 年級自然有一題答案好像有誤，題目是……"></textarea></div>
-</div>
-<div class="admin-grid" style="margin-top:12px">
-<div class="admin-field" style="grid-column:1/-1"><label for="msgEndpoint">留言接收端點（家長可改，留空用預設）</label>
-<input id="msgEndpoint" type="url" maxlength="200" placeholder="預設已啟用，不用填；要改寄自己信箱時貼上自己的表單端點" autocomplete="off"></div>
-</div>
-<div class="qactions" style="margin-top:12px">
-<button class="btn ghost" id="msgEndpointSave" type="button">儲存端點</button>
-</div>
-<p class="type-note" style="margin-top:8px">預設端點已啟用並驗證成功，留言會進怪獸學院信箱再轉交站長。想改用自己的接收服務，可在 sendm8.com 或 formsubmit.co 建立表單端點後貼上（端點網址會出現在網頁程式中，請用服務提供的代碼網址，不要貼私人信箱）。</p>
-<div class="qactions" style="margin-top:12px">
-<button class="btn solid" id="msgSend" type="button">送出留言</button>
-<button class="btn ghost" id="msgMake" type="button">產生留言訊息</button>
-<button class="btn ghost" id="msgCopy" type="button">複製訊息</button>
-<a class="btn ghost" id="msgMail" href="mailto:?subject=%E6%80%AA%E7%8D%B8%E5%AD%B8%E9%99%A2%E7%95%99%E8%A8%80">用 Email 寄出</a>
-</div>
-<p class="type-note" id="msgStatus" style="margin-top:10px" role="status"></p>
-<div class="admin-field" style="margin-top:8px"><label for="msgOutput">產生的訊息（可複製貼到 LINE 或 Email）</label>
-<textarea id="msgOutput" class="msg-output" readonly placeholder="按「產生留言訊息」後，訊息會出現在這裡"></textarea></div>
 </div>
         <div class="progress-code">
           <h4 style="color:var(--green);font-size:19px;margin:0 0 6px">試題對錯明細</h4>
@@ -1538,6 +1518,10 @@ window.__gatePick=function(kind,val,btn){
     <details class="parent-box" id="updateLog" open><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>更新優化項目（最近更新）</summary>
       <p style="margin:4px 0 0;color:var(--muted);font-weight:700">怪獸學院持續更新中，這裡列最近的更新與優化，讓家長知道孩子玩到的內容有什麼變化。</p>
       <ul class="update-list">
+        <li><span class="update-date">2026/12/18</span><div><b>開啟更快、選單更精簡</b><p>首次開啟的下載量減少約七成。主選單平常顯示 5 項，按「更多」展開全部；行事曆先列最近 3 個月，按「看全年」再展開；手機右下角怪獸縮成頭像，不擋答案。</p></div></li>
+        <li><span class="update-date">2026/12/18</span><div><b>進度與護眼修正</b><p>連續練習天數長期保留，不會在 80 天後歸零；重新整理不會跳過護眼休息；預覽模式不再誤存進度；每日目標題數會跟著年級調整。</p></div></li>
+        <li><span class="update-date">2026/12/18</span><div><b>留言表單移到留言統計下方</b><p>「留言給怪獸學院」表單固定放在家長專區「留言統計」分類裡：先看訪客統計數字，往下滑就是留言表單，填好按「送出留言」直接送到站長。表單只在這一處出現，其他分類不再重複。</p></div></li>
+        <li><span class="update-date">2026/12/18</span><div><b>留言簡化：直接送出</b><p>家長專區「留言統計」改成直接留言：填名字和內容，按「送出留言」就送到站長，送出成功會顯示提示。移除留言接收端點、儲存端點、產生留言訊息、複製訊息、用 Email 寄出與產生的訊息等複雜按鈕和說明；訪客統計數字照常顯示。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>家長專區分類籤精簡</b><p>上方分類籤太多，精簡成七個：總覽、學習明細、月報、獎勵、護眼與設定、行事曆節慶、留言統計，手機全部看得完、不用左右滑。「題庫與更新」與「密碼安全」移到「總覽」頁面下方，往下滑就看得到，內容和功能不變。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>家長專區獨立頁面＋分類導覽</b><p>家長後台不再擠在長頁最下方：點「家長專區」會另開一頁，上方分類籤分成總覽、學習明細、月報、獎勵、護眼與設定、行事曆節慶、留言統計（題庫與更新、密碼安全在總覽下方），點哪類只看哪類，不用一直往下滑。進站網址加 ?parent=1 可直達家長專區（仍需家長密碼）；預覽模式可先看示範版面。另修正正式開始後聖誕活動不見：進站後雪、燈串、聖誕樹、怪獸聖誕帽與活動卡都保留，與預覽一致。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>預覽點擊修復</b><p>手機點「預覽體驗」改成立刻進站：不用等整頁載完，姊姊陪玩、年級可切換、各模式都能試玩；正式開始也一樣立刻反應。</p></div></li>
@@ -1710,26 +1694,26 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </footer>
 
-<script src="js/01-question-bank.js?v=20261218d"></script>
+<script src="js/01-question-bank.js?v=20261218f"></script>
 
-<script src="js/02-core-quiz.js?v=20261218d"></script>
-<script src="js/03-pets.js?v=20261218d"></script>
-<script src="js/04-challenge.js?v=20261218d"></script>
-<script src="js/05-progress.js?v=20261218d"></script>
+<script src="js/02-core-quiz.js?v=20261218f"></script>
+<script src="js/03-pets.js?v=20261218f"></script>
+<script src="js/04-challenge.js?v=20261218f"></script>
+<script src="js/05-progress.js?v=20261218f"></script>
 
-<script src="js/06-training.js?v=20261218d"></script>
+<script src="js/06-training.js?v=20261218f"></script>
 
-<script src="js/07-contest.js?v=20261218d"></script>
+<script src="js/07-contest.js?v=20261218f"></script>
 
-<script src="js/08-speak-report-admin.js?v=20261218d"></script>
+<script src="js/08-speak-report-admin.js?v=20261218f"></script>
 
-<script src="js/09-add-to-home.js?v=20261218d"></script>
+<script src="js/09-add-to-home.js?v=20261218f"></script>
 
-<script src="js/10-eye-care.js?v=20261218d"></script>
+<script src="js/10-eye-care.js?v=20261218f"></script>
 
-<script src="js/11-festival.js?v=20261218d"></script>
+<script src="js/11-festival.js?v=20261218f"></script>
 
-<script src="js/12-stats-message.js?v=20261218d"></script>
+<script src="js/12-stats-message.js?v=20261218f"></script>
 
 
 <!-- 自行設計怪獸 -->
@@ -1762,13 +1746,13 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </div>
 
-<script src="js/13-pet-designer.js?v=20261218d"></script>
+<script src="js/13-pet-designer.js?v=20261218f"></script>
 
-<script src="js/14-adventure.js?v=20261218d"></script>
+<script src="js/14-adventure.js?v=20261218f"></script>
 
-<script src="js/15-trial.js?v=20261218d"></script>
-<script src="js/16-question-dedup.js?v=20261218d"></script>
-<script src="js/17-preview.js?v=20261218d"></script>
-<script src="js/18-parent-page.js?v=20261218d"></script>
-<script src="js/19-festival-entry.js?v=20261218d"></script>
-<script src="js/20-autosave.js?v=20261218d"></script></body></html>
+<script src="js/15-trial.js?v=20261218f"></script>
+<script src="js/16-question-dedup.js?v=20261218f"></script>
+<script src="js/17-preview.js?v=20261218f"></script>
+<script src="js/18-parent-page.js?v=20261218f"></script>
+<script src="js/19-festival-entry.js?v=20261218f"></script>
+<script src="js/20-autosave.js?v=20261218f"></script></body></html>

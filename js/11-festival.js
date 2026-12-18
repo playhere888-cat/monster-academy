@@ -466,7 +466,7 @@ function calItems(){
     return a.start-b.start||a.end-b.end||a.title.localeCompare(b.title,"zh-Hant");
   });
 }
-var calFilter="all";
+var calFilter="all",calShowAll=false;
 function calStatus(it,today){
   if(today>=calDayOnly(it.start)&&today<=calDayOnly(it.end))
     return{now:true,big:"進行中",small:it.end>it.start
@@ -487,6 +487,12 @@ window.__renderCalendar=function(){
     box.innerHTML='<p class="cal-note">這個分類未來 12 個月沒有排程。</p>';
     return;
   }
+  /* 平常只列最近 3 個月，按「看全年」再展開 */
+  var limit=new Date(today.getFullYear(),today.getMonth()+3,1);
+  var near=items.filter(function(it){return it.start<limit});
+  if(!near.length)near=items.slice(0,3);
+  var more=items.length-near.length;
+  if(!calShowAll)items=near;
   var html="",curMonth="";
   items.forEach(function(it){
     var mk=it.start.getFullYear()+" 年 "+(it.start.getMonth()+1)+" 月";
@@ -510,7 +516,14 @@ window.__renderCalendar=function(){
       +'<div class="cal-count"><b>'+st.big+'</b>'+st.small+'</div></div>';
   });
   html+="</div>";
+  if(more>0)html+='<div class="cal-more"><button class="btn ghost" id="calMore" type="button" aria-expanded="'+calShowAll+'">'
+    +(calShowAll?"收起，只看最近 3 個月":"看全年（還有 "+more+" 項）")+'</button></div>';
   box.innerHTML=html;
+  var btn=document.getElementById("calMore");
+  if(btn)btn.onclick=function(){
+    calShowAll=!calShowAll;window.__renderCalendar();
+    if(!calShowAll)document.getElementById("calendar").scrollIntoView({block:"start"});
+  };
 };
 (function calFilterWire(){
   var box=document.getElementById("calFilters");

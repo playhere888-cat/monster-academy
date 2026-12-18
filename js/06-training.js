@@ -202,4 +202,7 @@ showQuestion=function(){
 document.querySelectorAll("#cogTabs .type-tab").forEach(function(t){
   t.onclick=function(){setCogMode(t.dataset.cog)};
 });
+/* 換年級時，每日目標題數跟著更新 */
+var _trainSyncAllGrades=syncAllGrades;
+syncAllGrades=function(g){_trainSyncAllGrades(g);renderTrainingPath()};
 renderTrainingPath();startMemory();

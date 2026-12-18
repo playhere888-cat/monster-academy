@@ -1,8 +1,8 @@
 "use strict";
 /* ═══════════ 全站訪客統計（hits.sh）／本機統計／家長留言 ═══════════
 全站計數：進站計總訪客＋每日，選年級計各年級；同裝置同日只計一次。
-只送出計數請求，不收集姓名、學校等個人資料。留言預設端點已啟用，
-家長可在後台改端點；雲端家長後台仍為預留。 */
+只送出計數請求，不收集姓名、學校等個人資料。留言直接送出到預設
+接收服務（不顯示設定）；雲端家長後台仍為預留。 */
 var VISIT_KEY="ma-visit-stats",CLOUD_KEY="ma-cloud-settings";
 function visitLoad(){
 var v={visits:0,first:0,last:0,days:{},grades:{},subjects:{}};
@@ -27,12 +27,11 @@ visitStats.days[dayKeyOf(new Date())]=1;
 visitSave();
 })();
 function cloudLoad(){
-var c={counter:"",parentCode:"",msgEndpoint:""};
+var c={counter:"",parentCode:""};
 try{var raw=JSON.parse(localStorage.getItem(CLOUD_KEY)||"null");
 if(raw&&typeof raw==="object"){
 c.counter=String(raw.counter||"").slice(0,120);
 c.parentCode=String(raw.parentCode||"").slice(0,24);
-c.msgEndpoint=String(raw.msgEndpoint||"").slice(0,200);
 }}catch(e){}
 return c;
 }
@@ -77,12 +76,10 @@ html+='<h5 style="color:var(--green);font-size:16px;margin:14px 0 4px">各科目
 el.innerHTML=html;
 }
 function renderCloudSettings(){
-var pc=$("cloudParentCode"),me=$("msgEndpoint");
+var pc=$("cloudParentCode");
 if(pc&&document.activeElement!==pc)pc.value=cloudSettings.parentCode;
-if(me&&document.activeElement!==me)me.value=cloudSettings.msgEndpoint;
 var cs=$("cloudCounterStatus");
-if(cs)cs.textContent="全站計數已啟用（hits.sh）・留言接收已啟用（"+
-(cloudSettings.msgEndpoint?"自訂端點":"預設端點")+"）。";
+if(cs)cs.textContent="全站計數已啟用（hits.sh）。";
 var ps=$("cloudParentStatus");
 if(ps)ps.textContent=cloudSettings.parentCode
 ?"串接代碼已保存（雲端尚未連線，紀錄仍只存在這台裝置）。"
@@ -161,7 +158,6 @@ visitSave();
 if(data.cloudSettings&&typeof data.cloudSettings==="object"){
 cloudSettings.counter=String(data.cloudSettings.counter||"").slice(0,120);
 cloudSettings.parentCode=String(data.cloudSettings.parentCode||"").slice(0,24);
-cloudSettings.msgEndpoint=String(data.cloudSettings.msgEndpoint||"").slice(0,200);
 cloudSave();
 }
 if(Array.isArray(data.recentQ)){
@@ -201,36 +197,18 @@ else{$("cloudParentCode").select();toast("請長按代碼手動複製")}
 };
 function buildParentMessage(){
 var name=$("msgName").value.trim().slice(0,20);
-var kind=$("msgKind").value;
 var body=$("msgBody").value.trim().slice(0,600);
 if(!body){
-$("msgStatus").textContent="請先填留言內容，再產生訊息。";
+$("msgStatus").className="type-note";
+$("msgStatus").textContent="請先填留言內容，再按「送出留言」。";
 $("msgBody").focus();return "";
 }
 var gradeLine=(typeof profile!=="undefined"&&profile.grade)
 ?"孩子年級："+profile.grade+" 年級\n":"";
-var text="怪獸學院留言・"+kind+"\n"+
+return "怪獸學院留言\n"+
 "姓名／暱稱："+(name||"（未填）")+"\n"+gradeLine+
 "留言內容：\n"+body;
-$("msgOutput").value=text;
-$("msgMail").href="mailto:?subject="+encodeURIComponent("怪獸學院留言・"+kind)+
-"&body="+encodeURIComponent(text);
-$("msgStatus").className="type-note";
-$("msgStatus").textContent="訊息已產生：可以按「送出留言」直接送出，也可以複製貼到 LINE。";
-return text;
 }
-$("msgMake").onclick=buildParentMessage;
-$("msgBody").addEventListener("input",function(){
-if($("msgOutput").value)buildParentMessage();
-});
-$("msgCopy").onclick=function(){
-var text=$("msgOutput").value.trim()||buildParentMessage();
-if(!text)return;
-if(navigator.clipboard)navigator.clipboard.writeText(text).then(
-function(){toast("留言訊息已複製")},
-function(){$("msgOutput").select();toast("請長按訊息手動複製")});
-else{$("msgOutput").select();toast("請長按訊息手動複製")}
-};
 /* ── 全站訪客計數（hits.sh）── */
 var HITS_BASE="https://hits.sh/playhere888-cat.github.io/monster-academy";
 function hitsTodayKey(){var d=new Date();
@@ -303,19 +281,8 @@ box.innerHTML=html+"</div>"+
 '<p class="type-note">徽章左邊是標籤、右邊是次數；總訪客徽章顯示「今日／總計」。若徽章也載入失敗，請看下方本機統計。</p>';
 }).then(function(){btn.disabled=false;renderCloudSettings();});
 };
-/* ── 留言送出（預設端點已啟用，家長可改）── */
+/* ── 留言送出（直接送到預設接收服務，介面不顯示設定）── */
 var DEFAULT_MSG_ENDPOINT="https://sendm8.com/f/fdqybg6fjj";
-function msgEndpoint(){return cloudSettings.msgEndpoint||DEFAULT_MSG_ENDPOINT}
-$("msgEndpointSave").onclick=function(){
-var v=$("msgEndpoint").value.trim().slice(0,200);
-if(v&&!/^https:\/\//.test(v)){
-$("msgStatus").className="type-note";
-$("msgStatus").textContent="端點請填 https:// 開頭的表單網址，或留空使用預設端點。";
-return;
-}
-cloudSettings.msgEndpoint=v;cloudSave();renderCloudSettings();
-toast(v?"留言端點已儲存，之後留言會送到這個端點":"已改回預設留言端點（已啟用）");
-};
 $("msgSend").onclick=function(){
 var text=buildParentMessage();
 if(!text)return;
@@ -324,8 +291,8 @@ btn.disabled=true;st.className="type-note";st.textContent="留言送出中…";
 var fd=new FormData();
 fd.append("name",$("msgName").value.trim().slice(0,20)||"怪獸學院家長");
 fd.append("message",text);
-fd.append("_subject","怪獸學院留言・"+$("msgKind").value);
-fetch(msgEndpoint(),{method:"POST",headers:{Accept:"application/json"},body:fd})
+fd.append("_subject","怪獸學院留言");
+fetch(DEFAULT_MSG_ENDPOINT,{method:"POST",headers:{Accept:"application/json"},body:fd})
 .then(function(r){
 return r.text().then(function(t){
 var j=null;try{j=JSON.parse(t)}catch(e){}
@@ -339,7 +306,7 @@ toast("留言已送出，謝謝你！");
 $("msgBody").value="";
 }).catch(function(){
 st.className="type-note";
-st.textContent="送出失敗（可能是網路問題）：訊息已產生在下方，可以複製貼到 LINE，或稍後再按一次「送出留言」。";
+st.textContent="送出失敗（可能是網路問題），請稍後再按一次「送出留言」。";
 }).then(function(){btn.disabled=false});
 };
 /* ── 動畫省電：小怪獸不在畫面內或分頁隱藏時暫停動畫 ── */

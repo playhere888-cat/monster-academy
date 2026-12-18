@@ -15,6 +15,8 @@
       col.querySelector("h4").appendChild(tag);}}
   function hideBar(){bar.classList.add("hidden");track.classList.remove("run");
     document.documentElement.classList.remove("a2hs-on");
+    /* 人在頁首才收回上方留白；往下滑時保留，避免內容突然跳動而點錯 */
+    if(window.scrollY<60)document.documentElement.classList.remove("a2hs-space");
     if(timer){clearTimeout(timer);timer=null;}}
   function finish(days){if(done)return;done=true;hideBar();store(days);}
   function openPanel(){finish(30);panel.classList.remove("hidden");
@@ -23,6 +25,7 @@
     if(done||standalone||muted())return;
     bar.classList.remove("hidden");
     document.documentElement.classList.add("a2hs-on");
+    if(window.scrollY<60)document.documentElement.classList.add("a2hs-space");
     var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
     if(reduced){timer=setTimeout(function(){finish(14);},14000);return;}
     var dist=window.innerWidth+track.scrollWidth;
