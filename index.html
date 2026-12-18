@@ -3059,7 +3059,13 @@ $("wsDownload").addEventListener("click",function(){
   }
   var doc="<!doctype html><html lang='zh-Hant'><head><meta charset='utf-8'><title>"+worksheetTitle()+
     "</title><style>body{font-family:sans-serif;max-width:760px;margin:40px auto;padding:0 24px;line-height:2}h1{text-align:center}</style></head><body>"+
-    "<h1>"+worksheetTitle()+"</h1><p>姓名：＿＿＿＿＿＿　日期：＿＿月＿＿日　得分：＿＿＿＿</p><p>"+esc(worksheetNote())+"</p>"+body+"</body></html>";
+    "<h1>"+worksheetTitle()+"</h1><p>姓名：＿＿＿＿＿＿　日期：＿＿月＿＿日　得分：＿＿＿＿</p><p>"+esc(worksheetNote())+"</p>"+body+"<script>/* GitHub Pages 版：進度自動保存在這台裝置（每個人存自己的） */
+(function(){var KEY="monster-academy-progress-v1";
+try{var saved=localStorage.getItem(KEY);if(saved&&typeof restoreProgress==="function"){restoreProgress(saved);}}catch(e){}
+function save(){try{if(typeof encodeProgress==="function"&&window.profile&&profile.grade&&profile.name&&profile.pet){localStorage.setItem(KEY,encodeProgress());}}catch(e){}}
+setInterval(save,3000);window.addEventListener("beforeunload",save);document.addEventListener("visibilitychange",function(){if(document.hidden)save();});
+})();
+</script></body></html>";
   var blob=new Blob([doc],{type:"text/html;charset=utf-8"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
