@@ -1,4 +1,5 @@
-/* 加入主畫面跑馬燈：進站（過設定門）後跑一次自動消失；點開看步驟；已從主畫面開啟就不提醒 */
+/* 加入主畫面跑馬燈：進站（過設定門）後跑一次自動消失；點開看步驟；已從主畫面開啟就不提醒。
+   新加入的小朋友直接打開加入步驟一次。 */
 (function(){
   var bar=document.getElementById("a2hsBar"),track=document.getElementById("a2hsTrack"),
       panel=document.getElementById("a2hsPanel");
@@ -20,7 +21,9 @@
     if(timer){clearTimeout(timer);timer=null;}}
   function finish(days){if(done)return;done=true;hideBar();store(days);}
   function openPanel(){finish(30);panel.classList.remove("hidden");
-    var ok=document.getElementById("a2hsOk");if(ok)ok.focus();}
+    var ok=document.getElementById("a2hsOk");
+    if(ok){try{ok.focus({preventScroll:true})}catch(e){ok.focus()}}
+    panel.scrollTop=0;}
   function run(){
     if(done||standalone||muted())return;
     bar.classList.remove("hidden");
@@ -42,9 +45,42 @@
   document.getElementById("a2hsClose").addEventListener("click",function(){finish(30);});
   document.getElementById("a2hsOk").addEventListener("click",function(){panel.classList.add("hidden");});
   var openBtn=document.getElementById("a2hsOpen");
-  if(openBtn)openBtn.addEventListener("click",function(){done=true;hideBar();panel.classList.remove("hidden");});
+  if(openBtn)openBtn.addEventListener("click",function(){done=true;hideBar();panel.classList.remove("hidden");panel.scrollTop=0;});
   document.addEventListener("keydown",function(e){
     if(e.key==="Escape")panel.classList.add("hidden");});
+  /* 新加入的小朋友：按「開始學習」後，等歡迎禮物等彈窗關掉，直接打開加入步驟（每台裝置一次） */
+  var NEW_KEY="monsterAcademyA2hsNewShown";
+  function shownNew(){try{return localStorage.getItem(NEW_KEY)==="1"}catch(e){return true}}
+  function busy(){
+    var b=document.body;
+    if(b.classList.contains("gate-open")||b.classList.contains("parent-page"))return true;
+    var ids=["levelup","rewardModal","entryModal","eyeRest","letterModal"];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);
+      if(el&&!el.classList.contains("hidden")&&el.offsetParent!==null)return true;}
+    return false;
+  }
+  function welcomeNew(){
+    var tries=0;
+    (function wait(){
+      if(++tries>60)return;
+      if(busy()){setTimeout(wait,700);return;}
+      try{localStorage.setItem(NEW_KEY,"1")}catch(e){}
+      var lead=panel.querySelector(".a2hs-lead");
+      if(lead&&!panel.querySelector(".a2hs-welcome")){
+        var w=document.createElement("p");w.className="a2hs-welcome";
+        w.textContent="歡迎加入怪獸學院！先把我們加到主畫面，下次點圖示就能直接開始學習。";
+        lead.parentNode.insertBefore(w,lead);
+      }
+      openPanel();
+    })();
+  }
+  document.addEventListener("click",function(e){
+    var t=e.target&&e.target.closest?e.target.closest("#gateStart"):null;
+    if(!t||t.disabled)return;
+    if(window.__previewMode||window.__autoRestoring||standalone||shownNew())return;
+    if(typeof petState==="undefined"||petState.welcomed)return; /* 回來的舊用戶不跳 */
+    setTimeout(welcomeNew,1800);
+  },true);
   if(!document.body.classList.contains("gate-open")){
     setTimeout(run,600);
   }else if(window.MutationObserver){
