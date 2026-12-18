@@ -2,24 +2,34 @@
 /* ═══════════ 分頁模式：選單切換頁面，不用一路往下滑 ═══════════
    main 的每個區塊歸到一個分頁；點選單、頁內連結（#quiz 等）或程式呼叫
    scrollIntoView 時，先切到目標所在的分頁再捲過去。沒有列出的區塊歸首頁。
+   練習、挑戰、資源頁上方有小標籤，一次只顯示一個區塊。
    家長專區仍由 18 號檔另開一頁。 */
 (function(){
 var PAGE_OF={
-  quiz:"quiz",typelab:"quiz",wrongbook:"quiz",
+  quiz:"quiz",typelab:"quiz",wrongbook:"quiz",flash:"quiz",speaking:"quiz",
   challenge:"challenge",speed:"challenge",contest:"challenge",sprint:"challenge",
   monsterPlus:"adventure",
-  grades:"review",units:"review",
-  flash:"flash",speaking:"speaking",worksheet:"worksheet",calendar:"calendar"
+  grades:"resource",units:"resource",worksheet:"resource",calendar:"resource"
 };
+/* 頁內小標籤：一次只顯示一個區塊，頁面不會太長 */
+var SUBS={
+  quiz:[["quiz","練習題"],["typelab","題型樂園"],["wrongbook","錯題本"],["flash","字卡"],["speaking","口說跟讀"]],
+  challenge:[["challenge","每日挑戰"],["speed","速算"],["contest","競賽模擬"],["sprint","考前衝刺"]],
+  resource:[["grades","複習重點"],["worksheet","學習單"],["calendar","行事曆"]]
+};
+var SUB_OF={units:"grades"};
 /* 各分頁對應的選單連結 */
-var NAV_OF={home:"#top",quiz:"#quiz",challenge:"#challenge",adventure:"#monsterPlus",
-  review:"#grades",flash:"#flash",speaking:"#speaking",worksheet:"#worksheet",calendar:"#calendar"};
+var NAV_OF={home:"#top",quiz:"#quiz",challenge:"#challenge",adventure:"#monsterPlus",resource:"#grades"};
 var main=document.querySelector("main");
 var hero=document.getElementById("top");
 if(!main)return;
-var current="";
+var current="",curSub={};
 
-function pageOfBlock(el){return PAGE_OF[el.id]||"home"}
+function pageOfBlock(el){
+  if(el.id==="pgSubs")return current;
+  return PAGE_OF[el.id]||"home";
+}
+function subOfBlock(el){return SUB_OF[el.id]||el.id}
 function blockOf(el){
   while(el&&el.parentElement&&el.parentElement!==main)el=el.parentElement;
   return el&&el.parentElement===main?el:null;
@@ -37,20 +47,54 @@ function syncNav(page){
     if(a.hasAttribute("data-parent-nav"))return;
     a.classList.toggle("on",a.getAttribute("href")===href);
   });
-  var text=document.getElementById("navToggleText"),cur=box.querySelector("a.nav-more.on");
-  if(text&&box.classList.contains("nav-collapsed"))
-    text.textContent=cur?"更多・目前在"+cur.textContent.trim():"更多";
+}
+var bar=document.createElement("div");
+bar.id="pgSubs";bar.className="pg-subs";bar.setAttribute("role","tablist");bar.setAttribute("aria-label","這一頁的項目");
+main.insertBefore(bar,main.firstChild);
+function renderSubs(page){
+  var list=SUBS[page];
+  if(!list){bar.innerHTML="";return}
+  var on=curSub[page]||list[0][0];
+  bar.innerHTML=list.map(function(x){
+    return '<button type="button" role="tab" class="pg-sub'+(x[0]===on?" on":"")+'" aria-selected="'+(x[0]===on)+'" data-sub="'+x[0]+'">'+x[1]+"</button>";
+  }).join("");
+}
+bar.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-sub]");if(!b)return;
+  setSub(current,b.dataset.sub);
+  window.scrollTo(0,0);
+  try{history.replaceState(null,"",location.pathname+location.search+"#"+b.dataset.sub)}catch(err){}
+});
+function openFold(id){
+  var sec=document.getElementById(id);
+  if(sec&&sec.classList.contains("folded")){
+    var t=sec.querySelector(".fold-toggle");if(t)t.click();
+  }
+}
+function setSub(page,sub){
+  if(!SUBS[page])return;
+  curSub[page]=sub;
+  if(page===current)apply();
+  if(sub==="contest"||sub==="sprint")openFold(sub);
+}
+function apply(){
+  var page=current,list=SUBS[page],on=list?(curSub[page]||list[0][0]):null;
+  for(var i=0;i<main.children.length;i++){
+    var el=main.children[i];
+    var off=pageOfBlock(el)!==page;
+    if(!off&&on&&el.id!=="pgSubs"&&subOfBlock(el)!==on)off=true;
+    el.classList.toggle("pg-off",off);
+  }
+  bar.classList.toggle("pg-off",!list);
+  if(hero)hero.classList.toggle("pg-off",page!=="home");
+  renderSubs(page);
 }
 function showPage(page,keepScroll){
   if(!page)return;
   var changed=page!==current;
   current=page;
   document.documentElement.dataset.page=page;
-  for(var i=0;i<main.children.length;i++){
-    var el=main.children[i];
-    el.classList.toggle("pg-off",pageOfBlock(el)!==page);
-  }
-  if(hero)hero.classList.toggle("pg-off",page!=="home");
+  apply();
   syncNav(page);
   if(changed&&!keepScroll)window.scrollTo(0,0);
   if(changed){
@@ -71,10 +115,10 @@ function goHash(hash){
   var el=targetOfHash(hash),page=pageOfEl(el);
   if(!page)return false;
   var b=blockOf(el);
-  /* 點的是分頁的第一個區塊（例如選單）就從頁首開始 */
-  var first=b&&pageOfBlock(b)===page&&main.querySelector(":scope>:not(.pg-off)")===b;
+  if(b&&SUBS[page])setSub(page,subOfBlock(b));
   showPage(page,true);
-  if(first)window.scrollTo(0,0);
+  /* 點的是區塊本身（例如選單、小標籤）就從頁首開始 */
+  if(b===el||(b&&b.querySelector(".sec-head")&&b.querySelector(".sec-head").contains(el)))window.scrollTo(0,0);
   return true;
 }
 document.addEventListener("click",function(e){
@@ -90,19 +134,23 @@ window.addEventListener("hashchange",function(){
   goHash(location.hash);
 });
 
+function focusBlock(el){
+  var page=pageOfEl(el),b=blockOf(el);
+  if(!page||!b||b.id==="pgSubs")return;
+  if(SUBS[page]&&subOfBlock(b)!==curSub[page])setSub(page,subOfBlock(b));
+  if(page!==current)showPage(page,true);
+}
 /* 程式捲到某個區塊（開始練習、看結果等）：先切到那一頁 */
 var _siv=Element.prototype.scrollIntoView;
 Element.prototype.scrollIntoView=function(){
-  var page=pageOfEl(this);
-  if(page&&page!==current)showPage(page,true);
+  focusBlock(this);
   return _siv.apply(this,arguments);
 };
 /* 程式把焦點移到別頁的元素時也切過去 */
 var _focus=HTMLElement.prototype.focus;
 HTMLElement.prototype.focus=function(){
   if(main.contains(this)){
-    var page=pageOfEl(this);
-    if(page&&page!==current)showPage(page,true);
+    focusBlock(this);
   }
   return _focus.apply(this,arguments);
 };

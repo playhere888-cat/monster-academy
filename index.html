@@ -353,7 +353,7 @@ window.__gatePick=function(kind,val,btn){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261219a">
+<link rel="stylesheet" href="css/style.css?v=20261219b">
 </head>
 <body class="gate-open">
 <svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
@@ -632,19 +632,13 @@ window.__gatePick=function(kind,val,btn){
 </div>
 
 <nav aria-label="主選單"><div class="nav-in nav-collapsed" id="navIn">
-  <!-- 平常只顯示這 5 個 -->
+  <!-- 主選單固定 6 項；練習、挑戰、資源頁內再用小標籤切換（23 號檔） -->
   <a href="#top" class="on"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-planet-home"/></svg></span>首頁</a>
   <a href="#quiz"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-pencil"/></svg></span>練習</a>
   <a href="#challenge"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-rocket"/></svg></span>挑戰</a>
   <a href="#monsterPlus"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-map-flag"/></svg></span>大冒險</a>
+  <a href="#grades"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-books"/></svg></span>資源</a>
   <a href="#parents" data-parent-nav="1"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-heart-house"/></svg></span>家長專區</a>
-  <!-- 按「更多」才展開（class="nav-more"） -->
-  <a class="nav-more" href="#flash"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-cards"/></svg></span>字卡</a>
-  <a class="nav-more" href="#speaking"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-speaker"/></svg></span>口說跟讀</a>
-  <a class="nav-more" href="#contest"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-trophy"/></svg></span>競賽模擬</a>
-  <a class="nav-more" href="#worksheet"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-doc"/></svg></span>學習單</a>
-  <a class="nav-more" href="#grades"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-books"/></svg></span>複習重點</a>
-  <a class="nav-more" href="#calendar"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>行事曆</a>
   <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navIn"><span id="navToggleText">更多</span><i aria-hidden="true"></i></button>
 </div></nav>
 
@@ -1567,6 +1561,7 @@ window.__gatePick=function(kind,val,btn){
     <details class="parent-box" id="updateLog" open><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>更新優化項目（最近更新）</summary>
       <p style="margin:4px 0 0;color:var(--muted);font-weight:700">怪獸學院持續更新中，這裡列最近的更新與優化，讓家長知道孩子玩到的內容有什麼變化。</p>
       <ul class="update-list">
+        <li><span class="update-date">2026/12/19</span><div><b>選單整合：6 項一排，頁內小標籤切換</b><p>主選單固定為首頁、練習、挑戰、大冒險、資源、家長專區，不用再點「更多」。練習頁有練習題、題型樂園、錯題本、字卡、口說跟讀；挑戰頁有每日挑戰、速算、競賽模擬、考前衝刺；資源頁有複習重點、學習單、行事曆。每次只顯示一個項目，頁面更短。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>拿掉頁面底部的換頁按鈕</b><p>每頁底部那排換頁按鈕和上方選單重複，已經取消，換頁一律用上方選單。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>學習路徑方塊整塊可點</b><p>打開今日學習路徑後不再顯示「收起」按鈕；1～5 每個步驟方塊整塊都能點，直接進到練習、題型樂園、錯題本、記憶翻牌或每日挑戰。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>首頁「今日學習路徑」改成收合</b><p>平常只顯示標題和「打開今日學習路徑」按鈕，點開才看到路徑步驟、記憶翻牌和專注找找，首頁更短。</p></div></li>
@@ -1761,26 +1756,26 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </footer>
 
-<script src="js/01-question-bank.js?v=20261219a"></script>
+<script src="js/01-question-bank.js?v=20261219b"></script>
 
-<script src="js/02-core-quiz.js?v=20261219a"></script>
-<script src="js/03-pets.js?v=20261219a"></script>
-<script src="js/04-challenge.js?v=20261219a"></script>
-<script src="js/05-progress.js?v=20261219a"></script>
+<script src="js/02-core-quiz.js?v=20261219b"></script>
+<script src="js/03-pets.js?v=20261219b"></script>
+<script src="js/04-challenge.js?v=20261219b"></script>
+<script src="js/05-progress.js?v=20261219b"></script>
 
-<script src="js/06-training.js?v=20261219a"></script>
+<script src="js/06-training.js?v=20261219b"></script>
 
-<script src="js/07-contest.js?v=20261219a"></script>
+<script src="js/07-contest.js?v=20261219b"></script>
 
-<script src="js/08-speak-report-admin.js?v=20261219a"></script>
+<script src="js/08-speak-report-admin.js?v=20261219b"></script>
 
-<script src="js/09-add-to-home.js?v=20261219a"></script>
+<script src="js/09-add-to-home.js?v=20261219b"></script>
 
-<script src="js/10-eye-care.js?v=20261219a"></script>
+<script src="js/10-eye-care.js?v=20261219b"></script>
 
-<script src="js/11-festival.js?v=20261219a"></script>
+<script src="js/11-festival.js?v=20261219b"></script>
 
-<script src="js/12-stats-message.js?v=20261219a"></script>
+<script src="js/12-stats-message.js?v=20261219b"></script>
 
 
 <!-- 自行設計怪獸 -->
@@ -1813,16 +1808,16 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </div>
 
-<script src="js/13-pet-designer.js?v=20261219a"></script>
+<script src="js/13-pet-designer.js?v=20261219b"></script>
 
-<script src="js/14-adventure.js?v=20261219a"></script>
+<script src="js/14-adventure.js?v=20261219b"></script>
 
-<script src="js/15-trial.js?v=20261219a"></script>
-<script src="js/16-question-dedup.js?v=20261219a"></script>
-<script src="js/17-preview.js?v=20261219a"></script>
-<script src="js/18-parent-page.js?v=20261219a"></script>
-<script src="js/19-festival-entry.js?v=20261219a"></script>
-<script src="js/20-parent-plan.js?v=20261219a"></script>
-<script src="js/21-autosave.js?v=20261219a"></script>
-<script src="js/22-textbook-progress.js?v=20261219a"></script>
-<script src="js/23-page-tabs.js?v=20261219a"></script></body></html>
+<script src="js/15-trial.js?v=20261219b"></script>
+<script src="js/16-question-dedup.js?v=20261219b"></script>
+<script src="js/17-preview.js?v=20261219b"></script>
+<script src="js/18-parent-page.js?v=20261219b"></script>
+<script src="js/19-festival-entry.js?v=20261219b"></script>
+<script src="js/20-parent-plan.js?v=20261219b"></script>
+<script src="js/21-autosave.js?v=20261219b"></script>
+<script src="js/22-textbook-progress.js?v=20261219b"></script>
+<script src="js/23-page-tabs.js?v=20261219b"></script></body></html>

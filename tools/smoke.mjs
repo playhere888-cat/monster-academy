@@ -32,9 +32,10 @@ for (const [w, h] of [[390, 844], [1280, 800]]) {
     await p.click('#formalStart'); await p.waitForTimeout(900);
     await p.click('#gateGrades button:nth-child(3)'); await p.fill('#gateName', '測試'); await p.click('#gatePets button:nth-child(1)'); await p.click('#gateStart');
     const visible = () => p.locator('.nav-in a:visible').count();
-    ok('主選單平常 5 項', await visible() === 5, await visible());
-    await p.click('#navToggle'); ok('展開後 11 項', await visible() === 11, await visible()); await p.click('#navToggle');
-    await p.click('.nav-in a[href="#quiz"]'); ok('分頁：練習頁只顯示練習區', await p.isVisible('#startQuiz') && !(await p.isVisible('.entries')));
+    ok('主選單固定 6 項', await visible() === 6, await visible());
+    await p.click('.nav-in a[href="#quiz"]'); ok('分頁：練習頁只顯示練習區', await p.isVisible('#startQuiz') && !(await p.isVisible('.entries')) && !(await p.isVisible('#typelab')));
+    await p.click('.pg-sub[data-sub="flash"]'); ok('小標籤：切到字卡', await p.isVisible('#flash') && !(await p.isVisible('#quiz')));
+    await p.click('.pg-sub[data-sub="quiz"]');
     await p.click('#startQuiz');
     for (let i = 0; i < 40 && !(await p.isVisible('#quizResult')); i++) {
       await p.locator('#qOpts .opt').nth(await p.evaluate(() => quizQs[quizIdx].ans)).click(); await p.click('#qNext');
