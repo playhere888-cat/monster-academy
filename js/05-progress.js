@@ -831,11 +831,6 @@ $("restoreCode").onclick=function(){
   catch(e){toast("進度碼不正確，請確認有完整貼上")}
 };
 /* 舊版護眼提醒按鈕已移除，休息鎖定由頁尾護眼模組接管 */
-var ppReport=$("ppReport");
-if(ppReport)ppReport.onclick=function(){
-  $("petPanel").classList.add("hidden");
-  document.getElementById("parents").scrollIntoView({behavior:"smooth"});
-};
 var flashBtns=document.querySelector(".flash-btns");
 if(flashBtns&&!$("flashSpeak")){
   var fb=document.createElement("button");fb.type="button";fb.className="btn ghost";fb.id="flashSpeak";

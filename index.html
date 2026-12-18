@@ -353,7 +353,7 @@ window.__gatePick=function(kind,val,btn){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261219p">
+<link rel="stylesheet" href="css/style.css?v=20261219z">
 </head>
 <body class="gate-open">
 <svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
@@ -524,10 +524,9 @@ window.__gatePick=function(kind,val,btn){
     <p class="pet-xp-text" id="ppXpText"></p>
     <div class="evo-track" id="evoTrack" aria-label="怪獸進化階段"></div>
     <div class="evo-next" id="evoNext"></div>
-    <button class="btn solid-o" id="ppFeed" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-cookie"/></svg></span>餵點心（10 金幣 · +15 經驗）</button>
-    <button class="btn ghost" id="ppReport" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-heart-house"/></svg></span>家長報告與進度碼</button>
-    <button class="btn solid-o" id="designOpenPanel" type="button">設計我的怪獸</button>
-    <button class="btn ghost" id="ppShop" type="button">星星商店・幫怪獸裝扮</button>
+    <button class="btn solid-o" id="ppFeed" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-cookie"/></svg></span><span>餵點心<br><small>10 金幣 · +15 經驗</small></span></button>
+    <button class="btn ghost" id="ppShop" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-star"/></svg></span><span>星星商店<br><small>幫怪獸裝扮</small></span></button>
+    <button class="btn solid-o" id="designOpenPanel" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-brush"/></svg></span><span>設計我的怪獸</span></button>
     <button class="btn ghost" id="ppChange" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-swap"/></svg></span>換年級／名字／小怪獸</button>
     <ul class="pet-earn">
       <li><span class="earn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-clipboard"/></svg></span>答對一題：+10 經驗、+2 金幣</li>
@@ -1558,6 +1557,8 @@ window.__gatePick=function(kind,val,btn){
       <p style="margin:4px 0 0;color:var(--muted);font-weight:700">怪獸學院持續更新中，這裡列最近的更新與優化，讓家長知道孩子玩到的內容有什麼變化。</p>
       <ul class="update-list">
         <li><span class="update-date">2026/12/19</span><div><b>家長獎勵可以直接送星星或金幣；商店再加 14 件</b><p>家長專區「獎勵」的獎勵類型新增「星星」與「金幣」（每條 1–100），孩子達成目標時自動放進口袋，不用再手動兌換；星星可到星星商店買裝扮，金幣可餵小怪獸點心。另附兩個新範本：答對 30 題送 5 顆星星、連續 3 天送 30 枚金幣。星星商店本月新品再加 14 件：貓耳髮箍、花朵花冠、海盜頭巾、竹蜻蜓帽、星星貼紙、單片眼鏡、小丑紅鼻子、條紋領帶、鈴鐺項圈、雙球冰淇淋、偵探放大鏡、加油小旗、小狗夥伴、蝴蝶夥伴。</p></div></li>
+        <li><span class="update-date">2026/12/18</span><div><b>題庫擴充 v10–v14：5,000 題達標</b><p>一晚新增 2,487 題（五輪、每輪各年級各科平均補齊），題型涵蓋閱讀推論、成語修辭、文法對話、數學觀念與多步驟應用、自然實驗與社會公民；逐題驗證答案、選項不重複、與既有題庫去重，總題數由 2,513 增至 5,000 題。</p></div></li>
+        <li><span class="update-date">2026/12/18</span><div><b>題庫擴充 v9：2,513 題</b><p>每個年級新增 42 題（共 252 題），數學加重（每年級 11 題觀念與推理）；國語、英文題型多樣化（造句、標點、修辭、閱讀推論、文法與對話），自然、社會、生活依年級單元出題，逐題驗證答案與去重。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>星星商店每月推出新商品</b><p>星星商店改成每個月 1 號推出新商品：當月新品會標上「本月新品」、排在最前面，也可以點「本月新品」分類只看新品；過了那個月就變成一般商品，照樣可以買。2027 年 1 月已準備好冬季新品（毛線毛帽、毛絨耳罩、雪花徽章、熱可可杯、企鵝夥伴），1/1 自動上架。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>星星商店新增 23 件商品與「小夥伴」</b><p>新增頭上：大蝴蝶結、夏日草帽、兔耳髮箍、小廚師帽、天使光環、博士帽；臉上：腮紅貼紙、紳士鬍子、愛心眼鏡、潛水蛙鏡；身上：小領結、花圈項鍊、星星項鍊、冠軍獎牌；搞怪零件：彩虹棒棒糖、故事書、愛心氣球、彩色風車、紫色小傘；新分類「小夥伴」：小雞、小貓、小幽靈、小星球會跟在怪獸旁邊。每件商品的圖示改成實際穿上去的樣子，不再同一類都長一樣。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>題庫擴充 v8：2,261 題，數學觀念題大增</b><p>數學每個年級新增 20 題觀念與推理題（位值、圖形與角、時間與錢幣、規律、單位換算、分數小數比大小、統計圖、因數倍數、比與比例尺、簡易方程式等），不再只有計算題；國語、英文、生活、自然、社會每個年級再各加約 5 題（成語、連接詞、標點、文法、交通安全、光合作用、台灣地理歷史、全球化等）。</p></div></li>
@@ -1786,26 +1787,26 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </footer>
 
-<script src="js/01-question-bank.js?v=20261219p"></script>
+<script src="js/01-question-bank.js?v=20261219z"></script>
 
-<script src="js/02-core-quiz.js?v=20261219p"></script>
-<script src="js/03-pets.js?v=20261219p"></script>
-<script src="js/04-challenge.js?v=20261219p"></script>
-<script src="js/05-progress.js?v=20261219p"></script>
+<script src="js/02-core-quiz.js?v=20261219z"></script>
+<script src="js/03-pets.js?v=20261219z"></script>
+<script src="js/04-challenge.js?v=20261219z"></script>
+<script src="js/05-progress.js?v=20261219z"></script>
 
-<script src="js/06-training.js?v=20261219p"></script>
+<script src="js/06-training.js?v=20261219z"></script>
 
-<script src="js/07-contest.js?v=20261219p"></script>
+<script src="js/07-contest.js?v=20261219z"></script>
 
-<script src="js/08-speak-report-admin.js?v=20261219p"></script>
+<script src="js/08-speak-report-admin.js?v=20261219z"></script>
 
-<script src="js/09-add-to-home.js?v=20261219p"></script>
+<script src="js/09-add-to-home.js?v=20261219z"></script>
 
-<script src="js/10-eye-care.js?v=20261219p"></script>
+<script src="js/10-eye-care.js?v=20261219z"></script>
 
-<script src="js/11-festival.js?v=20261219p"></script>
+<script src="js/11-festival.js?v=20261219z"></script>
 
-<script src="js/12-stats-message.js?v=20261219p"></script>
+<script src="js/12-stats-message.js?v=20261219z"></script>
 
 
 <!-- 自行設計怪獸 -->
@@ -1838,18 +1839,18 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </div>
 
-<script src="js/13-pet-designer.js?v=20261219p"></script>
+<script src="js/13-pet-designer.js?v=20261219z"></script>
 
-<script src="js/14-adventure.js?v=20261219p"></script>
+<script src="js/14-adventure.js?v=20261219z"></script>
 
-<script src="js/15-trial.js?v=20261219p"></script>
-<script src="js/16-question-dedup.js?v=20261219p"></script>
-<script src="js/17-preview.js?v=20261219p"></script>
-<script src="js/18-parent-page.js?v=20261219p"></script>
-<script src="js/19-festival-entry.js?v=20261219p"></script>
-<script src="js/20-parent-plan.js?v=20261219p"></script>
-<script src="js/21-autosave.js?v=20261219p"></script>
-<script src="js/22-textbook-progress.js?v=20261219p"></script>
-<script src="js/23-page-tabs.js?v=20261219p"></script>
-<script src="js/24-layout-fit.js?v=20261219p"></script>
-<script src="js/25-letters.js?v=20261219p"></script></body></html>
+<script src="js/15-trial.js?v=20261219z"></script>
+<script src="js/16-question-dedup.js?v=20261219z"></script>
+<script src="js/17-preview.js?v=20261219z"></script>
+<script src="js/18-parent-page.js?v=20261219z"></script>
+<script src="js/19-festival-entry.js?v=20261219z"></script>
+<script src="js/20-parent-plan.js?v=20261219z"></script>
+<script src="js/21-autosave.js?v=20261219z"></script>
+<script src="js/22-textbook-progress.js?v=20261219z"></script>
+<script src="js/23-page-tabs.js?v=20261219z"></script>
+<script src="js/24-layout-fit.js?v=20261219z"></script>
+<script src="js/25-letters.js?v=20261219z"></script></body></html>

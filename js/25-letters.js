@@ -310,8 +310,8 @@ document.addEventListener("keydown",function(e){
 var panel=$("petPanel"),mailBtn=null;
 if(panel){
  mailBtn=document.createElement("button");mailBtn.className="btn ghost";mailBtn.id="ppLetters";mailBtn.type="button";
- var feed=$("ppFeed");
- if(feed&&feed.parentNode===panel)panel.insertBefore(mailBtn,feed);else panel.appendChild(mailBtn);
+ var chg=$("ppChange");
+ if(chg&&chg.parentNode===panel)panel.insertBefore(mailBtn,chg);else panel.appendChild(mailBtn);
  mailBtn.addEventListener("click",function(){panel.classList.add("hidden");openLetters(true)});
 }
 function renderChild(){
