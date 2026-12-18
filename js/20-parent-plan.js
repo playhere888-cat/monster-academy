@@ -1,6 +1,7 @@
 /* ═══════════ 家長進階版訂閱鎖定＋免費試閱碼（尚未收款） ═══════════
    免費：積分總覽／今日學習／基本明細／護眼設定，孩子練習永遠免費。
-   鎖定預覽：月報詳細分析／弱點專練排程／獎勵進階／多孩子檔案／
+   鎖定預覽：月報詳細分析／弱點專練排程／多孩子檔案／
+   （獎勵機制免費，不列入訂閱：2026-12-19 使用者要求）
    雲端保存／競賽進階題組。輸入站長提供的有效試閱碼，鎖定區免費
    解鎖試閱 7 天（顯示剩餘天數），到期自動鎖回並提示訂閱；
    試閱狀態存裝置並併入進度碼。試閱碼只以雜湊驗證、頁面不列明文，
@@ -77,7 +78,7 @@ css.textContent=[
 ".sub-plan .sub-lead{margin:0;color:var(--muted);font-weight:700;line-height:1.7}",
 ".sub-status{flex:none;background:#fff3da;border:2.5px solid var(--amber);color:#7c5310;border-radius:999px;padding:8px 16px;font-weight:900;font-size:15px;line-height:1.4}",
 ".sub-free-note{margin:16px 0 0;background:var(--mint);border-radius:18px;padding:13px 18px;color:var(--green);font-weight:900;line-height:1.65}",
-".sub-free-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 4px;padding:0;list-style:none}",
+".sub-free-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 4px;padding:0;list-style:none}",
 ".sub-free-row li{background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:12px 10px;text-align:center;color:var(--green);font-weight:900;line-height:1.45;min-width:0;overflow-wrap:anywhere}",
 ".sub-free-row li small{display:block;color:var(--muted);font-size:13px;font-weight:800;margin-top:2px}",
 ".sub-plan h4{color:var(--green);font-size:19px;margin:20px 0 10px}",
@@ -134,7 +135,7 @@ css.textContent=[
 ".sub-demo-lock h4{color:var(--green);font-size:20px;margin:0 0 6px;display:flex;align-items:center;gap:9px;line-height:1.4}",
 ".sub-demo-lock .sub-soon{color:var(--orange-d);font-weight:900;margin:0 0 6px}",
 ".sub-demo-lock p{color:var(--muted);font-weight:700;line-height:1.7;margin:0 0 14px}",
-"@media(max-width:640px){.sub-plan{padding:20px 17px;border-radius:24px}.sub-free-row{grid-template-columns:repeat(2,minmax(0,1fr))}.sub-price-grid{grid-template-columns:minmax(0,1fr)}.sub-unlock-row .btn{flex:1 1 100%}.sub-locked{max-height:520px}.sub-lock-overlay{padding:14px}.sub-lock-card{padding:20px 17px}}",
+"@media(max-width:640px){.sub-plan{padding:20px 17px;border-radius:24px}.sub-free-row{grid-template-columns:repeat(2,minmax(0,1fr))}.sub-free-row li:last-child:nth-child(odd){grid-column:1/-1}.sub-price-grid{grid-template-columns:minmax(0,1fr)}.sub-unlock-row .btn{flex:1 1 100%}.sub-locked{max-height:520px}.sub-lock-overlay{padding:14px}.sub-lock-card{padding:20px 17px}}",
 "@media print{.sub-unlock,.sub-lock-overlay .btn{display:none!important}}"
 ].join("\n");
 document.head.appendChild(css);
@@ -142,7 +143,6 @@ document.head.appendChild(css);
 var FEATURES=[
  ["月報詳細分析","跨月趨勢、各科變化、競賽成績整理，複製與下載列印一次完成。"],
  ["弱點專練排程","依錯題與弱點科目自動排程，家長指定單元後孩子照表練習。"],
- ["獎勵進階","多條獎勵規則、快速範本與兌換管理，目標進度更清楚。"],
  ["多孩子檔案","兄弟姊妹各自一份檔案，切換不用再搬進度碼。"],
  ["雲端保存","進度同步到雲端，換手機登入就回來，家長跨裝置看後台。"],
  ["競賽進階題組","卓越盃型／超越盃型／OMC型進階題組與弱點解析。"]
@@ -157,7 +157,7 @@ plan.innerHTML=
  '<p class="sub-free-note">孩子練習永遠免費，孩子端不會出現付費牆或廣告。</p>'+
  '<ul class="sub-free-row" aria-label="免費功能">'+
  '<li>積分總覽<small>免費</small></li><li>今日學習<small>免費</small></li>'+
- '<li>基本明細<small>免費</small></li><li>護眼設定<small>免費</small></li></ul>'+
+ '<li>基本明細<small>免費</small></li><li>護眼設定<small>免費</small></li><li>獎勵機制<small>免費</small></li></ul>'+
  '<h4 id="subFeatureHead">進階版鎖定功能預覽</h4>'+
  '<div class="sub-feature-grid">'+FEATURES.map(function(f){
    return '<div class="sub-feature"><div class="sub-f-head">'+lockSVG()+f[0]+'</div><p>'+f[1]+'</p>'+
@@ -168,7 +168,7 @@ plan.innerHTML=
  '<div class="sub-price-grid">'+
  '<div class="sub-price"><div class="sub-p-name">家長進階版</div>'+
  '<div class="sub-p-amt">NT$99<small>／月（示意）</small></div>'+
- '<p>適合一位孩子：月報詳細分析、弱點專練排程、獎勵進階、雲端保存與競賽進階題組。</p>'+
+ '<p>適合一位孩子：月報詳細分析、弱點專練排程、雲端保存與競賽進階題組。</p>'+
  '<button class="btn ghost" type="button" disabled>尚未開放訂閱</button></div>'+
  '<div class="sub-price hot"><div class="sub-p-name">家庭版</div>'+
  '<div class="sub-p-amt">NT$149<small>／月（示意）</small></div>'+
@@ -178,7 +178,7 @@ plan.innerHTML=
  '<div class="sub-unlock"><label for="subUnlockCode">有試閱碼？免費試閱家長進階版 7 天</label>'+
  '<div class="sub-unlock-row"><input id="subUnlockCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="輸入試閱碼" aria-label="試閱碼">'+
  '<button class="btn solid" id="subUnlockBtn" type="button">啟用免費試閱</button></div>'+
- '<p class="sub-unlock-msg" id="subUnlockMsg" role="status">輸入站長提供的試閱碼，月報、弱點排程、獎勵進階與雲端預覽等鎖定區立即全開 7 天；到期自動鎖回。試閱不扣款、不會自動訂閱。</p></div>'+
+ '<p class="sub-unlock-msg" id="subUnlockMsg" role="status">輸入站長提供的試閱碼，月報、弱點排程與雲端預覽等鎖定區立即全開 7 天；到期自動鎖回。試閱不扣款、不會自動訂閱。</p></div>'+
  '<p class="sub-fine">'+(SHOW_PRICES?"上方月費僅為版面示意，不構成報價。":"")+'試閱狀態存在這台裝置，也會跟著進度碼保存；每組試閱碼在同一份進度只能啟用一次。訂閱正式開放前會另行公告價格、功能範圍、付款與退訂方式；免費功能與孩子練習不受影響。</p>';
 var overview=$("parentCat-overview");
 if(overview){
@@ -211,7 +211,7 @@ function tryUnlock(){
  trialState.h=h;trialState.startAt=now;trialState.expiresAt=now+TRIAL_MS;
  trialState.used.push(h);trialState.expiredAt=0;
  saveTrialState();
- applyTrialState("試閱啟用成功！家長進階版免費試閱 7 天，剩餘 "+trialDaysLeft()+" 天（至 "+trialDateText(trialState.expiresAt)+"）：月報、弱點排程、獎勵進階與雲端預覽等鎖定區已全部解鎖，先體驗再決定要不要訂閱。到期會自動鎖回，不扣款、不自動訂閱。","ok");
+ applyTrialState("試閱啟用成功！家長進階版免費試閱 7 天，剩餘 "+trialDaysLeft()+" 天（至 "+trialDateText(trialState.expiresAt)+"）：月報、弱點排程與雲端預覽等鎖定區已全部解鎖，先體驗再決定要不要訂閱。到期會自動鎖回，不扣款、不自動訂閱。","ok");
  if(typeof toast==="function")toast("家長進階版免費試閱已啟用，剩餘 "+trialDaysLeft()+" 天");
 }
 if(unlockBtn)unlockBtn.addEventListener("click",tryUnlock);
@@ -275,15 +275,12 @@ lockBlock(blockOf("monthlyReport"),"月報詳細分析",
  "跨月趨勢、各科變化、競賽成績整理，以及複製、下載列印月報，是家長進階版功能。既有月報資料仍會跟著進度碼保存。");
 lockBlock($("weakAssignSettings"),"弱點專練排程",
  "依錯題自動排程與家長指定單元，是家長進階版功能。先前已指定的弱點專練不受影響，孩子端照常練習。");
-lockBlock(blockOf("ruleSave"),"獎勵進階",
- "多條獎勵規則、快速範本與兌換管理，是家長進階版功能。先前已設定的獎勵目標照常進行。");
 lockBlock($("cloudParentBox"),"雲端保存",
  "跨裝置同步、換手機自動還原與雲端家長後台，是家長進階版功能，試閱期間可先開啟雲端保存預覽。目前仍用進度碼備份，不會上傳資料。");
 
 /* 示範版面也看得到鎖定預覽（不顯示真實資料） */
 [["detail","弱點專練排程","基本明細免費看；自動排程與指定單元為進階功能。"],
  ["monthly","月報詳細分析","跨月趨勢與下載列印為進階功能。"],
- ["reward","獎勵進階","多條規則、範本與兌換管理為進階功能。"],
  ["eye","雲端保存","護眼設定免費；雲端同步為進階功能，目前不會上傳。"]
 ].forEach(function(d){
  var cat=$("parentCat-"+d[0]);if(!cat)return;
@@ -312,7 +309,9 @@ var ans=blockOf("answerLogList");
 if(ans)freeBadge(ans.querySelector("h4"));
 var eye=$("eyeCareSettings");
 if(eye)freeBadge(eye.querySelector("h4"));
-["monthly","reward"].forEach(function(key){
+var reward=blockOf("ruleSave");
+if(reward)freeBadge(reward.querySelector("h4"));
+["monthly"].forEach(function(key){
  var tab=document.querySelector('.parent-tab[data-parent-cat="'+key+'"]');
  if(tab&&!tab.querySelector(".sub-tab-badge")){
   var b=document.createElement("span");b.className="sub-tab-badge";b.textContent="進階";
@@ -339,17 +338,17 @@ function applyTrialState(msg,kind){
  var title=$("subPlanTitle"),lead=$("subPlanLead"),status=$("subStatus"),head=$("subFeatureHead");
  if(pt){
   if(title)title.textContent="公開測試中：進階功能全部開放";
-  if(lead)lead.innerHTML="12/31 前公開測試，月報詳細分析、弱點專練排程、獎勵進階與雲端保存預覽等鎖定區<b>全部免費開放</b>，不用輸入試閱碼。2027/1/1 起恢復鎖定，屆時可用試閱碼免費試閱 7 天；有需要可以向怪獸團長索取折扣碼。多孩子檔案與競賽進階題組目前仍為功能預覽。";
+  if(lead)lead.innerHTML="12/31 前公開測試，月報詳細分析、弱點專練排程與雲端保存預覽等鎖定區<b>全部免費開放</b>，不用輸入試閱碼。2027/1/1 起恢復鎖定，屆時可用試閱碼免費試閱 7 天；有需要可以向怪獸團長索取折扣碼。多孩子檔案與競賽進階題組目前仍為功能預覽。";
   if(status)status.textContent="目前狀態：公開測試・全開至 12/31";
   if(head)head.textContent="進階版功能（公開測試中，全部開放）";
  }else if(active){
   if(title)title.textContent="家長進階版免費試閱中";
-  if(lead)lead.innerHTML="試閱期間月報詳細分析、弱點專練排程、獎勵進階與雲端保存預覽等鎖定區已<b>全部解鎖</b>，剩餘 <b>"+left+" 天</b>（至 "+trialDateText(trialState.expiresAt)+"）。到期自動鎖回、不扣款、不自動訂閱；喜歡再訂閱（訂閱即將開放）。多孩子檔案與競賽進階題組目前仍為功能預覽。";
+  if(lead)lead.innerHTML="試閱期間月報詳細分析、弱點專練排程與雲端保存預覽等鎖定區已<b>全部解鎖</b>，剩餘 <b>"+left+" 天</b>（至 "+trialDateText(trialState.expiresAt)+"）。到期自動鎖回、不扣款、不自動訂閱；喜歡再訂閱（訂閱即將開放）。多孩子檔案與競賽進階題組目前仍為功能預覽。";
   if(status)status.textContent="目前狀態：免費試閱中・剩餘 "+left+" 天";
   if(head)head.textContent="進階版功能（試閱中，全部解鎖）";
  }else if(expired){
   if(title)title.textContent="免費試閱已到期";
-  if(lead)lead.innerHTML="你的 7 天免費試閱已結束，進階功能已自動鎖回。訂閱家長進階版即可繼續使用月報、弱點排程、獎勵進階與雲端保存（<b>訂閱即將開放，目前尚未收款</b>）；有新的試閱碼也可以在下方再啟用。免費功能與孩子練習不受影響。";
+  if(lead)lead.innerHTML="你的 7 天免費試閱已結束，進階功能已自動鎖回。訂閱家長進階版即可繼續使用月報、弱點排程與雲端保存（<b>訂閱即將開放，目前尚未收款</b>）；有新的試閱碼也可以在下方再啟用。免費功能與孩子練習不受影響。";
   if(status)status.textContent="目前狀態：試閱已到期";
   if(head)head.textContent="進階版鎖定功能預覽";
  }else{
