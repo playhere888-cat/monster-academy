@@ -82,7 +82,7 @@ function eyeRenderPet(){
   var zzz='<span class="eye-zzz" aria-hidden="true">Z z z</span>';
   if(typeof profile!=="undefined"&&profile.pet&&typeof petStageHTML==="function"){
     var lv=1;try{lv=currentPetLevel()}catch(e){}
-    box.innerHTML=zzz+petStageHTML(profile.pet.id,"happy",lv);
+    box.innerHTML=zzz+petStageHTML(profile.pet.id,"idle",lv);
     box.setAttribute("aria-label","休息中的"+(profile.pet.alt||"小怪獸"));
   }else{
     box.innerHTML=zzz+'<svg viewBox="0 0 64 64" style="width:96px;height:96px;display:block;margin:10px auto" aria-hidden="true" focusable="false"><use href="#ic-eye"/></svg>';
