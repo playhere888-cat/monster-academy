@@ -31,7 +31,7 @@ function renderTrainingPath(){
     {t:"錯題與間隔複習",d:due?"今天有 "+due+" 題到期複習":"答錯的題目隔天、三天後再出現",
      href:"#wrongbook",link:"看錯題本",
      done:historyToday("錯題重練")||historyToday("間隔複習")||(historyToday()&&!LS.wrong.length&&!due)},
-    {t:"認知訓練",d:"記憶翻牌和專注找找，練專注力",href:"#training",link:"玩小遊戲",
+    {t:"認知訓練",d:"記憶翻牌和專注找找，練專注力",href:"#cogTabs",link:"玩小遊戲",
      done:LS.cogDay===dayKeyOf(new Date())},
     {t:"每日挑戰",d:"完成今天的挑戰，保持連續天數",href:"#challenge",link:"去挑戰",
      done:dailyDoneToday}
@@ -42,8 +42,9 @@ function renderTrainingPath(){
   el.innerHTML='<p style="font-weight:900;color:var(--green);margin:0">今天完成 '+doneCount+" / "+steps.length+
     " 步・連續練習 "+streakDays()+" 天</p>"+
     '<div class="path-steps">'+steps.map(function(s,i){
-      return '<div class="path-step'+(s.done?" done":"")+'"><span class="ps-n">'+(s.done?"✓":i+1)+"</span>"+
-        "<b>"+s.t+"</b><span>"+esc(s.d)+'</span><br><a href="'+s.href+'">'+s.link+" →</a></div>";
+      /* 整個方塊都能點，直接進對應的練習 */
+      return '<a class="path-step'+(s.done?" done":"")+'" href="'+s.href+'"><span class="ps-n">'+(s.done?"✓":i+1)+"</span>"+
+        "<b>"+s.t+"</b><span>"+esc(s.d)+'</span><br><span class="ps-go">'+s.link+" →</span></a>";
     }).join("")+"</div>"+
     '<div class="goal-row"><div class="goal-main"><b>每日目標：今天答 '+target+" 題</b>"+
     '<span style="color:var(--muted);font-weight:900">（已完成 '+Math.min(count,target)+" / "+target+"）</span>"+
