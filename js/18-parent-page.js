@@ -10,15 +10,15 @@ function $(id){return document.getElementById(id)}
 function closest(el,sel){while(el&&el!==document){if(el.matches&&el.matches(sel))return el;el=el.parentNode}return null}
 function blockOf(id){var el=$(id);return el?closest(el,".progress-code")||closest(el,".panel"):null}
 
+/* 2026-12-19 整合成 5 類；舊代號（monthly、calendar）由 CAT_ALIAS 導到新分類 */
 var CATS=[
- {key:"overview",label:"總覽",desc:"先看孩子的練習報告與積分；接著是家長進階版方案（點開可輸入試閱碼）、加入主畫面、家長指南、題庫與更新、密碼安全。"},
- {key:"detail",label:"學習明細",desc:"基本對錯明細免費看；弱點專練排程為家長進階版功能，有試閱碼可免費試閱 7 天。"},
- {key:"monthly",label:"月報",desc:"月報詳細分析為家長進階版功能：有試閱碼可免費試閱 7 天完整查看，訂閱與收款尚未開放。"},
- {key:"reward",label:"獎勵",desc:"獎勵機制免費使用：多條獎勵規則、快速範本與兌換管理，孩子達成目標會跳慶祝。"},
- {key:"eye",label:"護眼與設定",desc:"護眼設定免費使用；雲端保存為家長進階版預覽（試閱期間可開啟查看），目前不會上傳。"},
- {key:"calendar",label:"行事曆節慶",desc:"節慶主題預覽／固定，與行事曆自訂行程。"},
- {key:"msg",label:"留言統計",desc:"先看全站訪客統計數字，下方就是留言表單，填好按「送出留言」直接送到站長。"}
+ {key:"overview",label:"總覽",desc:"孩子的練習報告、積分與家長進階版方案。"},
+ {key:"detail",label:"學習",desc:"作答明細、弱點專練與學習月報。"},
+ {key:"reward",label:"獎勵",desc:"設定獎勵規則，孩子達成時跳慶祝並記成待兌換。"},
+ {key:"eye",label:"設定",desc:"護眼時間、節慶主題、行事曆、進度備份與家長密碼。"},
+ {key:"msg",label:"說明",desc:"使用指南、常見問題、題庫更新、使用統計與留言。"}
 ];
+var CAT_ALIAS={monthly:"detail",calendar:"eye"};
 var catKeys=CATS.map(function(c){return c.key});
 
 /* ── 樣式（由程式注入，程式沒跑時維持原長頁） ── */
@@ -81,7 +81,7 @@ bar.innerHTML='<button class="btn ghost" id="parentBackBtn" type="button">← �
 '';
 section.insertBefore(bar,section.firstChild);
 var demoNote=document.createElement("p");demoNote.className="parent-demo-note";
-demoNote.innerHTML='這是<b>示範版面</b>：七個分類先給你看，每區用示範說明呈現，不顯示孩子的真實資料、設定也不會存檔。正式使用請用家長密碼解鎖。'+
+demoNote.innerHTML='這是<b>示範版面</b>：五個分類先給你看，每區用示範說明呈現，不顯示孩子的真實資料、設定也不會存檔。正式使用請用家長密碼解鎖。'+
  ' <button class="btn ghost" id="parentDemoExit" type="button" style="margin-left:6px">離開示範</button>';
 if(secHead&&secHead.nextSibling)section.insertBefore(demoNote,secHead.nextSibling);
 else section.appendChild(demoNote);
@@ -106,12 +106,12 @@ CATS.forEach(function(c){
 });
 var DEMO_SAMPLE={
  overview:["練習報告（示範）","各科答對率、最近練習與錯題本數量會出現在這裡。例如：數學答對率 82%、最弱科目國語、錯題本剩 6 題（示範數字）。下方還有積分總覽、加入主畫面步驟、家長指南與常見問題，再往下是題庫與更新（各年級 × 科目題數統計、最近更新優化項目）與密碼安全（進度碼備份還原、家長密碼更新與立即上鎖，密碼只以雜湊存在裝置、不存明文）。"],
- detail:["試題對錯明細（示範）","基本明細免費：最近作答的每一題包含科目、單元、題目、孩子的答案與正確答案，可篩選科目與對錯。弱點專練排程為家長進階版功能，正式版面平常以模糊預覽＋鎖頭呈現，輸入有效試閱碼可免費試閱 7 天解鎖；訂閱與收款尚未開放。"],
+ detail:["學習（示範）","基本明細免費：最近作答的每一題包含科目、單元、題目、孩子的答案與正確答案，可篩選科目與對錯。弱點專練排程為家長進階版功能，正式版面平常以模糊預覽＋鎖頭呈現，輸入有效試閱碼可免費試閱 7 天解鎖；訂閱與收款尚未開放。"],
  monthly:["學習月報（示範）","月報詳細分析（答題數、答對率、練習天數、連續天數、競賽成績、跨月比較、複製與下載列印）規劃為家長進階版功能，平常顯示模糊鎖定預覽，輸入有效試閱碼可免費試閱 7 天完整使用；訂閱與收款尚未開放。"],
  reward:["獎勵機制（示範）","獎勵機制免費使用：可設定多條獎勵規則（連續天數、答題數、競賽分數等條件）、套用快速範本；孩子達成時跳慶祝並記成「待兌換」，家長給了獎勵後再標記已兌換。"],
- eye:["護眼與設定（示範）","護眼設定免費：設定玩幾分鐘、休息幾分鐘（預設玩 20 分鐘、休息 5 分鐘），時間到全屏鎖住提醒休息，家長可用密碼提前解鎖。雲端保存為家長進階版預覽，試閱期間可開啟查看，目前尚未連線、不會上傳。"],
+ eye:["設定（示範）","護眼設定免費：設定玩幾分鐘、休息幾分鐘（預設玩 20 分鐘、休息 5 分鐘），時間到全屏鎖住提醒休息，家長可用密碼提前解鎖。雲端保存為家長進階版預覽，試閱期間可開啟查看，目前尚未連線、不會上傳。"],
  calendar:["行事曆節慶（示範）","節慶主題依台灣行事曆自動換裝，家長可先預覽每個節慶或固定顯示；也能新增學校活動、考試日等自訂行程，顯示在首頁怪獸行事曆。"],
- msg:["留言統計（示範）","這一頁先顯示全站訪客統計數字（只計次數、不收集個人資料）與本機統計，下方接「留言給怪獸學院」表單：填名字和內容，按「送出留言」就直接送到站長，可回報題目問題或建議。"]
+ msg:["說明（示範）","使用指南、常見問題、題庫題數與更新紀錄都在這裡；再往下先顯示全站訪客統計數字（只計次數、不收集個人資料）與本機統計，下方接「留言給怪獸學院」表單：填名字和內容，按「送出留言」就直接送到站長，可回報題目問題或建議。"]
 };
 CATS.forEach(function(c){
  var sm=document.createElement("div");sm.className="parent-demo-sample";
@@ -120,6 +120,11 @@ CATS.forEach(function(c){
  catEls[c.key].appendChild(sm);
 });
 function move(key,el){if(el&&catEls[key])catEls[key].appendChild(el)}
+function subHead(title,desc,key){
+ var d=document.createElement("div");d.className="parent-sub-head";
+ d.innerHTML="<h3>"+title+"</h3>"+(desc?"<p>"+desc+"</p>":"");
+ catEls[key||"overview"].appendChild(d);
+}
 
 /* 總覽：練習報告／積分／加入主畫面／指南／問答／免責重點 */
 move("overview",closest($("parentReport"),".panel"));
@@ -130,18 +135,16 @@ if(points){
  if(h4&&h4.tagName==="H4")wrap.appendChild(h4);
  wrap.appendChild(points);move("overview",wrap);
 }
-move("overview",closest($("a2hsOpen"),".panel"));
+/* 說明：使用指南 */
+subHead("使用指南","","msg");
+move("msg",closest($("a2hsOpen"),".panel"));
 var details=section.querySelectorAll("details.parent-box"),updateLogEl=null;
 for(var i=0;i<details.length;i++){
  if(details[i].id==="updateLog")updateLogEl=details[i];
- else move("overview",details[i]);
+ else move("msg",details[i]);
 }
-function subHead(title,desc){
- var d=document.createElement("div");d.className="parent-sub-head";
- d.innerHTML="<h3>"+title+"</h3><p>"+desc+"</p>";
- catEls.overview.appendChild(d);
-}
-/* 學習明細 */
+/* 學習：作答明細／弱點專練／月報 */
+subHead("作答明細與弱點專練","","detail");
 move("detail",blockOf("answerLogList"));
 move("detail",$("weakAssignSettings"));
 /* 月報：標題＋月份選單＋報告＋複製下載，收成一盒 */
@@ -152,44 +155,54 @@ if(mh){var mhBox=closest(mh,".progress-code");monthlyWrap.appendChild(mh);if(mhB
 var mSel=$("monthlySelect");if(mSel)monthlyWrap.appendChild(closest(mSel,".admin-grid")||mSel);
 if($("monthlyReport"))monthlyWrap.appendChild($("monthlyReport"));
 var mAct=$("copyMonthly");if(mAct)monthlyWrap.appendChild(closest(mAct,".qactions")||mAct);
-move("monthly",monthlyWrap);
+subHead("學習月報","","detail");
+move("detail",monthlyWrap);
 /* 獎勵／護眼與設定／行事曆節慶／留言統計 */
 move("reward",blockOf("ruleSave"));
+subHead("護眼","","eye");
 move("eye",$("eyeCareSettings"));
-move("eye",$("cloudParentBox"));
-move("calendar",$("festSettings"));
-move("calendar",$("calSettings"));
-move("msg",$("visitStatsBox"));
-move("msg",$("parentMsgBox"));
-/* 總覽下方：題庫與更新、密碼安全（不再占上方分類籤） */
-subHead("題庫與更新","各年級科目題數統計與最近的更新優化項目。");
-move("overview",$("bankMatrixBox"));
-move("overview",updateLogEl);
-/* 更新紀錄先列最近 3 則，其餘按「看全部」才展開 */
+subHead("節慶與行事曆","","eye");
+move("eye",$("festSettings"));
+move("eye",$("calSettings"));
+/* 說明：題庫與更新 */
+subHead("題庫與更新","","msg");
+move("msg",$("bankMatrixBox"));
+move("msg",updateLogEl);
+/* 更新紀錄：每則只顯示日期、標題與第一行（…），點一下展開全文；
+   先列最近 5 則，其餘按「看全部更新」展開，所有紀錄都保留 */
 (function(){
  var list=updateLogEl&&updateLogEl.querySelector(".update-list");if(!list)return;
- var n=list.children.length;if(n<=3)return;
- var st=document.createElement("style");
- st.textContent="#updateLog:not(.log-all) .update-list>li:nth-child(n+4){display:none}.log-more{width:100%;margin-top:12px}";
- document.head.appendChild(st);
+ var items=list.children,n=items.length,SHOW=5;
+ for(var k=0;k<n;k++)(function(li){
+  li.setAttribute("tabindex","0");li.setAttribute("role","button");li.setAttribute("aria-expanded","false");
+  function tg(){var o=li.classList.toggle("open");li.setAttribute("aria-expanded",o?"true":"false")}
+  li.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("a"))return;tg()});
+  li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}});
+ })(items[k]);
+ if(n<=SHOW)return;
  var b=document.createElement("button");b.type="button";b.className="btn ghost log-more";
  b.textContent="看全部更新（共 "+n+" 則）";
  b.addEventListener("click",function(){
   var all=updateLogEl.classList.toggle("log-all");
-  b.textContent=all?"只看最近 3 則":"看全部更新（共 "+n+" 則）";
+  b.textContent=all?"只看最近 "+SHOW+" 則":"看全部更新（共 "+n+" 則）";
   if(!all)updateLogEl.scrollIntoView({block:"start"});
  });
  list.parentNode.insertBefore(b,list.nextSibling);
 })();
-subHead("密碼安全","進度碼備份還原與家長密碼管理。");
-move("overview",blockOf("progressCode"));
-move("overview",blockOf("parentCodeNew"));
+subHead("備份與安全","","eye");
+move("eye",blockOf("progressCode"));
+move("eye",blockOf("parentCodeNew"));
+move("eye",$("cloudParentBox"));
+/* 說明：統計與留言 */
+subHead("使用統計與留言","","msg");
+move("msg",$("visitStatsBox"));
+move("msg",$("parentMsgBox"));
 /* 原「家長後台」外框已搬空，收起來 */
 var admin=$("parentAdmin");if(admin)admin.style.display="none";
 
 /* ── 長頁入口卡（取代原本一長串） ── */
 var entry=document.createElement("div");entry.className="parent-entry-card";
-entry.innerHTML='<p>家長後台已經另開一頁，並分成七個分類，不用再往下滑找。積分總覽、今日學習、基本明細與護眼設定免費；家長進階版有試閱碼可免費試閱 7 天，訂閱與收款尚未開放。點進去先輸入家長密碼，再從上方分類籤選要看的：</p>'+
+entry.innerHTML='<p>家長後台另開一頁，分成五個分類，不用再往下滑找。積分總覽、今日學習、基本明細、護眼設定與獎勵機制免費；家長進階版有試閱碼可免費試閱 7 天，訂閱與收款尚未開放。點進去先輸入家長密碼，再從上方分類籤選要看的：</p>'+
  '<ul class="parent-entry-chips">'+CATS.map(function(c){return "<li>"+c.label+"</li>"}).join("")+"</ul>"+
  '<button class="btn solid" id="parentEntryOpen" type="button">進入家長專區</button>';
 section.insertBefore(entry,tabs);
@@ -212,6 +225,7 @@ syncLocked();
 if(window.MutationObserver)new MutationObserver(syncLocked).observe(section,{attributes:true,attributeFilter:["class"]});
 function setDemo(on){document.body.classList.toggle("parent-demo",!!on);syncLocked()}
 function showCat(key,scroll){
+ if(CAT_ALIAS[key])key=CAT_ALIAS[key];
  if(catKeys.indexOf(key)<0)key="overview";
  currentCat=key;
  CATS.forEach(function(c){
@@ -296,7 +310,7 @@ function fromUrl(){
  var p=q?q.get("parent"):null;
  if(p!==null){
   var demo=q.get("demo")==="1"||p==="demo";
-  openParent(catKeys.indexOf(p)>=0?p:"overview",demo);
+  openParent(CAT_ALIAS[p]||(catKeys.indexOf(p)>=0?p:"overview"),demo);
   return true;
  }
  if(window.location.hash==="#parents"){openParent("overview",false);return true}

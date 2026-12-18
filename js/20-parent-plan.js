@@ -190,7 +190,6 @@ if(overview){
  var a2=$("a2hsOpen"),after=a2?a2.closest(".panel"):null;
  var head=overview.querySelector(".parent-cat-head");
  if(after&&after.parentNode===overview)overview.insertBefore(plan,after);
- else if(head&&head.nextSibling)overview.insertBefore(plan,head.nextSibling);
  else overview.appendChild(plan);
 }
 /* 方案卡平常收合：只顯示標題、狀態與一顆展開按鈕 */
@@ -302,7 +301,7 @@ lockBlock($("cloudParentBox"),"雲端保存",
 
 /* 示範版面也看得到鎖定預覽（不顯示真實資料） */
 [["detail","弱點專練排程","基本明細免費看；自動排程與指定單元為進階功能。"],
- ["monthly","月報詳細分析","跨月趨勢與下載列印為進階功能。"],
+ ["detail","月報詳細分析","跨月趨勢與下載列印為進階功能。"],
  ["eye","雲端保存","護眼設定免費；雲端同步為進階功能，目前不會上傳。"]
 ].forEach(function(d){
  var cat=$("parentCat-"+d[0]);if(!cat)return;
@@ -333,7 +332,7 @@ var eye=$("eyeCareSettings");
 if(eye)freeBadge(eye.querySelector("h4"));
 var reward=blockOf("ruleSave");
 if(reward)freeBadge(reward.querySelector("h4"));
-["monthly"].forEach(function(key){
+["detail"].forEach(function(key){
  var tab=document.querySelector('.parent-tab[data-parent-cat="'+key+'"]');
  if(tab&&!tab.querySelector(".sub-tab-badge")){
   var b=document.createElement("span");b.className="sub-tab-badge";b.textContent="進階";

@@ -2424,3 +2424,96 @@ html[data-page]:not([data-page="home"]) footer .seo-note{display:none}
 body:not(.preview-on):not(.parent-page){padding-bottom:0}
 body:not(.preview-on):not(.parent-page) footer{padding-bottom:calc(40px + 104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 footer{margin-top:24px}
+
+/* ═══ 家長專區：專業版面（2026-12-19）═══
+   只作用在家長專區頁面；孩子端維持原本活潑風格。
+   色彩：淺灰底＋白卡片＋細框線；文字深石板色，品牌綠只用在重點。 */
+body.parent-page{--pp-bg:#f2f5f7;--pp-card:#fff;--pp-line:#e1e7ec;--pp-ink:#1d2a33;--pp-muted:#5b6872;--pp-soft:#eef5f2;--pp-accent:#1f6f5f;--pp-accent-d:#185a4d;
+  background:var(--pp-bg)!important;color:var(--pp-ink)}
+body.parent-page .snowfall{display:none!important}
+body.parent-page #parents{max-width:960px;margin:0 auto;color:var(--pp-ink)}
+body.parent-page #parents .sec-ic::before,body.parent-page #parents .sec-ic::after{display:none!important}
+/* 頁首 */
+body.parent-page #parents>.sec-head{text-align:left;margin:4px 0 6px}
+body.parent-page #parents>.sec-head h2{font-size:26px;color:var(--pp-ink);justify-content:flex-start;gap:10px;margin:0 0 4px}
+body.parent-page #parents>.sec-head h2 .sec-ic{width:36px;height:36px}
+body.parent-page #parents>.sec-head p{color:var(--pp-muted);font-weight:500;font-size:15px;margin:0;text-align:left}
+body.parent-page #parents .parent-page-bar .btn{min-height:40px;padding:8px 16px;font-size:14.5px;border-width:1.5px;border-color:var(--pp-line);background:#fff;color:var(--pp-ink);box-shadow:none}
+/* 分類籤：一排分段按鈕 */
+body.parent-page #parents .parent-tabs{display:flex;flex-wrap:nowrap;gap:4px;padding:4px;margin:14px 0 18px;background:#e6ebef;border-radius:14px;top:6px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+body.parent-page #parents .parent-tab{flex:1 1 0;min-width:0;border:0;background:transparent;color:var(--pp-muted);font-weight:700;font-size:15px;border-radius:10px;padding:8px 4px;min-height:42px;white-space:nowrap}
+body.parent-page #parents .parent-tab.on{background:#fff;color:var(--pp-accent-d);box-shadow:0 1px 3px rgba(16,40,50,.14)}
+body.parent-page #parents .parent-tab .sub-tab-badge{font-size:10.5px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+/* 分類標題與小標題：同一套層級 */
+body.parent-page #parents .parent-cat-head{margin:0 0 14px}
+body.parent-page #parents .parent-cat-head h3{font-size:21px;color:var(--pp-ink);margin:0 0 2px;font-weight:800}
+body.parent-page #parents .parent-cat-head p{color:var(--pp-muted);font-weight:500;font-size:14.5px}
+body.parent-page #parents .parent-sub-head{margin:26px 0 10px;padding:0;border:0}
+body.parent-page #parents .parent-sub-head h3{font-size:13px;letter-spacing:.08em;color:var(--pp-muted);font-weight:800;margin:0;display:flex;align-items:center;gap:10px}
+body.parent-page #parents .parent-sub-head h3::after{content:"";flex:1;height:1px;background:var(--pp-line)}
+body.parent-page #parents .parent-sub-head p{font-size:14px;font-weight:500}
+/* 卡片：所有區塊同一種外觀 */
+body.parent-page #parents .parent-cat>.panel,body.parent-page #parents .parent-cat>.progress-code,body.parent-page #parents .parent-cat>details.parent-box,body.parent-page #parents .parent-cat>.sub-plan,body.parent-page #parents .parent-cat>.sub-demo-lock,body.parent-page #parents .parent-cat>.parent-demo-sample{
+  background:var(--pp-card)!important;border:1px solid var(--pp-line)!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(16,40,50,.04),0 4px 14px rgba(16,40,50,.05)!important;padding:20px!important;margin:0 0 14px!important}
+body.parent-page #parents .parent-cat>details.parent-box{padding:4px 20px!important}
+body.parent-page #parents .parent-cat>details.parent-box[open]{padding-bottom:18px!important}
+body.parent-page #parents .parent-cat>details.parent-box>summary{font-size:16px;color:var(--pp-ink);font-weight:700;padding:12px 0;min-height:0}
+/* 卡片標題：統一 17px 深色，圖示縮小 */
+body.parent-page #parents .parent-cat>.panel>h3,body.parent-page #parents .parent-cat>.progress-code>h4,body.parent-page #parents .sub-plan h3,body.parent-page #parents .sub-demo-lock h4{
+  font-size:17px!important;color:var(--pp-ink)!important;font-weight:800!important;margin:0 0 12px!important;display:flex;align-items:center;gap:8px;line-height:1.4}
+body.parent-page #parents .parent-cat .sec-ic{width:26px!important;height:26px!important;flex:none;margin:0!important}
+body.parent-page #parents .parent-cat h5{color:var(--pp-ink);font-size:15px}
+body.parent-page #parents .sub-free-badge{background:var(--pp-soft);color:var(--pp-accent);border:0;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px}
+/* 內文 */
+body.parent-page #parents .parent-cat p,body.parent-page #parents .parent-cat li,body.parent-page #parents .parent-cat label{color:var(--pp-muted);font-weight:500}
+body.parent-page #parents .parent-cat b,body.parent-page #parents .parent-cat strong{color:var(--pp-ink)}
+/* 按鈕：主要＝品牌綠，次要＝白底細框；警示維持紅色 */
+body.parent-page #parents .btn{border-radius:10px;font-weight:700;box-shadow:none;min-height:44px}
+body.parent-page #parents .btn.solid{background:var(--pp-accent);border-color:var(--pp-accent);color:#fff}
+body.parent-page #parents .btn.solid:hover{background:var(--pp-accent-d)}
+body.parent-page #parents .btn.ghost{background:#fff;border:1.5px solid #cfd8de;color:var(--pp-ink)}
+body.parent-page #parents .btn.ghost:hover{border-color:var(--pp-accent);color:var(--pp-accent)}
+/* 輸入欄 */
+body.parent-page #parents input:not([type=checkbox]):not([type=radio]):not([type=range]),body.parent-page #parents select,body.parent-page #parents textarea{border:1.5px solid #cfd8de!important;border-radius:10px!important;background:#fff!important;color:var(--pp-ink);box-shadow:none!important}
+body.parent-page #parents input:focus,body.parent-page #parents select:focus,body.parent-page #parents textarea:focus{border-color:var(--pp-accent)!important;outline:2px solid rgba(31,111,95,.18);outline-offset:0}
+/* 數字小卡：淺底、數字深色 */
+body.parent-page #parents .parent-cat [class*="stat"],body.parent-page #parents .parent-cat .pr-card{border-radius:12px}
+/* 方案卡：素雅 */
+body.parent-page #parents .sub-plan{background:linear-gradient(180deg,#fbfdfc,#fff)!important}
+body.parent-page #parents .sub-status{background:var(--pp-soft);border:0;color:var(--pp-accent-d);font-size:13.5px;padding:5px 12px;border-radius:8px}
+body.parent-page #parents .sub-feature,body.parent-page #parents .sub-free-row li{border:1px solid var(--pp-line)!important;border-radius:12px!important;box-shadow:none!important}
+/* 更新紀錄：日期＋標題＋第一行，點開看全文 */
+#updateLog .update-list{gap:0!important;margin-top:4px}
+#updateLog .update-list>li{display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:baseline;background:none!important;border:0!important;border-top:1px solid #e6ebee!important;border-radius:0!important;padding:11px 2px!important;cursor:pointer}
+#updateLog .update-list>li:first-child{border-top:0!important}
+#updateLog .update-list>li .update-date{grid-row:1;font-size:12px;padding:2px 8px;border-radius:6px;white-space:nowrap;align-self:center}
+#updateLog .update-list>li>div{display:contents}
+#updateLog .update-list>li b{grid-column:2;font-size:15px;line-height:1.45;color:#1d2a33}
+#updateLog .update-list>li p{grid-column:1/-1;margin:0!important;font-size:14px;line-height:1.6!important;font-weight:500!important;color:#5b6872!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#updateLog .update-list>li.open p{white-space:normal}
+#updateLog .update-list>li:hover b,#updateLog .update-list>li:focus-visible b{color:#1f6f5f}
+#updateLog .update-list>li:focus-visible{outline:2px solid #1f6f5f;outline-offset:2px;border-radius:6px!important}
+#updateLog:not(.log-all) .update-list>li:nth-child(n+6){display:none!important}
+#updateLog .log-more{width:100%;margin-top:10px}
+@media(max-width:560px){
+  body.parent-page #parents>.sec-head h2{font-size:23px}
+  body.parent-page #parents .parent-tab{font-size:14.5px;padding:8px 2px}
+  body.parent-page #parents .parent-cat>.panel,body.parent-page #parents .parent-cat>.progress-code,body.parent-page #parents .parent-cat>.sub-plan,body.parent-page #parents .parent-cat>.sub-demo-lock,body.parent-page #parents .parent-cat>.parent-demo-sample{padding:16px!important}
+  body.parent-page #parents .parent-cat>details.parent-box{padding:2px 16px!important}
+}
+/* 家長專區：變數與行內樣式統一 */
+body.parent-page #parents{--muted:#5b6872;--ink:#1d2a33;--mint:#f1f6f4;--line:#e1e7ec}
+body.parent-page #parents .parent-cat p:not(.empty-note),body.parent-page #parents .parent-cat li{font-weight:500!important}
+body.parent-page #parents .parent-cat p[style*="color"]{color:var(--pp-muted)!important}
+body.parent-page #parents .report-stat{background:#f6f8fa;border:1px solid var(--pp-line);border-radius:12px;padding:14px 8px}
+body.parent-page #parents .report-stat b{color:var(--pp-ink);font-size:26px}
+body.parent-page #parents .report-stat span{font-weight:600;color:var(--pp-muted);font-size:13px}
+body.parent-page #parents .empty-note{background:#f6f8fa;border:1px dashed #cfd8de;border-radius:12px;color:var(--pp-muted);font-weight:600;font-size:14.5px;padding:16px}
+body.parent-page #parents .sub-free-note,body.parent-page #parents .eye-status,body.parent-page #parents .fest-status{background:var(--pp-soft)!important;color:var(--pp-accent-d)!important;font-weight:600!important;border-radius:10px}
+body.parent-page #parents .bank-grade{background:#f6f8fa!important;color:var(--pp-ink)!important}
+body.parent-page #parents .parent-cat label{font-size:14px;font-weight:600!important;color:var(--pp-ink)!important}
+body.parent-page #parents .weak-note{background:#fff8ee;border:1px solid #f1dcc0;border-left:4px solid #d9893a;border-radius:10px;color:#6b4a1f;font-weight:600}
+body.parent-page #parents .parent-cat>.panel h3[style]{font-size:17px!important;color:var(--pp-ink)!important;font-weight:800!important;margin:0 0 8px!important;display:flex;align-items:center;gap:8px}
+body.parent-page #parents .btn.solid-o{background:#fff;border:1.5px solid var(--pp-accent);color:var(--pp-accent)}
+body.parent-page #parents .bank-grade{white-space:nowrap;font-size:12px}
+body.parent-page #parents .parent-cat .a2hs-steps,body.parent-page #parents .parent-cat .panel .btn.solid{font-size:15px}
