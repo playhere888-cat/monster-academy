@@ -1085,14 +1085,14 @@ $("wsDownload").addEventListener("click",function(){
   }
   function openFromHash(hash){
     var id=String(hash||"").slice(1);
-    if((id==="contest"||id==="sprint")&&$(id).classList.contains("folded"))setFold(id,true);
+    if((id==="contest"||id==="sprint"||id==="training")&&$(id).classList.contains("folded"))setFold(id,true);
   }
   document.querySelectorAll(".fold-toggle").forEach(function(btn){
     btn.addEventListener("click",function(){setFold(btn.dataset.fold,$(btn.dataset.fold).classList.contains("folded"))});
   });
   /* 用 capture：先展開，瀏覽器再捲到正確位置 */
   document.addEventListener("click",function(e){
-    var a=e.target.closest&&e.target.closest('a[href="#contest"],a[href="#sprint"]');
+    var a=e.target.closest&&e.target.closest('a[href="#contest"],a[href="#sprint"],a[href="#training"]');
     if(a)openFromHash(a.getAttribute("href"));
   },true);
   window.addEventListener("hashchange",function(){openFromHash(location.hash)});
