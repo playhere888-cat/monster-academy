@@ -493,11 +493,15 @@ var MATH_VARIANTS={
 "6-4":[function(a,b){return "哪一個數加上 "+a+" 會等於 "+(a+b)+"？"},function(a,b){return "小華原本有一些錢，又存了 "+a+" 元後共有 "+(a+b)+" 元，原本有多少元？"}]
 };
 var _mathVarCount={};
+/* 數學題型辨識：去掉數字與空白；換情境的題目記成原本算式的題型，同一輪才不會出同一種題 */
+window.__mathKind={};
+function mathPattern(t){return String(t||"").replace(/[0-9.]+/g,"#").replace(/\s+/g,"")}
+function mathKindOf(t){return window.__mathKind[t]||mathPattern(t)}
 function plusMath(g,rows){
 var rs=rows||BANK_PLUS_MATH_ROWS[g];
 return plusMathBase(g,rs).map(function(q,i){
 var r=rs[i],k=g+"-"+r[0],n=_mathVarCount[k]=(_mathVarCount[k]||0)+1,vs=MATH_VARIANTS[k],v=(n-1)%3;
-if(vs&&v>0)q[0]=vs[v-1](r[1],r[2],r);
+var base=q[0];if(vs&&v>0)q[0]=vs[v-1](r[1],r[2],r);window.__mathKind[q[0]]=mathPattern(base);
 return q;
 });
 }

@@ -194,8 +194,81 @@ function mathOptions(ans,g){
   }
   return shuffle(out).map(fmt);
 }
+/* ═══════════ 數學新題型（2026-12-18）═══════════
+   每年級 8–9 種結構不同的題型（數列、比大小、位值、單位換算、餘數、分數、角、四則、因數、面積、比例尺……），
+   由 mathQuestion 與原本 7 種題型平均抽；mathQuestionUnique 讓同一輪不出現同一種題型。 */
+function _pick3(rng,lo,hi){var s={},o=[];while(o.length<3){var v=_R(rng,lo,hi);if(!s[v]){s[v]=1;o.push(v)}}return o}
+function _gcdM(x,y){while(y){var t=x%y;x=y;y=t}return x}
+var MATH_MORE={
+1:[
+function(d,r){var k=_P(r,d===1?[1,2]:[2,5]),s=k===5?0:_R(r,0,20-4*k);
+ return{q:[s,s+k,s+2*k,s+3*k].join("、")+"、□，□ 是多少？",ans:s+4*k,ex:"每次多 "+k+"，"+(s+3*k)+" + "+k+" = "+(s+4*k)+"。",hint:"看看每個數比前一個多多少。"}},
+function(d,r){var o=_pick3(r,1,20),mid=o.slice().sort(function(x,y){return x-y})[1];
+ return{q:o.join("、")+" 從小排到大，排在中間的是哪一個？",opts:[String(mid)].concat(o.filter(function(x){return x!==mid}).map(String)),ansText:String(mid),
+ ex:"從小排到大是 "+o.slice().sort(function(x,y){return x-y}).join("、")+"，中間是 "+mid+"。",hint:"先找最小的，再找最大的，剩下的就在中間。"}},
+function(d,r){var a=_R(r,0,9);return{q:"1 個十和 "+a+" 個一，合起來是多少？",ans:10+a,ex:"1 個十是 10，再加 "+a+" 個一，是 "+(10+a)+"。",hint:"十位寫 1，個位寫 "+a+"。"}},
+function(d,r){var a=_R(r,1,9);return{q:a+" 再加多少就是 10？",ans:10-a,ex:a+" + "+(10-a)+" = 10。",hint:"想想 10 的好朋友數。"}},
+function(d,r){var c=_R(r,1,12),b=_R(r,1,20-c);return{q:"□ − "+b+" = "+c+"，□ 是多少？",ans:b+c,ex:c+" + "+b+" = "+(b+c)+"，所以 □ 是 "+(b+c)+"。",hint:"拿走 "+b+" 後剩 "+c+"，原本有多少？"}},
+function(d,r){var a=_R(r,1,4);return{q:a+" 個 5 元硬幣，共是幾元？",ans:5*a,ex:"5 元一個一個加："+Array(a+1).join("5 + ").replace(/ \+ $/,"")+" = "+(5*a)+" 元。",hint:"5、10、15、20，五個五個數。"}},
+function(d,r){var a=_R(r,1,6),b=_R(r,1,6),c=_R(r,1,20-a-b);return{q:a+" + "+b+" + "+c+" = ?",ans:a+b+c,ex:"先算 "+a+" + "+b+" = "+(a+b)+"，再加 "+c+"，等於 "+(a+b+c)+"。",hint:"兩個兩個慢慢加。"}},
+function(d,r){var a=_R(r,1,17);return{q:a+" 和 "+(a+2)+" 中間的數是多少？",ans:a+1,ex:a+"、"+(a+1)+"、"+(a+2)+"，中間是 "+(a+1)+"。",hint:"從 "+a+" 往後數一個。"}}],
+2:[
+function(d,r){var k=_P(r,[2,5,10]),s=k*_R(r,0,5);return{q:[s,s+k,s+2*k,s+3*k].join("、")+"、□，□ 是多少？",ans:s+4*k,ex:"每次多 "+k+"，所以 □ = "+(s+4*k)+"。",hint:"幾個幾個跳著數？"}},
+function(d,r){var a=_R(r,1,9),b=_R(r,0,9);return{q:a+" 個十和 "+b+" 個一是多少？",ans:a*10+b,ex:a+" 個十是 "+(a*10)+"，再加 "+b+"，是 "+(a*10+b)+"。",hint:"十位寫 "+a+"，個位寫 "+b+"。"}},
+function(d,r){var a=_R(r,1,6),b=_R(r,1,6);return{q:a+" 個 10 元和 "+b+" 個 5 元，共幾元？",ans:a*10+b*5,ex:a+" × 10 + "+b+" × 5 = "+(a*10)+" + "+(b*5)+" = "+(a*10+b*5)+" 元。",hint:"先算 10 元的，再算 5 元的。"}},
+function(d,r){var a=_R(r,1,8),b=_R(r,1,12-a);return{q:"現在是 "+a+" 點，再過 "+b+" 小時是幾點？",ans:a+b,ex:a+" + "+b+" = "+(a+b)+"，是 "+(a+b)+" 點。",hint:"從 "+a+" 點往後數 "+b+" 個小時。"}},
+function(d,r){var o=_pick3(r,10,99),big=(r?r():Math.random())<.5,ans=big?Math.max.apply(null,o):Math.min.apply(null,o);
+ return{q:"下面哪一個數"+(big?"最大":"最小")+"？",opts:[String(ans)].concat(o.filter(function(x){return x!==ans}).map(String)),ansText:String(ans),ex:"先比十位，十位一樣再比個位，"+(big?"最大":"最小")+"的是 "+ans+"。",hint:"先比十位數字。"}},
+function(d,r){var a=_R(r,2,9),b=_R(r,2,9);return{q:a+" × □ = "+(a*b)+"，□ 是多少？",ans:b,ex:"九九乘法："+a+" × "+b+" = "+(a*b)+"，所以 □ 是 "+b+"。",hint:"背 "+a+" 的乘法口訣，找到 "+(a*b)+"。"}},
+function(d,r){var e=2*_R(r,5,49),o=[e,e+1,e+3].map(function(x){return x>99?x-10:x});
+ return{q:"下面哪一個是雙數？",opts:[String(o[0]),String(o[1]),String(o[2])],ansText:String(o[0]),ex:o[0]+" 的個位是雙數（0、2、4、6、8），所以是雙數。",hint:"看個位數字是不是 0、2、4、6、8。"}},
+function(d,r){var a=_R(r,20,60),b=_R(r,5,30),c=_R(r,5,a+b-5);return{q:a+" + "+b+" − "+c+" = ?",ans:a+b-c,ex:"由左往右算："+a+" + "+b+" = "+(a+b)+"，再減 "+c+" = "+(a+b-c)+"。",hint:"從左邊開始，一步一步算。"}},
+function(d,r){var a=_R(r,3,9);return{q:"一隻兔子有 4 隻腳，"+a+" 隻兔子共有幾隻腳？",ans:4*a,ex:"4 × "+a+" = "+(4*a)+" 隻腳。",hint:"每隻 4 隻腳，有 "+a+" 隻。"}}],
+3:[
+function(d,r){var a=_R(r,1,9),b=_R(r,0,9),c=_R(r,0,9),e=_R(r,0,9);return{q:a+" 個千、"+b+" 個百、"+c+" 個十和 "+e+" 個一是多少？",ans:a*1000+b*100+c*10+e,ex:"千位 "+a+"、百位 "+b+"、十位 "+c+"、個位 "+e+"，是 "+(a*1000+b*100+c*10+e)+"。",hint:"照千、百、十、一的位置寫數字。"}},
+function(d,r){var a=_R(r,2,9);return{q:a+" 公斤 = 幾公克？",ans:a*1000,ex:"1 公斤 = 1000 公克，"+a+" × 1000 = "+(a*1000)+" 公克。",hint:"1 公斤是 1000 公克。"}},
+function(d,r){var a=_R(r,1,5),b=_R(r,1,99);return{q:a+" 公尺 "+b+" 公分 = 幾公分？",ans:a*100+b,ex:a+" 公尺 = "+(a*100)+" 公分，再加 "+b+"，是 "+(a*100+b)+" 公分。",hint:"1 公尺是 100 公分。"}},
+function(d,r){var b=_R(r,3,9),c=_R(r,3,9),m=_R(r,1,b-1),a=b*c+m;return{q:a+" ÷ "+b+"，餘數是多少？",ans:m,ex:b+" × "+c+" = "+(b*c)+"，"+a+" − "+(b*c)+" = "+m+"，餘數是 "+m+"。",hint:"先找最接近又不超過的乘法。"}},
+function(d,r){var a=_R(r,2,5),b=_R(r,a+1,9);return{q:"1/"+a+" 和 1/"+b+"，哪一個比較大？",opts:["1/"+a,"1/"+b,"一樣大"],ansText:"1/"+a,ex:"分子都是 1 時，分母越小，每一份越大，所以 1/"+a+" 比較大。",hint:"把披薩切成越多份，每份越小。"}},
+function(d,r){var b=_P(r,[5,6,7,8,9]),a=_R(r,1,b-2),c=_R(r,1,b-1-a);return{q:a+"/"+b+" + "+c+"/"+b+" = ?",opts:[(a+c)+"/"+b,(a+c)+"/"+(2*b),(a*c)+"/"+b,(a+c+1)+"/"+b].filter(function(x,i,s){return s.indexOf(x)===i}),ansText:(a+c)+"/"+b,ex:"分母相同，分子相加："+a+" + "+c+" = "+(a+c)+"，答案是 "+(a+c)+"/"+b+"。",hint:"分母不變，只加分子。"}},
+function(d,r){var h=_P(r,[1,2,3,4,5,6,9]),ans=h===3||h===9?"直角":h===6?"平角":h<3?"銳角":"鈍角";
+ return{q:"鐘面 "+h+" 點整時，長針和短針形成什麼角？",opts:[ans].concat(["直角","銳角","鈍角","平角"].filter(function(x){return x!==ans})),ansText:ans,ex:h+" 點整，兩針相差 "+(Math.min(h,12-h)*30)+" 度，是"+ans+"。",hint:"每一大格是 30 度，直角是 90 度。"}},
+function(d,r){var k=_R(r,3,9);return{q:[k,2*k,3*k,4*k].join("、")+"、□，□ 是多少？",ans:5*k,ex:"都是 "+k+" 的倍數，下一個是 "+k+" × 5 = "+(5*k)+"。",hint:"每次增加多少？"}},
+function(d,r){var a=_R(r,30,90),b=_R(r,5,25);return{q:"一本書 "+a+" 元，一枝筆 "+b+" 元，買 1 本書和 2 枝筆共多少元？",ans:a+2*b,ex:a+" + "+b+" × 2 = "+a+" + "+(2*b)+" = "+(a+2*b)+" 元。",hint:"筆有 2 枝，要先乘 2。"}}],
+4:[
+function(d,r){var a=_R(r,1,9),b=_R(r,1,9);return{q:a+" 萬 "+b+" 千是多少？",ans:a*10000+b*1000,ex:a+" 萬 = "+(a*10000)+"，"+b+" 千 = "+(b*1000)+"，合起來 "+(a*10000+b*1000)+"。",hint:"1 萬有 4 個 0，1 千有 3 個 0。"}},
+function(d,r){var a=_R(r,5,50),b=_R(r,2,9),c=_R(r,2,9);return{q:a+" + "+b+" × "+c+" = ?",ans:a+b*c,ex:"先乘除後加減："+b+" × "+c+" = "+(b*c)+"，再加 "+a+" = "+(a+b*c)+"。",hint:"先算乘法。"}},
+function(d,r){var a=_R(r,3,20),b=_R(r,3,20),c=_R(r,2,9);return{q:"("+a+" + "+b+") × "+c+" = ?",ans:(a+b)*c,ex:"先算括號："+a+" + "+b+" = "+(a+b)+"，再乘 "+c+" = "+((a+b)*c)+"。",hint:"括號裡面要先算。"}},
+function(d,r){var b=_R(r,3,9),w=_R(r,1,5),m=_R(r,1,b-1),a=w*b+m;return{q:"假分數 "+a+"/"+b+" 化成帶分數，整數部分是多少？",ans:w,ex:a+" ÷ "+b+" = "+w+" 餘 "+m+"，所以是 "+w+" 又 "+m+"/"+b+"。",hint:"分子除以分母，商就是整數部分。"}},
+function(d,r){var m=_P(r,[5,10,15,20,30,45]);return{q:"鐘面上的長針走了 "+m+" 分鐘，轉了幾度？",ans:6*m,ex:"長針 60 分鐘轉一圈 360 度，每分鐘 6 度，"+m+" × 6 = "+(6*m)+" 度。",hint:"一圈 360 度，60 分鐘走一圈。"}},
+function(d,r){var a=_R(r,3,25);return{q:"正方形的邊長是 "+a+" 公分，周長是幾公分？",ans:4*a,ex:"正方形四邊一樣長，"+a+" × 4 = "+(4*a)+" 公分。",hint:"正方形有 4 條一樣長的邊。"}},
+function(d,r){var a=_R(r,3,25);return{q:"正方形的周長是 "+(4*a)+" 公分，邊長是幾公分？",ans:a,ex:(4*a)+" ÷ 4 = "+a+" 公分。",hint:"周長除以 4。"}},
+function(d,r){var a=_R(r,1,9),b=_R(r,1,59);return{q:a+" 分 "+b+" 秒是幾秒？",ans:a*60+b,ex:"1 分 = 60 秒，"+a+" × 60 + "+b+" = "+(a*60+b)+" 秒。",hint:"1 分鐘是 60 秒。"}},
+function(d,r){var b=_P(r,[4,5,6,8]),n=_R(r,3,9),a=b*n+_R(r,1,b-1);return{q:a+" 人去郊遊，每輛車最多坐 "+b+" 人，至少要幾輛車？",ans:n+1,ex:a+" ÷ "+b+" = "+n+" 餘 "+(a-b*n)+"，剩下的人也要坐車，所以要 "+(n+1)+" 輛。",hint:"有餘數時，剩下的人還要多一輛車。"}}],
+5:[
+function(d,r){var a=_P(r,[12,18,20,24,28,30,36]),n=0;for(var i=1;i<=a;i++)if(a%i===0)n++;return{q:a+" 有幾個因數？",ans:n,ex:"把能整除 "+a+" 的數都列出來，共有 "+n+" 個。",hint:"一對一對找：1 和 "+a+"、2 和 ……"}},
+function(d,r){var g=_P(r,[2,3,4,6]),x=_P(r,[2,3,5]),y=_P(r,[7,5,4].filter(function(v){return _gcdM(v,x)===1}));return{q:(g*x)+" 和 "+(g*y)+" 的最大公因數是多少？",ans:g,ex:"兩數共同的因數中最大的是 "+g+"。",hint:"列出兩數的因數，找共同最大的。"}},
+function(d,r){var k=_R(r,2,6),p=_P(r,[[1,2],[2,3],[3,4],[2,5],[3,5],[4,7]]),a=p[0]*k,b=p[1]*k;
+ return{q:a+"/"+b+" 約成最簡分數是多少？",opts:[p[0]+"/"+p[1],p[1]+"/"+p[0],(p[0]+1)+"/"+p[1],p[0]+"/"+(p[1]+1),(p[0]+1)+"/"+(p[1]+1)].filter(function(x,i,s){var q=x.split("/");return s.indexOf(x)===i&&(i===0||q[0]*p[1]!==q[1]*p[0])}),ansText:p[0]+"/"+p[1],ex:"分子分母同除以 "+k+"，得 "+p[0]+"/"+p[1]+"。",hint:"找分子和分母的最大公因數。"}},
+function(d,r){var a=_R(r,4,20),b=2*_R(r,2,10);return{q:"三角形的底是 "+a+" 公分、高是 "+b+" 公分，面積是幾平方公分？",ans:a*b/2,ex:"三角形面積 = 底 × 高 ÷ 2 = "+a+" × "+b+" ÷ 2 = "+(a*b/2)+"。",hint:"別忘了除以 2。"}},
+function(d,r){var a=_R(r,3,10),b=_R(r,a+1,16),h=2*_R(r,2,6);return{q:"梯形上底 "+a+" 公分、下底 "+b+" 公分、高 "+h+" 公分，面積是幾平方公分？",ans:(a+b)*h/2,ex:"(上底 + 下底) × 高 ÷ 2 = ("+a+" + "+b+") × "+h+" ÷ 2 = "+((a+b)*h/2)+"。",hint:"上底加下底，乘高，再除以 2。"}},
+function(d,r){var a=_R(r,4,20),b=_R(r,3,12);return{q:"平行四邊形的底是 "+a+" 公分、高是 "+b+" 公分，面積是幾平方公分？",ans:a*b,ex:"平行四邊形面積 = 底 × 高 = "+(a*b)+"。",hint:"可以剪拼成長方形來想。"}},
+function(d,r){var a=_R(r,1,5),b=_R(r,1,9);return{q:a+"."+b+" 公升 = 幾毫升？",ans:a*1000+b*100,ex:"1 公升 = 1000 毫升，"+a+"."+b+" × 1000 = "+(a*1000+b*100)+" 毫升。",hint:"1 公升是 1000 毫升。"}},
+function(d,r){var b=_P(r,[3,4,5,6]),a=_R(r,1,b-1),c=b*_R(r,2,6);return{q:a+"/"+b+" × "+c+" = ?",ans:a*c/b,ex:c+" ÷ "+b+" × "+a+" = "+(a*c/b)+"。",hint:"先把 "+c+" 平分成 "+b+" 份，再取 "+a+" 份。"}}],
+6:[
+function(d,r){var b=_P(r,[2,4,5]),a=_R(r,1,3*b);if(a%b===0)a++;return{q:a+"：" +b+" 的比值是多少？",ans:a/b,ex:"比值 = 前項 ÷ 後項 = "+a+" ÷ "+b+" = "+fmt(a/b)+"。",hint:"用前項除以後項。"}},
+function(d,r){var m=_R(r,1,4),n=_R(r,m+1,6),k=_R(r,5,30),a=(m+n)*k;return{q:a+" 元按 "+m+"："+n+" 分給兩人，分得多的人拿幾元？",ans:n*k,ex:"共 "+(m+n)+" 份，每份 "+a+" ÷ "+(m+n)+" = "+k+" 元，多的拿 "+n+" 份："+(n*k)+" 元。",hint:"先算一份是多少。"}},
+function(d,r){var a=_R(r,2,9);return{q:"邊長 "+a+" 公分的正方體，表面積是幾平方公分？",ans:6*a*a,ex:"正方體有 6 個一樣的正方形面："+a+" × "+a+" × 6 = "+(6*a*a)+"。",hint:"一個面的面積乘 6。"}},
+function(d,r){var a=_P(r,[20,25,50]),b=_R(r,Math.ceil(a/2),a-1);return{q:"考試 "+a+" 題答對 "+b+" 題，答對率是百分之幾？",ans:b/a*100,ex:b+" ÷ "+a+" = "+fmt(b/a)+"，就是 "+fmt(b/a*100)+"%。",hint:"答對題數 ÷ 總題數，再乘 100。"}},
+function(d,r){var s=_P(r,[100000,200000,500000]),a=_R(r,2,9);return{q:"比例尺 1："+s+" 的地圖上量得 "+a+" 公分，實際距離是幾公里？",ans:a*s/100000,ex:a+" × "+s+" = "+(a*s)+" 公分 = "+(a*s/100000)+" 公里。",hint:"1 公里 = 100000 公分。"}},
+function(d,r){var b=_P(r,[40,50,60,80]),c=_R(r,2,6);return{q:"兩地相距 "+(b*c)+" 公里，汽車每小時行駛 "+b+" 公里，要幾小時才能到？",ans:c,ex:"時間 = 距離 ÷ 速率 = "+(b*c)+" ÷ "+b+" = "+c+" 小時。",hint:"時間 = 距離 ÷ 速率。"}},
+function(d,r){var a=_R(r,2,9),b=_R(r,2,6);return{q:a+" ÷ 1/"+b+" = ?",ans:a*b,ex:"除以一個分數，等於乘它的倒數："+a+" × "+b+" = "+(a*b)+"。",hint:"除以 1/"+b+"，就是看 "+a+" 裡有幾個 1/"+b+"。"}},
+function(d,r){var s=_R(r,1,5),k=_R(r,2,6);return{q:[s,s+k,s+2*k,s+3*k].join("、")+"……，第 8 個數是多少？",ans:s+7*k,ex:"每次加 "+k+"，第 8 個數 = "+s+" + "+k+" × 7 = "+(s+7*k)+"。",hint:"從第 1 個到第 8 個，加了幾次？"}},
+function(d,r){var a=_R(r,10,40),b=_R(r,3,12);return{q:"圓柱的底面積是 "+a+" 平方公分、高 "+b+" 公分，體積是幾立方公分？",ans:a*b,ex:"柱體體積 = 底面積 × 高 = "+a+" × "+b+" = "+(a*b)+"。",hint:"底面積乘以高。"}}]
+};
 function mathQuestion(g,diff,rng){
-  var m=makeMath(g,diff,rng);
+  var more=MATH_MORE[g]||[],x=rng?rng():Math.random(),n=more.length;
+  var m=x<n/(n+7)?more[Math.min(n-1,Math.floor(x*(n+7)))](diff||2,rng):makeMath(g,diff,rng);
   if(m.opts){
     var opts=shuffle(m.opts.slice(0,diffOf(g).opts));
     return{q:m.q,opts:opts,ans:opts.indexOf(m.ansText),ex:m.ex,hint:m.hint,subj:"數學",diff:diff};
@@ -205,7 +278,10 @@ function mathQuestion(g,diff,rng){
 }
 function mathQuestionUnique(g,diff,seen,rng){
   var q=null;
-  for(var i=0;i<24;i++){q=mathQuestion(g,diff,rng);if(!seen[q.q])break}
+  var used={},i;
+  Object.keys(seen).forEach(function(k){used[mathKindOf(k)]=1});
+  for(i=0;i<40;i++){q=mathQuestion(g,diff,rng);if(!seen[q.q]&&!used[mathKindOf(q.q)])return(seen[q.q]=1,q)}
+  for(i=0;i<24;i++){q=mathQuestion(g,diff,rng);if(!seen[q.q])break}
   seen[q.q]=1;return q;
 }
 /* 題庫題目依年級裁選項數（低年級 3 選項），並打亂順序 */
@@ -394,8 +470,10 @@ var step=idx<total/3?-1:idx<total*2/3?0:1;
 return Math.min(3,Math.max(1,base+step))}
  if(quizSubject==="數學"){
 var seenM={},fixedQuizN=Math.ceil(d.quizMath/2);
-preferFresh(shuffle(poolFor(quizGrade,"數學"))).slice(0,fixedQuizN)
-.forEach(function(q){seenM[q.q]=1;qs.push(finalizeBankQ(q,quizGrade))});
+var kindsM={};
+preferFresh(shuffle(poolFor(quizGrade,"數學"))).forEach(function(q){
+if(qs.length>=fixedQuizN||kindsM[mathKindOf(q.q)])return;
+kindsM[mathKindOf(q.q)]=1;seenM[q.q]=1;qs.push(finalizeBankQ(q,quizGrade))});
 while(qs.length<d.quizMath)
 qs.push(mathQuestionUnique(quizGrade,diffAt(qs.length,d.quizMath),seenM));
 return shuffle(qs);

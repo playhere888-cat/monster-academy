@@ -50,8 +50,10 @@ if(subject==="數學"){
 var seenS={},fixedN=Math.ceil(count/2);
 var fixedPool=preferFresh(shuffle(poolFor(g,"數學")))
 .filter(function(q){return !usedPool[key][q.q]});
-fixedPool.slice(0,fixedN).forEach(function(q){
-usedPool[key][q.q]=1;seenS[q.q]=1;qs.push(finalizeQ(q,g));});
+var kindsS={};
+fixedPool.forEach(function(q){
+if(qs.length>=fixedN||kindsS[mathKindOf(q.q)])return;
+kindsS[mathKindOf(q.q)]=1;usedPool[key][q.q]=1;seenS[q.q]=1;qs.push(finalizeQ(q,g));});
 while(qs.length<count)qs.push(mathQuestionUnique(g,diff,seenS));
 return shuffle(qs);
 }
