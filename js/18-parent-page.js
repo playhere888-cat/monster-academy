@@ -11,7 +11,7 @@ function closest(el,sel){while(el&&el!==document){if(el.matches&&el.matches(sel)
 function blockOf(id){var el=$(id);return el?closest(el,".progress-code")||closest(el,".panel"):null}
 
 var CATS=[
- {key:"overview",label:"總覽",desc:"免費的練習報告、積分總覽與今日學習，家長進階版方案與免費試閱碼填寫也在這裡；下方還有加入主畫面、家長指南、題庫與更新、密碼安全。"},
+ {key:"overview",label:"總覽",desc:"先看孩子的練習報告與積分；接著是家長進階版方案（點開可輸入試閱碼）、加入主畫面、家長指南、題庫與更新、密碼安全。"},
  {key:"detail",label:"學習明細",desc:"基本對錯明細免費看；弱點專練排程為家長進階版功能，有試閱碼可免費試閱 7 天。"},
  {key:"monthly",label:"月報",desc:"月報詳細分析為家長進階版功能：有試閱碼可免費試閱 7 天完整查看，訂閱與收款尚未開放。"},
  {key:"reward",label:"獎勵",desc:"獎勵機制免費使用：多條獎勵規則、快速範本與兌換管理，孩子達成目標會跳慶祝。"},
@@ -165,6 +165,22 @@ move("msg",$("parentMsgBox"));
 subHead("題庫與更新","各年級科目題數統計與最近的更新優化項目。");
 move("overview",$("bankMatrixBox"));
 move("overview",updateLogEl);
+/* 更新紀錄先列最近 3 則，其餘按「看全部」才展開 */
+(function(){
+ var list=updateLogEl&&updateLogEl.querySelector(".update-list");if(!list)return;
+ var n=list.children.length;if(n<=3)return;
+ var st=document.createElement("style");
+ st.textContent="#updateLog:not(.log-all) .update-list>li:nth-child(n+4){display:none}.log-more{width:100%;margin-top:12px}";
+ document.head.appendChild(st);
+ var b=document.createElement("button");b.type="button";b.className="btn ghost log-more";
+ b.textContent="看全部更新（共 "+n+" 則）";
+ b.addEventListener("click",function(){
+  var all=updateLogEl.classList.toggle("log-all");
+  b.textContent=all?"只看最近 3 則":"看全部更新（共 "+n+" 則）";
+  if(!all)updateLogEl.scrollIntoView({block:"start"});
+ });
+ list.parentNode.insertBefore(b,list.nextSibling);
+})();
 subHead("密碼安全","進度碼備份還原與家長密碼管理。");
 move("overview",blockOf("progressCode"));
 move("overview",blockOf("parentCodeNew"));

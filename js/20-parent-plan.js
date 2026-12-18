@@ -136,6 +136,10 @@ css.textContent=[
 ".sub-demo-lock .sub-soon{color:var(--orange-d);font-weight:900;margin:0 0 6px}",
 ".sub-demo-lock p{color:var(--muted);font-weight:700;line-height:1.7;margin:0 0 14px}",
 "@media(max-width:640px){.sub-plan{padding:20px 17px;border-radius:24px}.sub-free-row{grid-template-columns:repeat(2,minmax(0,1fr))}.sub-free-row li:last-child:nth-child(odd){grid-column:1/-1}.sub-price-grid{grid-template-columns:minmax(0,1fr)}.sub-unlock-row .btn{flex:1 1 100%}.sub-locked{max-height:520px}.sub-lock-overlay{padding:14px}.sub-lock-card{padding:20px 17px}}",
+".sub-plan:not(.sub-open)>.sub-more{display:none}",
+".sub-toggle{width:100%;margin-top:14px}",
+".sub-plan:not(.sub-open) .sub-lead{display:none}",
+"@media(max-width:640px){.sub-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.sub-feature{padding:14px 12px!important}.sub-feature p{font-size:13.5px;margin:6px 0 0}.sub-feature .sub-blur-lines{display:none}.sub-f-head{font-size:15.5px}}",
 "@media print{.sub-unlock,.sub-lock-overlay .btn{display:none!important}}"
 ].join("\n");
 document.head.appendChild(css);
@@ -182,10 +186,27 @@ plan.innerHTML=
  '<p class="sub-fine">'+(SHOW_PRICES?"上方月費僅為版面示意，不構成報價。":"")+'試閱狀態存在這台裝置，也會跟著進度碼保存；每組試閱碼在同一份進度只能啟用一次。訂閱正式開放前會另行公告價格、功能範圍、付款與退訂方式；免費功能與孩子練習不受影響。</p>';
 var overview=$("parentCat-overview");
 if(overview){
+ /* 方案卡放在練習報告與積分總覽之後，家長一進來先看到孩子的狀況 */
+ var a2=$("a2hsOpen"),after=a2?a2.closest(".panel"):null;
  var head=overview.querySelector(".parent-cat-head");
- if(head&&head.nextSibling)overview.insertBefore(plan,head.nextSibling);
+ if(after&&after.parentNode===overview)overview.insertBefore(plan,after);
+ else if(head&&head.nextSibling)overview.insertBefore(plan,head.nextSibling);
  else overview.appendChild(plan);
 }
+/* 方案卡平常收合：只顯示標題、狀態與一顆展開按鈕 */
+(function(){
+ var hd=plan.querySelector(".sub-plan-head");if(!hd)return;
+ var more=document.createElement("div");more.className="sub-more";more.id="subMore";
+ while(hd.nextSibling)more.appendChild(hd.nextSibling);
+ var tg=document.createElement("button");tg.type="button";tg.className="btn ghost sub-toggle";
+ tg.setAttribute("aria-controls","subMore");
+ plan.appendChild(tg);plan.appendChild(more);
+ function set(open){plan.classList.toggle("sub-open",open);tg.setAttribute("aria-expanded",open?"true":"false");
+  tg.textContent=open?"收合方案說明 ▴":"查看進階功能與試閱碼 ▾"}
+ set(false);
+ tg.addEventListener("click",function(){set(!plan.classList.contains("sub-open"))});
+ plan.__openPlan=function(){set(true)};
+})();
 var unlockBtn=$("subUnlockBtn"),unlockInput=$("subUnlockCode"),unlockMsg=$("subUnlockMsg");
 function tryUnlock(){
  var raw=unlockInput.value.trim();
@@ -218,6 +239,7 @@ if(unlockBtn)unlockBtn.addEventListener("click",tryUnlock);
 if(unlockInput)unlockInput.addEventListener("keydown",function(e){if(e.key==="Enter")tryUnlock()});
 
 function goPlan(){
+ if(plan.__openPlan)plan.__openPlan();
  var tab=document.querySelector('.parent-tab[data-parent-cat="overview"]');
  if(tab)tab.click();
  setTimeout(function(){plan.scrollIntoView({behavior:"smooth",block:"start"})},60);

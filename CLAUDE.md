@@ -37,5 +37,6 @@ node tools/smoke.mjs    # 操作測試，需先 npm install --no-save playwright
 - 數學「同一題換數字」也要避免：`mathKindOf`（01 號檔）辨識題型，換情境的題目算原算式的題型；`mathQuestionUnique`、練習與闖關的題庫抽題都讓同一輪題型不重複。出題器題型在 `makeMath`（原 7 種）與 `MATH_MORE`（02 號檔，各年級 8–9 種）；新增題型放 `MATH_MORE`，答案是數字就回傳 `ans`，選項題回傳 `opts`（正解放第一個）與 `ansText`。
 - 數學依版本進度（22 號檔）：`TEXTBOOK_UNITS` 是三家版本各年級上下學期單元（名稱、週次、課綱代碼），`MATH_CODE_RULES` 用題型辨識課綱代碼；進度存 `profile.versions["數學進度"]`（"auto" 或「年-學期-單元」）。新增數學題型時要在 `MATH_CODE_RULES` 補對應代碼，否則該題型不受進度限制。自然、社會、生活的單元資料尚未清理上線。
 - 節慶造型：`js/11-festival.js` 依日期設定 `window.__festAccessory`，節慶期間全站怪獸免費穿（`evoLayer`，03 號檔）；`js/14-adventure.js` 的 `FEST_OUTFIT_IDS` 產生商店「節慶造型」（slot `fest`，各 15 星），當下節慶的造型不賣，過節後才能買；買下後由 `window.__petFestOutfit` 畫出。
+- 家長專區總覽：練習報告→積分→方案卡（`.sub-plan` 平常收合，`goPlan` 會自動展開）→加入主畫面等；更新紀錄只先列 3 則（`.log-all` 展開）。
 - 版面自動調整（`js/24-layout-fit.js`）：`FIT_SEL` 列的短文字放不下或被擠成兩行時縮小字體（最小 72%）；新增按鈕、標籤類元件若會擠字，加進 `FIT_SEL`。右下角小怪獸捲動時收到旁邊（`.pet-tuck`），停下若蓋住文字或按鈕就維持收起，點一下拉出 5 秒。
 - 待辦建議：512×512 主畫面圖示需要原圖；語音與麥克風需真機測試。
