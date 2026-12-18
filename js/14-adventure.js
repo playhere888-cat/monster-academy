@@ -3,7 +3,7 @@
    教怪獸（孩子當老師）／世界地圖闖關（修復飛船）／星星商店裝扮／
    成就證書＋怪獸的信／家長指定弱點專練。全部原創玩法，狀態併入進度碼。 */
 function plusDefault(){
-  return{shop:{owned:[],equipped:{head:"",face:"",body:"",fun:"",fest:""}},
+  return{shop:{owned:[],equipped:{head:"",face:"",body:"",fun:"",pal:"",fest:""}},
     teach:{plays:0,points:0,total:0,full:0,best:0},
     certs:{read:[]},weak:null};
 }
@@ -13,7 +13,7 @@ function plusState(){
   if(!p.shop||typeof p.shop!=="object")p.shop=d.shop;
   if(!Array.isArray(p.shop.owned))p.shop.owned=[];
   if(!p.shop.equipped||typeof p.shop.equipped!=="object")p.shop.equipped=d.shop.equipped;
-  ["head","face","body","fun","fest"].forEach(function(k){
+  ["head","face","body","fun","pal","fest"].forEach(function(k){
     if(typeof p.shop.equipped[k]!=="string")p.shop.equipped[k]="";
   });
   if(!p.teach||typeof p.teach!=="object")p.teach=d.teach;
@@ -62,7 +62,31 @@ var SHOP_ITEMS=[
  {id:"cape",name:"英雄披風",slot:"body",slotName:"身上",price:18,desc:"跑起來會飄起來",color:"#c2514a"},
  {id:"balloon",name:"星星氣球",slot:"fun",slotName:"搞怪零件",price:10,desc:"牽著一顆星星氣球",color:"#e07a4f"},
  {id:"wand",name:"魔法棒",slot:"fun",slotName:"搞怪零件",price:15,desc:"揮一下就有星星",color:"#f0b84a"},
- {id:"rocket",name:"迷你火箭",slot:"fun",slotName:"搞怪零件",price:22,desc:"背著小火箭出發",color:"#7fb6d9"}
+ {id:"rocket",name:"迷你火箭",slot:"fun",slotName:"搞怪零件",price:22,desc:"背著小火箭出發",color:"#7fb6d9"},
+ /* 2026-12-19 新增 */
+ {id:"big-bow",name:"大蝴蝶結",slot:"head",slotName:"頭上",price:6,desc:"可愛的粉紅蝴蝶結",color:"#e0607a"},
+ {id:"straw-hat",name:"夏日草帽",slot:"head",slotName:"頭上",price:9,desc:"出去玩防曬剛好",color:"#e8c77a"},
+ {id:"bunny-ears",name:"兔耳髮箍",slot:"head",slotName:"頭上",price:11,desc:"長長的兔子耳朵",color:"#f2a7bb"},
+ {id:"chef-hat",name:"小廚師帽",slot:"head",slotName:"頭上",price:12,desc:"今天換我當大廚",color:"#fffaf0"},
+ {id:"halo",name:"天使光環",slot:"head",slotName:"頭上",price:18,desc:"頭上一圈金光",color:"#f6c453"},
+ {id:"grad-cap",name:"博士帽",slot:"head",slotName:"頭上",price:20,desc:"學習達人才戴的帽子",color:"#3a3630"},
+ {id:"blush",name:"腮紅貼紙",slot:"face",slotName:"臉上",price:5,desc:"臉頰紅通通",color:"#f29bb0"},
+ {id:"mustache",name:"紳士鬍子",slot:"face",slotName:"臉上",price:7,desc:"搞笑的翹鬍子",color:"#3a3630"},
+ {id:"heart-glasses",name:"愛心眼鏡",slot:"face",slotName:"臉上",price:11,desc:"看什麼都是愛心",color:"#e0607a"},
+ {id:"goggles",name:"潛水蛙鏡",slot:"face",slotName:"臉上",price:13,desc:"準備去海底探險",color:"#7fc8e6"},
+ {id:"bowtie",name:"小領結",slot:"body",slotName:"身上",price:7,desc:"正式場合必備",color:"#c25e7e"},
+ {id:"lei",name:"花圈項鍊",slot:"body",slotName:"身上",price:10,desc:"五顏六色的小花",color:"#f2a7bb"},
+ {id:"star-necklace",name:"星星項鍊",slot:"body",slotName:"身上",price:12,desc:"掛著一顆金星星",color:"#f6c453"},
+ {id:"medal",name:"冠軍獎牌",slot:"body",slotName:"身上",price:20,desc:"努力練習的證明",color:"#f6c453"},
+ {id:"lollipop",name:"彩虹棒棒糖",slot:"fun",slotName:"搞怪零件",price:8,desc:"甜甜的大棒棒糖",color:"#f2a7bb"},
+ {id:"book",name:"故事書",slot:"fun",slotName:"搞怪零件",price:9,desc:"隨身帶一本書",color:"#5d9db8"},
+ {id:"heart-balloon",name:"愛心氣球",slot:"fun",slotName:"搞怪零件",price:10,desc:"飄在旁邊的愛心",color:"#e0607a"},
+ {id:"pinwheel",name:"彩色風車",slot:"fun",slotName:"搞怪零件",price:12,desc:"風一吹就轉",color:"#f6c453"},
+ {id:"umbrella",name:"紫色小傘",slot:"fun",slotName:"搞怪零件",price:14,desc:"下雨天也不怕",color:"#7c6bb3"},
+ {id:"chick",name:"小雞夥伴",slot:"pal",slotName:"小夥伴",price:15,desc:"跟在旁邊的小黃雞",color:"#f6d25a"},
+ {id:"kitty",name:"小貓夥伴",slot:"pal",slotName:"小夥伴",price:16,desc:"愛撒嬌的橘貓",color:"#f0b84a"},
+ {id:"ghost",name:"小幽靈夥伴",slot:"pal",slotName:"小夥伴",price:18,desc:"一點都不可怕的小幽靈",color:"#fffaf0"},
+ {id:"mini-planet",name:"小星球夥伴",slot:"pal",slotName:"小夥伴",price:25,desc:"繞著你轉的小星球",color:"#7fb6d9"}
 ];
 /* 節慶造型：節慶期間全站怪獸免費自動穿上；節慶結束後怪獸恢復原樣，造型改在商店販售 */
 var FEST_OUTFIT_IDS=["newyear","cny","lantern","children","qingming","mothers","dragonboat","fathers",
@@ -81,7 +105,121 @@ function shopItem(id){
   for(var i=0;i<SHOP_ITEMS.length;i++)if(SHOP_ITEMS[i].id===id)return SHOP_ITEMS[i];
   return null;
 }
+/* ── 星星商店 2026-12-19 新增商品（原創圖案）── */
+function shopHeart(cx,cy,s,fill,o){
+  return '<path d="M'+cx+' '+(cy+s*0.9)+' C'+(cx-s*1.6)+' '+(cy-s*0.1)+' '+(cx-s*0.6)+' '+(cy-s*1.1)+' '+cx+' '+(cy-s*0.35)
+    +' C'+(cx+s*0.6)+' '+(cy-s*1.1)+' '+(cx+s*1.6)+' '+(cy-s*0.1)+' '+cx+' '+(cy+s*0.9)+'Z" fill="'+fill+'"'+o+'/>';
+}
+function shopStar(cx,cy,r,fill,o){
+  var pts=[];for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*0.45:r;
+    pts.push((cx+Math.cos(a)*rr).toFixed(1)+" "+(cy+Math.sin(a)*rr).toFixed(1));}
+  return '<path d="M'+pts.join(" L")+'Z" fill="'+fill+'"'+o+'/>';
+}
+function shopOverlayArtMore(id){
+  var ink="#3a3630";
+  var o=' stroke="'+ink+'" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"';
+  var o3=' stroke="'+ink+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  switch(id){
+    case "bunny-ears":return '<g><ellipse cx="88" cy="14" rx="12" ry="30" transform="rotate(-14 88 14)" fill="#fffaf0"'+o+'/>'
+      +'<ellipse cx="88" cy="16" rx="5" ry="18" transform="rotate(-14 88 16)" fill="#f2a7bb"/>'
+      +'<ellipse cx="126" cy="14" rx="12" ry="30" transform="rotate(14 126 14)" fill="#fffaf0"'+o+'/>'
+      +'<ellipse cx="126" cy="16" rx="5" ry="18" transform="rotate(14 126 16)" fill="#f2a7bb"/>'
+      +'<path d="M70 54 Q107 32 144 54" stroke="'+ink+'" stroke-width="11" fill="none" stroke-linecap="round"/>'
+      +'<path d="M70 54 Q107 32 144 54" stroke="#c25e7e" stroke-width="6" fill="none" stroke-linecap="round"/></g>';
+    case "chef-hat":return '<g><circle cx="88" cy="24" r="16" fill="#fffaf0"'+o+'/><circle cx="126" cy="24" r="16" fill="#fffaf0"'+o+'/>'
+      +'<circle cx="107" cy="14" r="19" fill="#fffaf0"'+o+'/>'
+      +'<path d="M82 30 L82 54 Q107 60 132 54 L132 30Z" fill="#fffaf0"'+o+'/>'
+      +'<path d="M84 46 Q107 51 130 46" stroke="#e0d6c4" stroke-width="4" fill="none"/></g>';
+    case "grad-cap":return '<g><path d="M80 40 L80 56 Q107 66 134 56 L134 40Z" fill="#3a3630"'+o+'/>'
+      +'<path d="M58 34 L107 16 L156 34 L107 52Z" fill="#4a4540"'+o+'/>'
+      +'<path d="M107 34 L148 40 L148 60" stroke="#f0b84a" stroke-width="4" fill="none" stroke-linecap="round"/>'
+      +'<circle cx="148" cy="63" r="5" fill="#f0b84a"'+o3+'/><circle cx="107" cy="34" r="4" fill="#f0b84a"/></g>';
+    case "halo":return '<g><ellipse cx="107" cy="12" rx="34" ry="9" fill="none" stroke="'+ink+'" stroke-width="11"/>'
+      +'<ellipse cx="107" cy="12" rx="34" ry="9" fill="none" stroke="#f6c453" stroke-width="6"/>'
+      +'<path d="M70 4 l2 4 4 1 -4 1 -2 4 -2 -4 -4 -1 4 -1Z M146 2 l2 4 4 1 -4 1 -2 4 -2 -4 -4 -1 4 -1Z" fill="#f6c453"/></g>';
+    case "straw-hat":return '<g><ellipse cx="107" cy="56" rx="60" ry="13" fill="#e8c77a"'+o+'/>'
+      +'<path d="M78 54 Q80 26 107 25 Q134 26 136 54 Q107 60 78 54Z" fill="#f0d48f"'+o+'/>'
+      +'<path d="M80 47 Q107 55 134 47" stroke="#c2514a" stroke-width="7" fill="none"/>'
+      +'<path d="M60 58 Q107 70 154 58" stroke="#c9a35f" stroke-width="2.5" fill="none" stroke-dasharray="5 6"/></g>';
+    case "big-bow":return '<g><path d="M150 40 L126 24 Q118 40 126 56Z" fill="#e0607a"'+o+'/>'
+      +'<path d="M150 40 L174 24 Q182 40 174 56Z" fill="#e0607a"'+o+'/>'
+      +'<circle cx="150" cy="40" r="7" fill="#f2a7bb"'+o+'/></g>';
+    case "heart-glasses":return '<g>'+shopHeart(76,94,20,"rgba(224,96,122,.82)",o)+shopHeart(138,94,20,"rgba(224,96,122,.82)",o)
+      +'<path d="M98 86 Q107 80 116 86 M44 86 L34 78 M170 86 L180 78" stroke="'+ink+'" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>';
+    case "mustache":return '<path d="M107 118 Q92 106 80 114 Q72 122 62 114 Q66 132 88 128 Q100 126 107 121 Q114 126 126 128 Q148 132 152 114 Q142 122 134 114 Q122 106 107 118Z" fill="#3a3630"'+o3+'/>';
+    case "blush":return '<g><ellipse cx="58" cy="118" rx="14" ry="8" fill="#f29bb0" opacity=".85"/><ellipse cx="156" cy="118" rx="14" ry="8" fill="#f29bb0" opacity=".85"/>'
+      +'<path d="M52 116 L56 120 M60 116 L64 120 M150 116 L154 120 M158 116 L162 120" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>';
+    case "goggles":return '<g><path d="M36 94 L50 94 M164 94 L178 94" stroke="'+ink+'" stroke-width="13" stroke-linecap="round"/>'
+      +'<path d="M36 94 L50 94 M164 94 L178 94" stroke="#2e8b74" stroke-width="8" stroke-linecap="round"/>'
+      +'<rect x="50" y="72" width="52" height="44" rx="18" fill="rgba(127,200,230,.45)"'+o+'/>'
+      +'<rect x="112" y="72" width="52" height="44" rx="18" fill="rgba(127,200,230,.45)"'+o+'/>'
+      +'<path d="M102 92 L112 92" stroke="'+ink+'" stroke-width="5"/>'
+      +'<path d="M60 82 Q66 78 72 80 M122 82 Q128 78 134 80" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g>';
+    case "bowtie":return '<g><path d="M107 152 L84 140 L84 164Z" fill="#c25e7e"'+o+'/><path d="M107 152 L130 140 L130 164Z" fill="#c25e7e"'+o+'/>'
+      +'<rect x="100" y="145" width="14" height="14" rx="4" fill="#e0607a"'+o+'/></g>';
+    case "star-necklace":return '<g><path d="M64 138 Q107 172 150 138" stroke="#f0b84a" stroke-width="4" fill="none" stroke-dasharray="2 5" stroke-linecap="round"/>'
+      +shopStar(107,166,13,"#f6c453",o3)+'</g>';
+    case "medal":return '<g><path d="M90 138 L107 166 L124 138 L114 138 L107 152 L100 138Z" fill="#4a86b8"'+o3+'/>'
+      +'<circle cx="107" cy="178" r="15" fill="#f6c453"'+o+'/>'+shopStar(107,178,8,"#fff3da","")+'</g>';
+    case "lei":return '<g>'+[[62,142],[73,152],[85,159],[97,163],[109,164],[121,162],[133,157],[144,150],[153,141]].map(function(p,i){
+        return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="'+["#f2a7bb","#f6c453","#7fcbb3"][i%3]+'"'+o3+'/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.5" fill="#fff"/>';
+      }).join("")+'</g>';
+    case "heart-balloon":return '<g><path d="M178 118 Q168 96 184 80" stroke="'+ink+'" stroke-width="4" fill="none" stroke-linecap="round"/>'
+      +shopHeart(185,48,24,"#e0607a",o)+'<ellipse cx="176" cy="40" rx="4" ry="6" fill="#fff" opacity=".7"/></g>';
+    case "lollipop":return '<g><path d="M176 172 L190 112" stroke="'+ink+'" stroke-width="10" stroke-linecap="round"/>'
+      +'<path d="M176 172 L190 112" stroke="#fffaf0" stroke-width="5" stroke-linecap="round"/>'
+      +'<circle cx="192" cy="94" r="20" fill="#f2a7bb"'+o+'/>'
+      +'<path d="M192 94 m-12 0 a12 12 0 1 0 12 -12 a8 8 0 1 0 -8 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g>';
+    case "pinwheel":return '<g><path d="M184 174 L184 92" stroke="#8a5a3b" stroke-width="6" stroke-linecap="round"/>'
+      +'<path d="M184 86 L184 58 L204 70Z" fill="#e07a4f"'+o3+'/><path d="M184 86 L212 86 L200 106Z" fill="#f6c453"'+o3+'/>'
+      +'<path d="M184 86 L184 114 L164 102Z" fill="#5fbfa5"'+o3+'/><path d="M184 86 L156 86 L168 66Z" fill="#7fb6d9"'+o3+'/>'
+      +'<circle cx="184" cy="86" r="4.5" fill="#fffaf0"'+o3+'/></g>';
+    case "book":return '<g><path d="M156 142 L182 150 L208 142 L208 174 L182 182 L156 174Z" fill="#5d9db8"'+o+'/>'
+      +'<path d="M160 142 L182 148 L204 142 L204 170 L182 176 L160 170Z" fill="#fffaf0"/>'
+      +'<path d="M182 148 L182 178 M165 152 L176 155 M165 159 L176 162 M188 155 L199 152 M188 162 L199 159" stroke="'+ink+'" stroke-width="2.5" stroke-linecap="round"/></g>';
+    case "umbrella":return '<g><path d="M180 70 L180 140 Q180 150 171 148" stroke="'+ink+'" stroke-width="5" fill="none" stroke-linecap="round"/>'
+      +'<path d="M148 70 Q150 34 180 30 Q210 34 212 70 Q204 62 196 70 Q188 62 180 70 Q172 62 164 70 Q156 62 148 70Z" fill="#7c6bb3"'+o+'/>'
+      +'<path d="M180 30 L180 24" stroke="'+ink+'" stroke-width="4.5" stroke-linecap="round"/>'
+      +'<path d="M164 68 Q166 44 180 32 M196 68 Q194 44 180 32" stroke="#a99ad8" stroke-width="3" fill="none"/></g>';
+    case "chick":return '<g><circle cx="30" cy="202" r="17" fill="#f6d25a"'+o+'/>'
+      +'<path d="M22 204 Q16 196 24 194" stroke="'+ink+'" stroke-width="3" fill="#f0c040" stroke-linecap="round"/>'
+      +'<circle cx="36" cy="197" r="2.8" fill="'+ink+'"/><path d="M45 200 L54 203 L45 207Z" fill="#e07a4f"'+o3+'/>'
+      +'<path d="M30 186 Q28 178 34 180" stroke="'+ink+'" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      +'<path d="M24 219 L22 225 M34 219 L36 225" stroke="#e07a4f" stroke-width="3.5" stroke-linecap="round"/></g>';
+    case "mini-planet":return '<g><circle cx="36" cy="194" r="15" fill="#7fb6d9"'+o+'/>'
+      +'<path d="M28 190 Q32 186 36 190 M34 200 Q40 198 42 202" stroke="#5d9db8" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      +'<ellipse cx="36" cy="196" rx="27" ry="7" transform="rotate(-14 36 196)" fill="none" stroke="'+ink+'" stroke-width="8"/>'
+      +'<ellipse cx="36" cy="196" rx="27" ry="7" transform="rotate(-14 36 196)" fill="none" stroke="#f0b84a" stroke-width="4"/>'
+      +shopStar(58,176,5,"#f6c453","")+'</g>';
+    case "ghost":return '<g><path d="M14 222 L14 196 Q14 174 32 174 Q50 174 50 196 L50 222 L44 216 L38 222 L32 216 L26 222 L20 216Z" fill="#fffaf0"'+o+'/>'
+      +'<circle cx="26" cy="194" r="3" fill="'+ink+'"/><circle cx="38" cy="194" r="3" fill="'+ink+'"/>'
+      +'<ellipse cx="22" cy="202" rx="4" ry="2.5" fill="#f2a7bb"/><ellipse cx="42" cy="202" rx="4" ry="2.5" fill="#f2a7bb"/>'
+      +'<path d="M29 202 Q32 205 35 202" stroke="'+ink+'" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>';
+    case "kitty":return '<g><path d="M17 196 L16 180 L28 190Z M43 196 L44 180 L32 190Z" fill="#f0b84a"'+o3+'/>'
+      +'<circle cx="30" cy="204" r="16" fill="#f0b84a"'+o+'/>'
+      +'<path d="M22 202 Q24 199 26 202 M34 202 Q36 199 38 202" stroke="'+ink+'" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+      +'<path d="M28 207 L32 207 L30 209.5Z" fill="#e0607a"/>'
+      +'<path d="M12 206 L21 207 M12 211 L21 209 M48 206 L39 207 M48 211 L39 209" stroke="'+ink+'" stroke-width="2" stroke-linecap="round"/>'
+      +'<path d="M24 196 Q30 192 36 196" stroke="#d99a2b" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
+  }
+  return "";
+}
+/* 商店卡片圖示：直接用畫在怪獸身上的圖，依商品裁切 */
+var SHOP_VB={"star-cap":"52 14 110 72","party-hat":"74 -10 66 76","explorer-hat":"44 18 126 56","crown":"66 2 82 60",
+  "flower":"128 14 56 56","glasses":"28 62 158 64","hero-mask":"36 56 142 62","star-shades":"40 60 134 62",
+  "scarf":"48 138 118 66","gem-badge":"72 130 70 74","cape":"18 106 178 114","balloon":"156 8 62 116",
+  "wand":"160 48 68 128","rocket":"134 56 84 100",
+  "bunny-ears":"60 -22 94 84","chef-hat":"64 -10 86 74","grad-cap":"52 8 110 68","halo":"64 -6 86 34",
+  "straw-hat":"42 18 130 58","big-bow":"116 14 68 52","heart-glasses":"30 62 154 60","mustache":"56 100 102 38",
+  "blush":"40 104 134 28","goggles":"28 66 158 56","bowtie":"78 134 58 36","star-necklace":"58 132 98 52",
+  "medal":"82 132 50 66","lei":"50 130 114 46","heart-balloon":"152 14 66 110","lollipop":"164 66 56 112",
+  "pinwheel":"150 52 66 126","book":"150 136 64 52","umbrella":"144 18 72 136",
+  "chick":"6 176 54 52","mini-planet":"6 166 62 50","ghost":"8 168 48 60","kitty":"8 176 46 48"};
 function shopIcon(item){
+  if(!item.fest){
+    var real=shopOverlayArt(item.id==="cape"?"cape-back":item.id);
+    if(real)return '<svg viewBox="'+(SHOP_VB[item.id]||"0 0 214 226")+'" aria-hidden="true" focusable="false">'+real+"</svg>";
+  }
   var c=item.color,ink="#3a3630";
   var art="";
   if(item.slot==="head")art='<path d="M14 42 Q16 18 32 17 Q48 18 50 42 Q32 48 14 42Z" fill="'+c+'" stroke="'+ink+'" stroke-width="3.5" stroke-linejoin="round"/><path d="M8 44 Q32 52 56 44 L54 52 Q32 58 10 52Z" fill="'+c+'" stroke="'+ink+'" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 24 l2.4 5 5.5.7 -4 3.8 1 5.4 -4.9 -2.7 -4.9 2.7 1 -5.4 -4 -3.8 5.5 -.7Z" fill="#fff3da"/>';
@@ -137,7 +275,7 @@ function shopOverlayArt(id){
       +'<path d="M158 112 L140 140 L160 136 M194 112 L212 140 L192 136" fill="#c2514a"'+o+'/>'
       +'<path d="M166 124 Q176 150 186 124 Q176 134 166 124Z" fill="#f0b84a"'+o+'/></g>';
   }
-  return "";
+  return shopOverlayArtMore(id);
 }
 function shopLayer(){
   var eq=plusState().shop.equipped,parts="";
@@ -178,7 +316,7 @@ function renderShop(){
   var equippedNames=Object.keys(p.shop.equipped).map(function(k){
     var it=shopItem(p.shop.equipped[k]);return it?it.name:"";
   }).filter(Boolean);
-  var filters=[["all","全部"],["head","帽子"],["face","臉上"],["body","身上"],["fun","搞怪零件"],["fest","節慶造型"]];
+  var filters=[["all","全部"],["head","帽子"],["face","臉上"],["body","身上"],["fun","搞怪零件"],["pal","小夥伴"],["fest","節慶造型"]];
   var items=SHOP_ITEMS.filter(function(it){return shopFilter==="all"||it.slot===shopFilter});
   box.innerHTML='<div class="shop-top"><div class="shop-preview">'
     +petStageHTML(pet.id,"idle",currentPetLevel())
@@ -239,7 +377,7 @@ function renderShop(){
   });
   var removeAll=$("shopRemoveAll");
   if(removeAll)removeAll.onclick=function(){
-    ["head","face","body","fun","fest"].forEach(function(k){p.shop.equipped[k]=""});
+    ["head","face","body","fun","pal","fest"].forEach(function(k){p.shop.equipped[k]=""});
     refreshPetArt();renderShop();toast("配件全部卸下來了");
   };
 }
@@ -891,7 +1029,7 @@ function sanitizePlus(data){
   if(src.shop){
     p.shop.owned=(Array.isArray(src.shop.owned)?src.shop.owned:[])
       .filter(function(id){return !!shopItem(id)});
-    ["head","face","body","fun","fest"].forEach(function(slot){
+    ["head","face","body","fun","pal","fest"].forEach(function(slot){
       var id=src.shop.equipped&&src.shop.equipped[slot];
       var it=shopItem(id);
       p.shop.equipped[slot]=(it&&it.slot===slot&&p.shop.owned.indexOf(id)>=0)?id:"";
