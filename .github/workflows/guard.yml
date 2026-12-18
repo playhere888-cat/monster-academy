@@ -1,0 +1,73 @@
+name: 網站防護與偵錯
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: guard
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  issues: write
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 101
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 健檢
+        id: check
+        run: |
+          set +e
+          node tools/check.mjs | tee /tmp/report.txt
+          echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: 被舊檔覆蓋，自動還原
+        id: restore
+        if: steps.check.outputs.code == '2'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tools/restore.sh
+
+      # 機器人推送不會自動觸發 Pages，要主動請它重新發布
+      - name: 重新發布網站
+        if: steps.restore.outcome == 'success'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+      - name: 通知已還原
+        if: steps.restore.outcome == 'success'
+        run: |
+          gh issue create -R "$GITHUB_REPOSITORY" --title "已自動還原：網站被舊檔覆蓋" --body "有人用舊的單一 index.html 覆蓋網站，已還原到 ${{ steps.restore.outputs.good }}。
+
+          對方這次的內容留在分支 \`${{ steps.restore.outputs.branch }}\`。如果裡面有新功能，需要另外合併才會上線。"
+
+      - name: 操作測試
+        id: smoke
+        if: steps.check.outputs.code != '1'
+        run: |
+          set -o pipefail
+          npm install --no-save --no-package-lock --silent playwright@1
+          npx playwright install --with-deps chromium > /dev/null
+          node tools/smoke.mjs | tee /tmp/report.txt
+
+      - name: 通知有錯誤
+        if: ${{ !cancelled() && (steps.check.outputs.code == '1' || steps.smoke.outcome == 'failure' || steps.restore.outcome == 'failure') }}
+        run: |
+          { echo "最新版本沒有通過檢查，線上網站可能有問題："; echo; echo '```'; tail -c 3000 /tmp/report.txt; echo '```'; echo; echo "執行紀錄：$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } > /tmp/body.md
+          gh issue create -R "$GITHUB_REPOSITORY" --title "網站檢查沒過" --body-file /tmp/body.md
+          exit 1

@@ -25,6 +25,7 @@
   window.__autoRestoring=false;
   document.documentElement.classList.remove("has-save");
   function save(){
+    if(window.__loadFailed)return; /* 程式不完整時不存，避免蓋掉完整進度 */
     if(window.__previewMode||!profile.grade||!profile.name||!profile.pet)return;
     try{
       var code=encodeProgress();

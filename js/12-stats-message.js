@@ -322,3 +322,21 @@ if(!document.hidden)setPaused(!es[0].isIntersecting);
 }
 })();
 renderVisitStats();renderCloudSettings();
+/* ── 複製診斷資訊：版本、裝置、尺寸與最近錯誤，不含個人資料 ── */
+function diagText(){
+var css=document.querySelector('link[href*="css/style.css"]');
+var ver=((css&&css.getAttribute("href")||"").split("v=")[1])||"未知";
+var lines=["怪獸學院診斷資訊","版本："+ver,"時間："+new Date().toLocaleString("zh-TW"),
+"螢幕："+window.innerWidth+"×"+window.innerHeight+"（"+(window.devicePixelRatio||1)+"x）",
+"瀏覽器："+navigator.userAgent,"程式載入："+(window.__loadFailed?"不完整":"完整"),
+"最近錯誤："+(window.__errorLog.length?"":"沒有")];
+window.__errorLog.slice(-10).forEach(function(e){
+lines.push("・"+new Date(e.t).toLocaleString("zh-TW")+" "+e.m+(e.n>1?"（"+e.n+" 次）":""));});
+return lines.join("\n");
+}
+$("diagCopy").onclick=function(){
+var text=diagText();
+function manual(){$("msgBody").value=text.slice(0,600);toast("診斷資訊已放進留言內容，可以直接送出或長按複製")}
+if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){toast("診斷資訊已複製，可以貼給站長")},manual);
+else manual();
+};

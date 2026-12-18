@@ -12,6 +12,50 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
+<script>/* ═══ 偵錯與載入保護：必須排在所有 CSS／JS 之前 ═══
+   1. 程式檔沒載到：停止自動存檔（避免存下不完整的進度）並提示重新載入
+   2. 記住最近 20 筆錯誤在這台裝置，家長可複製診斷資訊回報；不含姓名與學習內容 */
+(function(){
+"use strict";
+var KEY="ma-error-log",errors=[];
+try{errors=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(errors))errors=[]}catch(e){errors=[]}
+window.__errorLog=errors;
+window.__loadFailed=false;
+function log(msg){
+  msg=String(msg||"").slice(0,240);
+  var last=errors[errors.length-1];
+  if(last&&last.m===msg){last.n=(last.n||1)+1;last.t=Date.now()}
+  else errors.push({t:Date.now(),m:msg});
+  while(errors.length>20)errors.shift();
+  try{localStorage.setItem(KEY,JSON.stringify(errors))}catch(e){}
+}
+function showReload(){
+  if(document.getElementById("loadFailBar"))return;
+  if(!document.body){document.addEventListener("DOMContentLoaded",showReload);return}
+  document.documentElement.classList.remove("has-save");
+  var bar=document.createElement("div");bar.id="loadFailBar";bar.setAttribute("role","alert");
+  bar.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9999;background:#fff;color:#7c2d26;border:3px solid #b94a44;border-radius:20px;padding:14px 16px;font:700 16px/1.6 system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.25);text-align:center";
+  bar.textContent="網路不穩，有些內容沒載到。原本的進度不會被改動，請重新載入。";
+  var b=document.createElement("button");b.type="button";b.textContent="重新載入";
+  b.style.cssText="display:block;margin:10px auto 0;min-height:48px;padding:8px 28px;border:0;border-radius:999px;background:#1f6f5f;color:#fff;font:900 17px system-ui,sans-serif";
+  b.onclick=function(){location.reload()};
+  bar.appendChild(b);document.body.appendChild(bar);
+}
+window.addEventListener("error",function(e){
+  var t=e.target;
+  if(t&&t!==window&&t.tagName){
+    var src=t.src||t.href||"";
+    if((t.tagName==="SCRIPT"||t.tagName==="LINK")&&src.indexOf(location.origin)===0&&/\.(js|css)(\?|$)/.test(src)){
+      window.__loadFailed=true;log("沒載到檔案 "+src.replace(location.origin,""));showReload();
+    }
+    return;
+  }
+  log((e.message||"錯誤")+" @"+String(e.filename||"").split("/").pop()+":"+(e.lineno||0));
+},true);
+window.addEventListener("unhandledrejection",function(e){
+  log("Promise "+((e.reason&&e.reason.message)||e.reason||""));
+});
+})();</script>
 <link rel="preconnect" href="https://hits.sh" crossorigin>
 <link rel="dns-prefetch" href="https://sendm8.com">
 <script>/* ═══ 台灣行事曆節慶主題引擎（曆法核心）═══
@@ -309,7 +353,7 @@ window.__gatePick=function(kind,val,btn){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261218h">
+<link rel="stylesheet" href="css/style.css?v=20261218i">
 </head>
 <body class="gate-open">
 <svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
@@ -1320,6 +1364,10 @@ window.__gatePick=function(kind,val,btn){
 <button class="btn solid" id="msgSend" type="button">送出留言</button>
 </div>
 <p class="type-note" id="msgStatus" style="margin-top:10px" role="status"></p>
+<div class="qactions" style="margin-top:12px">
+<button class="btn ghost" id="diagCopy" type="button">複製診斷資訊</button>
+</div>
+<p class="type-note" style="margin-top:8px">網頁怪怪的時候，按一下再貼給站長，方便找出問題。內容只有版本、裝置、螢幕尺寸與錯誤訊息，不含孩子的名字和學習紀錄。</p>
 </div>
 <div class="progress-code" id="cloudParentBox">
 <h4 style="color:var(--green);font-size:19px;margin:0 0 6px">雲端家長後台（串接預留）</h4>
@@ -1520,6 +1568,7 @@ window.__gatePick=function(kind,val,btn){
     <details class="parent-box" id="updateLog" open><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>更新優化項目（最近更新）</summary>
       <p style="margin:4px 0 0;color:var(--muted);font-weight:700">怪獸學院持續更新中，這裡列最近的更新與優化，讓家長知道孩子玩到的內容有什麼變化。</p>
       <ul class="update-list">
+        <li><span class="update-date">2026/12/18</span><div><b>進度保護與問題診斷</b><p>網路不穩、內容沒載完整時，會提示重新載入並暫停存檔，原本的進度不會被改動。「留言統計」新增「複製診斷資訊」，遇到問題可以貼給站長。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>家長進階版免費試閱碼（7 天）</b><p>家長專區「總覽」的方案區新增試閱碼填寫：輸入站長提供的有效試閱碼，月報詳細分析、弱點專練排程、獎勵進階與雲端保存預覽等鎖定區免費解鎖試閱 7 天，畫面顯示剩餘天數與到期日，先體驗再決定要不要訂閱。試閱狀態存在這台裝置，也會跟著進度碼搬到新裝置；到期自動鎖回並提示訂閱（訂閱與收款仍未開放，不會扣款）。試閱碼輸入錯誤只會提示重新輸入，不扣款、不開通；每組試閱碼在同一份進度只能啟用一次。孩子練習與免費功能不受影響。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>家長進階版訂閱鎖定版面（未收款）</b><p>家長專區新增訂閱方案預覽：積分總覽、今日學習、基本明細與護眼設定維持免費；月報詳細分析、弱點專練排程、獎勵進階、多孩子檔案、雲端保存與競賽進階題組改為模糊預覽＋鎖頭，標示「家長進階版即將推出」。方案卡月費 NT$99／NT$149 僅為示意，目前尚未開放訂閱與收款；試閱碼免費試閱 7 天見上方最新更新，輸入錯誤不會扣款或開通。孩子練習永遠免費，已設定的獎勵目標與弱點專練不受影響。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>開啟更快、選單更精簡</b><p>首次開啟的下載量減少約七成。主選單平常顯示 5 項，按「更多」展開全部；行事曆先列最近 3 個月，按「看全年」再展開；競賽模擬與考前衝刺點了才打開；手機右下角怪獸縮成頭像，不擋答案。</p></div></li>
@@ -1700,26 +1749,26 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </footer>
 
-<script src="js/01-question-bank.js?v=20261218h"></script>
+<script src="js/01-question-bank.js?v=20261218i"></script>
 
-<script src="js/02-core-quiz.js?v=20261218h"></script>
-<script src="js/03-pets.js?v=20261218h"></script>
-<script src="js/04-challenge.js?v=20261218h"></script>
-<script src="js/05-progress.js?v=20261218h"></script>
+<script src="js/02-core-quiz.js?v=20261218i"></script>
+<script src="js/03-pets.js?v=20261218i"></script>
+<script src="js/04-challenge.js?v=20261218i"></script>
+<script src="js/05-progress.js?v=20261218i"></script>
 
-<script src="js/06-training.js?v=20261218h"></script>
+<script src="js/06-training.js?v=20261218i"></script>
 
-<script src="js/07-contest.js?v=20261218h"></script>
+<script src="js/07-contest.js?v=20261218i"></script>
 
-<script src="js/08-speak-report-admin.js?v=20261218h"></script>
+<script src="js/08-speak-report-admin.js?v=20261218i"></script>
 
-<script src="js/09-add-to-home.js?v=20261218h"></script>
+<script src="js/09-add-to-home.js?v=20261218i"></script>
 
-<script src="js/10-eye-care.js?v=20261218h"></script>
+<script src="js/10-eye-care.js?v=20261218i"></script>
 
-<script src="js/11-festival.js?v=20261218h"></script>
+<script src="js/11-festival.js?v=20261218i"></script>
 
-<script src="js/12-stats-message.js?v=20261218h"></script>
+<script src="js/12-stats-message.js?v=20261218i"></script>
 
 
 <!-- 自行設計怪獸 -->
@@ -1752,14 +1801,14 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </div>
 
-<script src="js/13-pet-designer.js?v=20261218h"></script>
+<script src="js/13-pet-designer.js?v=20261218i"></script>
 
-<script src="js/14-adventure.js?v=20261218h"></script>
+<script src="js/14-adventure.js?v=20261218i"></script>
 
-<script src="js/15-trial.js?v=20261218h"></script>
-<script src="js/16-question-dedup.js?v=20261218h"></script>
-<script src="js/17-preview.js?v=20261218h"></script>
-<script src="js/18-parent-page.js?v=20261218h"></script>
-<script src="js/19-festival-entry.js?v=20261218h"></script>
-<script src="js/20-parent-plan.js?v=20261218h"></script>
-<script src="js/21-autosave.js?v=20261218h"></script></body></html>
+<script src="js/15-trial.js?v=20261218i"></script>
+<script src="js/16-question-dedup.js?v=20261218i"></script>
+<script src="js/17-preview.js?v=20261218i"></script>
+<script src="js/18-parent-page.js?v=20261218i"></script>
+<script src="js/19-festival-entry.js?v=20261218i"></script>
+<script src="js/20-parent-plan.js?v=20261218i"></script>
+<script src="js/21-autosave.js?v=20261218i"></script></body></html>

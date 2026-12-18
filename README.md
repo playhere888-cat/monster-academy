@@ -40,3 +40,13 @@
 - JS 依編號順序載入，後面的檔案會擴充前面的函式，不要調換順序。
 - 改了 CSS 或 JS，請把 `index.html` 裡的 `?v=日期` 全部換成新的，使用者才會立刻拿到新版。
 - 整個資料夾要一起上傳，只傳 `index.html` 會缺樣式和功能。
+
+## 自動防護與偵錯
+
+每次推上 `main`，GitHub Actions（`.github/workflows/guard.yml`）會自動：
+
+1. **健檢**（`tools/check.mjs`）：檔案、語法、版本號、元素 id。
+2. **被舊的單一檔案覆蓋時自動還原**（`tools/restore.sh`），對方的內容留在 `overwritten/日期-編號` 分支，並開一個 issue 通知。
+3. **操作測試**（`tools/smoke.mjs`）：用手機與電腦尺寸實際操作主要流程，失敗會開 issue。
+
+本機檢查：`node tools/check.mjs`

@@ -2373,3 +2373,5 @@ html.a2hs-space body:not(.parent-page){padding-top:calc(58px + env(safe-area-ins
 .fold.folded .fold-toggle{margin-bottom:0}
 /* 作答中不能收起，避免計時還在跑卻看不到題目 */
 .fold:has(#contestPlay:not(.hidden))>.fold-toggle{display:none}
+/* 手機橫放時高度很小：選單不固定，把空間留給題目 */
+@media(max-height:480px) and (orientation:landscape){nav{position:static!important}}
