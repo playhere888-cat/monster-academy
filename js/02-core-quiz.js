@@ -257,8 +257,6 @@ function diffLineHTML(g){
 }
 function updateDiffLines(g){
   document.querySelectorAll("[data-diff-line]").forEach(function(el){el.innerHTML=diffLineHTML(g)});
-  var chip=$("heroDiffChip");
-  if(chip)chip.textContent=g+" 年級難度・"+diffOf(g).opts+" 個選項";
   var gd=$("gateDiff");
   if(gd&&typeof gateSel!=="undefined"&&gateSel.grade)gd.innerHTML=diffLineHTML(g);
   var sd=$("modeStageDesc");if(sd)sd.textContent="每關 "+diffOf(g).stage+" 題，一關一關往前衝";
@@ -267,9 +265,6 @@ function updateDiffLines(g){
   var st=$("speedTitleText");if(st)st.textContent=diffOf(g).speed+" 秒速算挑戰";
   var sdesc=$("speedDesc");if(sdesc)sdesc.textContent=diffOf(g).speed+
     " 秒能答對幾題？題目是 "+g+" 年級難度，答對加分、答錯不扣分，衝就對了。";
-  document.querySelectorAll("#heroGrades button").forEach(function(b,i){
-    b.classList.toggle("on",i+1===g);
-  });
 }
 /* 切換年級：全站難度即時同步，進行中的作答先回到設定畫面 */
 function syncAllGrades(g){
@@ -339,11 +334,6 @@ var phraseIdx=0;
 $("foxImg").addEventListener("click",function(){
   phraseIdx=(phraseIdx+1)%PHRASES.length;
   $("foxBubble").textContent=PHRASES[phraseIdx];
-});
-GRADE_ITEMS.forEach(function(it){
-  var b=document.createElement("button");b.type="button";b.textContent=it.t;
-  b.onclick=function(){syncAllGrades(it.v);document.getElementById("quiz").scrollIntoView({behavior:"smooth"})};
-  $("heroGrades").appendChild(b);
 });
 
 /* 年級階梯圖：爬到第幾年級就點亮幾階 */

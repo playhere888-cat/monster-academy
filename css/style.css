@@ -38,11 +38,7 @@ nav{position:sticky;top:14px;z-index:50;display:flex;justify-content:center;padd
 .hero .small{font-weight:700;color:var(--muted);letter-spacing:.14em;font-size:14px}
 .hero h1{font-size:clamp(40px,6.4vw,68px);font-weight:900;color:var(--green);margin:10px 0 16px;letter-spacing:.01em}
 .hero h1 .hl{color:var(--orange)}
-.hero p.lead{font-size:18px;font-weight:500;color:#3d5c63;max-width:34em;margin:0 0 24px}
-.grade-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-.grade-pills button{border:2.5px solid var(--green);background:var(--paper);color:var(--green);
-  font-weight:900;font-size:17px;border-radius:999px;padding:10px 22px;transition:.15s}
-.grade-pills button:hover{background:var(--green);color:#ffffff;transform:translateY(-2px)}
+
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips>span{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;
   padding:6px 14px;font-size:14px;font-weight:700;color:#4d6d72}
@@ -484,9 +480,7 @@ body{background:linear-gradient(180deg,#dff2f7 0%,#eef8f1 46%,#fff8ea 100%);back
 .nav-in{background:#fff;border:2px solid #e3f0ee;box-shadow:0 10px 28px rgba(58,110,120,.16)}
 .nav-in a{font-size:16px;padding:11px 18px}
 .hero h1{color:#1c5a50}.hero h1 .hl{color:#c85a32}
-.hero p.lead{font-size:20px;color:#33565e}
-.grade-pills button{font-size:19px;padding:13px 26px;border-color:#2e8b74;background:#fff}
-.grade-pills button:hover{background:#2e8b74;color:#fff}
+
 .chips>span{background:#fff;border-color:#d7ecec;color:#3d6d72;font-size:15px}
 .bubble{background:#fff;border-color:#cfe6e2}
 .mascot-pet{position:relative;background:linear-gradient(165deg,#dff3fb,#e4f7ec);border:3px solid #fff}
@@ -702,9 +696,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 .nav-in a{justify-content:center;min-height:48px}
 /* Hero：左右欄對齊、年級鈕等寬格線 */
 .hero{align-items:center;gap:var(--sp5)}
-.grade-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:500px}
-.grade-pills button{min-height:56px;padding:12px 8px;text-align:center}
-.grade-pills button.on{background:#1f7a66;border-color:#1f7a66;color:#fff}
+
 .chips{gap:8px}
 .mascot{display:flex;flex-direction:column;align-items:center}
 .bubble{width:min(330px,100%);min-height:64px;display:flex;align-items:center;justify-content:center;
@@ -849,7 +841,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 @media(max-width:860px){
   .panel{padding:22px 18px}
   .hero{padding-top:34px}
-  .grade-pills{max-width:none}
+  
   .nav-in{border-radius:28px;width:100%}
   .nav-in a{flex:1 1 30%;padding:10px 6px}
   .subj-wrap,.subj-wrap:has(> .subj-tile:nth-of-type(5)):not(:has(> .subj-tile:nth-of-type(6))){
@@ -1179,7 +1171,6 @@ footer .foot-ic{width:38px;height:38px;margin-right:0;vertical-align:0}
 .logo-lockup{justify-content:center;margin:2px 0 0}
 .gate-logo{justify-content:center}
 .hero .dots{justify-content:center}
-.hero .grade-pills{margin-left:auto;margin-right:auto}
 .hero .small{text-align:center}
 .hero h1{text-align:center}
 .hero .logo-sub{margin-left:auto;margin-right:auto}
@@ -1257,8 +1248,7 @@ html.xmas .gate-start{background:linear-gradient(180deg,#c85a4f,#b94a44);color:#
   box-shadow:0 10px 22px rgba(185,74,68,.28)}
 html.xmas .gate-grades button.on{background:#1e6b57;border-color:#1e6b57;
   box-shadow:0 0 0 3px #f3d9a4}
-html.xmas .grade-pills button{border-color:#2e7d64;color:#1e5c4a}
-html.xmas .grade-pills button:hover,html.xmas .grade-pills button.on{background:#1e6b57;color:#fff}
+
 html.xmas .pill.on{background:#1e6b57;border-color:#1e6b57}
 html.xmas .pill.on-o{background:#bf5348;border-color:#bf5348}
 html.xmas .chips>span{border-color:#cfe3d8;color:#2c5a4a}
@@ -1842,9 +1832,7 @@ html.fest-on:not(.xmas) .btn.solid-o{background:var(--fest-b)}
 html.fest-on:not(.xmas) .btn.ghost{border-color:var(--fest-a);color:var(--fest-a)}
 html.fest-on:not(.xmas) .gate-start{background:linear-gradient(180deg,var(--fest-b),var(--fest-a));color:#fff}
 html.fest-on:not(.xmas) .gate-grades button.on{background:var(--fest-a);border-color:var(--fest-a)}
-html.fest-on:not(.xmas) .grade-pills button{border-color:var(--fest-a);color:var(--fest-a)}
-html.fest-on:not(.xmas) .grade-pills button:hover,
-html.fest-on:not(.xmas) .grade-pills button.on{background:var(--fest-a);color:#fff}
+
 html.fest-on:not(.xmas) .pill.on{background:var(--fest-a);border-color:var(--fest-a)}
 html.fest-on:not(.xmas) .pill.on-o{background:var(--fest-b);border-color:var(--fest-b)}
 html.fest-on:not(.xmas) .entry.green{background:linear-gradient(180deg,var(--fest-a),var(--fest-footer))}
@@ -2379,7 +2367,10 @@ html.a2hs-space body:not(.parent-page){padding-top:calc(58px + env(safe-area-ins
 /* 首頁標題區全部置中，標語、說明與標籤對齊同一條中線 */
 .hero>div:first-child{text-align:center}
 .slogan{display:block;width:max-content;max-width:100%;margin:14px auto 6px;text-align:center}
-.hero p.lead{margin:16px auto 24px;text-align:center;text-wrap:balance}
-.hero .grade-pills,.hero .chips{justify-content:center}
 .hero .dots{justify-content:center}
-.hero .grade-pills{margin-left:auto;margin-right:auto}
+/* 入口插圖照原比例縮放（img 的 width/height 屬性只用來預留空間，不能讓高度固定） */
+.entry img{height:auto}
+/* 節慶燈串掛在卡片上緣，不壓到插圖 */
+html.xmas .entry,html.fest-on:not(.fest-solemn) .entry{padding-top:32px}
+html.xmas .entry::before,html.fest-on:not(.xmas):not(.fest-solemn) .entry::before{top:7px}
+.entry p{text-wrap:balance}

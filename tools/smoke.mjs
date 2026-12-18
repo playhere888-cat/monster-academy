@@ -48,6 +48,7 @@ for (const [w, h] of [[390, 844], [1280, 800]]) {
     await p.reload(); await p.waitForFunction(() => window.__entryReady); await p.waitForTimeout(300);
     ok('重新整理不能跳過護眼休息', await p.evaluate(() => eyeState.phase) === 'rest');
     await p.evaluate(() => document.getElementById('eyeResetTimer').click()); await p.waitForTimeout(300);
+    ok('入口插圖比例正確', await p.evaluate(() => [...document.querySelectorAll('.entry img')].every(e => Math.abs(e.clientWidth / e.clientHeight - 2.11) < .05)));
     ok('沒有左右超出畫面', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await p.click('.nav-in a[href="#parents"]'); await p.fill('#parentSetupCode', '2468'); await p.fill('#parentSetupCode2', '2468'); await p.click('#parentSetupSave');
     for (const t of await p.locator('.parent-tab').all()) { await t.click(); const k = await t.getAttribute('data-parent-cat'); ok(`家長專區 ${k}`, await p.isVisible(`#parentCat-${k}`)); }
