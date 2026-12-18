@@ -481,7 +481,7 @@ body.gate-open nav,body.gate-open header,body.gate-open main,body.gate-open foot
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.pet-art,.pet-art *{animation:none!important}}
 /* ═══ 明亮簡潔護眼背景＋低年級簡化排版＋2D 怪獸動畫 ═══ */
 body{background:linear-gradient(180deg,#dff2f7 0%,#eef8f1 46%,#fff8ea 100%);background-attachment:fixed}
-.nav-in{background:rgba(255,255,255,.96);border:2px solid #e3f0ee;box-shadow:0 10px 28px rgba(58,110,120,.16)}
+.nav-in{background:#fff;border:2px solid #e3f0ee;box-shadow:0 10px 28px rgba(58,110,120,.16)}
 .nav-in a{font-size:16px;padding:11px 18px}
 .hero h1{color:#1c5a50}.hero h1 .hl{color:#c85a32}
 .hero p.lead{font-size:20px;color:#33565e}
@@ -2316,3 +2316,17 @@ body.preview-on{padding-bottom:230px}
 body.preview-on .pet-widget{bottom:calc(222px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media(min-width:721px){body.preview-on{padding-bottom:170px}
 body.preview-on .pet-widget{bottom:calc(162px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+
+/* ═══ 主選單縮放：平常 5 項，按「更多」展開 10 項 ═══ */
+.nav-in.nav-collapsed .nav-more{display:none}
+.nav-toggle{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+  padding:6px 18px;border:0;border-radius:999px;background:var(--mint);color:var(--green);
+  font-family:inherit;font-weight:900;font-size:14px;cursor:pointer;white-space:nowrap}
+.nav-toggle i{width:8px;height:8px;border:solid currentColor;border-width:0 3px 3px 0;
+  transform:translateY(2px) rotate(225deg);transition:transform .2s ease}
+.nav-collapsed .nav-toggle i{transform:translateY(-2px) rotate(45deg)}
+.nav-toggle:focus-visible{outline:3px solid var(--amber,#f0b84a);outline-offset:2px}
+@media(max-width:860px){
+  .nav-toggle{flex:1 1 100%;min-height:36px;padding:4px}
+}
+@media(prefers-reduced-motion:reduce){.nav-toggle i{transition:none}}

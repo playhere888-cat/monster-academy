@@ -975,12 +975,35 @@ $("wsDownload").addEventListener("click",function(){
 });
 
 /* ═══════════ 導覽列目前位置 ═══════════ */
-document.querySelectorAll(".nav-in a").forEach(function(a){
-  a.addEventListener("click",function(){
-    document.querySelectorAll(".nav-in a").forEach(function(x){x.classList.remove("on")});
-    a.classList.add("on");
+/* 主選單平常只顯示 5 項；按「更多」展開，選完或點到別處就收回 */
+(function(){
+  var box=$("navIn"),nav=box.parentNode,toggle=$("navToggle"),text=$("navToggleText");
+  function setOpen(open){
+    var before;
+    if(open)before=nav.offsetHeight;
+    box.classList.toggle("nav-collapsed",!open);
+    /* 展開的部分蓋在內容上，不把頁面往下推 */
+    nav.style.marginBottom=open?(before-nav.offsetHeight)+"px":"";
+    toggle.setAttribute("aria-expanded",open?"true":"false");
+    var current=box.querySelector("a.nav-more.on");
+    text.textContent=open?"收起":current?"更多・目前在"+current.textContent.trim():"更多";
+  }
+  function isOpen(){return !box.classList.contains("nav-collapsed")}
+  toggle.addEventListener("click",function(){setOpen(!isOpen())});
+  box.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click",function(){
+      /* 家長專區另開一頁，回來時仍停在原本的位置 */
+      if(!a.hasAttribute("data-parent-nav")){
+        box.querySelectorAll("a").forEach(function(x){x.classList.remove("on")});
+        a.classList.add("on");
+      }
+      setOpen(false);
+    });
   });
-});
+  document.addEventListener("click",function(e){if(isOpen()&&!box.contains(e.target))setOpen(false)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&isOpen()){setOpen(false);toggle.focus()}});
+  window.addEventListener("resize",function(){if(isOpen())setOpen(false)});
+})();
 
 /* ═══════════ 初始化 ═══════════ */
 syncAllGrades(3);

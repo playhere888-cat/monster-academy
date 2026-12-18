@@ -189,14 +189,6 @@ if(lockBox){
  demoBtn.addEventListener("click",function(){setDemo(true);showCat(currentCat,false)});
 }
 
-/* 導覽列加家長專區入口 */
-var navIn=document.querySelector(".nav-in");
-if(navIn&&!navIn.querySelector("[data-parent-nav]")){
- var a=document.createElement("a");a.href="#parents";a.setAttribute("data-parent-nav","1");
- a.innerHTML='<span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-heart-house"/></svg></span>家長專區';
- navIn.appendChild(a);
-}
-
 /* ── 開關頁面 ── */
 var currentCat="overview",savedScroll=0,openedFromGate=false;
 function syncLocked(){document.body.classList.toggle("parent-is-locked",section.classList.contains("locked"))}

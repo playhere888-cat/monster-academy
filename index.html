@@ -309,7 +309,7 @@ window.__gatePick=function(kind,val,btn){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261218b">
+<link rel="stylesheet" href="css/style.css?v=20261218d">
 </head>
 <body class="gate-open">
 <svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
@@ -587,17 +587,20 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </div>
 
-<nav aria-label="主選單"><div class="nav-in">
+<nav aria-label="主選單"><div class="nav-in nav-collapsed" id="navIn">
+  <!-- 平常只顯示這 5 個 -->
   <a href="#top" class="on"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-planet-home"/></svg></span>首頁</a>
-  <a href="#calendar"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>行事曆</a>
-  <a href="#grades"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-stairs"/></svg></span>年級</a>
+  <a href="#quiz"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-pencil"/></svg></span>練習</a>
   <a href="#challenge"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-rocket"/></svg></span>挑戰</a>
   <a href="#monsterPlus"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-map-flag"/></svg></span>大冒險</a>
-  <a href="#contest"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-trophy"/></svg></span>競賽模擬</a>
-  <a href="#quiz"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-pencil"/></svg></span>練習</a>
-      <a href="#speaking"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-speaker"/></svg></span>口說跟讀</a>
-  <a href="#flash"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-cards"/></svg></span>字卡</a>
-  <a href="#worksheet"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-doc"/></svg></span>學習單</a>
+  <a href="#parents" data-parent-nav="1"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-heart-house"/></svg></span>家長專區</a>
+  <!-- 按「更多」才展開（class="nav-more"） -->
+  <a class="nav-more" href="#flash"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-cards"/></svg></span>字卡</a>
+  <a class="nav-more" href="#speaking"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-speaker"/></svg></span>口說跟讀</a>
+  <a class="nav-more" href="#contest"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-trophy"/></svg></span>競賽模擬</a>
+  <a class="nav-more" href="#worksheet"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-doc"/></svg></span>學習單</a>
+  <a class="nav-more" href="#calendar"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>行事曆</a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navIn"><span id="navToggleText">更多</span><i aria-hidden="true"></i></button>
 </div></nav>
 
 <header class="wrap hero" id="top">
@@ -1707,26 +1710,26 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </footer>
 
-<script src="js/01-question-bank.js?v=20261218b"></script>
+<script src="js/01-question-bank.js?v=20261218d"></script>
 
-<script src="js/02-core-quiz.js?v=20261218b"></script>
-<script src="js/03-pets.js?v=20261218b"></script>
-<script src="js/04-challenge.js?v=20261218b"></script>
-<script src="js/05-progress.js?v=20261218b"></script>
+<script src="js/02-core-quiz.js?v=20261218d"></script>
+<script src="js/03-pets.js?v=20261218d"></script>
+<script src="js/04-challenge.js?v=20261218d"></script>
+<script src="js/05-progress.js?v=20261218d"></script>
 
-<script src="js/06-training.js?v=20261218b"></script>
+<script src="js/06-training.js?v=20261218d"></script>
 
-<script src="js/07-contest.js?v=20261218b"></script>
+<script src="js/07-contest.js?v=20261218d"></script>
 
-<script src="js/08-speak-report-admin.js?v=20261218b"></script>
+<script src="js/08-speak-report-admin.js?v=20261218d"></script>
 
-<script src="js/09-add-to-home.js?v=20261218b"></script>
+<script src="js/09-add-to-home.js?v=20261218d"></script>
 
-<script src="js/10-eye-care.js?v=20261218b"></script>
+<script src="js/10-eye-care.js?v=20261218d"></script>
 
-<script src="js/11-festival.js?v=20261218b"></script>
+<script src="js/11-festival.js?v=20261218d"></script>
 
-<script src="js/12-stats-message.js?v=20261218b"></script>
+<script src="js/12-stats-message.js?v=20261218d"></script>
 
 
 <!-- 自行設計怪獸 -->
@@ -1759,13 +1762,13 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </div>
 
-<script src="js/13-pet-designer.js?v=20261218b"></script>
+<script src="js/13-pet-designer.js?v=20261218d"></script>
 
-<script src="js/14-adventure.js?v=20261218b"></script>
+<script src="js/14-adventure.js?v=20261218d"></script>
 
-<script src="js/15-trial.js?v=20261218b"></script>
-<script src="js/16-question-dedup.js?v=20261218b"></script>
-<script src="js/17-preview.js?v=20261218b"></script>
-<script src="js/18-parent-page.js?v=20261218b"></script>
-<script src="js/19-festival-entry.js?v=20261218b"></script>
-<script src="js/20-autosave.js?v=20261218b"></script></body></html>
+<script src="js/15-trial.js?v=20261218d"></script>
+<script src="js/16-question-dedup.js?v=20261218d"></script>
+<script src="js/17-preview.js?v=20261218d"></script>
+<script src="js/18-parent-page.js?v=20261218d"></script>
+<script src="js/19-festival-entry.js?v=20261218d"></script>
+<script src="js/20-autosave.js?v=20261218d"></script></body></html>
