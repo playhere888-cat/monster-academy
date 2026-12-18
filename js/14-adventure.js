@@ -63,30 +63,37 @@ var SHOP_ITEMS=[
  {id:"balloon",name:"星星氣球",slot:"fun",slotName:"搞怪零件",price:10,desc:"牽著一顆星星氣球",color:"#e07a4f"},
  {id:"wand",name:"魔法棒",slot:"fun",slotName:"搞怪零件",price:15,desc:"揮一下就有星星",color:"#f0b84a"},
  {id:"rocket",name:"迷你火箭",slot:"fun",slotName:"搞怪零件",price:22,desc:"背著小火箭出發",color:"#7fb6d9"},
- /* 2026-12-19 新增 */
- {id:"big-bow",name:"大蝴蝶結",slot:"head",slotName:"頭上",price:6,desc:"可愛的粉紅蝴蝶結",color:"#e0607a"},
- {id:"straw-hat",name:"夏日草帽",slot:"head",slotName:"頭上",price:9,desc:"出去玩防曬剛好",color:"#e8c77a"},
- {id:"bunny-ears",name:"兔耳髮箍",slot:"head",slotName:"頭上",price:11,desc:"長長的兔子耳朵",color:"#f2a7bb"},
- {id:"chef-hat",name:"小廚師帽",slot:"head",slotName:"頭上",price:12,desc:"今天換我當大廚",color:"#fffaf0"},
- {id:"halo",name:"天使光環",slot:"head",slotName:"頭上",price:18,desc:"頭上一圈金光",color:"#f6c453"},
- {id:"grad-cap",name:"博士帽",slot:"head",slotName:"頭上",price:20,desc:"學習達人才戴的帽子",color:"#3a3630"},
- {id:"blush",name:"腮紅貼紙",slot:"face",slotName:"臉上",price:5,desc:"臉頰紅通通",color:"#f29bb0"},
- {id:"mustache",name:"紳士鬍子",slot:"face",slotName:"臉上",price:7,desc:"搞笑的翹鬍子",color:"#3a3630"},
- {id:"heart-glasses",name:"愛心眼鏡",slot:"face",slotName:"臉上",price:11,desc:"看什麼都是愛心",color:"#e0607a"},
- {id:"goggles",name:"潛水蛙鏡",slot:"face",slotName:"臉上",price:13,desc:"準備去海底探險",color:"#7fc8e6"},
- {id:"bowtie",name:"小領結",slot:"body",slotName:"身上",price:7,desc:"正式場合必備",color:"#c25e7e"},
- {id:"lei",name:"花圈項鍊",slot:"body",slotName:"身上",price:10,desc:"五顏六色的小花",color:"#f2a7bb"},
- {id:"star-necklace",name:"星星項鍊",slot:"body",slotName:"身上",price:12,desc:"掛著一顆金星星",color:"#f6c453"},
- {id:"medal",name:"冠軍獎牌",slot:"body",slotName:"身上",price:20,desc:"努力練習的證明",color:"#f6c453"},
- {id:"lollipop",name:"彩虹棒棒糖",slot:"fun",slotName:"搞怪零件",price:8,desc:"甜甜的大棒棒糖",color:"#f2a7bb"},
- {id:"book",name:"故事書",slot:"fun",slotName:"搞怪零件",price:9,desc:"隨身帶一本書",color:"#5d9db8"},
- {id:"heart-balloon",name:"愛心氣球",slot:"fun",slotName:"搞怪零件",price:10,desc:"飄在旁邊的愛心",color:"#e0607a"},
- {id:"pinwheel",name:"彩色風車",slot:"fun",slotName:"搞怪零件",price:12,desc:"風一吹就轉",color:"#f6c453"},
- {id:"umbrella",name:"紫色小傘",slot:"fun",slotName:"搞怪零件",price:14,desc:"下雨天也不怕",color:"#7c6bb3"},
- {id:"chick",name:"小雞夥伴",slot:"pal",slotName:"小夥伴",price:15,desc:"跟在旁邊的小黃雞",color:"#f6d25a"},
- {id:"kitty",name:"小貓夥伴",slot:"pal",slotName:"小夥伴",price:16,desc:"愛撒嬌的橘貓",color:"#f0b84a"},
- {id:"ghost",name:"小幽靈夥伴",slot:"pal",slotName:"小夥伴",price:18,desc:"一點都不可怕的小幽靈",color:"#fffaf0"},
- {id:"mini-planet",name:"小星球夥伴",slot:"pal",slotName:"小夥伴",price:25,desc:"繞著你轉的小星球",color:"#7fb6d9"}
+ /* 每月新品：month 是上架月份，到了那個月 1 號才會出現在商店（依裝置日期）*/
+ /* 2026 年 12 月 */
+ {id:"big-bow",month:"2026-12",name:"大蝴蝶結",slot:"head",slotName:"頭上",price:6,desc:"可愛的粉紅蝴蝶結",color:"#e0607a"},
+ {id:"straw-hat",month:"2026-12",name:"夏日草帽",slot:"head",slotName:"頭上",price:9,desc:"出去玩防曬剛好",color:"#e8c77a"},
+ {id:"bunny-ears",month:"2026-12",name:"兔耳髮箍",slot:"head",slotName:"頭上",price:11,desc:"長長的兔子耳朵",color:"#f2a7bb"},
+ {id:"chef-hat",month:"2026-12",name:"小廚師帽",slot:"head",slotName:"頭上",price:12,desc:"今天換我當大廚",color:"#fffaf0"},
+ {id:"halo",month:"2026-12",name:"天使光環",slot:"head",slotName:"頭上",price:18,desc:"頭上一圈金光",color:"#f6c453"},
+ {id:"grad-cap",month:"2026-12",name:"博士帽",slot:"head",slotName:"頭上",price:20,desc:"學習達人才戴的帽子",color:"#3a3630"},
+ {id:"blush",month:"2026-12",name:"腮紅貼紙",slot:"face",slotName:"臉上",price:5,desc:"臉頰紅通通",color:"#f29bb0"},
+ {id:"mustache",month:"2026-12",name:"紳士鬍子",slot:"face",slotName:"臉上",price:7,desc:"搞笑的翹鬍子",color:"#3a3630"},
+ {id:"heart-glasses",month:"2026-12",name:"愛心眼鏡",slot:"face",slotName:"臉上",price:11,desc:"看什麼都是愛心",color:"#e0607a"},
+ {id:"goggles",month:"2026-12",name:"潛水蛙鏡",slot:"face",slotName:"臉上",price:13,desc:"準備去海底探險",color:"#7fc8e6"},
+ {id:"bowtie",month:"2026-12",name:"小領結",slot:"body",slotName:"身上",price:7,desc:"正式場合必備",color:"#c25e7e"},
+ {id:"lei",month:"2026-12",name:"花圈項鍊",slot:"body",slotName:"身上",price:10,desc:"五顏六色的小花",color:"#f2a7bb"},
+ {id:"star-necklace",month:"2026-12",name:"星星項鍊",slot:"body",slotName:"身上",price:12,desc:"掛著一顆金星星",color:"#f6c453"},
+ {id:"medal",month:"2026-12",name:"冠軍獎牌",slot:"body",slotName:"身上",price:20,desc:"努力練習的證明",color:"#f6c453"},
+ {id:"lollipop",month:"2026-12",name:"彩虹棒棒糖",slot:"fun",slotName:"搞怪零件",price:8,desc:"甜甜的大棒棒糖",color:"#f2a7bb"},
+ {id:"book",month:"2026-12",name:"故事書",slot:"fun",slotName:"搞怪零件",price:9,desc:"隨身帶一本書",color:"#5d9db8"},
+ {id:"heart-balloon",month:"2026-12",name:"愛心氣球",slot:"fun",slotName:"搞怪零件",price:10,desc:"飄在旁邊的愛心",color:"#e0607a"},
+ {id:"pinwheel",month:"2026-12",name:"彩色風車",slot:"fun",slotName:"搞怪零件",price:12,desc:"風一吹就轉",color:"#f6c453"},
+ {id:"umbrella",month:"2026-12",name:"紫色小傘",slot:"fun",slotName:"搞怪零件",price:14,desc:"下雨天也不怕",color:"#7c6bb3"},
+ {id:"chick",month:"2026-12",name:"小雞夥伴",slot:"pal",slotName:"小夥伴",price:15,desc:"跟在旁邊的小黃雞",color:"#f6d25a"},
+ {id:"kitty",month:"2026-12",name:"小貓夥伴",slot:"pal",slotName:"小夥伴",price:16,desc:"愛撒嬌的橘貓",color:"#f0b84a"},
+ {id:"ghost",month:"2026-12",name:"小幽靈夥伴",slot:"pal",slotName:"小夥伴",price:18,desc:"一點都不可怕的小幽靈",color:"#fffaf0"},
+ {id:"mini-planet",month:"2026-12",name:"小星球夥伴",slot:"pal",slotName:"小夥伴",price:25,desc:"繞著你轉的小星球",color:"#7fb6d9"},
+ /* 2027 年 1 月：冬季新品 */
+ {id:"beanie",month:"2027-01",name:"毛線毛帽",slot:"head",slotName:"頭上",price:10,desc:"冬天戴最暖和",color:"#4a86b8"},
+ {id:"earmuffs",month:"2027-01",name:"毛絨耳罩",slot:"head",slotName:"頭上",price:9,desc:"耳朵不怕冷風",color:"#f2a7bb"},
+ {id:"snowflake-badge",month:"2027-01",name:"雪花徽章",slot:"body",slotName:"身上",price:8,desc:"胸前一朵小雪花",color:"#7fb6d9"},
+ {id:"cocoa",month:"2027-01",name:"熱可可杯",slot:"fun",slotName:"搞怪零件",price:9,desc:"冒著熱氣的熱可可",color:"#8a5a3b"},
+ {id:"penguin",month:"2027-01",name:"企鵝夥伴",slot:"pal",slotName:"小夥伴",price:18,desc:"搖搖擺擺的小企鵝",color:"#3a3630"}
 ];
 /* 節慶造型：節慶期間全站怪獸免費自動穿上；節慶結束後怪獸恢復原樣，造型改在商店販售 */
 var FEST_OUTFIT_IDS=["newyear","cny","lantern","children","qingming","mothers","dragonboat","fathers",
@@ -96,6 +103,9 @@ if(typeof FEST==="object")FEST_OUTFIT_IDS.forEach(function(k){
   SHOP_ITEMS.push({id:"fest-"+k,fest:k,name:FEST[k].name+"造型",slot:"fest",slotName:"節慶造型",price:15,
     desc:"節慶期間免費穿，過節後可以買來收藏",color:FEST[k].a||"#c2514a"});
 });
+function shopMonthNow(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)}
+function shopReleased(it){return !it.month||it.month<=shopMonthNow()}
+function shopIsNew(it){return !!it.month&&it.month===shopMonthNow()}
 function festOutfitActive(it){return !!(it&&it.fest&&window.__festAccessory===it.fest)}
 window.__petFestOutfit=function(){
   var id=plusState().shop.equipped.fest,it=shopItem(id);
@@ -201,6 +211,28 @@ function shopOverlayArtMore(id){
       +'<path d="M28 207 L32 207 L30 209.5Z" fill="#e0607a"/>'
       +'<path d="M12 206 L21 207 M12 211 L21 209 M48 206 L39 207 M48 211 L39 209" stroke="'+ink+'" stroke-width="2" stroke-linecap="round"/>'
       +'<path d="M24 196 Q30 192 36 196" stroke="#d99a2b" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
+    case "beanie":return '<g><path d="M74 56 Q76 20 107 18 Q138 20 140 56Z" fill="#4a86b8"'+o+'/>'
+      +'<path d="M84 30 L84 52 M96 22 L96 54 M107 20 L107 55 M118 22 L118 54 M130 30 L130 52" stroke="#3a6f99" stroke-width="3"/>'
+      +'<path d="M70 52 Q107 62 144 52 L144 64 Q107 76 70 64Z" fill="#fffaf0"'+o+'/>'
+      +'<circle cx="107" cy="14" r="10" fill="#fffaf0"'+o+'/></g>';
+    case "earmuffs":return '<g><path d="M58 82 Q60 22 107 20 Q154 22 156 82" stroke="'+ink+'" stroke-width="11" fill="none" stroke-linecap="round"/>'
+      +'<path d="M58 82 Q60 22 107 20 Q154 22 156 82" stroke="#c2514a" stroke-width="6" fill="none" stroke-linecap="round"/>'
+      +'<circle cx="54" cy="88" r="16" fill="#f2a7bb"'+o+'/><circle cx="160" cy="88" r="16" fill="#f2a7bb"'+o+'/>'
+      +'<circle cx="50" cy="84" r="4" fill="#fff" opacity=".7"/><circle cx="156" cy="84" r="4" fill="#fff" opacity=".7"/></g>';
+    case "snowflake-badge":return '<g><circle cx="107" cy="160" r="17" fill="#eaf6fb"'+o3+'/>'
+      +'<path d="M107 148 L107 172 M96.6 154 L117.4 166 M96.6 166 L117.4 154" stroke="#5d9db8" stroke-width="4" stroke-linecap="round"/>'
+      +'<path d="M103 150 L107 153 L111 150 M103 170 L107 167 L111 170" stroke="#5d9db8" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>';
+    case "cocoa":return '<g><path d="M196 130 Q210 130 208 142 Q206 154 196 150" stroke="'+ink+'" stroke-width="5" fill="none"/>'
+      +'<rect x="160" y="120" width="36" height="40" rx="7" fill="#fffaf0"'+o+'/>'
+      +'<ellipse cx="178" cy="122" rx="15" ry="4" fill="#8a5a3b"/>'
+      +shopHeart(178,140,7,"#e0607a","")
+      +'<path d="M170 112 Q166 104 172 98 M184 112 Q180 102 186 94" stroke="#c9c2b5" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>';
+    case "penguin":return '<g><ellipse cx="30" cy="202" rx="16" ry="20" fill="#3a3630" stroke="'+ink+'" stroke-width="3"/>'
+      +'<ellipse cx="30" cy="207" rx="10" ry="14" fill="#fffaf0"/>'
+      +'<circle cx="25" cy="194" r="3.2" fill="#fff"/><circle cx="35" cy="194" r="3.2" fill="#fff"/>'
+      +'<circle cx="25.6" cy="194.4" r="1.6" fill="'+ink+'"/><circle cx="35.6" cy="194.4" r="1.6" fill="'+ink+'"/>'
+      +'<path d="M26 199 L30 204 L34 199Z" fill="#f0b84a"/>'
+      +'<path d="M22 221 L18 225 L28 225Z M38 221 L42 225 L32 225Z" fill="#f0b84a"/></g>';
   }
   return "";
 }
@@ -214,7 +246,7 @@ var SHOP_VB={"star-cap":"52 14 110 72","party-hat":"74 -10 66 76","explorer-hat"
   "blush":"40 104 134 28","goggles":"28 66 158 56","bowtie":"78 134 58 36","star-necklace":"58 132 98 52",
   "medal":"82 132 50 66","lei":"50 130 114 46","heart-balloon":"152 14 66 110","lollipop":"164 66 56 112",
   "pinwheel":"150 52 66 126","book":"150 136 64 52","umbrella":"144 18 72 136",
-  "chick":"6 176 54 52","mini-planet":"6 166 62 50","ghost":"8 168 48 60","kitty":"8 176 46 48"};
+  "chick":"6 176 54 52","beanie":"62 -2 90 80","earmuffs":"34 12 146 96","snowflake-badge":"86 138 42 44","cocoa":"150 88 66 76","penguin":"8 176 46 52","mini-planet":"6 166 62 50","ghost":"8 168 48 60","kitty":"8 176 46 48"};
 function shopIcon(item){
   if(!item.fest){
     var real=shopOverlayArt(item.id==="cape"?"cape-back":item.id);
@@ -316,14 +348,21 @@ function renderShop(){
   var equippedNames=Object.keys(p.shop.equipped).map(function(k){
     var it=shopItem(p.shop.equipped[k]);return it?it.name:"";
   }).filter(Boolean);
-  var filters=[["all","全部"],["head","帽子"],["face","臉上"],["body","身上"],["fun","搞怪零件"],["pal","小夥伴"],["fest","節慶造型"]];
-  var items=SHOP_ITEMS.filter(function(it){return shopFilter==="all"||it.slot===shopFilter});
+  var newCount=SHOP_ITEMS.filter(shopIsNew).length;
+  if(shopFilter==="new"&&!newCount)shopFilter="all";
+  var filters=(newCount?[["new","本月新品"]]:[]).concat([["all","全部"],["head","帽子"],["face","臉上"],["body","身上"],["fun","搞怪零件"],["pal","小夥伴"],["fest","節慶造型"]]);
+  var items=SHOP_ITEMS.filter(function(it){
+    if(!shopReleased(it))return false;
+    return shopFilter==="all"||(shopFilter==="new"?shopIsNew(it):it.slot===shopFilter);
+  });
+  /* 全部：本月新品排最前面 */
+  if(shopFilter==="all")items=items.filter(shopIsNew).concat(items.filter(function(it){return !shopIsNew(it)}));
   box.innerHTML='<div class="shop-top"><div class="shop-preview">'
     +petStageHTML(pet.id,"idle",currentPetLevel())
     +"<b>"+esc(pet.name)+"</b><span>目前裝扮："+(equippedNames.length?esc(equippedNames.join("、")):"還沒有配件")+"</span>"
     +(equippedNames.length?'<div style="margin-top:10px"><button class="btn ghost" type="button" id="shopRemoveAll">全部卸下</button></div>':"")
     +'</div><div><div class="shop-balance">你有 ★ '+petState.stars+' 顆星星</div>'
-    +'<p class="plus-lead" style="margin-top:6px">完成練習、闖關和每日挑戰都能賺星星。買下配件會自動穿上，同一個位置一次穿一件。</p>'
+    +'<p class="plus-lead" style="margin-top:6px">完成練習、闖關和每日挑戰都能賺星星。買下配件會自動穿上，同一個位置一次穿一件。<b>每個月 1 號推出新商品！</b></p>'
     +'<div class="shop-filters" role="group" aria-label="商店分類">'
     +filters.map(function(f){
       return '<button type="button" class="shop-filter'+(shopFilter===f[0]?" on":"")+'" data-shop-filter="'+f[0]+'">'+f[1]+"</button>";
@@ -339,7 +378,7 @@ function renderShop(){
       var btn=equipped?'<button class="btn ghost" type="button" data-shop-remove="'+it.id+'">卸下來</button>'
         :owned?'<button class="btn solid" type="button" data-shop-wear="'+it.id+'">穿上去</button>'
         :'<button class="btn solid-o" type="button" data-shop-buy="'+it.id+'"'+(petState.stars<it.price?" disabled":"")+">用 ★ "+it.price+" 買</button>";
-      return '<div class="shop-card'+(equipped?" equipped":"")+'"><span class="shop-ic">'+shopIcon(it)+"</span>"
+      return '<div class="shop-card'+(equipped?" equipped":"")+(shopIsNew(it)?" is-new":"")+'">'+(shopIsNew(it)?'<span class="shop-new">本月新品</span>':"")+'<span class="shop-ic">'+shopIcon(it)+"</span>"
         +"<h4>"+esc(it.name)+"</h4><p>"+esc(it.slotName)+"・"+esc(it.desc)+"</p>"
         +'<div class="shop-price">'+(equipped?"穿戴中":owned?"已經買了":"★ "+it.price+" 顆星星")+"</div>"+btn+"</div>";
     }).join("")+"</div>";
