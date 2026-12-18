@@ -75,8 +75,10 @@ function ruleProgress(r){
   var cur=def.cumulative?Math.max(0,def.value()-(r.baseline||0)):def.value();
   return Math.min(cur,r.target);
 }
+function isPayKind(k){return k==="coins"||k==="stars"}
+function payAmount(r){return Math.max(1,Math.min(100,Math.round(Number(r.reward)||0)||1))}
 function ruleStatus(r){
-  if(r.redeemedAt)return{key:"redeemed",text:"已兌換"};
+  if(r.redeemedAt)return{key:"redeemed",text:isPayKind(r.kind)?"已自動發放":"已兌換"};
   if(r.achievedAt)return{key:"wait",text:"已達成・待兌換"};
   if(!r.enabled)return{key:"off",text:"已停用"};
   return{key:"doing",text:"進行中"};
@@ -88,9 +90,19 @@ function condText(r){
 function rewardText(r){
   if(r.kind==="badge")return "站內徽章："+r.reward;
   if(r.kind==="accessory")return "怪獸配件："+r.reward;
+  if(r.kind==="coins")return "金幣 "+payAmount(r)+" 枚（自動發放）";
+  if(r.kind==="stars")return "星星 ★"+payAmount(r)+" 顆（自動發放）";
   return r.reward;
 }
+function grantPay(r){
+  if(!isPayKind(r.kind)||r.redeemedAt||!r.achievedAt)return;
+  if(!window.award||typeof profile==="undefined"||!profile.pet)return;
+  var n=payAmount(r);
+  r.redeemedAt=r.achievedAt||Date.now();
+  if(window.award)window.award(0,r.kind==="coins"?n:0,r.kind==="stars"?n:0,"",true);
+}
 function grantBadge(r){
+  grantPay(r);
   if(r.kind!=="badge"&&r.kind!=="accessory")return;
   if(LS.badges.some(function(b){return b.rewardId===r.id}))return;
   LS.badges.push({rewardId:r.id,label:r.reward,icon:r.badge||"trophy",
@@ -107,7 +119,9 @@ function showNextCelebrate(){
   $("rewardModalTitle").textContent="目標達成，太厲害了！";
   $("rewardModalCond").textContent=condText(r)+"，你做到了！";
   $("rewardModalText").textContent=rewardText(r);
-  $("rewardModalNote").textContent=(r.kind==="text")
+  $("rewardModalNote").textContent=isPayKind(r.kind)
+    ?(r.kind==="stars"?"星星已經放進你的口袋，可以去星星商店買裝扮喔！":"金幣已經放進你的口袋，可以餵小怪獸點心喔！")
+    :(r.kind==="text")
     ?"獎勵已記下來，請找家長兌換喔！"
     :"已經戴到小怪獸身上了，點右下角的小怪獸看看！";
   modal.classList.remove("hidden");
@@ -118,6 +132,7 @@ function showNextCelebrate(){
 function checkRewards(silent){
   var changed=false;
   LS.rewards.forEach(function(r){
+    if(r.achievedAt&&!r.redeemedAt&&isPayKind(r.kind)){grantPay(r);changed=true}
     if(!r.enabled||r.achievedAt)return;
     if(ruleProgress(r)>=r.target){
       r.achievedAt=Date.now();grantBadge(r);changed=true;
@@ -144,7 +159,7 @@ function renderGoals(){
       '<b>'+esc(condText(r))+'</b><br>'+
       '<span class="goal-reward">獎勵：'+esc(rewardText(r))+'</span>'+
       '<div class="goal-bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="'+esc(condText(r))+'進度"><i style="width:'+pct+'%"></i></div>'+
-      '<span class="goal-meta">'+(done?"已達成！找家長兌換獎勵吧 ★":
+      '<span class="goal-meta">'+(done?(isPayKind(r.kind)?"已達成！獎勵已自動發給你 ★":"已達成！找家長兌換獎勵吧 ★"):
         "目前 "+prog+" / "+r.target+" "+def.unit+"，還差 "+(r.target-prog)+" "+def.unit)+'</span></div>';
   }).join("");
 }
@@ -197,8 +212,8 @@ function renderRules(){
       (r.achievedAt?"・達成於 "+fmtTime(r.achievedAt):"")+
       (r.redeemedAt?"・兌換於 "+fmtTime(r.redeemedAt):"")+'</div>'+
       '<div class="rule-actions">'+
-      (r.achievedAt&&!r.redeemedAt?'<button class="btn solid" type="button" data-act="redeem">標記已兌換</button>':"")+
-      (r.redeemedAt?'<button class="btn ghost" type="button" data-act="unredeem">取消兌換標記</button>':"")+
+      (r.achievedAt&&!r.redeemedAt&&!isPayKind(r.kind)?'<button class="btn solid" type="button" data-act="redeem">標記已兌換</button>':"")+
+      (r.redeemedAt&&!isPayKind(r.kind)?'<button class="btn ghost" type="button" data-act="unredeem">取消兌換標記</button>':"")+
       '<button class="btn ghost" type="button" data-act="edit">編輯</button>'+
       '<button class="btn ghost" type="button" data-act="toggle">'+(r.enabled?"停用":"啟用")+'</button>'+
       '<button class="btn ghost" type="button" data-act="delete">'+
@@ -236,8 +251,13 @@ function ruleAction(id,act){
 }
 function syncRuleFormKind(){
   var kind=$("ruleKind").value;
-  $("ruleBadgeField").classList.toggle("hidden",kind==="text");
-  $("ruleReward").placeholder=kind==="text"?"例如：週末多玩 30 分鐘":
+  var pay=isPayKind(kind);
+  $("ruleBadgeField").classList.toggle("hidden",kind==="text"||pay);
+  $("ruleReward").inputMode=pay?"numeric":"text";
+  $("ruleRewardLabel").textContent=pay?(kind==="coins"?"金幣數量（1–100）":"星星數量（1–100）"):"獎勵內容";
+  if(pay&&!/^\d+$/.test($("ruleReward").value.trim()))$("ruleReward").value=kind==="coins"?"30":"5";
+  if(!pay&&/^\d+$/.test($("ruleReward").value.trim()))$("ruleReward").value="";
+  $("ruleReward").placeholder=pay?"填數字，例如："+(kind==="coins"?"30":"5"):kind==="text"?"例如：週末多玩 30 分鐘":
     kind==="badge"?"徽章名稱，例如：數學小達人":"配件名稱，例如：閃亮小皇冠";
 }
 function startEditRule(r){
@@ -264,6 +284,11 @@ function saveRule(){
   var kind=$("ruleKind").value;
   var reward=$("ruleReward").value.trim().slice(0,40);
   var def=COND_DEFS[cond];
+  if(isPayKind(kind)){
+    var amt=Number(reward.replace(/[^\d.]/g,""));
+    if(!(amt>=1&&amt<=100)||Math.round(amt)!==amt){$("ruleFormMsg").textContent="請填 1 到 100 的整數，例如 "+(kind==="coins"?"30 枚金幣":"5 顆星星")+"。";$("ruleReward").focus();return}
+    reward=String(amt);$("ruleReward").value=reward;
+  }
   if(!def){$("ruleFormMsg").textContent="請先選達成條件。";return}
   if(target<1){$("ruleFormMsg").textContent="目標數字至少要是 1。";$("ruleTarget").focus();return}
   if(cond==="contestPct"&&target>100){$("ruleFormMsg").textContent="競賽分數目標最多 100 分。";return}
@@ -276,7 +301,7 @@ function saveRule(){
   if(editingRuleId){
     var r=findRule(editingRuleId);
     if(r){
-      if(r.cond!==cond||r.achievedAt){
+      if(r.cond!==cond||r.achievedAt||r.kind!==kind&&(isPayKind(r.kind)||isPayKind(kind))){
         r.baseline=def.cumulative?def.value():0;
         r.achievedAt=null;r.redeemedAt=null;
         LS.badges=LS.badges.filter(function(b){return b.rewardId!==r.id});
@@ -299,7 +324,9 @@ function saveRule(){
 var RULE_PRESETS=[
   {cond:"correct",target:50,kind:"text",reward:"週末多玩 30 分鐘",badge:"trophy"},
   {cond:"streak",target:5,kind:"text",reward:"選一本喜歡的故事書",badge:"star"},
-  {cond:"stageStars",target:10,kind:"badge",reward:"闖關小達人徽章",badge:"trophy"}
+  {cond:"stageStars",target:10,kind:"badge",reward:"闖關小達人徽章",badge:"trophy"},
+  {cond:"correct",target:30,kind:"stars",reward:"5",badge:"star"},
+  {cond:"streak",target:3,kind:"coins",reward:"30",badge:"trophy"}
 ];
 
 /* ── 家長後台第一步（同台裝置）：積分總覽＋試題對錯明細 ── */
@@ -854,7 +881,7 @@ function sanitizeAdminData(data){
     .map(function(r){
       return{id:str(r.id,30)||("r"+Math.random().toString(36).slice(2,9)),
         cond:r.cond,target:Math.max(1,Math.min(10000,num(r.target)||1)),
-        kind:["text","badge","accessory"].indexOf(r.kind)>=0?r.kind:"text",
+        kind:["text","badge","accessory","coins","stars"].indexOf(r.kind)>=0?r.kind:"text",
         reward:str(r.reward,40)||"獎勵",badge:str(r.badge,20)||"trophy",
         enabled:r.enabled!==false,createdAt:num(r.createdAt),
         baseline:num(r.baseline),achievedAt:num(r.achievedAt)||null,

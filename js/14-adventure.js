@@ -88,6 +88,20 @@ var SHOP_ITEMS=[
  {id:"kitty",month:"2026-12",name:"小貓夥伴",slot:"pal",slotName:"小夥伴",price:16,desc:"愛撒嬌的橘貓",color:"#f0b84a"},
  {id:"ghost",month:"2026-12",name:"小幽靈夥伴",slot:"pal",slotName:"小夥伴",price:18,desc:"一點都不可怕的小幽靈",color:"#fffaf0"},
  {id:"mini-planet",month:"2026-12",name:"小星球夥伴",slot:"pal",slotName:"小夥伴",price:25,desc:"繞著你轉的小星球",color:"#7fb6d9"},
+ {id:"cat-ears",month:"2026-12",name:"貓耳髮箍",slot:"head",slotName:"頭上",price:9,desc:"喵～變身小貓咪",color:"#4a4540"},
+ {id:"flower-crown",month:"2026-12",name:"花朵花冠",slot:"head",slotName:"頭上",price:12,desc:"一圈彩色小花",color:"#f2a7bb"},
+ {id:"bandana",month:"2026-12",name:"海盜頭巾",slot:"head",slotName:"頭上",price:10,desc:"紅底白點的冒險頭巾",color:"#c2514a"},
+ {id:"propeller-cap",month:"2026-12",name:"竹蜻蜓帽",slot:"head",slotName:"頭上",price:16,desc:"頭上螺旋槳轉呀轉",color:"#7fb6d9"},
+ {id:"star-sticker",month:"2026-12",name:"星星貼紙",slot:"face",slotName:"臉上",price:5,desc:"臉頰貼上閃亮星星",color:"#f6c453"},
+ {id:"monocle",month:"2026-12",name:"單片眼鏡",slot:"face",slotName:"臉上",price:10,desc:"像個小偵探",color:"#f0b84a"},
+ {id:"clown-nose",month:"2026-12",name:"小丑紅鼻子",slot:"face",slotName:"臉上",price:6,desc:"圓滾滾的紅鼻子",color:"#e0504a"},
+ {id:"tie",month:"2026-12",name:"條紋領帶",slot:"body",slotName:"身上",price:8,desc:"上學也要很帥氣",color:"#4a86b8"},
+ {id:"bell-collar",month:"2026-12",name:"鈴鐺項圈",slot:"body",slotName:"身上",price:9,desc:"走路叮叮噹噹",color:"#f6c453"},
+ {id:"ice-cream",month:"2026-12",name:"雙球冰淇淋",slot:"fun",slotName:"搞怪零件",price:9,desc:"草莓加薄荷口味",color:"#f2a7bb"},
+ {id:"magnifier",month:"2026-12",name:"偵探放大鏡",slot:"fun",slotName:"搞怪零件",price:11,desc:"仔細找出答案",color:"#7fc8e6"},
+ {id:"flag",month:"2026-12",name:"加油小旗",slot:"fun",slotName:"搞怪零件",price:8,desc:"幫自己加油打氣",color:"#e07a4f"},
+ {id:"puppy",month:"2026-12",name:"小狗夥伴",slot:"pal",slotName:"小夥伴",price:16,desc:"耳朵垂垂的小狗",color:"#e8c77a"},
+ {id:"butterfly",month:"2026-12",name:"蝴蝶夥伴",slot:"pal",slotName:"小夥伴",price:14,desc:"飛來飛去的小蝴蝶",color:"#b48ad6"},
  /* 2027 年 1 月：冬季新品 */
  {id:"beanie",month:"2027-01",name:"毛線毛帽",slot:"head",slotName:"頭上",price:10,desc:"冬天戴最暖和",color:"#4a86b8"},
  {id:"earmuffs",month:"2027-01",name:"毛絨耳罩",slot:"head",slotName:"頭上",price:9,desc:"耳朵不怕冷風",color:"#f2a7bb"},
@@ -211,6 +225,60 @@ function shopOverlayArtMore(id){
       +'<path d="M28 207 L32 207 L30 209.5Z" fill="#e0607a"/>'
       +'<path d="M12 206 L21 207 M12 211 L21 209 M48 206 L39 207 M48 211 L39 209" stroke="'+ink+'" stroke-width="2" stroke-linecap="round"/>'
       +'<path d="M24 196 Q30 192 36 196" stroke="#d99a2b" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
+    case "cat-ears":return '<g><path d="M70 54 Q107 32 144 54" stroke="'+ink+'" stroke-width="11" fill="none" stroke-linecap="round"/>'
+      +'<path d="M70 54 Q107 32 144 54" stroke="#4a4540" stroke-width="6" fill="none" stroke-linecap="round"/>'
+      +'<path d="M72 48 L78 10 L102 38Z" fill="#4a4540"'+o+'/><path d="M81 38 L82 21 L94 35Z" fill="#f2a7bb"/>'
+      +'<path d="M142 48 L136 10 L112 38Z" fill="#4a4540"'+o+'/><path d="M133 38 L132 21 L120 35Z" fill="#f2a7bb"/></g>';
+    case "flower-crown":return '<g><path d="M64 50 Q107 30 150 50" stroke="#5fae7a" stroke-width="5" fill="none" stroke-linecap="round"/>'
+      +[[68,47],[84,40],[100,36],[114,36],[130,40],[146,47]].map(function(p,i){
+        return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="'+["#f2a7bb","#f6c453","#b48ad6","#7fc8e6"][i%4]+'"'+o3+'/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#fff3da"/>';
+      }).join("")+'</g>';
+    case "bandana":return '<g><path d="M144 46 L164 36 L160 56Z M144 50 L166 60 L152 66Z" fill="#c2514a"'+o3+'/>'
+      +'<path d="M70 54 Q70 22 107 20 Q144 22 144 54 Q107 44 70 54Z" fill="#c2514a"'+o+'/>'
+      +'<circle cx="90" cy="34" r="3" fill="#fff"/><circle cx="107" cy="28" r="3" fill="#fff"/><circle cx="124" cy="34" r="3" fill="#fff"/>'
+      +'<circle cx="98" cy="44" r="3" fill="#fff"/><circle cx="118" cy="44" r="3" fill="#fff"/></g>';
+    case "propeller-cap":return '<g><path d="M107 26 L107 12" stroke="'+ink+'" stroke-width="4.5" stroke-linecap="round"/>'
+      +'<path d="M78 56 Q78 24 107 24 Q136 24 136 56Z" fill="#7fb6d9"'+o+'/>'
+      +'<path d="M107 24 Q98 36 96 56 L118 56 Q116 36 107 24Z" fill="#f6c453"/>'
+      +'<path d="M78 56 Q78 24 107 24 Q136 24 136 56Z" fill="none"'+o+'/>'
+      +'<ellipse cx="91" cy="10" rx="16" ry="5" fill="#e0607a"'+o3+'/><ellipse cx="123" cy="10" rx="16" ry="5" fill="#5fbfa5"'+o3+'/>'
+      +'<circle cx="107" cy="10" r="4.5" fill="#f6c453"'+o3+'/></g>';
+    case "star-sticker":return '<g>'+shopStar(156,118,11,"#f6c453",o3)+shopStar(58,120,8,"#f2a7bb",o3)+'</g>';
+    case "monocle":return '<g><path d="M140 115 Q156 138 142 160" stroke="#f0b84a" stroke-width="3" fill="none" stroke-dasharray="3 4" stroke-linecap="round"/>'
+      +'<circle cx="138" cy="94" r="21" fill="rgba(255,255,255,.3)" stroke="'+ink+'" stroke-width="6"/>'
+      +'<circle cx="138" cy="94" r="21" fill="none" stroke="#f0b84a" stroke-width="3"/>'
+      +'<path d="M126 86 Q130 80 136 80" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>';
+    case "clown-nose":return '<g><circle cx="107" cy="108" r="10" fill="#e0504a"'+o3+'/><circle cx="103.5" cy="104.5" r="3" fill="#fff" opacity=".8"/></g>';
+    case "tie":return '<g><path d="M103 152 L111 152 L117 182 L107 194 L97 182Z" fill="#4a86b8"'+o3+'/>'
+      +'<path d="M101 162 L113 158 M99 172 L115 166 M98 182 L116 175" stroke="#f6c453" stroke-width="3"/>'
+      +'<path d="M99 140 L115 140 L112 153 L102 153Z" fill="#3a6f99"'+o3+'/></g>';
+    case "bell-collar":return '<g><path d="M62 140 Q107 166 152 140" stroke="'+ink+'" stroke-width="11" fill="none" stroke-linecap="round"/>'
+      +'<path d="M62 140 Q107 166 152 140" stroke="#c2514a" stroke-width="6" fill="none" stroke-linecap="round"/>'
+      +'<circle cx="107" cy="164" r="10" fill="#f6c453"'+o3+'/>'
+      +'<path d="M99 162 L115 162 M107 166 L107 172" stroke="'+ink+'" stroke-width="2.5" stroke-linecap="round"/></g>';
+    case "ice-cream":return '<g><path d="M168 118 L196 118 L182 160Z" fill="#e8c77a"'+o+'/>'
+      +'<path d="M173 126 L188 148 M180 120 L192 136 M191 126 L177 148 M184 120 L172 136" stroke="#c9a35f" stroke-width="2"/>'
+      +'<circle cx="182" cy="110" r="14" fill="#f2a7bb"'+o+'/><circle cx="182" cy="92" r="12" fill="#9bd8c0"'+o+'/>'
+      +'<circle cx="182" cy="78" r="4.5" fill="#e0504a"'+o3+'/></g>';
+    case "magnifier":return '<g><path d="M168 172 L182 148" stroke="'+ink+'" stroke-width="11" stroke-linecap="round"/>'
+      +'<path d="M168 172 L182 148" stroke="#8a5a3b" stroke-width="6" stroke-linecap="round"/>'
+      +'<circle cx="192" cy="128" r="19" fill="rgba(127,200,230,.4)"'+o+'/>'
+      +'<path d="M182 120 Q186 113 194 112" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g>';
+    case "flag":return '<g><path d="M178 176 L178 70" stroke="'+ink+'" stroke-width="5" stroke-linecap="round"/>'
+      +'<path d="M180 72 L210 82 L180 96Z" fill="#e07a4f"'+o3+'/>'+shopStar(190,84,5,"#fff3da","")
+      +'<circle cx="178" cy="67" r="4.5" fill="#f6c453"'+o3+'/></g>';
+    case "puppy":return '<g><circle cx="30" cy="206" r="16" fill="#e8c77a"'+o+'/>'
+      +'<ellipse cx="15" cy="202" rx="6" ry="12" transform="rotate(18 15 202)" fill="#8a5a3b"'+o3+'/>'
+      +'<ellipse cx="45" cy="202" rx="6" ry="12" transform="rotate(-18 45 202)" fill="#8a5a3b"'+o3+'/>'
+      +'<circle cx="25" cy="203" r="2.6" fill="'+ink+'"/><circle cx="35" cy="203" r="2.6" fill="'+ink+'"/>'
+      +'<ellipse cx="30" cy="210" rx="3.6" ry="2.6" fill="'+ink+'"/>'
+      +'<path d="M28 214 Q30 219 32 214" stroke="#e0607a" stroke-width="2.5" fill="#f29bb0" stroke-linecap="round"/></g>';
+    case "butterfly":return '<g><ellipse cx="22" cy="192" rx="12" ry="10" transform="rotate(-25 22 192)" fill="#b48ad6"'+o3+'/>'
+      +'<ellipse cx="42" cy="192" rx="12" ry="10" transform="rotate(25 42 192)" fill="#b48ad6"'+o3+'/>'
+      +'<ellipse cx="24" cy="207" rx="8" ry="7" fill="#f2a7bb"'+o3+'/><ellipse cx="40" cy="207" rx="8" ry="7" fill="#f2a7bb"'+o3+'/>'
+      +'<circle cx="21" cy="191" r="3" fill="#fff" opacity=".7"/><circle cx="43" cy="191" r="3" fill="#fff" opacity=".7"/>'
+      +'<ellipse cx="32" cy="199" rx="3.2" ry="12" fill="'+ink+'"/>'
+      +'<path d="M30 188 Q27 180 22 180 M34 188 Q37 180 42 180" stroke="'+ink+'" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>';
     case "beanie":return '<g><path d="M74 56 Q76 20 107 18 Q138 20 140 56Z" fill="#4a86b8"'+o+'/>'
       +'<path d="M84 30 L84 52 M96 22 L96 54 M107 20 L107 55 M118 22 L118 54 M130 30 L130 52" stroke="#3a6f99" stroke-width="3"/>'
       +'<path d="M70 52 Q107 62 144 52 L144 64 Q107 76 70 64Z" fill="#fffaf0"'+o+'/>'
@@ -246,7 +314,11 @@ var SHOP_VB={"star-cap":"52 14 110 72","party-hat":"74 -10 66 76","explorer-hat"
   "blush":"40 104 134 28","goggles":"28 66 158 56","bowtie":"78 134 58 36","star-necklace":"58 132 98 52",
   "medal":"82 132 50 66","lei":"50 130 114 46","heart-balloon":"152 14 66 110","lollipop":"164 66 56 112",
   "pinwheel":"150 52 66 126","book":"150 136 64 52","umbrella":"144 18 72 136",
-  "chick":"6 176 54 52","beanie":"62 -2 90 80","earmuffs":"34 12 146 96","snowflake-badge":"86 138 42 44","cocoa":"150 88 66 76","penguin":"8 176 46 52","mini-planet":"6 166 62 50","ghost":"8 168 48 60","kitty":"8 176 46 48"};
+  "chick":"6 176 54 52","beanie":"62 -2 90 80","earmuffs":"34 12 146 96","snowflake-badge":"86 138 42 44","cocoa":"150 88 66 76","penguin":"8 176 46 52","mini-planet":"6 166 62 50","ghost":"8 168 48 60","kitty":"8 176 46 48",
+  "cat-ears":"62 2 90 62","flower-crown":"56 24 102 36","bandana":"62 12 112 60","propeller-cap":"70 -2 74 64",
+  "star-sticker":"44 104 126 30","monocle":"112 68 54 96","clown-nose":"92 93 30 30","tie":"88 134 38 64",
+  "bell-collar":"54 132 106 46","ice-cream":"160 62 44 104","magnifier":"160 104 58 76","flag":"166 58 50 122",
+  "puppy":"4 186 52 40","butterfly":"6 174 52 46"};
 function shopIcon(item){
   if(!item.fest){
     var real=shopOverlayArt(item.id==="cape"?"cape-back":item.id);
