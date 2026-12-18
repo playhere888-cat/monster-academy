@@ -2420,3 +2420,7 @@ html[data-page]:not([data-page="home"]) footer .seo-note{display:none}
   .pg-subs{display:flex;flex-wrap:wrap;justify-content:center}
   .pg-sub{flex:0 0 calc((100% - 14px)/3)}
 }
+/* 留白整理：頁尾下方原本留給浮動小怪獸的白色空帶，改由頁尾自己延伸到底 */
+body:not(.preview-on):not(.parent-page){padding-bottom:0}
+body:not(.preview-on):not(.parent-page) footer{padding-bottom:calc(40px + 104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer{margin-top:24px}
