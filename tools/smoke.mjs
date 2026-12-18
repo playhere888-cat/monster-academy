@@ -33,7 +33,8 @@ for (const [w, h] of [[390, 844], [1280, 800]]) {
     await p.click('#gateGrades button:nth-child(3)'); await p.fill('#gateName', '測試'); await p.click('#gatePets button:nth-child(1)'); await p.click('#gateStart');
     const visible = () => p.locator('.nav-in a:visible').count();
     ok('主選單平常 5 項', await visible() === 5, await visible());
-    await p.click('#navToggle'); ok('展開後 10 項', await visible() === 10, await visible()); await p.click('#navToggle');
+    await p.click('#navToggle'); ok('展開後 11 項', await visible() === 11, await visible()); await p.click('#navToggle');
+    await p.click('.nav-in a[href="#quiz"]'); ok('分頁：練習頁只顯示練習區', await p.isVisible('#startQuiz') && !(await p.isVisible('.entries')));
     await p.click('#startQuiz');
     for (let i = 0; i < 40 && !(await p.isVisible('#quizResult')); i++) {
       await p.locator('#qOpts .opt').nth(await p.evaluate(() => quizQs[quizIdx].ans)).click(); await p.click('#qNext');
@@ -48,6 +49,8 @@ for (const [w, h] of [[390, 844], [1280, 800]]) {
     await p.reload(); await p.waitForFunction(() => window.__entryReady); await p.waitForTimeout(300);
     ok('重新整理不能跳過護眼休息', await p.evaluate(() => eyeState.phase) === 'rest');
     await p.evaluate(() => document.getElementById('eyeResetTimer').click()); await p.waitForTimeout(300);
+    await p.click('.nav-in a[href="#top"]'); await p.waitForTimeout(300);
+    ok('分頁：首頁不用滑很長', await p.evaluate(() => document.documentElement.scrollHeight < 9000), await p.evaluate(() => document.documentElement.scrollHeight));
     ok('入口插圖比例正確', await p.evaluate(() => [...document.querySelectorAll('.entry img')].every(e => Math.abs(e.clientWidth / e.clientHeight - 2.11) < .05)));
     ok('沒有左右超出畫面', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await p.click('.nav-in a[href="#parents"]'); await p.fill('#parentSetupCode', '2468'); await p.fill('#parentSetupCode2', '2468'); await p.click('#parentSetupSave');

@@ -34,6 +34,7 @@
 | `js/20-parent-plan.js` | 家長進階版鎖定預覽、7 天試閱碼 |
 | `js/21-autosave.js` | 自動存檔、開頁還原 |
 | `js/22-textbook-progress.js` | 數學依康軒／南一／翰林單元順序與進度出題（`TEXTBOOK_UNITS`） |
+| `js/23-page-tabs.js` | 分頁模式：選單切換頁面，頁內連結自動切到目標分頁 |
 | `img/` | 插圖與圖示 |
 
 ## 修改時注意

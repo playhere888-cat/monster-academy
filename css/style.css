@@ -2390,3 +2390,10 @@ html.xmas .entry::before,html.fest-on:not(.xmas):not(.fest-solemn) .entry::befor
 .pet-art>.shop-back{z-index:0}
 .pet-art>svg:not(.evo-layer){position:relative;z-index:1}
 .pet-art>.evo-layer:not(.shop-back){z-index:2}
+
+/* 分頁模式（23 號檔）：不在目前分頁的區塊隱藏 */
+.pg-off{display:none!important}
+.pg-pager-wrap{margin:28px 0 8px}
+.pg-pager{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pg-pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:#fff;border:2.5px solid var(--line);color:var(--green);font-weight:900;text-decoration:none}
+html[data-page="home"] .pg-pager a[href="#top"],html[data-page="quiz"] .pg-pager a[href="#quiz"],html[data-page="challenge"] .pg-pager a[href="#challenge"],html[data-page="adventure"] .pg-pager a[href="#monsterPlus"],html[data-page="review"] .pg-pager a[href="#grades"],html[data-page="flash"] .pg-pager a[href="#flash"],html[data-page="worksheet"] .pg-pager a[href="#worksheet"]{background:var(--green);border-color:var(--green);color:#fff}
