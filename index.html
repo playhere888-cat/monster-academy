@@ -1461,8 +1461,134 @@ html.xmas .concept-card{border-color:#c2514a}
 .review-note{background:#eef6ff;border-radius:18px;padding:14px 18px;font-weight:900;color:#35618e;margin-bottom:14px;text-align:left}
 @media(max-width:640px){.memory-grid{grid-template-columns:repeat(3,1fr)}}
 
+/* ── 課外競賽專區：卓越盃／超越盃／OMC 非官方原創模擬 ── */
+.nav-in{grid-template-columns:repeat(7,minmax(0,1fr));width:min(760px,100%)}
+.contest-note{background:#fff8ea;border:2.5px dashed var(--amber);border-radius:20px;
+  padding:14px 18px;font-weight:700;color:#5c4a2a;margin-bottom:18px;text-align:left}
+.contest-note b{color:var(--orange-d)}
+.contest-note a{color:var(--orange-d);font-weight:900}
+.contest-opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.contest-opts .lab{font-weight:900;color:var(--green)}
+.contest-opts .pill{border-radius:20px;flex:1 1 190px;min-height:54px;text-align:center;line-height:1.4}
+#sprintSubjects .pill{flex:0 1 auto;border-radius:999px}
+.contest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.contest-card{border:3px solid var(--line);border-radius:28px;padding:20px 18px;background:var(--paper);
+  display:flex;flex-direction:column;text-align:left;min-width:0}
+.contest-card.c-ex{border-color:#f0c9a8;background:linear-gradient(180deg,#fffaf2,#fff)}
+.contest-card.c-tr{border-color:#bcd9ee;background:linear-gradient(180deg,#f4faff,#fff)}
+.contest-card.c-omc{border-color:#d9cdee;background:linear-gradient(180deg,#faf7ff,#fff)}
+.contest-ic{width:76px;height:76px;padding:6px;margin-bottom:10px;
+  background:linear-gradient(165deg,#fffaf0,#ffe9d2);border:2.5px solid #3a3630;
+  border-radius:46% 54% 52% 48%/48% 46% 54% 52%;box-shadow:3px 4px 0 rgba(58,54,48,.14)}
+.contest-ic svg{width:100%;height:100%;display:block;overflow:visible}
+.contest-card.c-tr .contest-ic{background:linear-gradient(165deg,#fffaf0,#dceefb)}
+.contest-card.c-omc .contest-ic{background:linear-gradient(165deg,#fffaf0,#efe8fb)}
+.contest-card h3{font-size:25px;font-weight:900;color:var(--green);line-height:1.3}
+.contest-card .c-tag{display:inline-block;background:var(--mint);color:var(--green);font-weight:900;
+  border-radius:999px;padding:3px 13px;font-size:13.5px;margin:6px 0 10px;width:max-content;max-width:100%}
+.contest-card p{margin:0 0 10px;color:#3d5c63;font-weight:500;font-size:15.5px}
+.contest-card ul{margin:0 0 14px;padding-left:20px;color:#3d5c63;font-weight:700;font-size:15px}
+.contest-card li{margin:3px 0}
+.contest-card .c-last{font-weight:900;color:var(--orange-d);font-size:14.5px;margin-top:auto;padding-top:4px}
+.contest-card .btn{width:100%;justify-content:center;margin-top:10px;min-height:56px}
+.contest-hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:900;
+  color:var(--green);margin-bottom:8px;align-items:center}
+.contest-hud .timer{font-family:"Baloo 2","Noto Sans TC",sans-serif;font-size:24px;color:var(--terra)}
+.contest-hud .timer.warn{color:#c0392b}
+.opt.picked{border-color:var(--orange);background:#fff3da}
+.opt.picked .k{background:var(--orange);color:#fff}
+.contest-phase-line{font-weight:900;color:var(--orange-d);margin:0 0 12px}
+.contest-passage{background:#fff8ea;border:2.5px dashed var(--amber);border-radius:20px;
+  padding:16px 20px;margin-bottom:16px;font-size:17.5px;font-weight:500;color:#3d5c63;text-align:left}
+.contest-passage b{color:var(--green)}
+.contest-palette{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 4px}
+.contest-palette button{width:44px;height:44px;min-height:44px;border-radius:50%;border:2.5px solid var(--line);
+  background:var(--paper);font-weight:900;color:var(--muted);font-size:14.5px;padding:0}
+.contest-palette button.done{background:var(--mint);border-color:var(--green2);color:var(--green)}
+.contest-palette button.now{border-color:var(--orange);background:#fff3da;color:var(--orange-d)}
+.contest-scratch{width:100%;min-height:96px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);
+  border:2.5px dashed var(--line);border-radius:18px;padding:13px 16px;background:#fffdf6;resize:vertical;margin-bottom:12px}
+.contest-scratch:focus{outline:3px solid var(--mint);border-color:var(--green2)}
+.contest-confirm{background:#ffedd9;border-radius:18px;padding:14px 18px;font-weight:900;color:#8a4b2a;margin-top:16px}
+.contest-score{font-family:"Baloo 2","Noto Sans TC",sans-serif;font-size:clamp(44px,9vw,64px);
+  font-weight:800;color:var(--orange-d);line-height:1.1}
+.contest-analysis{text-align:left;max-width:720px;margin:20px auto 0}
+.contest-analysis h4{color:var(--green);font-weight:900;font-size:19px;margin:20px 0 10px}
+.unit-bar{display:grid;grid-template-columns:110px 1fr 104px;gap:12px;align-items:center;
+  padding:6px 0;font-weight:900}
+.unit-bar .track{height:18px;border-radius:999px;background:#e3efec;overflow:hidden}
+.unit-bar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green2),var(--amber))}
+.unit-bar .fill.weak{background:linear-gradient(90deg,#e07a4f,#c85a32)}
+.unit-bar .val{color:var(--muted);font-size:14px;text-align:right}
+.contest-wrong{border:2px solid var(--line);border-radius:20px;padding:15px 18px;margin-bottom:12px;background:var(--paper)}
+.contest-wrong .wi-head{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.contest-wrong p{margin:4px 0;font-weight:700;color:#3d5c63}
+.contest-wrong .wi-q{font-size:17.5px;font-weight:900;color:var(--ink)}
+.contest-compare{background:var(--mint);border-radius:18px;padding:14px 18px;font-weight:900;color:var(--green);margin-top:16px}
+@media(max-width:860px){
+  .contest-grid{grid-template-columns:minmax(0,1fr)}
+  .nav-in a{font-size:12.5px}
+  .nav-in .nav-ic{width:27px;height:27px}
+}
+@media(max-width:640px){
+  .unit-bar{grid-template-columns:84px 1fr 88px;gap:8px;font-size:14px}
+  .contest-card h3{font-size:23px}
+  .contest-passage{font-size:16.5px;padding:14px 16px}
+}
+html.xmas .contest-note{background:#fdf6e3;border-color:#d99a2b;color:#5c4a2a}
+html.xmas .contest-card.c-ex{border-color:#e5c9a8}
+html.xmas .contest-card.c-tr{border-color:#bcd9d2}
+html.xmas .contest-card.c-omc{border-color:#e0cdb8}
+html.xmas .contest-ic{position:relative}
+html.xmas .contest-ic::after{content:"";position:absolute;top:-9px;right:-4px;width:25px;height:18px;
+  background:#c2514a;border:2.5px solid #3a3630;border-radius:60% 40% 46% 54%/100% 100% 0 0;transform:rotate(16deg)}
+html.xmas .contest-ic::before{content:"";position:absolute;top:-11px;right:-8px;width:10px;height:10px;
+  border-radius:50%;background:#fffaf0;border:2.5px solid #3a3630;z-index:1}
+html.xmas .contest-palette button.now{border-color:#c2514a;background:#fdf3e9;color:#b94a44}
+html.xmas .contest-passage{background:#fdf6e3;border-color:#d99a2b}
+
+/* ── 考前衝刺專區 ── */
+.sprint-banner{margin:22px 0 4px;background:linear-gradient(135deg,#fff3da,#ffe9e2);
+  border:3px solid var(--amber);border-radius:30px;padding:20px 22px;box-shadow:var(--shadow);
+  display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.sprint-banner.hidden{display:none!important}
+.sprint-banner .sb-ic{width:76px;height:76px;flex:none;padding:6px;background:linear-gradient(165deg,#fffaf0,#ffe9d2);
+  border:2.5px solid #3a3630;border-radius:46% 54% 52% 48%/48% 46% 54% 52%;box-shadow:3px 4px 0 rgba(58,54,48,.14)}
+.sprint-banner .sb-ic svg{width:100%;height:100%;display:block;overflow:visible}
+.sprint-banner .sb-main{flex:1 1 260px;min-width:0}
+.sprint-banner h2{font-size:clamp(24px,4vw,32px);font-weight:900;color:var(--orange-d)}
+.sprint-banner p{margin:4px 0 0;font-weight:700;color:#5c4a2a}
+.sprint-banner .sb-days{font-family:"Baloo 2","Noto Sans TC",sans-serif;font-size:44px;font-weight:800;
+  color:var(--orange-d);line-height:1;text-align:center}
+.sprint-banner .sb-days span{display:block;font-size:14px;font-family:"Noto Sans TC",sans-serif;font-weight:900;color:var(--muted)}
+html.xmas .sprint-banner{background:linear-gradient(135deg,#fdf6e3,#fbe7e0);border-color:#d99a2b}
+html.xmas .sprint-banner h2,html.xmas .sprint-banner .sb-days{color:#b94a44}
+.sprint-count{background:var(--mint);border-radius:20px;padding:16px 20px;font-weight:900;color:var(--green);
+  margin-bottom:18px;text-align:left;font-size:17px}
+.sprint-count b{color:var(--orange-d);font-size:20px}
+.scope-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px;margin:16px 0}
+.scope-card{background:#e4f5ec;border-radius:22px;padding:18px 20px;text-align:left}
+.scope-card:nth-child(2){background:#e2f1fb}.scope-card:nth-child(3){background:#fff0d6}
+.scope-card:nth-child(4){background:#f3eafd}.scope-card:nth-child(5){background:#ffe9e2}
+.scope-card h4{margin:0 0 8px;font-size:18px;color:var(--green);font-weight:900;display:flex;align-items:center;gap:9px}
+.scope-card ul{margin:0 0 14px;padding-left:18px;color:#3d5c63;font-size:14.5px;font-weight:500}
+.scope-card li{margin:3px 0}
+.scope-card .btn{padding:11px 22px;font-size:15.5px;min-height:48px}
+.sprint-plan{list-style:none;margin:14px 0;padding:0;text-align:left}
+.sprint-plan li{display:flex;gap:14px;align-items:flex-start;border:2px solid var(--line);border-radius:18px;
+  padding:13px 16px;margin-bottom:10px;background:var(--paper);font-weight:700;color:#3d5c63}
+.sprint-plan .sp-day{flex:none;background:var(--orange);color:#fff;font-weight:900;border-radius:999px;
+  padding:4px 14px;font-size:14px;min-width:86px;text-align:center}
+.sprint-plan li.today{border-color:var(--amber);background:#fff8ea}
+.sprint-plan b{color:var(--green)}
+.exam-date-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.exam-date-row input[type="date"],.exam-date-row select{font-family:inherit;font-size:16.5px;font-weight:700;color:var(--ink);
+  border:2.5px solid var(--line);border-radius:16px;padding:11px 14px;background:var(--paper);min-height:52px}
+.exam-date-row input[type="date"]:focus,.exam-date-row select:focus{outline:3px solid var(--mint);border-color:var(--green2)}
+.sprint-subhead{color:var(--green);font-weight:900;font-size:21px;margin:24px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
 </style>
-<meta property="og:title" content="怪獸學院｜國小1–6年級課業複習"><meta property="og:description" content="選年級、挑怪獸，闖關複習國語數學英文自然社會。錯題本、每日挑戰、學習單，免費免註冊。"><meta property="og:image" content="https://playhere888-cat.github.io/monster-academy/og-cover.jpg"><meta property="og:url" content="https://playhere888-cat.github.io/monster-academy/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"></head>
+<meta property="og:title" content="怪獸學院｜國小1–6年級課業複習"><meta property="og:description" content="選年級、挑怪獸，闖關複習國語數學英文自然社會。錯題本、每日挑戰、競賽模擬、考前衝刺，免費免註冊。"><meta property="og:image" content="https://playhere888-cat.github.io/monster-academy/og-cover.jpg"><meta property="og:url" content="https://playhere888-cat.github.io/monster-academy/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"></head>
 <body class="gate-open">
 <svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
 <!-- 全站功能圖示：蠟筆手繪粗描邊，每個標題都有自己的圖示本體 -->
@@ -1658,6 +1784,7 @@ html.xmas .concept-card{border-color:#c2514a}
   <a href="#top" class="on"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-planet-home"/></svg></span>首頁</a>
   <a href="#grades"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-stairs"/></svg></span>年級</a>
   <a href="#challenge"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-rocket"/></svg></span>挑戰</a>
+  <a href="#contest"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-trophy"/></svg></span>競賽</a>
   <a href="#quiz"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-pencil"/></svg></span>練習</a>
   <a href="#flash"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-cards"/></svg></span>字卡</a>
   <a href="#worksheet"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-doc"/></svg></span>學習單</a>
@@ -1699,6 +1826,17 @@ html.xmas .concept-card{border-color:#c2514a}
       <p>生字、單字、算術，印出來慢慢寫</p>
       <a class="btn" href="#worksheet"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-printer"/></svg></span>產生學習單</a>
     </div>
+  </div>
+
+
+  <div class="sprint-banner hidden" id="sprintBanner" role="region" aria-label="考前衝刺入口">
+    <span class="sb-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>
+    <div class="sb-main">
+      <h2 id="sprintBannerTitle">期中考衝刺</h2>
+      <p id="sprintBannerText"></p>
+    </div>
+    <div class="sb-days"><span>倒數</span><span id="sprintBannerDays" style="font-size:44px;color:inherit">–</span><span>天</span></div>
+    <a class="btn solid-o" href="#sprint"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-rocket"/></svg></span>開始衝刺複習</a>
   </div>
 
   <div class="learn-strip" id="learnStrip" aria-label="學習狀態"></div>
@@ -1768,6 +1906,139 @@ html.xmas .concept-card{border-color:#c2514a}
         </div>
       </div>
       <div id="chResult" class="hidden"></div>
+    </div>
+  </section>
+
+  <!-- 課外競賽專區 -->
+  <section class="sec" id="contest">
+    <div class="sec-head">
+      <h2><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-trophy"/></svg></span>課外競賽專區</h2>
+      <p>卓越盃、超越盃、OMC 奧林匹亞，三種競賽模擬一次練！依你的年級出題、計時作答，考完看各單元強弱。</p>
+    </div>
+    <div class="panel">
+      <div class="contest-note"><b>非官方模擬：</b>這裡的題目全部是怪獸學院原創題，依照各競賽的題型與配分方式設計，<b>不是歷屆試題，也與主辦單位無關</b>。報名與考試月份為往年大致時間，實際日期請以各競賽官網公告為準。參考來源：<a href="https://www.comma.study/2026/03/02/%e3%80%90%e5%9c%8b%e5%b0%8f%e9%91%91%e5%ae%9a%e3%80%91115%e5%ad%b8%e5%b9%b4%e5%9c%8b%e5%b0%8f%e8%b3%87%e5%84%aa%e9%91%91%e5%ae%9a%e6%95%b8%e5%ad%b8%e7%ab%b6%e8%b3%bd/" target="_blank" rel="noopener noreferrer">國小數學競賽整理</a>、<a href="https://uptogo.com.tw/%e6%95%99%e8%82%b2/%e5%8d%93%e8%b6%8a%e7%9b%83%e8%80%83%e4%bb%80%e9%ba%bc%ef%bc%9f/" target="_blank" rel="noopener noreferrer">卓越盃考什麼</a>。</div>
+      <div id="contestSetup">
+        <p class="diff-line" id="contestGradeLine"></p>
+        <div class="contest-opts" role="group" aria-label="模擬長度">
+          <span class="lab">模擬長度</span>
+          <button class="pill on" type="button" id="contestLite">精簡練習（題數減半、配分比例不變）</button>
+          <button class="pill" type="button" id="contestFull">完整模擬（接近正式題數與時間）</button>
+        </div>
+        <div class="contest-opts" role="group" aria-label="卓越盃加練">
+          <span class="lab">卓越盃加練</span>
+          <button class="pill on" type="button" id="contestReading" aria-pressed="true">閱讀理解題組</button>
+          <button class="pill on" type="button" id="contestScience" aria-pressed="true">自然素養（5–6 年級）</button>
+        </div>
+        <div class="contest-grid">
+          <article class="contest-card c-ex">
+            <span class="contest-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-trophy"/></svg></span>
+            <h3>卓越盃模擬</h3>
+            <span class="c-tag">數學素養・200 分制</span>
+            <p>第一試基礎選擇計時作答，第二試素養填答，要自己算出答案填進去。</p>
+            <ul>
+              <li>適合年級：國小 1–6 年級（正式賽至國一）</li>
+              <li>報名約每年 6–10 月，考試約 11 月</li>
+              <li id="contestExFormat">依年級配分，總分 200 分</li>
+              <li>可加練閱讀題組；5–6 年級可加自然素養</li>
+            </ul>
+            <p class="c-last" id="contestLast-excellence"></p>
+            <button class="btn solid-o" type="button" data-contest-start="excellence"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-play"/></svg></span>開始卓越盃模擬</button>
+          </article>
+          <article class="contest-card c-tr">
+            <span class="contest-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-rocket"/></svg></span>
+            <h3>超越盃模擬</h3>
+            <span class="c-tag">素養邏輯・兩階段</span>
+            <p>第一階段選擇題計時，第二階段填充與計算題，邏輯推理題比較多。</p>
+            <ul>
+              <li>適合年級：國小 1–6 年級（正式賽至國一）</li>
+              <li>報名約每年 6–10 月，考試約 12 月</li>
+              <li>第一階段選擇 23 題；第二階段填充／計算</li>
+              <li>模擬以 100 分制計算</li>
+            </ul>
+            <p class="c-last" id="contestLast-transcend"></p>
+            <button class="btn solid" type="button" data-contest-start="transcend"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-play"/></svg></span>開始超越盃模擬</button>
+          </article>
+          <article class="contest-card c-omc">
+            <span class="contest-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-target"/></svg></span>
+            <h3>OMC 奧林匹亞模擬</h3>
+            <span class="c-tag">邏輯創意・初複賽</span>
+            <p>初賽選擇題暖身，複賽手寫填答，題目跳脫課本、考推理與創意。</p>
+            <ul>
+              <li>適合年級：國小 1–6 年級（正式賽含幼兒至國二）</li>
+              <li>報名約每年 2–3 月，考試約 3 月</li>
+              <li>初賽佔 40%、複賽佔 60%</li>
+              <li>模擬以 100 分制計算</li>
+            </ul>
+            <p class="c-last" id="contestLast-omc"></p>
+            <button class="btn solid" type="button" data-contest-start="omc"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-play"/></svg></span>開始 OMC 模擬</button>
+          </article>
+        </div>
+        <p style="color:var(--muted);font-weight:700;margin:16px 0 0">作答方式：選擇題點選項，填答題自己輸入答案（分數可以打 3/4）。考試中不公布答案，交卷後一次看成績分析，錯題會自動收進錯題本。</p>
+      </div>
+      <div id="contestPlaySlot"><div id="contestPlay" class="hidden">
+        <div class="ch-companion">
+          <span class="ch-pet-art" id="contestPetArt" data-pet-live aria-hidden="true"></span>
+          <span class="ch-pet-say" id="contestPetSay">深呼吸，一題一題慢慢想，我陪你！</span>
+        </div>
+        <div class="contest-hud">
+          <span><span class="hud-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-trophy"/></svg></span><span id="contestMeta"></span></span>
+          <span class="timer" id="contestTimerWrap"><span class="hud-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-stopwatch"/></svg></span><span id="contestTimer">–</span></span>
+        </div>
+        <p class="contest-phase-line" id="contestPhaseLine"></p>
+        <div class="bar"><i id="contestBar"></i></div>
+        <div id="contestPassage"></div>
+        <div class="qtext" id="contestQ"></div>
+        <div id="contestAnswerZone"></div>
+        <div class="contest-palette" id="contestPalette" aria-label="題號"></div>
+        <div id="contestConfirm"></div>
+        <div class="qactions">
+          <button class="btn ghost" id="contestPrev" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-arrow-left"/></svg></span>上一題</button>
+          <button class="btn solid" id="contestNext" type="button">下一題<span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-arrow-right"/></svg></span></button>
+          <button class="btn solid-o" id="contestSubmit" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-check"/></svg></span>交卷</button>
+          <button class="btn ghost" id="contestQuit" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-exit"/></svg></span>離開模擬</button>
+        </div>
+      </div>
+      <div id="contestResult" class="hidden"></div></div>
+    </div>
+  </section>
+
+
+  <!-- 考前衝刺專區 -->
+  <section class="sec" id="sprint">
+    <div class="sec-head">
+      <h2><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>考前衝刺專區</h2>
+      <p>跟著學校期中考、期末考的節奏複習：範圍總複習、模擬考卷、錯題加強，還有考前一週每日計畫。</p>
+    </div>
+    <div class="panel">
+      <div id="sprintSetup">
+        <div class="sprint-count" id="sprintCount"></div>
+        <p style="color:var(--muted);font-weight:700;margin:0">考試日期依台灣國小常見時程估計（上學期期中約 11 月上旬、期末約 1 月中旬；下學期期中約 4 月中旬、期末約 6 月下旬），<b>實際日期以學校公告為準</b>。家長可以在下方設定自己學校的考試日期，覆寫自動判斷；考前 3 週，首頁會自動出現醒目的衝刺入口，考後自動收起。</p>
+        <div class="exam-date-row">
+          <label for="examDateInput" style="font-weight:900;color:var(--green)">學校考試日期</label>
+          <input type="date" id="examDateInput" aria-label="學校考試日期">
+          <select id="examTypeInput" aria-label="考試種類">
+            <option value="期中考">期中考</option>
+            <option value="期末考">期末考</option>
+          </select>
+          <button class="btn solid" type="button" id="examDateSave">保存日期</button>
+          <button class="btn ghost" type="button" id="examDateClear">改回自動判斷</button>
+        </div>
+        <h3 class="sprint-subhead"><span class="daily-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-books"/></svg></span><span id="sprintScopeTitle">考試範圍總複習</span></h3>
+        <p style="color:var(--muted);font-weight:700;margin:0">依年級與學期常見進度估計範圍，請對照學校課本與老師公布的範圍。</p>
+        <div class="scope-grid" id="sprintScope"></div>
+        <h3 class="sprint-subhead"><span class="daily-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-clipboard"/></svg></span>模擬考卷（計時・100 分制）</h3>
+        <p style="color:var(--muted);font-weight:700;margin:0" id="sprintMockInfo"></p>
+        <div class="contest-opts" id="sprintSubjects" role="group" aria-label="選擇模擬考科目" style="margin-top:14px">
+          <span class="lab">選科目</span>
+        </div>
+        <div class="qactions" style="margin-top:4px">
+          <button class="btn solid-o" type="button" id="sprintMockStart"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-stopwatch"/></svg></span>開始模擬考</button>
+          <button class="btn ghost" type="button" id="sprintWrong"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-notebook"/></svg></span><span id="sprintWrongLabel">錯題加強</span></button>
+        </div>
+        <h3 class="sprint-subhead"><span class="daily-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-sun"/></svg></span>考前一週每日計畫</h3>
+        <ul class="sprint-plan" id="sprintPlan"></ul>
+      </div>
+      <div id="sprintPlaySlot"></div>
     </div>
   </section>
 
@@ -2010,6 +2281,7 @@ html.xmas .concept-card{border-color:#c2514a}
     <div>
       <h3><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-compass"/></svg></span>快速前往</h3>
       <a href="#grades"><span class="link-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-stairs"/></svg></span>年級專區</a><br>
+      <a href="#contest"><span class="link-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-trophy"/></svg></span>課外競賽專區</a><br>
       <a href="#quiz"><span class="link-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-clipboard"/></svg></span>練習挑戰</a><br>
       <a href="#flash"><span class="link-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-cards"/></svg></span>翻翻字卡</a><br>
       <a href="#worksheet"><span class="link-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-doc"/></svg></span>學習單產生器</a><br>
@@ -2028,6 +2300,7 @@ html.xmas .concept-card{border-color:#c2514a}
             <li><b>怪獸學院是課業複習輔助工具。</b>題目、答案與解析僅供學習參考，不保證與學校考試內容、課本進度或老師的教學安排完全一致；實際教學內容請以學校老師的說明與課本為準。</li>
             <li><b>課程不綁定特定出版社版本。</b>怪獸學院課程架構參考台灣十二年國民基本教育 108 課綱的通用核心概念整理，不綁定康軒、南一、翰林或其他出版社版本。怪獸學院與各出版社及學校沒有隸屬或合作關係，文中出現的商標與版本名稱僅用於分類說明。</li>
             <li><b>學校教科書版本需手動確認。</b>版本查詢來源為康軒各校版本查詢，資料僅供參考，實際使用版本以學校公告為準。怪獸學院目前無法自動帶入查詢結果，使用者需自行查證後再逐科確認。</li>
+            <li><b>競賽模擬為非官方原創題。</b>卓越盃、超越盃、OMC 奧林匹亞模擬依各競賽公開的題型與配分方式設計，題目為怪獸學院原創，未複製歷屆試題，與各主辦單位沒有隸屬或合作關係；報名與考試月份僅供參考，實際日期以各競賽官網公告為準。</li>
             <li><b>玩法概念有參考來源，題目為原創整理。</b>怪獸學院版面與玩法結構參考 playlearn.tw 的遊戲與學習單概念；題目內容為怪獸學院原創整理，未複製該站題庫。</li>
             <li><b>請勿填寫個人資料。</b>「我的名字」可以用小名，請勿填寫真實姓名，也不要填入學校、班級、座號或聯絡方式等個人資料。學習進度保存在本次開啟的頁面中；想保留到下次或換裝置，請在家長專區複製「進度碼」保存，貼回來即可還原。請勿把進度碼分享給陌生人。</li>
           </ol>
@@ -2441,7 +2714,7 @@ function makeMath(g,diff,rng){
         "周長 = (長＋寬) × 2 = ("+a+"＋"+b+") × 2 = "+(2*(a+b))+" 公分。","周長是繞一圈的長度，四邊加起來。")}
     if(t===5){a=_R(rng,2,6);
       return Q(a+" 小時 = 幾分鐘？",a*60,"1 小時 = 60 分鐘，"+a+" × 60 = "+(a*60)+" 分鐘。","1 小時有 60 分鐘。")}
-    a=_R(rng,3,9);b=_R(rng,4,9);c=_R(rng,2,20);
+    a=_R(rng,3,9);b=_R(rng,4,9);c=_R(rng,2,Math.max(3,a*b-2));
     return Q("一包餅乾 "+a+" 片，買 "+b+" 包又吃掉 "+c+" 片，還剩幾片？",a*b-c,
       "先算 "+a+" × "+b+" = "+(a*b)+"，再減 "+c+"，剩 "+(a*b-c)+" 片。","先算總共有幾片，再減掉吃掉的。");
   }
@@ -2468,7 +2741,7 @@ function makeMath(g,diff,rng){
     if(t===5){a=_P(rng,[35,40,45,50,55,60,65,70]);
       return Q("三角形兩個角是 "+a+" 度和 60 度，第三個角是幾度？",120-a,
         "三角形內角和 180 度，180 − "+a+" − 60 = "+(120-a)+" 度。","三角形三個角加起來是 180 度。")}
-    a=_R(rng,3,9);b=_R(rng,12,40);c=_R(rng,20,90);
+    a=_R(rng,3,9);b=_R(rng,12,40);c=_R(rng,10,Math.max(11,a*b-5));
     return Q("每箱 "+b+" 顆蘋果，買 "+a+" 箱再送出 "+c+" 顆，還剩幾顆？",a*b-c,
       "先乘後減："+a+" × "+b+" − "+c+" = "+(a*b-c)+" 顆。","四則運算先乘除、後加減。");
   }
@@ -2570,6 +2843,11 @@ function mathQuestion(g,diff,rng){
   }
   var opts2=mathOptions(m.ans,g);
   return{q:m.q,opts:opts2,ans:opts2.indexOf(fmt(m.ans)),ex:m.ex,hint:m.hint,subj:"數學"};
+}
+function mathQuestionUnique(g,diff,seen,rng){
+  var q=null;
+  for(var i=0;i<24;i++){q=mathQuestion(g,diff,rng);if(!seen[q.q])break}
+  seen[q.q]=1;return q;
 }
 /* 題庫題目依年級裁選項數（低年級 3 選項），並打亂順序 */
 function finalizeBankQ(q,g,rng){
@@ -2764,7 +3042,8 @@ function buildQuiz(){
   /* 難度在回合內漸進：前段暖身、中段標準、後段進階（不超綱） */
   function diffAt(idx,total){return idx<total/3?1:idx<total*2/3?2:3}
   if(quizSubject==="數學"){
-    for(i=0;i<d.quizMath;i++)qs.push(mathQuestion(quizGrade,diffAt(i,d.quizMath)));
+    var seenM={};
+    for(i=0;i<d.quizMath;i++)qs.push(mathQuestionUnique(quizGrade,diffAt(i,d.quizMath),seenM));
     return qs;
   }
   if(quizSubject==="綜合"){
@@ -2776,7 +3055,8 @@ function buildQuiz(){
       });
     });
     qs=shuffle(qs).slice(0,bankN).map(function(q){return finalizeBankQ(q,quizGrade)});
-    for(i=0;i<mathN;i++)qs.push(mathQuestion(quizGrade,diffAt(i,mathN)));
+    var seenX={};qs.forEach(function(q){seenX[q.q]=1});
+    for(i=0;i<mathN;i++)qs.push(mathQuestionUnique(quizGrade,diffAt(i,mathN),seenX));
     return shuffle(qs);
   }
   return shuffle(BANK[quizGrade][quizSubject]).slice(0,d.quizSubj).map(function(q){
@@ -3824,7 +4104,8 @@ function stageDiff(stageNo){return stageNo<=2?1:stageNo<=4?2:3}
 function drawQuestions(g,subject,count,stageNo){
   var qs=[],i,diff=stageDiff(stageNo||3);
   if(subject==="數學"){
-    for(i=0;i<count;i++)qs.push(mathQuestion(g,diff));
+    var seenS={};
+    for(i=0;i<count;i++)qs.push(mathQuestionUnique(g,diff,seenS));
     return qs;
   }
   var key=g+"-"+subject;
@@ -3837,8 +4118,9 @@ function drawQuestions(g,subject,count,stageNo){
   qs=picked.map(function(q){return finalizeQ(q,g)});
   if(subject==="綜合"){
     /* 綜合關卡混入數學題 */
-    var mathCount=Math.max(1,Math.floor(count/3));
-    for(i=0;i<mathCount;i++)qs[qs.length-1-i]=mathQuestion(g,diff);
+    var mathCount=Math.max(1,Math.floor(count/3)),seenC={};
+    qs.forEach(function(q){seenC[q.q]=1});
+    for(i=0;i<mathCount;i++)qs[qs.length-1-i]=mathQuestionUnique(g,diff,seenC);
     qs=shuffle(qs);
   }
   return qs;
@@ -3931,7 +4213,8 @@ function startDaily(){
   var n=diffOf(chGrade).daily,mathN=Math.max(1,Math.round(n/3));
   var pool=poolFor(chGrade,"綜合",rng);
   ch.qs=shuffleR(pool,rng).slice(0,n-mathN).map(function(q){return finalizeQ(q,chGrade,rng)});
-  for(var i=0;i<mathN;i++)ch.qs.push(mathQuestion(chGrade,2,rng));
+  var seenD={};ch.qs.forEach(function(q){seenD[q.q]=1});
+  for(var i=0;i<mathN;i++)ch.qs.push(mathQuestionUnique(chGrade,2,seenD,rng));
   ch.qs=shuffleR(ch.qs,rng);
   ch.stage=0;
   beginPlay("每日挑戰 · "+todayKey()+" · "+chGrade+" 年級難度");
@@ -4352,7 +4635,8 @@ function bindReviewButtons(due){
   });
 }
 function startWrongRetry(items){
-wrongQueue=items.filter(Boolean).slice();
+var seenW={};
+wrongQueue=items.filter(function(it){if(!it||seenW[it.q])return false;seenW[it.q]=1;return true});
 $("wrongPlay").classList.remove("hidden");
 $("wrongPlay").scrollIntoView({behavior:"smooth",block:"start"});
 showWrongQuestion();
@@ -4832,7 +5116,15 @@ function renderTypeQuestion(){
       if(typeAnswered)return;
       var mine=input.value.trim().toLowerCase().replace(/\s+/g,"");
       if(!mine){toast("先填答案再送出喔");input.focus();return}
-      var right=mine===String(typeQ.answerText).trim().toLowerCase().replace(/\s+/g,"");
+      var norm=function(x){return String(x).trim().toLowerCase()
+        .replace(/[０-９]/g,function(ch){return String.fromCharCode(ch.charCodeAt(0)-65248)})
+        .replace(/[,，\s]/g,"")
+        .replace(/^(-?\d+(?:\.\d+)?(?:\/-?\d+(?:\.\d+)?)?)(平方公分|立方公分|公分|公尺|公里|分鐘|小時|隻|顆|個|元|歲|袋|人|次|層|倍|片|杯|盒|箱|點|度|分)$/,"$1")};
+      var val=function(x){var m=norm(x).match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+        if(m)return parseFloat(m[1])/parseFloat(m[2]);
+        return /^-?\d+(?:\.\d+)?$/.test(norm(x))?parseFloat(norm(x)):null};
+      var mv=val(mine),av=val(typeQ.answerText);
+      var right=(mv!==null&&av!==null)?Math.abs(mv-av)<0.0051:norm(mine)===norm(typeQ.answerText);
       input.disabled=true;$("fillCheck").disabled=true;
       finishTypeAnswer(right);
     };
@@ -5198,6 +5490,851 @@ document.querySelectorAll("#cogTabs .type-tab").forEach(function(t){
   t.onclick=function(){setCogMode(t.dataset.cog)};
 });
 renderTrainingPath();startMemory();
+</script>
+
+<script>
+"use strict";
+/* ═══════════ 課外競賽專區：卓越盃／超越盃／OMC 非官方原創模擬 ═══════════
+   題目全部原創（數學由既有出題器依年級產生＋原創邏輯/閱讀/自然素養題），
+   不抄歷屆試題、不使用主辦單位商標圖。計時分階段、考後單元分析、
+   錯題進錯題本、與上次成績比較，紀錄併入家長報告與進度碼。 */
+if(!Array.isArray(LS.contests))LS.contests=[];
+var contestFull=false,contestAddReading=true,contestAddScience=true;
+var contestRun=null,contestTimerInt=null;
+var CONTEST_NAMES={excellence:"卓越盃模擬",transcend:"超越盃模擬",omc:"OMC 奧林匹亞模擬"};
+
+function contestBand(g){return g<=2?"low":g<=4?"mid":"high"}
+function unitOfMathText(t){
+  if(/圓|面積|周長|體積|長方形|長方體|三角形|角度|幾度|正方形/.test(t))return "幾何圖形";
+  if(/\d+\/\d+|分數|小數|百分|%|折/.test(t))return "分數與小數";
+  if(/比|速率|時速|距離|平均/.test(t))return "比與應用";
+  if(/小時|分鐘|幾點|公分|公尺|公斤|公克|公升|毫升/.test(t))return "時間與測量";
+  if(/元|買|賣|付|找回|顆|片|盒|箱|包|杯|個蛋糕/.test(t))return "生活應用";
+  return "數與計算";
+}
+function contestChoice(qtext,opts,ansIdx,ex,subj,unit,passage){
+  return{kind:"choice",q:qtext,opts:opts,ans:ansIdx,answerText:String(opts[ansIdx]),
+    ex:ex,subj:subj||"數學",unit:unit||"數與計算",passage:passage||""};
+}
+function contestFill(qtext,answerText,ex,subj,unit,calc){
+  return{kind:calc?"calc":"fill",q:qtext,opts:[],ans:0,answerText:String(answerText),
+    ex:ex,subj:subj||"數學",unit:unit||"數與計算",passage:""};
+}
+function mathChoiceQ(g,diff){
+  var q=mathQuestion(g,diff);
+  return contestChoice(q.q,q.opts,q.ans,q.ex,"數學",unitOfMathText(q.q));
+}
+function mathFillQ(g,diff,calc){
+  var m=null;
+  for(var i=0;i<16;i++){m=makeMath(g,diff);if(!m.opts)break}
+  var ansText=m.ansText||fmt(m.ans);
+  return contestFill(m.q.replace(/，?□ 是多少？/,"，□ 是多少？"),ansText,m.ex,"數學",unitOfMathText(m.q),calc);
+}
+/* 原創邏輯推理題（依年級帶），choice 或 fill */
+function logicQ(g,asFill,calc){
+  var band=contestBand(g),t,a,b,c,d,ans,ex,qtext,unit="邏輯推理";
+  function done(){
+    if(!asFill){
+      if(typeof ans==="number"){
+        var opts=mathOptions(ans,g);
+        return contestChoice(qtext,opts,opts.indexOf(fmt(ans)),ex,"數學",unit);
+      }
+      return contestChoice(qtext,shuffle(ans.opts),ans.opts.indexOf(ans.right),ex,"數學",unit);
+    }
+    return contestFill(qtext,typeof ans==="number"?fmt(ans):ans.right,ex,"數學",unit,calc);
+  }
+  if(band==="low"){
+    t=ri(0,5);
+    if(t===0){a=ri(2,6);b=ri(2,4);var seq=[a,a+b,a+2*b,a+3*b];ans=a+4*b;
+      qtext="找規律："+seq.join("、")+"、□，□ 是多少？";
+      ex="每次都加 "+b+"，所以下一個是 "+seq[3]+" + "+b+" = "+ans+"。";}
+    else if(t===1){a=ri(3,7);b=ri(2,5);ans=a+b+1;
+      qtext="小怪獸排隊，牠前面有 "+a+" 隻，後面有 "+b+" 隻，這一排共有幾隻怪獸？";
+      ex="前面 "+a+" 隻＋自己 1 隻＋後面 "+b+" 隻 = "+(a+1+b)+" 隻。";}
+    else if(t===2){a=pick([6,8,10,12]);ans=a/2;
+      qtext="一串珠子照「紅、白、紅、白……」排下去，共 "+a+" 顆，紅色珠子有幾顆？";
+      ex="紅白交替，"+a+" 顆裡一半是紅色，"+a+" ÷ 2 = "+ans+" 顆。";}
+    else if(t===3){b=ri(2,4);ans=ri(2,6);a=ans+2*b;
+      qtext="姊姊有 "+a+" 顆星星，送給弟弟 "+b+" 顆後，兩人的星星一樣多。弟弟原來有幾顆？";
+      ex="姊姊剩下 "+a+" − "+b+" = "+(a-b)+" 顆，弟弟收到 "+b+" 顆後也是 "+(a-b)+" 顆，所以弟弟原來有 "+(a-b)+" − "+b+" = "+ans+" 顆。";}
+    else if(t===4){var shapes=pick([["●","○"],["★","☆"],["▲","△"]]);
+      ans={right:shapes[0],opts:[shapes[0],shapes[1],shapes[1]+shapes[1]]};
+      if(asFill)ans={right:shapes[0]};
+      qtext="找規律："+shapes[0]+" "+shapes[1]+" "+shapes[1]+" "+shapes[0]+" "+shapes[1]+" "+shapes[1]+" □，□ 是哪一個圖形？";
+      ex="規律是「"+shapes[0]+" "+shapes[1]+" "+shapes[1]+"」一直重複，所以下一個是 "+shapes[0]+"。";}
+    else{a=ri(2,5);b=a+ri(2,4);c=b+ri(2,4);ans={right:"小花",opts:["小明","小花","小強"]};
+      qtext="小明有 "+a+" 顆糖，小花比小明多，小強比小花多。誰的糖最少？（填名字）";
+      if(!asFill)qtext="小明有 "+a+" 顆糖，小花比小明多，小強比小花多。誰的糖最少？";
+      ans={right:"小明",opts:["小明","小花","小強"]};
+      ex="小強最多、小花第二、小明最少。";}
+    return done();
+  }
+  if(band==="mid"){
+    t=ri(0,6);
+    if(t===0){a=ri(2,5);b=ri(2,4);var s2=[a,a+b,a+2*b+1,a+3*b+3];ans=a+4*b+6;
+      qtext="找規律："+s2.join("、")+"、□，□ 是多少？";
+      ex="相鄰兩數的差依序是 "+b+"、"+(b+1)+"、"+(b+2)+"，下一個差是 "+(b+3)+"，所以 □ = "+s2[3]+" + "+(b+3)+" = "+ans+"。";}
+    else if(t===1){a=ri(3,6);b=ri(2,4);c=a*b;ans=c;
+      qtext="每 "+a+" 顆糖裝一袋，裝了 "+b+" 袋還剩 0 顆；如果每袋多裝 1 顆，同樣的糖可以裝滿幾袋？";
+      ans=Math.floor(c/(a+1));
+      ex="糖共有 "+a+" × "+b+" = "+c+" 顆，每袋 "+(a+1)+" 顆，"+c+" ÷ "+(a+1)+" = "+ans+" 袋"+(c%(a+1)?"（還剩 "+(c%(a+1))+" 顆）":"（剛好裝完）")+"。";}
+    else if(t===2){a=ri(6,12);b=ri(2,5);ans=a+b;
+      qtext="今年姊姊 "+a+" 歲，妹妹比姊姊小 "+b+" 歲。"+b+" 年後，姊姊和妹妹相差幾歲？";
+      ans=b;ex="年齡差不會隨時間改變，永遠相差 "+b+" 歲。";}
+    else if(t===3){b=pick([3,4,6]);ans=ri(3,8);a=b*ans;
+      qtext="把 "+a+" 顆彈珠平分給小朋友，每人分到 "+b+" 顆，共有幾個小朋友？";
+      ex=a+" ÷ "+b+" = "+ans+" 個小朋友。";}
+    else if(t===4){a=ri(2,9);ans=a*9;
+      qtext="一個兩位數，十位數字是 "+a+"，個位數字是 0。把十位和個位交換後，新數比原數小多少？";
+      ex="原數是 "+(a*10)+"，交換後是 "+a+"，相差 "+(a*10)+" − "+a+" = "+ans+"。";}
+    else if(t===5){a=ri(3,8);b=ri(2,6);ans=a*b;
+      qtext="長方形花圃長 "+a+" 公尺、寬 "+b+" 公尺。如果長和寬都變成原來的 2 倍，面積變成原來的幾倍？";
+      ans=4;ex="面積 = 長 × 寬，長寬各變 2 倍，面積變 2 × 2 = 4 倍。";}
+    else{a=pick([15,21,27,33]);ans=a;
+      qtext="三個連續奇數的和是 "+a+"，中間那個數是多少？";
+      ans=a/3;ex="連續三數的和 ÷ 3 就是中間的數，"+a+" ÷ 3 = "+ans+"。";}
+    return done();
+  }
+  t=ri(0,6);
+  if(t===0){a=ri(1,4);var s3=[a,a+2,a+6,a+12];ans=a+20;
+    qtext="找規律："+s3.join("、")+"、□，□ 是多少？";
+    ex="相鄰差依序是 2、4、6，下一個差是 8，□ = "+s3[3]+" + 8 = "+ans+"。";}
+  else if(t===1){a=pick([24,36,48,60]);b=pick([4,6,8]);ans=a/b;
+    qtext="一條繩子剪成 "+b+" 段一樣長，每段長 "+ans+" 公分。這條繩子原來長幾公分？";
+    ans=a;ex="每段 "+(a/b)+" 公分 × "+b+" 段 = "+a+" 公分。";}
+  else if(t===2){a=ri(3,6);b=ri(2,5);ans=a*b/(a+b);
+    qtext="甲每分鐘走 "+(a*10)+" 公尺，乙每分鐘走 "+(b*10)+" 公尺，兩人從相距 "+((a+b)*10*ri(2,4))+" 公尺的兩端相向而行。幾分鐘後相遇？";
+    var dist=parseInt(qtext.match(/相距 (\d+)/)[1],10);ans=dist/((a+b)*10);
+    ex="兩人每分鐘共走 "+((a+b)*10)+" 公尺，"+dist+" ÷ "+((a+b)*10)+" = "+ans+" 分鐘。";}
+  else if(t===3){a=ri(4,9);ans=a*(a-1)/2;
+    qtext=a+" 位小朋友見面，每兩個人握手一次，總共握手幾次？";
+    ex="每人和其他 "+(a-1)+" 人握手，"+a+" × "+(a-1)+" ÷ 2 = "+ans+" 次（每一次被算了兩遍）。";}
+  else if(t===4){a=pick([20,25,30,40]);b=pick([10,20,25]);ans=a*(100-b)/100;
+    qtext="一件外套定價 "+a*10+" 元，先打 "+(10-b/10)+" 折，售價是多少元？";
+    ans=a*10*(100-b)/100;ex=a*10+" × "+((100-b)/100)+" = "+ans+" 元。";}
+  else if(t===5){a=ri(2,6);b=ri(3,8);ans=a+b;
+    qtext="一個分數的分子是 "+a+"，分母比分子大 "+b+"。這個分數的分母是多少？";
+    ex="分母 = "+a+" + "+b+" = "+ans+"。";}
+  else{a=pick([3,4,5]);ans=Math.pow(2,a);
+    qtext="一張紙對折 "+a+" 次後，攤開來有幾層（被分成幾等分）？";
+    ex="每對折一次層數變 2 倍，對折 "+a+" 次是 2 的 "+a+" 次方 = "+ans+" 層。";}
+  return done();
+}
+/* 原創閱讀題組（短文＋3 題），依年級帶 */
+var CONTEST_READING={
+low:[
+ {title:"小種子的旅行",text:"小種子住在媽媽的懷裡。秋天到了，風兒輕輕一吹，小種子飛呀飛，落在軟軟的泥土上。雨水來了，太陽也來了，小種子伸出小小的根，慢慢長出兩片嫩葉。",
+  qs:[["小種子是怎麼離開媽媽的？",["被風吹走","自己走路","被雨沖走"],0,"短文說風兒一吹，小種子飛呀飛，是被風吹走的。"],
+      ["小種子落在哪裡？",["水裡","泥土上","屋頂上"],1,"小種子落在軟軟的泥土上。"],
+      ["小種子長大需要什麼？",["糖果和玩具","雨水和太陽","書和鉛筆"],1,"雨水和太陽幫助小種子發芽長大。"]]},
+ {title:"借傘",text:"放學時下起大雨，小安沒有帶傘。阿哲把傘撐開，說：「我們一起走吧！」兩個人靠得很近，慢慢走回家。阿哲的肩膀濕了一半，小安說：「謝謝你，明天我請你吃餅乾。」",
+  qs:[["放學時天氣怎麼樣？",["出大太陽","下大雨","下雪"],1,"放學時下起大雨。"],
+      ["阿哲做了什麼？",["自己跑回家","和小安共撐一把傘","把傘借給老師"],1,"阿哲撐開傘，和小安一起走回家。"],
+      ["阿哲的肩膀為什麼濕了一半？",["他跌倒了","他把傘多讓給小安","傘破了"],1,"兩人共撐一把傘，阿哲把傘多讓給小安，自己的肩膀濕了一半。"]]}],
+mid:[
+ {title:"社區圖書角",text:"社區活動中心的一角，有一個小小的圖書角。書架上的書都是鄰居捐出來的，牆上貼著一張紙：「借書請登記，兩週內歸還。」志工阿姨每週三下午來整理書架，把破損的書修好。她說：「書被很多人讀，才有價值。」",
+  qs:[["圖書角的書是從哪裡來的？",["書店買的","鄰居捐的","學校送的","志工寫的"],1,"書架上的書都是鄰居捐出來的。"],
+      ["借書的規則是什麼？",["不用登記","登記後兩週內歸還","只能看不能借","要付押金"],1,"牆上寫著借書請登記，兩週內歸還。"],
+      ["志工阿姨的話是什麼意思？",["書很貴要小心","書要分享給更多人讀","破書不要修","借書的人太多了"],1,"「書被很多人讀，才有價值」是說書要分享。"]]},
+ {title:"夜市的燈",text:"夜市裡有一攤賣燈籠的老爺爺。他的燈籠不用電，裡面放一根小蠟燭，紙糊的燈面畫著兔子、月亮和星星。老爺爺說，年輕時他跟父親學做燈籠，一做就是五十年。現在買的人少了，但他還是每天來擺攤，「有人看見燈亮，心裡就暖了。」",
+  qs:[["老爺爺的燈籠靠什麼發亮？",["電池","蠟燭","太陽能","電燈泡"],1,"燈籠裡面放一根小蠟燭。"],
+      ["老爺爺做燈籠做了多久？",["十年","三十年","五十年","一百年"],2,"他跟父親學做燈籠，一做就是五十年。"],
+      ["老爺爺堅持擺攤的原因是什麼？",["想賺很多錢","希望有人看見燈亮、心裡溫暖","家裡沒地方放","兒子叫他來"],1,"他說有人看見燈亮，心裡就暖了。"]]}],
+high:[
+ {title:"消失的蜜蜂",text:"近年來，許多地方的蜜蜂數量明顯減少。科學家指出，農藥使用、棲地消失與氣候變化都是原因。蜜蜂不只生產蜂蜜，更負責為許多農作物授粉；若蜜蜂持續減少，蔬果產量可能下降，價格也會上升。有些城市開始在公園種野花、減少噴藥，為蜜蜂留一條生路。",
+  qs:[["蜜蜂減少的原因不包括下列哪一項？",["農藥使用","棲地消失","氣候變化","蜂蜜太甜"],3,"文中提到農藥、棲地消失與氣候變化，沒有提到蜂蜜太甜。"],
+      ["蜜蜂對農業最重要的貢獻是什麼？",["生產蜂蜜","為農作物授粉","吃掉害蟲","製造肥料"],1,"蜜蜂負責為許多農作物授粉，這是它最重要的貢獻。"],
+      ["城市為蜜蜂做了什麼？",["蓋大樓","種野花、減少噴藥","養更多蜜蜂賣蜂蜜","把公園關閉"],1,"有些城市在公園種野花、減少噴藥，為蜜蜂留生路。"]]},
+ {title:"橋的設計",text:"工程師設計橋樑時，除了考慮車輛的重量，還必須計算風力與地震的影響。吊橋的鋼纜把橋面的重量分散到兩座高塔上，因此能跨越很寬的河面。有些橋還裝了感測器，隨時監測鋼纜的張力，一旦異常就通知維修人員。一座安全的橋，是力學與細心的結合。",
+  qs:[["吊橋能跨越寬河面的關鍵是什麼？",["橋面很厚","鋼纜把重量分散到高塔","車輛很少","河水很淺"],1,"鋼纜把橋面重量分散到兩座高塔，所以能跨越寬河面。"],
+      ["感測器的作用是什麼？",["測量水溫","監測鋼纜張力並通知維修","計算車流量","控制紅綠燈"],1,"感測器監測鋼纜張力，異常時通知維修人員。"],
+      ["作者認為一座安全的橋需要什麼？",["很多錢","力學與細心","很長的工期","漂亮的外觀"],1,"文末說安全的橋是力學與細心的結合。"]]}]
+};
+function readingQuestions(g,count){
+  var sets=shuffle(CONTEST_READING[contestBand(g)]),out=[];
+  sets.forEach(function(s){
+    s.qs.forEach(function(q){
+      out.push(contestChoice(q[0],q[1].slice(0,diffOf(g).opts===3?3:q[1].length),
+        Math.min(q[2],diffOf(g).opts===3?2:q[2]),q[3],"國語","閱讀理解","【"+s.title+"】"+s.text));
+    });
+  });
+  /* 低年級 3 選項時正確答案索引需在範圍內：上面題目正解皆在前 3 個選項 */
+  return out.slice(0,count);
+}
+/* 原創自然素養情境題（5–6 年級） */
+var CONTEST_SCIENCE=[
+["早上八點和中午十二點，操場旗杆的影子哪個比較長？",["早上八點","中午十二點","一樣長","沒有影子"],0,"太陽高度越低影子越長，早上太陽較低，影子較長。"],
+["把一小匙鹽加入水中攪拌，鹽不見了。這杯鹽水是？",["酸性","鹼性","中性","無法判斷"],2,"食鹽水是中性；醋是酸性、小蘇打水是鹼性。"],
+["電磁鐵吸起的迴紋針變少了，最可能的原因是？",["電池電力變弱","天氣變冷","迴紋針變重","線圈顏色褪色"],0,"電流變弱，電磁鐵磁力就變弱。"],
+["颱風來臨前，氣象預報說氣壓正在下降。這通常表示？",["天氣會變好","風雨可能增強","會下雪","氣溫會升高很多"],1,"氣壓下降常伴隨風雨增強，要做好防颱準備。"],
+["用力推一輛靜止的推車，推車開始移動。這說明力可以？",["改變物體的運動狀態","讓物體消失","改變物體的顏色","讓時間變慢"],0,"力可以改變物體的運動狀態，也能改變形狀。"],
+["校園裡想減少垃圾，下列做法哪一項最有效？",["把垃圾藏起來","自備餐具、做好回收分類","多買包裝食品","把垃圾丟到校外"],1,"源頭減量與回收分類最能減少垃圾。"],
+["月亮在農曆初一幾乎看不見，十五變成滿月。造成月相變化的原因是？",["月亮自己發光變化","太陽照亮月亮的角度改變","雲把月亮遮住","地球的影子每天遮住月亮"],1,"月相是太陽照亮月亮的部分隨位置改變而不同。"],
+["把冰塊放在金屬盤和塑膠盤上，哪一盤的冰塊融化較快？",["塑膠盤","金屬盤","一樣快","都不融化"],1,"金屬導熱較快，冰塊在金屬盤上融化較快。"]];
+function scienceQuestions(g,count){
+  var pool=CONTEST_SCIENCE.map(function(q){
+    return contestChoice(q[0],q[1],q[2],q[3],"自然","自然素養");
+  });
+  var bank=(BANK[g]&&BANK[g]["自然"]||[]).map(function(q){
+    return contestChoice(q[0],q[1],q[2],q[3],"自然","自然素養");
+  });
+  var seenSci={};
+  return shuffle(pool.concat(bank).filter(function(q){
+    if(seenSci[q.q])return false;seenSci[q.q]=1;return true})).slice(0,count);
+}
+function dedupeQuestions(count,maker){
+  var out=[],seen={},tries=0;
+  while(out.length<count&&tries<count*30){
+    tries++;var q=maker(out.length);
+    if(!q||seen[q.q])continue;
+    seen[q.q]=1;out.push(q);
+  }
+  while(out.length<count)out.push(maker(out.length));
+  return out;
+}
+function diffProgression(i,count){return i<count/3?1:i<count*2/3?2:3}
+function buildContestRun(id){
+  var g=currentGrade,full=contestFull,phases=[],total=100;
+  if(id==="excellence"){
+    var spec=g<=2?{c:[20,10],p:[6,8]}:g<=4?{c:[24,10],p:[5,8]}:{c:[26,12],p:[4,8]};
+    var c1=full?spec.c[0]:Math.ceil(spec.c[0]/2),c2=full?spec.c[1]:Math.ceil(spec.c[1]/2);
+    var p1=full?spec.p[0]:spec.p[0]*2,p2=full?spec.p[1]:spec.p[1]*2;
+    phases.push({name:"第一試・基礎選擇",minutes:full?40:20,total:c1*p1,pointsPer:p1,
+      desc:"基礎選擇題，每題 "+p1+" 分。先想好再選，不會的先跳過，最後回來想。",
+      questions:dedupeQuestions(c1,function(i){
+        return i%10<7?mathChoiceQ(g,diffProgression(i,c1)):logicQ(g,false);
+      })});
+    phases.push({name:"第二試・素養填答",minutes:full?25:13,total:c2*p2,pointsPer:p2,
+      desc:"素養填答題，每題 "+p2+" 分。自己算出答案填進去，分數可以打 3/4。",
+      questions:dedupeQuestions(c2,function(i){
+        return i%5<3?mathFillQ(g,3,false):logicQ(g,true,false);
+      })});
+    total=200;
+    if(contestAddReading){
+      var rc=full?6:3;
+      phases.push({name:"加練・閱讀理解題組",minutes:full?20:10,total:rc*5,pointsPer:5,addon:true,
+        desc:"閱讀題組加練（不計入數學 200 分）：先讀短文，再回答問題。",
+        questions:readingQuestions(g,rc)});
+    }
+    if(contestAddScience&&g>=5){
+      var sc=full?8:4;
+      phases.push({name:"加練・自然素養",minutes:full?20:10,total:sc*5,pointsPer:5,addon:true,
+        desc:"自然素養加練（不計入數學 200 分）：把課本概念用到生活情境裡。",
+        questions:scienceQuestions(g,sc)});
+    }
+  }else if(id==="transcend"){
+    var t1=full?23:12,t2=full?(g<=3?16:17):8;
+    phases.push({name:"第一階段・選擇題",minutes:full?40:20,total:46,
+      desc:"選擇題 "+t1+" 題，素養與邏輯題比較多。模擬總分 100 分，本階段佔 46 分。",
+      questions:dedupeQuestions(t1,function(i){
+        return i%2===0?logicQ(g,false):mathChoiceQ(g,diffProgression(i,t1));
+      })});
+    phases.push({name:"第二階段・填充與計算",minutes:full?45:23,total:54,
+      desc:(g<=3?"填充題":"填充題＋計算題（最後 "+(full?2:1)+" 題有草稿區）")+"，本階段佔 54 分。自己算出答案填進去。",
+      questions:dedupeQuestions(t2,function(i){
+        var calc=g>=4&&i>=t2-(full?2:1);
+        return i%2===0?logicQ(g,true,calc):mathFillQ(g,3,calc);
+      })});
+  }else{ /* omc */
+    var o1=full?20:10,o2=full?10:5;
+    phases.push({name:"初賽・選擇題",minutes:full?40:20,total:40,
+      desc:"初賽選擇題，佔總分 40%。邏輯推理題比較多，跳脫課本想一想。",
+      questions:dedupeQuestions(o1,function(i){
+        return i%10<7?logicQ(g,false):mathChoiceQ(g,diffProgression(i,o1));
+      })});
+    phases.push({name:"複賽・手寫填答",minutes:full?60:30,total:60,
+      desc:"複賽手寫填答，佔總分 60%。在草稿區寫下你的想法，再填最後答案。",
+      questions:dedupeQuestions(o2,function(i){
+        return i%10<7?logicQ(g,true,true):mathFillQ(g,3,true);
+      })});
+  }
+  return{id:id,name:CONTEST_NAMES[id],grade:g,full:full,phases:phases,totalPoints:total,home:"contest"};
+}
+function fmtScore(n){return (Math.round(n*10)/10).toString().replace(/\.0$/,"")}
+function lastContest(id,g){
+  for(var i=LS.contests.length-1;i>=0;i--)
+    if(LS.contests[i].id===id&&LS.contests[i].grade===g)return LS.contests[i];
+  return null;
+}
+function renderContestSetup(){
+  var g=currentGrade,line=$("contestGradeLine");
+  if(line)line.innerHTML=iconSVG("gauge","chip-ic")+"目前以 <b>"+g+" 年級</b>出題（換年級，競賽題目也會跟著變）・"+
+    (contestFull?"完整模擬":"精簡練習：題數減半、配分比例不變");
+  var fmtEl=$("contestExFormat");
+  if(fmtEl)fmtEl.textContent=g<=2?"1–2 年級：第一試 20 題×6 分＋第二試 10 題×8 分＝200 分"
+    :g<=4?"3–4 年級：第一試 24 題×5 分＋第二試 10 題×8 分＝200 分"
+    :"5–6 年級：第一試 26 題×4 分＋第二試 12 題×8 分＝200 分";
+  ["excellence","transcend","omc"].forEach(function(id){
+    var el=$("contestLast-"+id);if(!el)return;
+    var last=lastContest(id,g);
+    el.textContent=last?("上次成績："+fmtScore(last.score)+" / "+last.total+" 分（"+last.pct+"%）・"+fmtTime(last.t))
+      :"還沒有考過這一項，來試試看！";
+  });
+  $("contestLite").classList.toggle("on",!contestFull);
+  $("contestFull").classList.toggle("on",contestFull);
+  $("contestReading").classList.toggle("on",contestAddReading);
+  $("contestReading").setAttribute("aria-pressed",contestAddReading?"true":"false");
+  var sci=$("contestScience");
+  sci.classList.toggle("on",contestAddScience&&g>=5);
+  sci.setAttribute("aria-pressed",contestAddScience&&g>=5?"true":"false");
+  sci.textContent=g>=5?"自然素養（5–6 年級）":"自然素養（5–6 年級才有）";
+  sci.disabled=g<5;
+}
+/* 作答引擎（競賽模擬與考前模擬考共用） */
+function ensurePlayLocation(home){
+  var slot=$(home==="sprint"?"sprintPlaySlot":"contestPlaySlot");
+  if(!slot)return;
+  slot.appendChild($("contestPlay"));slot.appendChild($("contestResult"));
+}
+function startRun(run){
+  contestRun=run;run.phaseIdx=0;run.idx=0;run.answers={};run.scratch={};
+  ensurePlayLocation(run.home);
+  $("contestSetup").classList.add("hidden");
+  var ss=$("sprintSetup");if(ss)ss.classList.add("hidden");
+  $("contestResult").classList.add("hidden");
+  $("contestPlay").classList.remove("hidden");
+  window.__timedPlaying=true;
+  if(window.petSetBase)petSetBase("run");
+  $("contestPetSay").textContent="深呼吸，一題一題慢慢想，我陪你！";
+  startPhase();
+  $("contestPlay").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function startContest(id){startRun(buildContestRun(id))}
+function currentPhase(){return contestRun.phases[contestRun.phaseIdx]}
+function currentQuestion(){return currentPhase().questions[contestRun.idx]}
+function answerKey(){return contestRun.phaseIdx+"-"+contestRun.idx}
+function startPhase(){
+  contestRun.submitting=false;
+  var ph=currentPhase();
+  contestRun.idx=0;contestRun.pausedLeft=null;contestRun.deadline=Date.now()+ph.minutes*60000;
+  clearInterval(contestTimerInt);
+  contestTimerInt=setInterval(tickContestTimer,250);
+  tickContestTimer();
+  showContestQuestion();
+}
+function tickContestTimer(){
+  if(!contestRun)return;
+  var left=Math.max(0,contestRun.deadline-Date.now());
+  var sec=Math.ceil(left/1000),mm=Math.floor(sec/60),ss=("0"+(sec%60)).slice(-2);
+  $("contestTimer").textContent=mm+":"+ss;
+  $("contestTimerWrap").classList.toggle("warn",sec<=60);
+  var ph=currentPhase();
+  setBar("contestBar",left/(ph.minutes*60000));
+  if(left<=0){
+    clearInterval(contestTimerInt);
+    toast("時間到！自動交卷，進入下一階段");
+    submitPhase(true);
+  }
+}
+function showContestQuestion(){
+  var run=contestRun,ph=currentPhase(),q=currentQuestion(),key=answerKey();
+  $("contestMeta").textContent=run.name+"・"+run.grade+" 年級"+(run.full?"・完整模擬":"・精簡練習");
+  var answered=ph.questions.filter(function(_,i){return run.answers[run.phaseIdx+"-"+i]!==undefined&&run.answers[run.phaseIdx+"-"+i]!==""}).length;
+  $("contestPhaseLine").textContent=ph.name+"（"+(run.phaseIdx+1)+" / "+run.phases.length+" 階段）・第 "+
+    (run.idx+1)+" / "+ph.questions.length+" 題・已答 "+answered+" 題・"+ph.desc;
+  $("contestPassage").innerHTML=q.passage?'<div class="contest-passage">'+esc(q.passage)+"</div>":"";
+  $("contestQ").textContent=q.q;
+  $("contestConfirm").innerHTML="";
+  var zone=$("contestAnswerZone");zone.innerHTML="";
+  if(q.kind==="choice"){
+    var opts=document.createElement("div");opts.className="opts";
+    q.opts.forEach(function(o,i){
+      var b=document.createElement("button");b.type="button";
+      b.className="opt"+(run.answers[key]===i?" picked":"");
+      b.innerHTML='<span class="k">'+"ABCD"[i]+'</span><span>'+esc(o)+"</span>";
+      b.setAttribute("aria-pressed",run.answers[key]===i?"true":"false");
+      b.onclick=function(){
+        run.answers[key]=i;
+        opts.querySelectorAll(".opt").forEach(function(x,j){
+          x.classList.toggle("picked",j===i);x.setAttribute("aria-pressed",j===i?"true":"false");
+        });
+        renderContestPalette();
+      };
+      opts.appendChild(b);
+    });
+    zone.appendChild(opts);
+  }else{
+    if(q.kind==="calc"){
+      var lab=document.createElement("p");
+      lab.style.cssText="font-weight:900;color:var(--green);margin:0 0 8px";
+      lab.textContent="手寫計算區（草稿，不計分）：把你的想法寫下來";
+      var scratch=document.createElement("textarea");
+      scratch.className="contest-scratch";scratch.placeholder="在這裡列式、畫圖、寫推理過程…";
+      scratch.value=run.scratch[key]||"";
+      scratch.oninput=function(){run.scratch[key]=scratch.value};
+      zone.appendChild(lab);zone.appendChild(scratch);
+    }
+    var row=document.createElement("div");row.className="fill-row";
+    var input=document.createElement("input");
+    input.className="fill-input";input.type="text";input.inputMode="decimal";
+    input.placeholder="填入答案";input.setAttribute("aria-label","填入答案");
+    input.value=run.answers[key]||"";
+    input.oninput=function(){run.answers[key]=input.value.trim();renderContestPalette()};
+    input.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();contestGo(1)}};
+    row.appendChild(input);zone.appendChild(row);
+    setTimeout(function(){if(window.innerWidth>640)input.focus()},60);
+  }
+  $("contestPrev").disabled=run.idx===0;
+  $("contestNext").innerHTML=(run.idx>=ph.questions.length-1?"檢查題號":"下一題")+iconSVG("arrow-right");
+  $("contestSubmit").innerHTML=iconSVG("check")+(run.phaseIdx>=run.phases.length-1?"交卷看成績":"交卷，下一階段");
+  renderContestPalette();
+}
+function renderContestPalette(){
+  var run=contestRun,ph=currentPhase(),box=$("contestPalette");
+  box.innerHTML="";
+  ph.questions.forEach(function(_,i){
+    var b=document.createElement("button");b.type="button";b.textContent=i+1;
+    var v=run.answers[run.phaseIdx+"-"+i];
+    b.className=(v!==undefined&&v!==""?"done ":"")+(i===run.idx?"now":"");
+    b.setAttribute("aria-label","第 "+(i+1)+" 題"+(v!==undefined&&v!==""?"，已作答":"，未作答"));
+    b.onclick=function(){run.idx=i;showContestQuestion()};
+    box.appendChild(b);
+  });
+}
+function contestGo(delta){
+  var ph=currentPhase(),next=contestRun.idx+delta;
+  if(next<0)return;
+  if(next>=ph.questions.length){toast("這是最後一題了，檢查題號都答完再交卷");return}
+  contestRun.idx=next;showContestQuestion();
+}
+function submitPhase(force){
+  if(!contestRun||contestRun.submitting)return;
+  var run=contestRun,ph=currentPhase();
+  var unanswered=ph.questions.filter(function(_,i){
+    var v=run.answers[run.phaseIdx+"-"+i];return v===undefined||v==="";
+  }).length;
+  if(unanswered&&!force){
+    $("contestConfirm").innerHTML='<div class="contest-confirm">還有 '+unanswered+
+      ' 題沒有作答，確定要交卷嗎？交卷後不能回來改這一階段喔。'+
+      '<div class="qactions"><button class="btn solid-o" type="button" id="contestConfirmYes">確定交卷</button>'+
+      '<button class="btn ghost" type="button" id="contestConfirmNo">回去檢查</button></div></div>';
+    $("contestConfirmYes").onclick=function(){submitPhase(true)};
+    $("contestConfirmNo").onclick=function(){$("contestConfirm").innerHTML=""};
+    $("contestConfirm").scrollIntoView({behavior:"smooth",block:"nearest"});
+    return;
+  }
+  run.submitting=true;
+  clearInterval(contestTimerInt);
+  if(run.phaseIdx<run.phases.length-1){
+    run.phaseIdx++;
+    toast("進入"+currentPhase().name+"，加油！");
+    $("contestPetSay").textContent="上一階段完成，下一階段繼續加油！";
+    startPhase();
+    $("contestPlay").scrollIntoView({behavior:"smooth",block:"start"});
+  }else finishRun();
+}
+function normalizeAnswer(s){
+  return String(s==null?"":s).trim().replace(/[０-９]/g,function(ch){
+    return String.fromCharCode(ch.charCodeAt(0)-65248);
+  }).replace(/[,，\s]/g,"").replace(/。$/,"")
+    .replace(/^(-?\d+(?:\.\d+)?(?:\/-?\d+(?:\.\d+)?)?)(平方公分|立方公分|公分|公尺|公里|分鐘|小時|隻|顆|個|元|歲|袋|人|次|層|倍|片|杯|盒|箱|點|度|分)$/,"$1");
+}
+function answerValue(s){
+  s=normalizeAnswer(s);
+  var m=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if(m)return parseFloat(m[1])/parseFloat(m[2]);
+  if(/^-?\d+(?:\.\d+)?$/.test(s))return parseFloat(s);
+  return null;
+}
+function isCorrect(q,given){
+  if(given===undefined||given==="")return false;
+  if(q.kind==="choice")return given===q.ans;
+  var gv=answerValue(given),av=answerValue(q.answerText);
+  if(gv!==null&&av!==null)return Math.abs(gv-av)<0.0051;
+  return normalizeAnswer(given)===normalizeAnswer(q.answerText);
+}
+function givenText(q,given){
+  if(given===undefined||given==="")return "（未作答）";
+  return q.kind==="choice"?String(q.opts[given]):String(given);
+}
+function finishRun(){
+  var run=contestRun;
+  clearInterval(contestTimerInt);window.__timedPlaying=false;
+  if(window.flushPendingLevelup)flushPendingLevelup();
+  var score=0,addonScore=0,addonTotal=0,correct=0,count=0,mainCorrect=0,mainCount=0,units={},phaseRows=[],wrong=[];
+  run.phases.forEach(function(ph,pi){
+    var phScore=0,phCorrect=0,per=ph.pointsPer||ph.total/ph.questions.length;
+    ph.questions.forEach(function(q,qi){
+      var given=run.answers[pi+"-"+qi],right=isCorrect(q,given);
+      count++;if(right){correct++;phCorrect++;phScore+=per}
+      if(!ph.addon){mainCount++;if(right)mainCorrect++}
+      if(!units[q.unit])units[q.unit]={correct:0,total:0};
+      units[q.unit].total++;if(right)units[q.unit].correct++;
+      if(!right)wrong.push({q:q,given:given,phase:ph.name});
+      /* 錯題進錯題本：填答題轉成選擇形式方便重練 */
+      var recordText="【"+run.name+"】"+(q.passage?q.passage+" ":"")+q.q;
+      var recordQ=q.kind==="choice"
+        ?{q:recordText,opts:q.opts.slice(),ans:q.ans,ex:q.ex,subj:q.subj}
+        :{q:recordText,opts:[q.answerText,givenText(q,given)===q.answerText?"（其他答案）":givenText(q,given)],
+          ans:0,ex:q.ex,subj:q.subj};
+      recordAnswer(recordQ,right,run.name,run.grade);
+    });
+    if(ph.addon){addonScore+=phScore;addonTotal+=ph.total}
+    else score+=phScore;
+    phaseRows.push({name:ph.name,score:phScore,total:ph.total,correct:phCorrect,count:ph.questions.length,addon:!!ph.addon});
+  });
+  var pct=run.totalPoints?Math.round(score/run.totalPoints*100):0;
+  var prev=lastContest(run.id,run.grade);
+  var entry={id:run.id,name:run.name,grade:run.grade,full:!!run.full,score:Math.round(score*10)/10,
+    total:run.totalPoints,pct:pct,correct:mainCorrect,count:mainCount,t:Date.now()};
+  LS.contests.push(entry);if(LS.contests.length>40)LS.contests=LS.contests.slice(-40);
+  recordSession(run.grade+" 年級"+run.name,mainCorrect,mainCount);
+  var stars=pct>=90?3:pct>=70?2:pct>=50?1:0;
+  if(window.award)award(15+mainCorrect,5+stars*5,stars,run.name+"完成");
+  if(window.petSetBase)petSetBase("idle");
+  if(window.setPetMood)setPetMood(pct>=70?"celebrate":pct>=40?"happy":"oops",2600);
+  var unitRows=Object.keys(units).map(function(u){
+    return{unit:u,correct:units[u].correct,total:units[u].total,
+      rate:units[u].total?units[u].correct/units[u].total:0};
+  }).sort(function(a,b){return a.rate-b.rate});
+  var weak=unitRows.filter(function(u){return u.total>=2&&u.rate<0.6});
+  var compareHtml=prev
+    ?'<div class="contest-compare">和上次比較：上次 '+fmtScore(prev.score)+" / "+prev.total+" 分（"+prev.pct+"%），這次 "+pct+"%，"+
+      (pct>prev.pct?"進步了 "+(pct-prev.pct)+" 個百分點，太棒了！":pct<prev.pct?"比上次少了 "+(prev.pct-pct)+" 個百分點，把錯題練回來就好。":"和上次一樣，穩扎穩打！")+"</div>"
+    :'<div class="contest-compare">這是第一次考這一項，成績已經記下來，下次就能和自己比較了。</div>';
+  var starHtml=[0,1,2].map(function(i){return '<span class="'+(i<stars?"":"off")+'">★</span>'}).join("");
+  $("contestPlay").classList.add("hidden");
+  var result=$("contestResult");result.classList.remove("hidden");
+  result.innerHTML='<div class="result"><div class="result-pet" data-pet-live aria-hidden="true"></div>'+
+    '<p class="result-pet-cap">'+esc(run.name)+"成績單</p>"+
+    '<div class="stars">'+starHtml+"</div>"+
+    '<div class="contest-score">'+fmtScore(score)+" / "+run.totalPoints+" 分</div>"+
+    "<p>"+run.grade+" 年級・答對 "+mainCorrect+" / "+mainCount+" 題（得分率 "+pct+"%）"+
+    (addonTotal?"・加練 "+fmtScore(addonScore)+" / "+addonTotal+" 分":"")+"</p>"+
+    '<div class="contest-analysis">'+compareHtml+
+    "<h4>各階段成績</h4>"+phaseRows.map(function(r){
+      return '<div class="unit-bar"><span>'+esc(r.name.replace("・"," "))+'</span>'+
+        '<span class="track"><span class="fill" style="display:block;width:'+Math.round(r.score/r.total*100)+'%"></span></span>'+
+        '<span class="val">'+fmtScore(r.score)+" / "+r.total+" 分</span></div>";
+    }).join("")+
+    "<h4>各單元強弱（弱的排前面）</h4>"+unitRows.map(function(u){
+      return '<div class="unit-bar"><span>'+esc(u.unit)+'</span>'+
+        '<span class="track"><span class="fill'+(u.rate<0.6?" weak":"")+'" style="display:block;width:'+Math.round(u.rate*100)+'%"></span></span>'+
+        '<span class="val">'+u.correct+" / "+u.total+" 題</span></div>";
+    }).join("")+
+    (weak.length?'<div class="weak-note">最需要加強：'+weak.map(function(u){return esc(u.unit)}).join("、")+
+      "。錯題已經收進錯題本，隔天重練一次記得最牢。</div>"
+      :'<div class="weak-note">每個單元都表現不錯，繼續保持！</div>')+
+    (wrong.length?"<h4>錯題解析（"+wrong.length+" 題）</h4>"+wrong.map(function(w){
+      return '<div class="contest-wrong"><div class="wi-head"><span class="wi-subj">'+esc(w.phase)+"・"+esc(w.q.unit)+'</span></div>'+
+        '<p class="wi-q">'+esc((w.q.passage?w.q.passage+" ":"")+w.q.q)+"</p>"+
+        "<p>你的答案："+esc(givenText(w.q,w.given))+"・正確答案：<b>"+esc(w.q.answerText)+"</b></p>"+
+        "<p>解析："+esc(w.q.ex)+"</p></div>";
+    }).join(""):'<div class="empty-note">全部答對，太厲害了！</div>')+
+    "</div>"+
+    '<div class="qactions" style="justify-content:center">'+
+    '<button class="btn solid-o" type="button" id="contestAgain">'+iconSVG("retry")+"再考一次</button>"+
+    (wrong.length?'<a class="btn ghost" href="#wrongbook">'+iconSVG("notebook")+"去錯題本重練</a>":"")+
+    '<button class="btn ghost" type="button" id="contestBack">'+iconSVG("exit")+
+    (run.home==="sprint"?"回考前衝刺":"回競賽專區")+"</button></div></div>";
+  if(window.syncLivePets)syncLivePets();
+  var finishedRun=run;contestRun=null;
+  $("contestAgain").onclick=function(){
+    if(finishedRun.restart)finishedRun.restart();
+    else startContest(finishedRun.id);
+  };
+  $("contestBack").onclick=function(){backToSetup(finishedRun.home)};
+  renderContestSetup();if(window.renderSprint)renderSprint();
+  result.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function backToSetup(home){
+  clearInterval(contestTimerInt);window.__timedPlaying=false;contestRun=null;
+  if(window.petSetBase)petSetBase("idle");
+  $("contestPlay").classList.add("hidden");
+  $("contestResult").classList.add("hidden");
+  $("contestSetup").classList.remove("hidden");
+  var ss0=$("sprintSetup");if(ss0)ss0.classList.remove("hidden");
+  if(home==="sprint"){
+    ensurePlayLocation("sprint");
+    if(window.renderSprint)renderSprint();
+    document.getElementById("sprint").scrollIntoView({behavior:"smooth"});
+  }else{
+    ensurePlayLocation("contest");
+    renderContestSetup();
+    document.getElementById("contest").scrollIntoView({behavior:"smooth"});
+  }
+}
+/* ── 考前衝刺：依常見時程自動判斷，家長可手動覆寫 ── */
+if(!LS.examOverride)LS.examOverride=null;
+var sprintSubject="數學";
+function dateOnly(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function autoExams(){
+  var out=[],y=new Date().getFullYear();
+  for(var base=y-1;base<=y+1;base++){
+    out.push({date:new Date(base,10,6),type:"期中考",term:"上學期"});
+    out.push({date:new Date(base+1,0,15),type:"期末考",term:"上學期"});
+    out.push({date:new Date(base+1,3,15),type:"期中考",term:"下學期"});
+    out.push({date:new Date(base+1,5,25),type:"期末考",term:"下學期"});
+  }
+  return out.sort(function(a,b){return a.date-b.date});
+}
+function nextExam(){
+  var today=dateOnly(new Date());
+  if(LS.examOverride&&LS.examOverride.date){
+    var parts=LS.examOverride.date.split("-").map(Number);
+    var d=new Date(parts[0],parts[1]-1,parts[2]);
+    if(d>=today){
+      var m=d.getMonth()+1;
+      return{date:d,type:LS.examOverride.type==="期末考"?"期末考":"期中考",
+        term:(m>=8||m===1)?"上學期":"下學期",manual:true};
+    }
+  }
+  var list=autoExams();
+  for(var i=0;i<list.length;i++)if(list[i].date>=today)return list[i];
+  return list[list.length-1];
+}
+function daysUntil(date){
+  return Math.round((dateOnly(date)-dateOnly(new Date()))/86400000);
+}
+function examDateText(d){
+  var names=["日","一","二","三","四","五","六"];
+  return (d.getMonth()+1)+" 月 "+d.getDate()+" 日（星期"+names[d.getDay()]+"）";
+}
+function scopeUnits(g,subject,exam){
+  var units=(GRADES[g].units[subject==="英文"?(g<=2?"英文啟蒙（校訂課程）":"英語")
+    :subject==="自然"?"自然科學":subject]||[]).slice();
+  if(!units.length)return units;
+  var frac=exam.term==="上學期"?(exam.type==="期中考"?[0,0.5]:[0,0.75])
+    :(exam.type==="期中考"?[0.4,0.85]:[0.5,1]);
+  var start=Math.floor(units.length*frac[0]);
+  var end=Math.max(start+1,Math.ceil(units.length*frac[1]));
+  return units.slice(start,end);
+}
+function mockSpec(g,subject){
+  var count=g<=2?15:g<=4?20:20,minutes=g<=2?30:40;
+  if(subject!=="數學"){
+    var seenP={},pool=poolFor(g,subject).filter(function(q){
+      if(seenP[q.q])return false;seenP[q.q]=1;return true});
+    count=Math.min(count,pool.length);
+  }
+  return{count:count,minutes:minutes};
+}
+function renderSprint(){
+  var exam=nextExam(),days=daysUntil(exam.date),g=currentGrade;
+  var banner=$("sprintBanner");
+  if(banner){
+    banner.classList.toggle("hidden",days>21);
+    $("sprintBannerTitle").textContent=exam.term+exam.type+"衝刺";
+    $("sprintBannerText").textContent=g+" 年級・考試約在 "+examDateText(exam.date)+
+      (exam.manual?"（家長設定的日期）":"（依常見時程估計，以學校公告為準）")+
+      "。範圍總複習、模擬考卷、錯題加強都在考前衝刺專區。";
+    $("sprintBannerDays").textContent=days;
+  }
+  var countEl=$("sprintCount");if(!countEl)return;
+  countEl.innerHTML=iconSVG("calendar-star","hud-ic")+"下一次考試：<b>"+exam.term+exam.type+"</b>・"+
+    examDateText(exam.date)+"・倒數 <b>"+days+" 天</b>"+
+    (exam.manual?"（家長設定的日期）":"（依常見時程估計，以學校公告為準）")+
+    (days<=21?"・考前衝刺進行中，加油！":"・考前 3 週首頁會自動出現衝刺入口");
+  $("sprintScopeTitle").textContent=g+" 年級"+exam.term+exam.type+"範圍總複習";
+  var subs=subjectsOf(g);
+  if(subs.indexOf(sprintSubject)<0)sprintSubject="數學";
+  $("sprintScope").innerHTML=subs.map(function(s){
+    var label=subjLabel(s,g);
+    return '<div class="scope-card"><h4><span class="unit-ic" aria-hidden="true">'+
+      '<svg viewBox="0 0 64 64" focusable="false"><use href="#ic-'+subjIconName(s)+'"/></svg></span>'+
+      esc(label)+"</h4><ul>"+scopeUnits(g,s,exam).map(function(u){
+        return "<li>"+esc(u)+"</li>"}).join("")+"</ul>"+
+      '<button class="btn ghost" type="button" data-scope-practice="'+esc(s)+'">'+
+      iconSVG("play")+"練"+esc(label)+"</button></div>";
+  }).join("");
+  $("sprintScope").querySelectorAll("[data-scope-practice]").forEach(function(b){
+    b.onclick=function(){
+      quizSubject=b.dataset.scopePractice;setQuizGrade(currentGrade);
+      document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
+      setTimeout(startQuiz,450);
+      toast("開始"+subjLabel(quizSubject,currentGrade)+"總複習練習");
+    };
+  });
+  var subjBox=$("sprintSubjects");
+  subjBox.querySelectorAll(".pill").forEach(function(n){n.remove()});
+  subs.forEach(function(s){
+    var b=document.createElement("button");b.type="button";
+    b.className="pill"+(s===sprintSubject?" on":"");
+    b.innerHTML=iconSVG(subjIconName(s),"pill-ic")+esc(subjLabel(s,g));
+    b.onclick=function(){sprintSubject=s;renderSprint()};
+    subjBox.appendChild(b);
+  });
+  var spec=mockSpec(g,sprintSubject);
+  $("sprintMockInfo").textContent=g+" 年級"+subjLabel(sprintSubject,g)+"模擬考："+spec.count+
+    " 題、"+spec.minutes+" 分鐘、100 分制。考試中不公布答案，交卷後看成績分析與錯題解析。";
+  var due=dueReviews().length;
+  $("sprintWrongLabel").textContent="錯題加強（錯題本 "+LS.wrong.length+" 題"+
+    (due?"・今天到期複習 "+due+" 題":"")+"）";
+  var plan=[
+    {d:7,t:"範圍總複習（一）",x:"複習"+subjLabel(subs[0],g)+"與"+subjLabel(subs[1]||subs[0],g)+"的考試範圍，各練一回合。"},
+    {d:6,t:"範圍總複習（二）",x:"複習"+subjLabel(subs[2]||subs[0],g)+(subs[3]?"與"+subjLabel(subs[3],g):"")+"，把不會的做記號。"},
+    {d:5,t:"錯題加強",x:"重練錯題本裡的題目，答對的隔天還會再出現確認。"},
+    {d:4,t:"字卡與速算",x:"翻字卡記生字單字，再玩一回合速算挑戰保持手感。"},
+    {d:3,t:"模擬考",x:"計時寫一科模擬考卷，交卷後仔細看錯題解析。"},
+    {d:2,t:"弱點補強",x:"看家長報告與模擬考分析，只練最弱的單元。"},
+    {d:1,t:"輕鬆複習",x:"快速看一遍講解卡和錯題，早點睡覺，準備好文具。"},
+    {d:0,t:"考試日",x:"吃飽早餐、帶齊文具，深呼吸，會的先寫、不會的先跳過。"}
+  ];
+  var today=dateOnly(new Date());
+  $("sprintPlan").innerHTML=plan.map(function(p){
+    var d=new Date(exam.date);d.setDate(d.getDate()-p.d);
+    var isToday=dateOnly(d).getTime()===today.getTime();
+    return '<li class="'+(isToday?"today":"")+'"><span class="sp-day">'+
+      (p.d===0?"考試日":"考前 "+p.d+" 天")+"・"+(d.getMonth()+1)+"/"+d.getDate()+"</span>"+
+      "<span><b>"+p.t+"</b>："+esc(p.x)+(isToday?"（就是今天）":"")+"</span></li>";
+  }).join("");
+  var dateInput=$("examDateInput");
+  if(dateInput&&LS.examOverride)dateInput.value=LS.examOverride.date;
+  var typeInput=$("examTypeInput");
+  if(typeInput&&LS.examOverride)typeInput.value=LS.examOverride.type;
+}
+window.renderSprint=renderSprint;
+function startExamMock(){
+  var g=currentGrade,subject=sprintSubject,spec=mockSpec(g,subject),exam=nextExam();
+  var questions;
+  if(subject==="數學"){
+    questions=dedupeQuestions(spec.count,function(i){
+      return i%10<7?mathChoiceQ(g,diffProgression(i,spec.count)):mathFillQ(g,3,false);
+    });
+  }else{
+    var seenQ={};
+    questions=shuffle(poolFor(g,subject).filter(function(q){
+      if(seenQ[q.q])return false;seenQ[q.q]=1;return true})).slice(0,spec.count).map(function(q){
+      var f=finalizeBankQ(q,g);
+      var unit=subject==="國語"?( /短文|這段|推論|主要/.test(q.q)?"閱讀理解":"語文知識")
+        :subject==="英文"?"英文單字與句型":subjLabel(subject,g)+"知識";
+      return contestChoice(f.q,f.opts,f.ans,f.ex,subject,unit);
+    });
+  }
+  var run={id:"exam-"+subject,name:subjLabel(subject,g)+"模擬考（"+exam.term+exam.type+"）",
+    grade:g,full:true,totalPoints:100,home:"sprint",
+    phases:[{name:subjLabel(subject,g)+"模擬考",minutes:spec.minutes,total:100,
+      desc:spec.count+" 題、100 分制、計時 "+spec.minutes+" 分鐘。會的先寫，不會的先跳過。",
+      questions:questions}]};
+  run.restart=function(){startExamMock()};
+  startRun(run);
+}
+document.addEventListener("visibilitychange",function(){
+  if(!contestRun)return;
+  if(document.hidden){
+    contestRun.pausedLeft=Math.max(0,contestRun.deadline-Date.now());
+    clearInterval(contestTimerInt);
+  }else if(contestRun.pausedLeft!=null){
+    contestRun.deadline=Date.now()+contestRun.pausedLeft;
+    contestRun.pausedLeft=null;
+    clearInterval(contestTimerInt);
+    contestTimerInt=setInterval(tickContestTimer,250);
+    tickContestTimer();
+  }
+});
+/* ── 綁定競賽與衝刺控制 ── */
+$("contestLite").onclick=function(){contestFull=false;renderContestSetup()};
+$("contestFull").onclick=function(){contestFull=true;renderContestSetup()};
+$("contestReading").onclick=function(){contestAddReading=!contestAddReading;renderContestSetup()};
+$("contestScience").onclick=function(){contestAddScience=!contestAddScience;renderContestSetup()};
+document.querySelectorAll("[data-contest-start]").forEach(function(b){
+  b.onclick=function(){startContest(b.dataset.contestStart)};
+});
+$("contestPrev").onclick=function(){contestGo(-1)};
+$("contestNext").onclick=function(){contestGo(1)};
+$("contestSubmit").onclick=function(){submitPhase(false)};
+$("contestQuit").onclick=function(){
+  var home=contestRun?contestRun.home:"contest";
+  backToSetup(home);toast("已離開模擬，隨時可以再挑戰");
+};
+$("examDateSave").onclick=function(){
+  var v=$("examDateInput").value;
+  if(!v){toast("先選一個考試日期喔");return}
+  var parts=v.split("-").map(Number),d=new Date(parts[0],parts[1]-1,parts[2]);
+  if(d<dateOnly(new Date())){toast("這個日期已經過了，請選未來的考試日期");return}
+  LS.examOverride={date:v,type:$("examTypeInput").value};
+  renderSprint();
+  toast("已保存學校考試日期，衝刺倒數更新了");
+};
+$("examDateClear").onclick=function(){
+  LS.examOverride=null;$("examDateInput").value="";
+  renderSprint();toast("已改回依常見時程自動判斷");
+};
+$("sprintMockStart").onclick=startExamMock;
+$("sprintWrong").onclick=function(){
+  var due=dueReviews().map(function(r){var c=Object.assign({},r);c._review=true;return c});
+  if(!LS.wrong.length&&!due.length){toast("錯題本是空的，先做一科模擬考找弱點吧");return}
+  startWrongRetry(due.concat(LS.wrong.slice()));
+  document.getElementById("wrongbook").scrollIntoView({behavior:"smooth"});
+};
+/* ── 併入年級同步、家長報告與進度碼 ── */
+var _contestSyncAllGrades=syncAllGrades;
+syncAllGrades=function(g){
+  var changed=g!==currentGrade;
+  _contestSyncAllGrades(g);
+  if(changed&&contestRun){
+    clearInterval(contestTimerInt);window.__timedPlaying=false;contestRun=null;
+    $("contestPlay").classList.add("hidden");$("contestResult").classList.add("hidden");
+    $("contestSetup").classList.remove("hidden");
+    var ss=$("sprintSetup");if(ss)ss.classList.remove("hidden");
+    ensurePlayLocation("contest");
+    toast("換年級了，競賽模擬先回到設定畫面");
+  }
+  renderContestSetup();renderSprint();
+};
+var _contestRenderParentReport=renderParentReport;
+renderParentReport=function(){
+  _contestRenderParentReport();
+  var el=$("parentReport");if(!el)return;
+  var exam=nextExam(),days=daysUntil(exam.date);
+  var html='<div class="weak-note">考前衝刺：'+exam.term+exam.type+"約在 "+examDateText(exam.date)+
+    "，倒數 "+days+" 天"+(exam.manual?"（家長設定日期）":"（常見時程估計）")+"。";
+  if(LS.contests.length){
+    var recent=LS.contests.slice(-3).reverse();
+    html+="<br>競賽與模擬考紀錄："+recent.map(function(c){
+      return esc(c.name)+" "+fmtScore(c.score)+"/"+c.total+" 分（"+c.pct+"%）";
+    }).join("・");
+  }else html+="<br>競賽模擬還沒有紀錄，可以從卓越盃精簡練習開始。";
+  html+="</div>";
+  el.insertAdjacentHTML("beforeend",html);
+};
+var _contestParentReportText=parentReportText;
+parentReportText=function(){
+  var text=_contestParentReportText();
+  var exam=nextExam();
+  text+="\n考前衝刺："+exam.term+exam.type+"約 "+examDateText(exam.date)+"，倒數 "+daysUntil(exam.date)+" 天";
+  LS.contests.slice(-3).forEach(function(c){
+    text+="\n"+c.name+"："+fmtScore(c.score)+"/"+c.total+" 分（"+c.pct+"%）";
+  });
+  return text;
+};
+function encodeRawProgress(data){
+  var bytes=new TextEncoder().encode(JSON.stringify(data)),bin="";
+  for(var i=0;i<bytes.length;i+=8192)
+    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+  return "MA1."+btoa(bin);
+}
+var _contestEncodeProgress=encodeProgress;
+encodeProgress=function(){
+  var data=decodeProgress(_contestEncodeProgress());
+  data.contests=LS.contests;data.examOverride=LS.examOverride;
+  return encodeRawProgress(data);
+};
+var _contestRestoreProgress=restoreProgress;
+restoreProgress=function(code){
+  var data=null;
+  try{data=decodeProgress(code)}catch(e){}
+  _contestRestoreProgress(code);
+  LS.contests=(data&&Array.isArray(data.contests)?data.contests:[]).slice(-40)
+    .filter(function(c){return c&&typeof c.id==="string"})
+    .map(function(c){
+      return{id:String(c.id).slice(0,30),name:String(c.name||"競賽模擬").slice(0,40),
+        grade:Math.min(6,Math.max(1,Math.round(Number(c.grade)||3))),full:!!c.full,
+        score:Math.max(0,Number(c.score)||0),total:Math.max(1,Number(c.total)||100),
+        pct:Math.min(100,Math.max(0,Math.round(Number(c.pct)||0))),
+        correct:Math.max(0,Math.round(Number(c.correct)||0)),
+        count:Math.max(0,Math.round(Number(c.count)||0)),t:Number(c.t)||Date.now()};
+    });
+  LS.examOverride=null;
+  if(data&&data.examOverride&&/^\d{4}-\d{2}-\d{2}$/.test(data.examOverride.date||""))
+    LS.examOverride={date:data.examOverride.date,
+      type:data.examOverride.type==="期末考"?"期末考":"期中考"};
+  renderContestSetup();renderSprint();renderParentReport();
+};
+$("gateStart").addEventListener("click",function(){
+  renderContestSetup();renderSprint();
+});
+renderContestSetup();renderSprint();
 </script>
 
 </body>
