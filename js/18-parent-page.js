@@ -286,8 +286,6 @@ if(demoExit)demoExit.addEventListener("click",function(){
 });
 var leave=$("parentLockLeave");
 if(leave)leave.onclick=function(){closeParent()};
-var pp=$("ppReport");
-if(pp)pp.onclick=function(){var p=$("petPanel");if(p)p.classList.add("hidden");openParent("overview",false)};
 document.addEventListener("click",function(e){
  var a=e.target&&e.target.closest?e.target.closest('a[href="#parents"]'):null;
  if(a){e.preventDefault();openParent("overview",false)}
