@@ -353,7 +353,7 @@ window.__gatePick=function(kind,val,btn){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261218q">
+<link rel="stylesheet" href="css/style.css?v=20261218r">
 </head>
 <body class="gate-open">
 <svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
@@ -655,6 +655,8 @@ window.__gatePick=function(kind,val,btn){
     <span class="logo-sub"><i></i>國小 1–6 年級課業複習<i></i></span>
     <span class="hl">玩著學，記得牢</span></h1>
     <p class="slogan"><span class="slogan-star" aria-hidden="true">★</span>快樂學習，學習好快樂<span class="slogan-star" aria-hidden="true">★</span></p>
+    <p class="slogan-note" id="sloganNote">有需要可以向怪獸團長索取折扣碼</p>
+    <p class="slogan-note test" id="publicTestNote" hidden>公開測試中：12/31 前家長進階功能全部開放</p>
   </div>
   <div class="mascot">
     <div class="bubble" id="foxBubble">嗨！我是姊姊，今天想複習哪一科？</div>
@@ -1563,6 +1565,7 @@ window.__gatePick=function(kind,val,btn){
     <details class="parent-box" id="updateLog" open><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>更新優化項目（最近更新）</summary>
       <p style="margin:4px 0 0;color:var(--muted);font-weight:700">怪獸學院持續更新中，這裡列最近的更新與優化，讓家長知道孩子玩到的內容有什麼變化。</p>
       <ul class="update-list">
+        <li><span class="update-date">2026/12/18</span><div><b>公開測試：12/31 前家長進階功能全開</b><p>即日起到 2026/12/31，月報詳細分析、弱點專練排程、獎勵進階與雲端保存預覽等鎖定區全部免費開放，不用輸入試閱碼；2027/1/1 起自動恢復鎖定，試閱碼仍可免費試閱 7 天。首頁標語下方加上「有需要可以向怪獸團長索取折扣碼」。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>數學不再「同一題換數字」</b><p>每個年級新增 8–9 種數學題型（數列找規律、排大小、位值、單位換算、餘數、分數比較、鐘面角度、四則與括號、因數、三角形與梯形面積、比例尺、答對率等）。同一輪練習與闖關中，同一種題型只出一次；換情境的題目也算同一種，不會連續出現。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>題型更多樣，不再一直問「意思是什麼」</b><p>國語新增相反詞、量詞、錯字、關聯詞、修辭、部首、標點、句型判斷；英文新增句型填空、對話回應、文法、拼字、缺字母；數學同一種算法改用購物、分糖、繩子、地圖等不同情境出題。同一輪練習中，句型相同的題目不會連在一起。題庫共 1,687 題。</p></div></li>
         <li><span class="update-date">2026/12/18</span><div><b>題庫擴充至 1,567 題</b><p>各年級各科再加 10 題、共 280 題：國語新詞與成語、英文單字、數學計算與應用題、生活／自然／社會常識，每題都有難度與解析。之後每週一、週四凌晨 00:00 自動加新題。</p></div></li>
@@ -1747,26 +1750,26 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </footer>
 
-<script src="js/01-question-bank.js?v=20261218q"></script>
+<script src="js/01-question-bank.js?v=20261218r"></script>
 
-<script src="js/02-core-quiz.js?v=20261218q"></script>
-<script src="js/03-pets.js?v=20261218q"></script>
-<script src="js/04-challenge.js?v=20261218q"></script>
-<script src="js/05-progress.js?v=20261218q"></script>
+<script src="js/02-core-quiz.js?v=20261218r"></script>
+<script src="js/03-pets.js?v=20261218r"></script>
+<script src="js/04-challenge.js?v=20261218r"></script>
+<script src="js/05-progress.js?v=20261218r"></script>
 
-<script src="js/06-training.js?v=20261218q"></script>
+<script src="js/06-training.js?v=20261218r"></script>
 
-<script src="js/07-contest.js?v=20261218q"></script>
+<script src="js/07-contest.js?v=20261218r"></script>
 
-<script src="js/08-speak-report-admin.js?v=20261218q"></script>
+<script src="js/08-speak-report-admin.js?v=20261218r"></script>
 
-<script src="js/09-add-to-home.js?v=20261218q"></script>
+<script src="js/09-add-to-home.js?v=20261218r"></script>
 
-<script src="js/10-eye-care.js?v=20261218q"></script>
+<script src="js/10-eye-care.js?v=20261218r"></script>
 
-<script src="js/11-festival.js?v=20261218q"></script>
+<script src="js/11-festival.js?v=20261218r"></script>
 
-<script src="js/12-stats-message.js?v=20261218q"></script>
+<script src="js/12-stats-message.js?v=20261218r"></script>
 
 
 <!-- 自行設計怪獸 -->
@@ -1799,14 +1802,14 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </div>
 
-<script src="js/13-pet-designer.js?v=20261218q"></script>
+<script src="js/13-pet-designer.js?v=20261218r"></script>
 
-<script src="js/14-adventure.js?v=20261218q"></script>
+<script src="js/14-adventure.js?v=20261218r"></script>
 
-<script src="js/15-trial.js?v=20261218q"></script>
-<script src="js/16-question-dedup.js?v=20261218q"></script>
-<script src="js/17-preview.js?v=20261218q"></script>
-<script src="js/18-parent-page.js?v=20261218q"></script>
-<script src="js/19-festival-entry.js?v=20261218q"></script>
-<script src="js/20-parent-plan.js?v=20261218q"></script>
-<script src="js/21-autosave.js?v=20261218q"></script></body></html>
+<script src="js/15-trial.js?v=20261218r"></script>
+<script src="js/16-question-dedup.js?v=20261218r"></script>
+<script src="js/17-preview.js?v=20261218r"></script>
+<script src="js/18-parent-page.js?v=20261218r"></script>
+<script src="js/19-festival-entry.js?v=20261218r"></script>
+<script src="js/20-parent-plan.js?v=20261218r"></script>
+<script src="js/21-autosave.js?v=20261218r"></script></body></html>

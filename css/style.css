@@ -2374,3 +2374,8 @@ html.a2hs-space body:not(.parent-page){padding-top:calc(58px + env(safe-area-ins
 html.xmas .entry,html.fest-on:not(.fest-solemn) .entry{padding-top:32px}
 html.xmas .entry::before,html.fest-on:not(.xmas):not(.fest-solemn) .entry::before{top:7px}
 .entry p{text-wrap:balance}
+
+/* 標語下方小字：折扣碼提示、公開測試提示 */
+.slogan-note{margin:10px auto 0;max-width:100%;text-align:center;color:var(--muted);font-weight:800;font-size:16px;line-height:1.6}
+.slogan-note.test{display:table;margin-top:8px;padding:4px 14px;background:var(--mint);color:var(--green);border-radius:999px;font-weight:900}
+.slogan-note[hidden]{display:none}

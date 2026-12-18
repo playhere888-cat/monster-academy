@@ -9,6 +9,9 @@
 (function(){
 /* 訂閱價格示意卡暫時隱藏（2026-12-18 使用者要求）；改成 true 即恢復顯示 */
 var SHOW_PRICES=false;
+/* 公開測試：2026/12/31 23:59（裝置時間）前進階功能全開，2027/1/1 起自動恢復鎖定與試閱碼（2026-12-18 使用者要求） */
+var PUBLIC_TEST_END=new Date(2027,0,1,0,0,0).getTime();
+function publicTest(){return Date.now()<PUBLIC_TEST_END}
 var section=document.getElementById("parents");
 if(!section||document.getElementById("subPlan"))return;
 function $(id){return document.getElementById(id)}
@@ -55,6 +58,7 @@ function saveTrialState(){
  try{localStorage.setItem(TRIAL_KEY,JSON.stringify(trialState))}catch(e){}
 }
 function trialActive(){return !!trialState.h&&trialState.expiresAt>Date.now()}
+function unlockedNow(){return trialActive()||publicTest()}
 function trialDaysLeft(){
  return trialActive()?Math.max(1,Math.ceil((trialState.expiresAt-Date.now())/(24*60*60*1000))):0;
 }
@@ -224,7 +228,7 @@ function lockBlock(el,title,desc){
  var known=false;
  LOCK_TARGETS.forEach(function(t){if(t.el===el)known=true});
  if(!known)LOCK_TARGETS.push({el:el,title:title,desc:desc});
- if(trialActive()){unlockBlock(el);return}
+ if(unlockedNow()){unlockBlock(el);return}
  if(el.classList.contains("sub-locked")){refreshLockOverlay(el,title,desc);return}
  el.classList.add("sub-locked");
  var content=document.createElement("div");
@@ -325,11 +329,20 @@ function applyTrialState(msg,kind){
   trialState.h="";trialState.startAt=0;trialState.expiresAt=0;
   saveTrialState();
  }
- var active=trialActive(),left=trialDaysLeft(),expired=!!trialState.expiredAt;
+ var pt=publicTest()&&!trialActive();
+ var active=unlockedNow(),left=trialDaysLeft(),expired=!pt&&!!trialState.expiredAt;
  document.body.classList.toggle("trial-on",active);
+ document.body.classList.toggle("public-test",pt);
  plan.classList.toggle("trial-on",active);
+ var ptNote=$("publicTestNote");
+ if(ptNote)ptNote.hidden=!publicTest();
  var title=$("subPlanTitle"),lead=$("subPlanLead"),status=$("subStatus"),head=$("subFeatureHead");
- if(active){
+ if(pt){
+  if(title)title.textContent="公開測試中：進階功能全部開放";
+  if(lead)lead.innerHTML="12/31 前公開測試，月報詳細分析、弱點專練排程、獎勵進階與雲端保存預覽等鎖定區<b>全部免費開放</b>，不用輸入試閱碼。2027/1/1 起恢復鎖定，屆時可用試閱碼免費試閱 7 天；有需要可以向怪獸團長索取折扣碼。多孩子檔案與競賽進階題組目前仍為功能預覽。";
+  if(status)status.textContent="目前狀態：公開測試・全開至 12/31";
+  if(head)head.textContent="進階版功能（公開測試中，全部開放）";
+ }else if(active){
   if(title)title.textContent="家長進階版免費試閱中";
   if(lead)lead.innerHTML="試閱期間月報詳細分析、弱點專練排程、獎勵進階與雲端保存預覽等鎖定區已<b>全部解鎖</b>，剩餘 <b>"+left+" 天</b>（至 "+trialDateText(trialState.expiresAt)+"）。到期自動鎖回、不扣款、不自動訂閱；喜歡再訂閱（訂閱即將開放）。多孩子檔案與競賽進階題組目前仍為功能預覽。";
   if(status)status.textContent="目前狀態：免費試閱中・剩餘 "+left+" 天";
@@ -349,11 +362,12 @@ function applyTrialState(msg,kind){
   if(active)unlockBlock(t.el);else lockBlock(t.el,t.title,t.desc);
  });
  document.querySelectorAll(".sub-tab-badge").forEach(function(b){
-  b.textContent=active?"試閱":"進階";
+  b.textContent=pt?"開放":active?"試閱":"進階";
  });
  if(unlockMsg){
   unlockMsg.className="sub-unlock-msg"+(kind?" "+kind:"");
   if(msg)unlockMsg.textContent=msg;
+  else if(pt)unlockMsg.textContent="公開測試期間（至 12/31）不用輸入試閱碼，鎖定區已全部開放。試閱碼請留到 2027/1/1 恢復鎖定後再用，免費試閱 7 天。";
   else if(active)unlockMsg.textContent="家長進階版免費試閱中，剩餘 "+left+" 天（至 "+trialDateText(trialState.expiresAt)+"），鎖定區已全部解鎖。到期自動鎖回，不扣款、不自動訂閱。";
   else if(expired)unlockMsg.textContent="免費試閱已到期，進階功能已自動鎖回。訂閱即將開放；有新的試閱碼可在上方輸入再啟用 7 天。";
  }
