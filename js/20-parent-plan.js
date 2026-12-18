@@ -7,6 +7,8 @@
    每組碼同一份進度限啟用一次。方案價格僅示意，訂閱與收款未開放，
    試閱與輸入錯誤都不扣款、不開通訂閱。 */
 (function(){
+/* 訂閱價格示意卡暫時隱藏（2026-12-18 使用者要求）；改成 true 即恢復顯示 */
+var SHOW_PRICES=false;
 var section=document.getElementById("parents");
 if(!section||document.getElementById("subPlan"))return;
 function $(id){return document.getElementById(id)}
@@ -157,6 +159,7 @@ plan.innerHTML=
    return '<div class="sub-feature"><div class="sub-f-head">'+lockSVG()+f[0]+'</div><p>'+f[1]+'</p>'+
      '<div class="sub-blur-lines" aria-hidden="true"><i></i><i></i><i></i></div></div>';
  }).join("")+'</div>'+
+ (SHOW_PRICES?(
  '<h4>訂閱方案（示意）</h4>'+
  '<div class="sub-price-grid">'+
  '<div class="sub-price"><div class="sub-p-name">家長進階版</div>'+
@@ -167,12 +170,12 @@ plan.innerHTML=
  '<div class="sub-p-amt">NT$149<small>／月（示意）</small></div>'+
  '<p>適合多位孩子：包含進階版全部功能，再加多孩子檔案，兄弟姊妹分開看報告。</p>'+
  '<button class="btn ghost" type="button" disabled>尚未開放訂閱</button></div>'+
- '</div>'+
+ '</div>'):"")+
  '<div class="sub-unlock"><label for="subUnlockCode">有試閱碼？免費試閱家長進階版 7 天</label>'+
  '<div class="sub-unlock-row"><input id="subUnlockCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="輸入試閱碼" aria-label="試閱碼">'+
  '<button class="btn solid" id="subUnlockBtn" type="button">啟用免費試閱</button></div>'+
  '<p class="sub-unlock-msg" id="subUnlockMsg" role="status">輸入站長提供的試閱碼，月報、弱點排程、獎勵進階與雲端預覽等鎖定區立即全開 7 天；到期自動鎖回。試閱不扣款、不會自動訂閱。</p></div>'+
- '<p class="sub-fine">上方月費僅為版面示意，不構成報價。試閱狀態存在這台裝置，也會跟著進度碼保存；每組試閱碼在同一份進度只能啟用一次。訂閱正式開放前會另行公告價格、功能範圍、付款與退訂方式；免費功能與孩子練習不受影響。</p>';
+ '<p class="sub-fine">'+(SHOW_PRICES?"上方月費僅為版面示意，不構成報價。":"")+'試閱狀態存在這台裝置，也會跟著進度碼保存；每組試閱碼在同一份進度只能啟用一次。訂閱正式開放前會另行公告價格、功能範圍、付款與退訂方式；免費功能與孩子練習不受影響。</p>';
 var overview=$("parentCat-overview");
 if(overview){
  var head=overview.querySelector(".parent-cat-head");
@@ -246,7 +249,7 @@ function refreshLockOverlay(el,title,desc){
   '<p>'+desc+(expired
    ?"你的 7 天免費試閱已結束，這一區已自動鎖回。訂閱家長進階版即可繼續使用（訂閱即將開放，目前尚未收款）；免費功能與孩子練習不受影響。"
    :"輸入站長提供的試閱碼即可免費解鎖試閱 7 天，先體驗再決定要不要訂閱。目前尚未開放訂閱與收款，免費功能與孩子練習不受影響。")+'</p>'+
-  '<button class="btn solid" type="button">'+(expired?"查看訂閱方案":"查看方案與試閱碼")+'</button></div>';
+  '<button class="btn solid" type="button">'+(SHOW_PRICES?(expired?"查看訂閱方案":"查看方案與試閱碼"):"輸入試閱碼")+'</button></div>';
  overlay.querySelector("button").addEventListener("click",goPlan);
 }
 function unlockBlock(el){
@@ -285,7 +288,7 @@ lockBlock($("cloudParentBox"),"雲端保存",
  card.innerHTML='<div class="sub-demo-blur" aria-hidden="true"><i></i><i></i><i></i></div>'+
   '<h4>'+lockSVG()+d[1]+'</h4><p class="sub-soon">家長進階版・免費試閱 7 天</p>'+
   '<p>'+d[2]+'在總覽輸入試閱碼即可免費解鎖試閱 7 天；訂閱與收款尚未開放。</p>'+
-  '<button class="btn solid" type="button">查看方案與試閱碼</button>';
+  '<button class="btn solid" type="button">'+(SHOW_PRICES?"查看方案與試閱碼":"輸入試閱碼")+'</button>';
  card.querySelector("button").addEventListener("click",goPlan);
  var h=cat.querySelector(".parent-cat-head");
  if(h&&h.nextSibling)cat.insertBefore(card,h.nextSibling);else cat.appendChild(card);
