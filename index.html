@@ -2132,6 +2132,43 @@ html.fest-solemn .fest-card::before{background:#c9d6dc}
   .cal-main h3{font-size:16px}
 }
 
+/* ═══ 版面檢測修正（2026-12-18）：導覽列平衡／錨點不被蓋／浮層不重疊 ═══
+   導覽共 9 項，舊版 7 欄排成 7+2，右下留大片空白橢圓且 sticky 過高蓋住標題。
+   桌機改單排 9 項等寬；手機改 5+4 兩排撐滿寬度，不留空位。 */
+nav{transition:top .25s ease}
+.nav-in{display:flex;flex-wrap:nowrap;grid-template-columns:none;
+  width:min(980px,100%);border-radius:999px}
+.nav-in a{flex:1 1 0;min-width:0;flex-direction:column;gap:1px;
+  padding:6px 2px 5px;min-height:58px;font-size:14.5px;line-height:1.25}
+.nav-in .nav-ic{width:30px;height:30px}
+section,header#top{scroll-margin-top:96px}
+#chPlay,#chResult,#quizPlay,#quizResult{scroll-margin-top:96px}
+@media(max-width:860px){
+  .nav-in{flex-wrap:wrap;width:100%;border-radius:30px}
+  .nav-in a{flex:1 1 18%;min-height:54px;font-size:12.5px;padding:5px 1px 4px}
+  .nav-in .nav-ic{width:26px;height:26px}
+  section,header#top{scroll-margin-top:148px}
+  #chPlay,#chResult,#quizPlay,#quizResult{scroll-margin-top:148px}
+}
+/* 加入主畫面跑馬燈出現時，導覽列整排下移，不被橫幅蓋住點不到 */
+html.a2hs-on nav{top:calc(68px + env(safe-area-inset-top,0px))}
+html.a2hs-on section,html.a2hs-on header#top,
+html.a2hs-on #chPlay,html.a2hs-on #chResult,
+html.a2hs-on #quizPlay,html.a2hs-on #quizResult{scroll-margin-top:154px}
+@media(max-width:860px){
+  html.a2hs-on section,html.a2hs-on header#top,
+  html.a2hs-on #chPlay,html.a2hs-on #chResult,
+  html.a2hs-on #quizPlay,html.a2hs-on #quizResult{scroll-margin-top:206px}
+}
+/* 節慶預覽浮籤在手機改貼齊左右、墊高到怪獸浮籤上方，兩者不重疊 */
+@media(max-width:640px){
+  .fest-preview-chip{left:12px;right:12px;transform:none;max-width:none;
+    justify-content:space-between;flex-wrap:wrap;row-gap:6px;
+    bottom:calc(106px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(prefers-reduced-motion:reduce){nav{transition:none}}
+@media print{nav{display:none!important}}
+
 </style>
 <meta property="og:title" content="怪獸學院｜國小1–6年級課業複習"><meta property="og:description" content="選年級、挑怪獸，闖關複習國語數學英文自然社會。錯題本、每日挑戰、競賽模擬、考前衝刺，免費免註冊。"><meta property="og:image" content="https://playhere888-cat.github.io/monster-academy/og-cover.jpg"><meta property="og:url" content="https://playhere888-cat.github.io/monster-academy/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"></head>
 <body class="gate-open">
@@ -8483,6 +8520,7 @@ checkRewards(true);
       var tag=document.createElement("span");tag.className="mine-tag";tag.textContent="你這台";
       col.querySelector("h4").appendChild(tag);}}
   function hideBar(){bar.classList.add("hidden");track.classList.remove("run");
+    document.documentElement.classList.remove("a2hs-on");
     if(timer){clearTimeout(timer);timer=null;}}
   function finish(days){if(done)return;done=true;hideBar();store(days);}
   function openPanel(){finish(30);panel.classList.remove("hidden");
@@ -8490,6 +8528,7 @@ checkRewards(true);
   function run(){
     if(done||standalone||muted())return;
     bar.classList.remove("hidden");
+    document.documentElement.classList.add("a2hs-on");
     var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
     if(reduced){timer=setTimeout(function(){finish(14);},14000);return;}
     var dist=window.innerWidth+track.scrollWidth;
