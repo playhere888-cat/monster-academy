@@ -2522,3 +2522,9 @@ body.parent-page #parents .parent-cat .a2hs-steps,body.parent-page #parents .par
 footer .foot-notes{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid rgba(128,128,128,.3)}
 footer .foot-notes .slogan-note{margin:0;color:inherit;font-size:15px;font-weight:700}
 footer .foot-notes .slogan-note.test{margin:0;background:rgba(255,255,255,.65);color:#1f6f5f}
+/* 製作者與學習單授權 */
+footer .foot-copy{margin-top:22px;padding-top:16px;border-top:1px solid rgba(128,128,128,.3);text-align:center;font-size:13.5px;line-height:1.7}
+footer .foot-copy p{margin:0 0 4px;opacity:.9}
+footer .foot-copy b{font-size:14.5px}
+.ws-license{margin:12px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7;text-align:center}
+.ws-source{margin:18px 0 0;padding-top:8px;border-top:1px solid #ddd;font-size:12px;color:#777;line-height:1.5;text-align:center}

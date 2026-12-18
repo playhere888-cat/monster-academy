@@ -1014,6 +1014,7 @@ function renderWorksheet(){
         '<span>自己寫一次：＿＿＿＿＿＿</span></div>';
     }).join("")+"</div>";
   }
+  html+='<p class="ws-source">出處：怪獸團長個人製作・玩學教育天地｜可供個人、親子共學與學校課堂免費列印，未經授權不得營利使用</p>';
   $("wsPreview").innerHTML=html;
   $("wsAnswers").innerHTML=iconSVG("eye")+(wsShowAns?"隱藏答案":"顯示答案");
 }
@@ -1033,7 +1034,8 @@ $("wsDownload").addEventListener("click",function(){
   }
   var doc="<!doctype html><html lang='zh-Hant'><head><meta charset='utf-8'><title>"+worksheetTitle()+
     "</title><style>body{font-family:sans-serif;max-width:760px;margin:40px auto;padding:0 24px;line-height:2}h1{text-align:center}</style></head><body>"+
-    "<h1>"+worksheetTitle()+"</h1><p>姓名：＿＿＿＿＿＿　日期：＿＿月＿＿日　得分：＿＿＿＿</p><p>"+esc(worksheetNote())+"</p>"+body+"<\/body><\/html>";
+    "<h1>"+worksheetTitle()+"</h1><p>姓名：＿＿＿＿＿＿　日期：＿＿月＿＿日　得分：＿＿＿＿</p><p>"+esc(worksheetNote())+"</p>"+body+
+    "<p style='margin-top:32px;border-top:1px solid #ccc;padding-top:8px;font-size:13px;color:#666;line-height:1.6'>出處：怪獸團長個人製作・玩學教育天地。"+'學習單可供個人、親子共學與學校課堂免費列印使用，請註明出處「怪獸團長個人製作」；未經授權不得用於商業販售、收費課程等營利用途。'+"</p><\/body><\/html>";
   var blob=new Blob([doc],{type:"text/html;charset=utf-8"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
