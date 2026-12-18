@@ -147,6 +147,30 @@ if(active){
   el.dataset.festival=active;
 }
 })();</script>
+<script>/* 首屏入口先行處理：按鈕一出現就能點，不等整頁程式載完。
+   主程式未就緒時先記下選擇＋立刻給回饋，就緒後自動接續執行。 */
+window.__pendingEntry="";
+window.__entryReady=false;
+try{if(localStorage.getItem("monster-academy-progress"))document.documentElement.classList.add("has-save")}catch(e){}
+window.__entryTap=function(kind){
+  if(window.__entryReady)return; /* 主程式已接手，交給它處理 */
+  window.__pendingEntry=kind;
+  var pv=document.getElementById("previewStart"),fm=document.getElementById("formalStart");
+  if(pv)pv.textContent=kind==="preview"?"準備中…":"預覽體驗";
+  if(fm)fm.textContent=kind==="formal"?"往下填資料 ↓":"正式開始";
+  if(kind==="formal"){
+    var modal=document.getElementById("entryModal");
+    if(modal)modal.classList.add("hidden");
+    var gate=document.getElementById("gate"),step=document.querySelector(".gate-step");
+    if(gate&&step){
+      var top=gate.scrollTop+step.getBoundingClientRect().top-gate.getBoundingClientRect().top-18;
+      gate.scrollTo({top:Math.max(0,top),behavior:"smooth"});
+      step.classList.add("entry-flash");
+      setTimeout(function(){step.classList.remove("entry-flash")},1800);
+    }
+  }
+};
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M30 30 L16 6 Q14 1 21 5 L43 19 Q48 28 39 34 Z' fill='%23d98a76' stroke='%233a3630' stroke-width='4.5' stroke-linejoin='round'/%3E%3Ccircle cx='62' cy='22' r='8' fill='%23b9c97e' stroke='%233a3630' stroke-width='4'/%3E%3Ccircle cx='76' cy='31' r='7' fill='%23cdd894' stroke='%233a3630' stroke-width='4'/%3E%3Cpath d='M24 44 Q22 26 48 22 Q76 20 84 40 Q90 62 78 78 Q62 92 42 86 Q24 80 25 62 Q26 52 24 44 Z' fill='%23f7e6d6' stroke='%233a3630' stroke-width='4.5' stroke-linejoin='round'/%3E%3Ccircle cx='68' cy='42' r='8' fill='%235d8a96' stroke='%233a3630' stroke-width='3.5'/%3E%3Ccircle cx='58' cy='67' r='10' fill='%238fb08a' stroke='%233a3630' stroke-width='3.5'/%3E%3Ccircle cx='40' cy='48' r='10' fill='%23fffaf0' stroke='%233a3630' stroke-width='4'/%3E%3Ccircle cx='43' cy='50' r='4.5' fill='%233a3630'/%3E%3Cpath d='M26 60 Q40 55 48 62 Q45 73 34 74 Q26 72 26 60 Z' fill='%238a5a4a' stroke='%233a3630' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M31 61 L37 61 L34 68 Z M40 60 L45 61 L42 67 Z' fill='%23fffaf0'/%3E%3C/svg%3E">
 <title>怪獸學院｜國小1–6年級免費課業複習・線上練習題</title>
 <meta name="description" content="快樂學習，學習好快樂！怪獸學院是免費的國小1–6年級課業複習網站，依108課綱整理國語、數學、英文、自然、社會線上練習題，附解析、字卡、速算挑戰與可列印學習單，免註冊，每天15分鐘陪孩子複習。">
@@ -2448,9 +2472,33 @@ body.in-parents .pet-widget{opacity:0;pointer-events:none;transform:translateY(1
 
 
 /* ── P0：訪客入口／試玩／成人驗證 ── */
-.guest-entry{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0 auto 26px}
-.guest-entry .btn{min-height:58px;font-size:19px}
+.guest-entry{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0 auto 26px;position:relative;z-index:5}
+.guest-entry .btn{min-height:58px;font-size:19px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.snowfall,.fest-fall{pointer-events:none!important}
+.gate-step{transition:outline-color .3s}
+.gate-step.entry-flash{outline:3px solid var(--amber);outline-offset:6px;border-radius:18px}
 .guest-note{text-align:center;color:var(--muted);font-weight:700;margin:-14px auto 24px}
+/* 進站彈窗：先選預覽／正式，首頁與填資料卡維持原版面 */
+.entry-modal{position:fixed;inset:0;z-index:390;display:grid;place-items:center;
+  padding:18px 16px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(36,66,74,.52)}
+.entry-modal.hidden,html.has-save .entry-modal{display:none}
+.entry-card{position:relative;width:min(520px,100%);background:var(--paper);border-radius:32px;
+  box-shadow:0 24px 60px rgba(36,66,74,.35);padding:30px 26px 26px;text-align:center;
+  animation:entryPop .25s ease}
+@keyframes entryPop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.entry-card{animation:none}}
+.entry-card .dots{justify-content:center;margin-bottom:10px}
+.entry-card .logo-word{font-size:clamp(36px,9vw,48px)}
+.entry-sub{font-size:19px;font-weight:900;color:var(--green);margin:12px 0 0}
+.entry-choices{margin:20px 0 14px}
+.entry-choices .btn{flex:1 1 150px;min-height:64px;font-size:21px;justify-content:center}
+.entry-note{margin:0;font-size:15px}
+.entry-close{position:absolute;top:10px;right:12px;width:44px;height:44px;min-height:44px;
+  border-radius:50%;border:2.5px solid var(--line);background:var(--paper);color:var(--muted);
+  font-size:24px;font-weight:900;line-height:1;display:grid;place-items:center;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media print{.entry-modal{display:none!important}}
 .guest-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   z-index:120;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;
   background:#fff;border:2.5px solid #f0b84a;border-radius:999px;padding:10px 14px 10px 22px;
@@ -2590,17 +2638,25 @@ body.preview-on .pet-widget{bottom:calc(162px + max(env(safe-area-inset-bottom,0
 
 <!-- 進站流程：選年級 → 我的名字 → 選小怪獸 -->
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+<!-- 進站彈窗：選預覽體驗或正式開始 -->
+<div class="entry-modal" id="entryModal" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
+  <div class="entry-card">
+    <button class="entry-close" id="entryClose" type="button" aria-label="關閉，先填年級名字選怪獸" onclick="__entryTap('formal')">×</button>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="logo-lockup"><span class="logo-word" id="entryModalTitle"><span class="lw">怪</span><span class="lw">獸</span><span class="lw">學</span><span class="lw">院</span><span class="logo-spark" aria-hidden="true">★</span></span></div>
+    <p class="entry-sub">想先逛逛，還是直接開始？</p>
+    <div class="guest-entry entry-choices">
+      <button class="btn solid-o" id="previewStart" type="button" onclick="__entryTap('preview')">預覽體驗</button>
+      <button class="btn solid" id="formalStart" type="button" onclick="__entryTap('formal')">正式開始</button>
+    </div>
+    <p class="guest-note entry-note">預覽體驗不用填資料：怪獸姊姊陪你，各模式都能點進去試玩、切換年級看難度，預覽不保存進度。喜歡再按「正式開始」填年級、名字、選怪獸。</p>
+  </div>
+</div>
   <div class="gate-card">
     <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="logo-lockup gate-logo"><span class="logo-word"><span class="lw">怪</span><span class="lw">獸</span><span class="lw">學</span><span class="lw">院</span><span class="logo-spark" aria-hidden="true">★</span></span></div>
     <h2 id="gateTitle" class="gate-sub gate-oneline">選年級・寫名字・挑怪獸，開始玩！</h2>
     <p class="xmas-badge fest-badge" id="festBadge" aria-hidden="true">★ 怪獸星球聖誕季 ★</p>
-    <div class="guest-entry">
-      <button class="btn solid-o" id="previewStart" type="button">預覽體驗</button>
-      <button class="btn solid" id="formalStart" type="button">正式開始</button>
-    </div>
-    <p class="guest-note">預覽體驗不用填資料：怪獸姊姊陪你，各模式都能點進去試玩、切換年級看難度，預覽不保存進度。喜歡再按「正式開始」填年級、名字、選怪獸。</p>
-
     <div class="gate-step">
       <h3><span class="sn">1</span><span class="step-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-stairs"/></svg></span>你讀幾年級？<span class="zhu">ㄋㄧˇ ㄉㄨˊ ㄐㄧˇ ㄋㄧㄢˊ ㄐㄧˊ</span></h3>
       <div class="gate-grades" id="gateGrades"></div>
@@ -12662,14 +12718,17 @@ function previewNote(){
   var now=Date.now();
   if(now-previewToastAt<4000)return;
   previewToastAt=now;
-  toast("預覽模式：體驗不會保存進度，正式開始後星星和錯題都會保存");
+  pToast("預覽模式：體驗不會保存進度，正式開始後星星和錯題都會保存");
 }
+function pToast(m){if(typeof toast==="function")toast(m)}
 /* 預覽不存進度：答題紀錄與怪獸獎勵都不寫入 */
-var _previewRecordAnswer=recordAnswer;
-recordAnswer=function(q,right,source,grade,detail){
-  if(window.__previewMode){previewNote();return}
-  _previewRecordAnswer(q,right,source,grade,detail);
-};
+if(typeof recordAnswer==="function"){
+  var _previewRecordAnswer=recordAnswer;
+  recordAnswer=function(q,right,source,grade,detail){
+    if(window.__previewMode){previewNote();return}
+    _previewRecordAnswer(q,right,source,grade,detail);
+  };
+}
 if(window.award){
   var _previewAward=window.award;
   window.award=function(xp,coins,stars,label,quiet){
@@ -12687,16 +12746,18 @@ function renderPreviewGrades(){
   box.querySelectorAll("[data-preview-grade]").forEach(function(b){
     b.onclick=function(){
       var g=+b.getAttribute("data-preview-grade");
-      syncAllGrades(g);
+      if(typeof syncAllGrades==="function")syncAllGrades(g);
       profile.grade=g;
       $("heroSmall").textContent="預覽模式 · "+g+" 年級 · 姊姊陪你體驗";
       $("foxBubble").textContent="預覽模式：這是 "+g+" 年級的難度，各模式都點進去玩玩看！";
       renderPreviewGrades();
-      toast("已切換到 "+g+" 年級難度（預覽不保存）");
+      pToast("已切換到 "+g+" 年級難度（預覽不保存）");
     };
   });
 }
+function hideEntryModal(){var m=$("entryModal");if(m)m.classList.add("hidden")}
 function enterPreview(){
+  hideEntryModal();
   if(profile.pet&&!window.__previewMode){
     /* 已正式建檔：直接回到站內，不進預覽 */
     $("gate").classList.add("hidden");
@@ -12711,7 +12772,7 @@ function enterPreview(){
   profile.pet=PETS[0]; /* 預設姊姊 */
   $("gate").classList.add("hidden");
   document.body.classList.remove("gate-open");
-  syncAllGrades(g);
+  if(typeof syncAllGrades==="function")syncAllGrades(g);
   $("heroSmall").textContent="預覽模式 · "+g+" 年級 · 姊姊陪你體驗";
   $("foxBubble").textContent="嗨！我是姊姊，這是預覽模式，各模式都點進去玩玩看，喜歡再正式開始！";
   var heroPet=$("foxImg");
@@ -12726,7 +12787,7 @@ function enterPreview(){
   $("guestBar").classList.remove("hidden");
   renderPreviewGrades();
   window.scrollTo({top:0,behavior:"smooth"});
-  toast("預覽模式開始：各模式都能試玩，年級可切換看難度");
+  pToast("預覽模式開始：各模式都能試玩，年級可切換看難度");
 }
 function exitPreviewToFormal(){
   var g=currentGrade||3;
@@ -12742,16 +12803,23 @@ function exitPreviewToFormal(){
   buildGate();buildVersionSelects();gateCheck();
   $("gateName").value="";
   window.scrollTo({top:0,behavior:"smooth"});
-  toast("正式開始：填年級、名字（可後填）、選怪獸，進度就會保存");
+  pToast("正式開始：填年級、名字（可後填）、選怪獸，進度就會保存");
+}
+function formalEntry(){
+  hideEntryModal();
+  if(window.__previewMode){exitPreviewToFormal();return}
+  var gate=$("gate"),step=document.querySelector(".gate-step");
+  if(gate&&step){
+    var top=gate.scrollTop+step.getBoundingClientRect().top-gate.getBoundingClientRect().top-18;
+    gate.scrollTo({top:Math.max(0,top),behavior:"smooth"});
+    step.classList.add("entry-flash");
+    setTimeout(function(){step.classList.remove("entry-flash")},1800);
+  }
+  pToast("正式開始：先選年級，再寫名字、選小怪獸");
 }
 $("previewStart").addEventListener("click",enterPreview);
-$("formalStart").addEventListener("click",function(){
-  if(window.__previewMode){exitPreviewToFormal();return}
-  var step=document.querySelector(".gate-step");
-  if(step)step.scrollIntoView({behavior:"smooth",block:"start"});
-  var first=document.querySelector("#gateGrades button");
-  if(first)first.focus();
-});
+$("formalStart").addEventListener("click",formalEntry);
+$("entryClose").addEventListener("click",formalEntry);
 /* 預覽列「正式開始」取代舊建檔入口行為 */
 $("guestBarJoin").onclick=function(){
   if(window.__previewMode)exitPreviewToFormal();
@@ -12762,6 +12830,7 @@ $("guestBarJoin").onclick=function(){
   }
 };
 $("gateStart").addEventListener("click",function(){
+  hideEntryModal();
   window.__previewMode=false;
   document.body.classList.remove("preview-on");
   $("guestBar").classList.add("hidden");
@@ -12770,9 +12839,16 @@ $("gateStart").addEventListener("click",function(){
 document.addEventListener("click",function(e){
   if(window.__previewMode&&e.target&&e.target.closest&&e.target.closest("#makeCode")){
     e.preventDefault();e.stopImmediatePropagation();
-    toast("預覽模式不保存進度；正式開始建檔後就能產生進度碼");
+    pToast("預覽模式不保存進度；正式開始建檔後就能產生進度碼");
   }
 },true);
+/* 主程式就緒：接手首屏入口，並執行載入期間先點下的選擇 */
+window.__entryReady=true;
+if(typeof profile!=="undefined"&&profile.pet&&$("gate").classList.contains("hidden"))hideEntryModal();
+$("previewStart").textContent="預覽體驗";
+$("formalStart").textContent="正式開始";
+if(window.__pendingEntry==="preview"){window.__pendingEntry="";enterPreview()}
+else if(window.__pendingEntry==="formal"){window.__pendingEntry="";formalEntry()}
 </script>
 </body>
 </html>
