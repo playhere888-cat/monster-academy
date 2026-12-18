@@ -534,6 +534,21 @@ body{background:linear-gradient(180deg,#dff2f7 0%,#eef8f1 46%,#fff8ea 100%);back
 .parent-box summary{cursor:pointer;font-weight:900;color:#1c5a50;font-size:19px;padding:16px 0;min-height:52px;list-style:none}
 .parent-box summary::-webkit-details-marker{display:none}
 .parent-box .tips{margin-top:6px}
+.faq-box{margin-top:18px}
+.faq-box .faq-lead{margin:0 0 6px;color:var(--muted);font-weight:700}
+.faq-group{margin:18px 0 4px;color:var(--green);font-size:16px;font-weight:900}
+.faq-item{border-top:2px solid #e3f0ee}
+.faq-item summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;gap:10px;padding:14px 2px;min-height:52px;font-weight:900;color:#1c5a50;font-size:17px;line-height:1.5}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary .faq-q{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:1px}
+.faq-item summary .faq-arrow{margin-left:auto;flex:none;color:var(--green);font-weight:900;transition:transform .2s}
+.faq-item[open] summary .faq-arrow{transform:rotate(180deg)}
+.faq-item .faq-a{margin:0 2px 16px 38px;color:#3d5c63;font-weight:700;line-height:1.85}
+.faq-item .faq-a ol{margin:6px 0;padding-left:22px}
+.faq-item .faq-a b{color:#1c5a50}
+@media(max-width:640px){.faq-item .faq-a{margin-left:2px}}
+@media(prefers-reduced-motion:reduce){.faq-item summary .faq-arrow{transition:none}}
+html.xmas .faq-item{border-top-color:#cfe3d8}
 footer{background:#dff2ee;color:#24424a}
 footer h3{color:#1c5a50}footer p{color:#33565e;opacity:1}
 footer a{color:#a84a28}
@@ -2363,6 +2378,57 @@ html.xmas .a2hs-bar{background:#1e5c4a}
       <tr><td>星期五</td><td>綜合挑戰＋速算挑戰</td><td>挑戰自己的速算紀錄</td></tr>
       <tr><td>週末</td><td>休息，或印一張學習單慢慢寫</td><td>把這一週的星星數一數</td></tr>
     </table></details>
+    <details class="parent-box faq-box" id="faq"><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-magnifier"/></svg></span>常見問題 Q&amp;A（點開）</summary>
+      <p class="faq-lead">家長最常問的問題都在這裡，點問題就能看回答。</p>
+
+      <h3 class="faq-group">進度與裝置</h3>
+      <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>換手機了，孩子的紀錄怎麼找回？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
+        <div class="faq-a">用「進度碼」搬過去就好：
+          <ol>
+            <li>舊手機打開怪獸學院，進<b>家長專區</b>，點「產生進度碼」再「複製進度碼」，貼到 LINE 給自己或記事本存好。</li>
+            <li>新手機打開怪獸學院，進家長專區，把進度碼貼進框框，點「還原進度」。</li>
+          </ol>
+          年級、名字、小怪獸、星星、錯題、連續天數和競賽紀錄都會回來。建議平常就先產生一份存好，換機或清除瀏覽資料都不怕。進度碼不要分享給陌生人，拿到的人就能還原這份進度。</div></details>
+      <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>進度存在哪裡？會不會不見？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
+        <p class="faq-a">進度存在<b>這台裝置的瀏覽器</b>裡，不用註冊、也不會上傳到雲端。同一台裝置用同一個瀏覽器打開，會接著上次的進度玩。但換手機、換瀏覽器，或清除瀏覽資料，進度不會自動跟過去——所以建議定期在家長專區產生「進度碼」備份，貼回來就能還原。</p></details>
+      <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>兩個小孩共用一台手機或平板，怎麼辦？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
+        <p class="faq-a">每個孩子各存一份自己的進度碼：換人玩之前，先在家長專區產生目前孩子的進度碼存好（例如貼到記事本，標上名字），再把另一個孩子的進度碼貼回來還原。注意還原會蓋掉目前畫面上的進度，所以順序是「<b>先存目前的，再還原下一個的</b>」。</p></details>
+      <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>分享給朋友，朋友會看到我家的進度嗎？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
+        <p class="faq-a">不會。分享的只是網站連結，進度存在各自的裝置上，每個孩子玩自己的、存自己的，互不干擾。唯一要注意的是進度碼——那等於進度的鑰匙，不要傳給陌生人。</p></details>
+      <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>沒有網路可以玩嗎？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
+        <p class="faq-a">打開怪獸學院需要網路。頁面載入完成後，短暫斷網通常還能繼續答題，但重新整理或重新開啟就需要連上網路，建議在有 Wi-Fi 的地方玩。</p></details>
+
+      <h3 class="faq-group">使用方式</h3>
+      <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>需要註冊嗎？要收費嗎？有廣告嗎？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
+        <p class="faq-a">都不用。打開就能玩，不用註冊帳號、不用付費，也沒有廣告和內購，孩子不會點到要花錢的東西。</p></details>
+      <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>怎麼加入主畫面，像 App 一樣打開？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
+        <div class="faq-a">
+          <ol>
+            <li><b>iPhone（Safari）：</b>點下方工具列的分享按鈕（方框加向上箭頭）→ 往下滑點「加入主畫面」→ 點右上「新增」。</li>
+            <li><b>Android（Chrome）：</b>點右上角選單 ⋮ → 點「安裝應用程式」或「加入主畫面」→ 點「安裝／新增」確認。</li>
+          </ol>
+          加好後主畫面會多一個怪獸學院圖示，點一下就全螢幕打開，不用再找網址。也可以點上方「加入主畫面，像 App 一樣打開」那一區的按鈕看圖文步驟。</div></details>
+      <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>年級選錯了，怎麼改？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
+        <p class="faq-a">回到首頁或年級專區，點正確的年級重新選擇就好，題目難度會跟著換過去，星星和小怪獸都保留，不用重新開始。想讓孩子挑戰高一年級或退回低年級複習，也可以隨時這樣切換。</p></details>
+      <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>「我的名字」要填真名嗎？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
+        <p class="faq-a">不用，也建議不要。填小名或暱稱就好（例如小星星、阿哲），不要填真實姓名，也不要填學校、班級、座號或聯絡方式。名字只會出現在這台裝置的畫面上，不會上傳。</p></details>
+
+      <h3 class="faq-group">課程與考試</h3>
+      <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>題目跟學校的版本（康軒／南一／翰林）對得上嗎？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
+        <p class="faq-a">怪獸學院依 108 課綱的通用核心概念和各版本常見單元出題，<b>不綁定任何一家出版社</b>，所以觀念和學校教的相通，但單元順序和課文內容可能和孩子的課本不完全一樣。選年級時可以逐科標示學校用的版本，方便對照；實際進度還是以學校課本和老師的安排為準。</p></details>
+      <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>競賽專區的模擬題是官方或歷屆試題嗎？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
+        <p class="faq-a">不是。卓越盃、超越盃、OMC 的模擬是依各競賽公開的題型和配分方式設計的<b>原創題</b>，沒有複製歷屆試題，也和主辦單位沒有合作關係。用途是讓孩子熟悉題型、練習計時作答；報名和考試日期請以各競賽官網公告為準。</p></details>
+      <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>考前衝刺的考試日期不對，怎麼改？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
+        <p class="faq-a">衝刺專區預設用台灣國小常見時程估計（期中約 11 月／4 月、期末約 1 月／6 月）。到「考前衝刺」區下方，選自己學校的考試日期，按「保存日期」，倒數就會照新日期走；想改回自動判斷，按「改回自動判斷」即可。考前 3 週首頁會自動出現衝刺入口，考完自動收起。</p></details>
+      <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>錯題本怎麼運作？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
+        <p class="faq-a">答錯的題目會自動收進錯題本。孩子重練答對後，題目不會馬上消失，而是排進間隔複習：<b>隔天、三天後、七天後</b>再出現確認，都答對才算真正學會。這是利用「隔一段時間再回想」的原理，讓記憶更牢。家長只要提醒孩子每天先清錯題本，再玩新題目就好。</p></details>
+      <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>家長報告怎麼看？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
+        <p class="faq-a">就在家長專區最上面的「練習報告」：看各科答對率、哪一科最弱、最近練了什麼、錯題本還剩幾題。重點看<b>最弱的那一科</b>，陪孩子先重練那科的錯題，再做一回合練習。也可以點「複製家長報告」把文字貼到 LINE 或記事本留紀錄。</p></details>
+
+      <h3 class="faq-group">健康與時間</h3>
+      <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>每天玩多久合適？有護眼提醒嗎？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
+        <p class="faq-a">建議每天 <b>15 分鐘左右</b>、一週五天，短而規律比一次玩很久有效。連續玩滿 20 分鐘，畫面會跳出護眼提醒，請孩子看遠方、眨眨眼睛、站起來動一動，休息完再回來。低年級的畫面也特別放大字體和按鈕，減少眼睛負擔。</p></details>
+    </details>
   </section>
 
 </main>
