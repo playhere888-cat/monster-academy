@@ -947,6 +947,7 @@ function wsTemplateKey(q){
     .replace(/[，。：、\s]/g,"").replace(/#+$/,"");
 }
 function genWorksheet(){
+  wsShowAns=false; /* 新學習單先藏答案，避免上一張的答案狀態帶過來重複出現 */
   wsItems=[];
   if(wsKind==="math"){
     /* 同一模板（數字正規化後相同）每張最多 1 次：計算題與應用情境各取一部分 */
@@ -986,6 +987,12 @@ function genWorksheet(){
       return{front:c[0],sub:c[1],back:c[2],extra:c[3]};
     });
   }
+  /* 同一題/同一字在一張學習單只出現一次，答案也就不會重複 */
+  var seenItem={};
+  wsItems=wsItems.filter(function(it){
+    var k=wsKind==="math"?it.q:it.front;
+    if(seenItem[k])return false;seenItem[k]=1;return true;
+  });
   renderWorksheet();
 }
 function worksheetTitle(){
@@ -1009,24 +1016,32 @@ function renderWorksheet(){
     '<div class="ws-meta" style="margin-top:-10px">'+esc(worksheetNote())+"（"+wsGrade+" 年級難度）</div>";
   if(wsKind==="math"){
     html+='<div class="ws-grid">'+wsItems.map(function(it,i){
-      return "<div>"+(i+1)+". "+esc(it.q)+(wsShowAns?' <span class="ans">'+esc(it.a)+"</span>":"")+"</div>";
+      return "<div>"+(i+1)+". "+esc(it.q)+"</div>";
     }).join("")+"</div>";
   }else{
     html+='<div class="ws-words'+(wsKind==="chinese"?" ws-zh":"")+'">'+wsItems.map(function(it){
       if(wsKind==="chinese")return '<div class="w"><div class="ws-info"><b>'+esc(it.front)+"</b><span>"+esc(it.sub)+
-        (wsShowAns?" · "+esc(it.back):"")+"</span>"+wsRadical(it)+"</div>"+wsCells(it)+"</div>";
+        "</span>"+wsRadical(it)+"</div>"+wsCells(it)+"</div>";
       return '<div class="w"><b>'+esc(it.front)+"</b><span>"+esc(it.sub)+
-        (wsShowAns?" · "+esc(it.back)+"（"+esc(it.extra)+"）":"")+
         '</span><div class="trace">'+esc(it.front)+esc(it.front)+esc(it.front)+"</div>"+
         '<span>自己寫一次：＿＿＿＿＿＿</span></div>';
     }).join("")+"</div>";
   }
+  if(wsShowAns){
+    /* 答案集中在底部只出現一次；隱藏時整區不產生，切換乾淨不殘留 */
+    html+='<div class="ws-answer-box"><h4>答案</h4><p>'+
+      wsItems.map(function(it,i){
+        return wsKind==="math"?(i+1)+". "+esc(it.a)
+          :esc(it.front)+"："+esc(it.back)+(it.extra?"（"+esc(it.extra)+"）":"");
+      }).join("　")+"</p></div>";
+  }
   html+='<p class="ws-source">出處：怪獸團長個人製作・玩學教育天地｜可供個人、親子共學與學校課堂免費列印，未經授權不得營利使用</p>';
   $("wsPreview").innerHTML=html;
   $("wsAnswers").innerHTML=iconSVG("eye")+(wsShowAns?"隱藏答案":"顯示答案");
+  $("wsAnswers").setAttribute("aria-pressed",wsShowAns?"true":"false");
 }
-$("wsGen").addEventListener("click",genWorksheet);
-$("wsAnswers").addEventListener("click",function(){wsShowAns=!wsShowAns;renderWorksheet()});
+$("wsGen").onclick=genWorksheet;
+$("wsAnswers").onclick=function(){wsShowAns=!wsShowAns;renderWorksheet()};
 $("wsDownload").addEventListener("click",function(){
   var body;
   if(wsKind==="math"){
