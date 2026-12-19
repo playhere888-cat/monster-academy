@@ -2661,3 +2661,16 @@ footer .foot-notes .slogan-note .nb{display:inline-block}
 .pg-sub.on .pg-sub-d{color:#6b4a40}
 @media(min-width:720px){.pg-subs,.pg-subs:is(*){grid-template-columns:repeat(var(--pg-cols,4),minmax(0,1fr))}.pg-sub:last-child:nth-child(odd){grid-column:auto}}
 @media(max-width:350px){.pg-sub-t b{font-size:16px}.pg-sub-t svg{width:24px;height:24px}.pg-sub-d{font-size:12.5px}}
+
+/* 版面精簡（2026-12-19）：方塊選單已寫出名稱與說明，區塊內的大標題不再重複；方塊外框拿掉、尺寸收小 */
+.pg-subs,.pg-subs:is(*){background:transparent;border:0;padding:0;gap:8px;margin:14px auto 10px}
+.pg-sub,.pg-subs .pg-sub{min-height:62px;padding:7px 6px!important;border-radius:18px;border-width:2px}
+.pg-sub-t svg{width:24px;height:24px}
+.pg-sub-t b{font-size:16.5px}
+.pg-sub-d{font-size:12.5px}
+:is(#quiz,#typelab,#wrongbook,#flash,#speaking,#challenge,#speed,#contest,#sprint,#grades,#worksheet,#calendar)>.sec-head>:not(#wrongCountLine,.more-info){display:none}
+:is(#quiz,#typelab,#wrongbook,#flash,#speaking,#challenge,#speed,#contest,#sprint,#grades,#worksheet,#calendar)>.sec-head:not(:has(#wrongCountLine,.more-info)){display:none}
+#grades>.sec-head{margin:0 0 10px;padding:0}
+#grades>.sec-head .more-info{font-size:12.5px!important;line-height:1.55;margin:0;opacity:.8}
+#wrongbook>.sec-head{margin:0 0 8px}
+#wrongbook>.sec-head #wrongCountLine{font-size:14.5px;margin:0}
