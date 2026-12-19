@@ -2738,7 +2738,7 @@ html.xmas .wr-card,html.fest-on .wr-card{background:#fffaf0}
 .rs-art .pet-art{max-width:100px;margin:0 auto}
 .rs-card b{color:var(--green);font-size:16px}
 .rs-card small{color:var(--muted);font-weight:800;font-size:12.5px;line-height:1.4}
-.rs-card .btn{min-height:44px;width:100%;padding:4px 8px;margin-top:4px}
+.rs-card .btn,body.grade-low .rs-card .btn{min-height:44px;width:100%;padding:4px 8px;margin-top:4px;justify-content:center;font-size:16px;white-space:nowrap;gap:4px}
 .rs-now{display:inline-block;margin-top:6px;background:var(--green2);color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:4px 12px}
 #ppRoster small{font-weight:700}
 @media(max-width:360px){.rs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rs-art,.rs-art .pet-art{width:86px;max-width:86px}}
@@ -3020,3 +3020,37 @@ main > .mission{margin:6px 0 18px}
 .mission-go{flex:none;font-weight:900;font-size:15px;background:#fff;color:var(--green);border-radius:999px;padding:6px 14px}
 .mission-btn.done .mission-go{background:var(--green2);color:#fff}
 @media(max-width:360px){.mission-btn{padding:14px 12px;gap:10px}.mission-ic{width:44px;height:44px}.mission-go{padding:5px 10px}}
+
+/* 學習單：顯示答案直接填進空格 */
+.ws-ans{display:inline-block;min-width:2.2em;padding:0 6px;border-bottom:2px solid #c0392b;color:#c0392b;font-weight:900;text-align:center}
+.ws-ans-opt{color:#c0392b;font-weight:900;outline:2px solid #c0392b;outline-offset:2px;border-radius:8px}
+
+/* 生字學習單：造詞橫排＋右側大田字格虛線描字 */
+.ws-wordline .ws-word,.ws-words .w .ws-wordline span.ws-word{display:inline;font-size:inherit;color:inherit;white-space:nowrap}
+.ws-zh-body{display:flex;align-items:flex-start;gap:12px;margin-top:8px}
+.ws-zh-body .ws-wordline{flex:1;min-width:0;margin-top:0;line-height:1.8;word-break:normal}
+.ws-trace-box{flex:none;width:132px;text-align:center}
+.ws-trace{display:block;width:132px;height:132px}
+.ws-words .w span.ws-trace-tip{display:block;font-size:12.5px;margin-top:2px}
+@media(max-width:360px){.ws-trace-box,.ws-trace{width:112px}.ws-trace{height:112px}}
+@media print{.ws-trace-box,.ws-trace{width:120px}.ws-trace{height:120px}}
+.ws-ans-keep{white-space:nowrap}
+.ws-ans{display:inline}
+.ws-words .w.ws-en span.ws-en-lab{margin-top:8px}
+.ws-en-row{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:6px}
+.ws-en-line{display:block;max-width:100%;height:auto}
+@media(max-width:360px){.ws-head{flex-wrap:wrap;row-gap:6px}.ws-trace-box,.ws-trace{width:100px}.ws-trace{height:100px}.ws-zh .ws-cells .ws-cell{height:56px;font-size:44px}}
+.ws-zh .w,.ws-zh-body{min-width:0}
+
+/* 商店分類：放到預覽下方整列，手機一次看到全部分類（2026-12-19） */
+.shop-cats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 14px;overflow:visible!important;padding:0!important}
+.shop-cats .shop-filter{min-width:0;min-height:52px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;white-space:nowrap;font-size:14.5px;line-height:1.2}
+.shop-cats .shop-filter small{font-size:11.5px;font-weight:800;opacity:.75}
+.shop-cats .shop-filter:disabled{opacity:.45;cursor:default}
+@media(min-width:760px){.shop-cats{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:340px){.shop-cats .shop-filter{font-size:13px}}
+/* 低年級大字體不撐破商店、衣櫥與我的怪獸們卡片的按鈕 */
+body.grade-low .shop-card .btn{font-size:17px;padding:10px 6px;white-space:nowrap;min-width:0}
+/* 試穿中的兩個按鈕：一樣大小、不換行（窄欄時上下排滿寬） */
+.shop-try-acts .btn,body.grade-low .shop-try-acts .btn{flex:1 1 100%;font-size:16px;padding:8px 6px;white-space:nowrap;justify-content:center;min-width:0;min-height:46px}
+.shop-trying{font-size:15px;line-height:1.5}

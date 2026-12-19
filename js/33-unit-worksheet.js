@@ -323,8 +323,8 @@ $("wsGen").onclick=function(){genWorksheet()};
 
 var ABCD="ABCD";
 function itemHTML(it,i){
-  if(!it.choice)return "<div>"+(i+1)+". "+esc(it.q)+"</div>";
-  return '<div class="ws-choice">'+(i+1)+". "+esc(it.q.replace(/____/g,"（　　）"))+'<div class="ws-opts">'+it.opts.map(function(o,j){return "<span>("+ABCD[j]+") "+esc(o)+"</span>"}).join("")+"</div></div>";
+  if(!it.choice){var qh=esc(it.q);if(wsShowAns)qh=qh.replace(/_{3,}([。，？！、）]?)/,function(m,pu){return '<span class="ws-ans-keep"><span class="ws-ans">'+esc(it.a)+"</span>"+pu+"</span>"});return "<div>"+(i+1)+". "+qh+"</div>"}
+  return '<div class="ws-choice">'+(i+1)+". "+esc(it.q.replace(/____/g,"（　　）"))+'<div class="ws-opts">'+it.opts.map(function(o,j){return '<span'+(wsShowAns&&o===it.a?' class="ws-ans-opt"':"")+">("+ABCD[j]+") "+esc(o)+"</span>"}).join("")+"</div></div>";
 }
 function ansText(it,i){if(!it.choice)return (i+1)+". "+it.a;var j=it.opts.indexOf(it.a);return (i+1)+". ("+ABCD[j]+") "+it.a}
 var _title=worksheetTitle;

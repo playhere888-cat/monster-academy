@@ -310,13 +310,13 @@ function petSVGAlt(id,mood){
       +arm("armL",60,146,36,134,16,"#5d7fa8")+arm("armR",154,146,178,134,16,"#5d7fa8"),107,166,60);
   }
   if(id==="wavy"){
-    return wrap(feet([[84,192]],"#4a9e9e")
+    return wrap(feet([[82,192],[126,192]],"#4a9e9e")
       +'<path d="M140 156 Q182 140 190 108 Q168 104 158 122 Q150 96 128 92 L132 150Z" fill="#7fc8bc"'+O+'/>'
       +'<path d="M58 92 Q58 54 104 52 Q150 54 150 96 L148 160 Q146 196 104 196 Q62 196 60 160Z" fill="#e0f2ee"'+O+'/>'
       +'<path d="M62 118 Q84 106 104 118 Q126 130 148 118 M62 146 Q84 134 104 146 Q126 158 148 146" stroke="#4a9e9e" stroke-width="8" fill="none" stroke-linecap="round" opacity=".7"/>'
       +antenna(104,54,104,30,11,"#f2a65a")
       +brows(66,82,142,82)+eyes([[84,104,13.5,-2,1],[124,104,13.5,2,1]])+mouth(104,128,38)
-      +arm("armL",60,140,36,128,16,"#4a9e9e"),104,162,62);
+      +arm("armL",60,140,36,128,16,"#4a9e9e")+arm("armR",148,140,172,152,16,"#4a9e9e"),104,162,62);
   }
   if(id==="candy"){
     return wrap(antenna(74,72,54,40,15,"#f2a0b5")+antenna(140,72,160,40,15,"#a8d8e8","ear-r")

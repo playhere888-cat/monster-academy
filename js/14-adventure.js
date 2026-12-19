@@ -661,10 +661,12 @@ function renderShop(){
     +"<b>"+esc(pet.name)+"</b>"+side
     +'</div><div><div class="shop-balance">你有 ★ '+petState.stars+' 顆星星</div>'
     +'<p class="plus-lead" style="margin-top:6px">先按「試穿」看看怪獸穿起來的樣子，喜歡再買。買過的配件會收進<b>怪獸衣櫥</b>，隨時換裝。<b>每個月 1 號推出新商品！</b></p>'
-    +'<div class="shop-filters" role="group" aria-label="商店分類">'
+    +"</div></div>"
+    +'<div class="shop-filters shop-cats" role="group" aria-label="商店分類">'
     +filters.map(function(f){
-      return '<button type="button" class="shop-filter'+(shopFilter===f[0]?" on":"")+'" data-shop-filter="'+f[0]+'">'+f[1]+"</button>";
-    }).join("")+"</div></div></div>"
+      var n=f[0]==="all"?forSale.length:f[0]==="new"?newCount:forSale.filter(function(it){return it.slot===f[0]}).length;
+      return '<button type="button" class="shop-filter'+(shopFilter===f[0]?" on":"")+'" data-shop-filter="'+f[0]+'"'+(n?"":" disabled")+'>'+f[1]+"<small>"+n+"</small></button>";
+    }).join("")+"</div>"
     +(items.length?'<div class="shop-grid">'
     +items.map(function(it){
       var freeNow=festOutfitActive(it);

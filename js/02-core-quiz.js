@@ -1009,7 +1009,24 @@ var WS_RADICAL={"日":"日部|日出、日光、日子","月":"月部|月亮、�
 function wsWords(it){var r=WS_RADICAL[it.front];if(!r)return"";var ex=(it.sub||"").split(/[・·]/).pop().trim();return r.split("|")[1].split("、").filter(function(w){return w.trim()&&w.trim()!==ex}).join("、")}
 function wsRadical(it){var r=WS_RADICAL[it.front];if(!r)return"";var a=r.split("|"),w=wsWords(it);return '<span class="ws-rad-pill">部首：'+esc(a[0])+'</span>'+(w?'<div class="ws-wordline">造詞：'+w.split("、").map(function(x){return '<span class="ws-word">'+esc(x)+'</span>'}).join("、")+'</div>':"")}
 function wsCells(it,print){var st=print?"display:inline-block;width:64px;height:64px;border:2px solid #999;vertical-align:middle;text-align:center;line-height:64px;font-size:51px;font-family:'DFKai-SB','BiauKai','KaiTi','標楷體',serif;background:linear-gradient(to right,transparent 49%,#ddd 49%,#ddd 51%,transparent 51%),linear-gradient(to bottom,transparent 49%,#ddd 49%,#ddd 51%,transparent 51%)":"";
- return '<div class="ws-cells"'+(print?' style="display:inline-block;vertical-align:middle;margin-left:12px"':'')+'><span class="ws-cell demo"'+(print?' style="'+st+'"':'')+'>'+esc(it.front)+'</span><span class="ws-cell"'+(print?' style="'+st+'"':'')+'></span><span class="ws-cell"'+(print?' style="'+st+'"':'')+'></span></div>'}
+ return '<div class="ws-cells"'+(print?' style="display:inline-block;vertical-align:middle;margin-left:12px"':'')+'><span class="ws-cell"'+(print?' style="'+st+'"':'')+'></span><span class="ws-cell"'+(print?' style="'+st+'"':'')+'></span><span class="ws-cell"'+(print?' style="'+st+'"':'')+'></span></div>'}
+/* 範例字：大田字格＋虛線空心字，讓孩子照著描（SVG 才能畫虛線字） */
+function wsTrace(it,print){
+  var f="DFKai-SB,BiauKai,KaiTi,標楷體,TW-Kai,serif",sz=print?120:"100%";
+  return '<svg class="ws-trace" viewBox="0 0 100 100" width="'+(print?120:"")+'" height="'+(print?120:"")+'" role="img" aria-label="照著虛線描「'+esc(it.front)+'」"'+(print?' style="vertical-align:middle"':'')+'>'
+    +'<rect x="1.5" y="1.5" width="97" height="97" rx="4" fill="#fff" stroke="#9db8b0" stroke-width="2.4"/>'
+    +'<path d="M50 3V97M3 50H97" stroke="#c9d8d3" stroke-width="1.2" stroke-dasharray="4 3"/>'
+    +'<text x="50" y="53" text-anchor="middle" dominant-baseline="middle" font-family="'+f+'" font-size="80" fill="none" stroke="#7d8f8a" stroke-width="1.3" stroke-dasharray="3.2 2.4" stroke-linejoin="round">'+esc(it.front)+'</text></svg>';
+}
+/* 英文描寫：四線格（中線虛線）＋虛線空心字，一個單字一格，不會從字中間斷行；trace=false 是空白格自己寫 */
+function wsEnLine(word,print,trace){
+  var w=Math.max(120,Math.round(String(word).length*23+24)),h=64;
+  var t=trace?'<text x="12" y="46" font-family="Arial,Helvetica,sans-serif" font-size="40" textLength="'+(w-24)+'" lengthAdjust="spacingAndGlyphs" fill="none" stroke="#7d8f8a" stroke-width="1.1" stroke-dasharray="2.6 2">'+esc(word)+"</text>":"";
+  return '<svg class="ws-en-line" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'"'+(print?' style="vertical-align:middle;margin:4px 6px 4px 0"':'')+' role="img" aria-label="'+(trace?"照虛線描 "+esc(word):"空白格，自己寫一次")+'">'
+    +'<path d="M2 16H'+(w-2)+'M2 46H'+(w-2)+'" stroke="#9db8b0" stroke-width="1.4"/>'
+    +'<path d="M2 31H'+(w-2)+'" stroke="#c9d8d3" stroke-width="1.2" stroke-dasharray="5 4"/>'
+    +'<path d="M2 58H'+(w-2)+'" stroke="#dde7e3" stroke-width="1.2"/>'+t+"</svg>";
+}
 function renderWorksheet(){
   var wsIc=wsKind==="math"?"subj-math":wsKind==="chinese"?"brush":"subj-english";
   var html="<h3>"+iconSVG(wsIc,"ws-ic")+worksheetTitle()+"</h3>"+
@@ -1017,15 +1034,18 @@ function renderWorksheet(){
     '<div class="ws-meta" style="margin-top:-10px">'+esc(worksheetNote())+"（"+wsGrade+" 年級難度）</div>";
   if(wsKind==="math"){
     html+='<div class="ws-grid">'+wsItems.map(function(it,i){
-      return "<div>"+(i+1)+". "+esc(it.q)+"</div>";
+      var qh=esc(it.q);
+      /* 顯示答案時直接填進空格（紅字），不用捲到最下面找 */
+      if(wsShowAns){var an='<span class="ws-ans">'+esc(it.a)+"</span>";qh=/_{3,}/.test(qh)?qh.replace(/_{3,}([。，？！、）]?)/,function(m,pu){return '<span class="ws-ans-keep">'+an+pu+"</span>"}):qh+" "+an}
+      return "<div>"+(i+1)+". "+qh+"</div>";
     }).join("")+"</div>";
   }else{
     html+='<div class="ws-words'+(wsKind==="chinese"?" ws-zh":"")+'">'+wsItems.map(function(it){
       if(wsKind==="chinese"){var rad=wsRadical(it),pill=rad.indexOf('ws-wordline')>0?rad.split('<div class="ws-wordline">')[0]:rad,line=rad.indexOf('ws-wordline')>0?'<div class="ws-wordline">'+rad.split('<div class="ws-wordline">')[1]:"";
-        return '<div class="w"><div class="ws-head"><b>'+esc(it.front)+'</b><span class="ws-sub">'+esc(it.sub)+"</span>"+pill+"</div>"+line+wsCells(it)+"</div>"}
-      return '<div class="w"><b>'+esc(it.front)+"</b><span>"+esc(it.sub)+
-        '</span><div class="trace">'+esc(it.front)+esc(it.front)+esc(it.front)+"</div>"+
-        '<span>自己寫一次：＿＿＿＿＿＿</span></div>';
+        return '<div class="w"><div class="ws-head"><b>'+esc(it.front)+'</b><span class="ws-sub">'+esc(it.sub)+"</span>"+pill+"</div>"+'<div class="ws-zh-body">'+(line||'<div class="ws-wordline"></div>')+'<div class="ws-trace-box">'+wsTrace(it)+'<span class="ws-trace-tip">照虛線描</span></div></div>'+wsCells(it)+"</div>"}
+      return '<div class="w ws-en"><b>'+esc(it.front)+"</b><span>"+esc(it.sub)+
+        '</span><div class="ws-en-row">'+wsEnLine(it.front,false,true)+wsEnLine(it.front,false,true)+"</div>"+
+        '<span class="ws-en-lab">自己寫一次：</span><div class="ws-en-row">'+wsEnLine(it.front,false,false)+"</div></div>";
     }).join("")+"</div>";
   }
   if(wsShowAns){
@@ -1042,7 +1062,11 @@ function renderWorksheet(){
   $("wsAnswers").setAttribute("aria-pressed",wsShowAns?"true":"false");
 }
 $("wsGen").onclick=genWorksheet;
-$("wsAnswers").onclick=function(){wsShowAns=!wsShowAns;renderWorksheet()};
+$("wsAnswers").onclick=function(){
+  wsShowAns=!wsShowAns;renderWorksheet();
+  /* 生字、單字沒有空格可填答案：打開時捲到下方答案區 */
+  if(wsShowAns&&wsKind!=="math"&&wsKind!=="unit"){var box=document.querySelector("#wsPreview .ws-answer-box");if(box)box.scrollIntoView({behavior:"smooth",block:"center"})}
+};
 $("wsDownload").addEventListener("click",function(){
   var body;
   if(wsKind==="math"){
@@ -1051,8 +1075,8 @@ $("wsDownload").addEventListener("click",function(){
   }else{
     body=wsItems.map(function(it){
       if(wsKind==="chinese"){var r=(WS_RADICAL[it.front]||"").split("|");
-        return "<div style='border:1.5px dashed #bbb;border-radius:12px;padding:12px 16px;margin:12px 0'><div style='white-space:nowrap'><b style='font-size:30px;vertical-align:middle'>"+esc(it.front)+"</b> <span style='vertical-align:middle'>"+esc(it.sub)+"</span> <span style='vertical-align:middle;background:#eef6f2;border-radius:999px;padding:2px 10px;white-space:nowrap'>部首："+esc(r[0]||"")+"</span></div>"+(wsWords(it)?"<div style='margin-top:4px'>造詞："+wsWords(it).split("、").map(function(x){return "<span style='white-space:nowrap'>"+esc(x)+"</span>"}).join("、")+"</div>":"")+"<div style='margin-top:8px'>"+wsCells(it,true)+"</div></div>"}
-      return "<p style='font-size:22px'><b>"+esc(it.front)+"</b>（"+esc(it.sub)+"）　描寫："+esc(it.front)+" "+esc(it.front)+" "+esc(it.front)+"　自己寫：＿＿＿＿</p>";
+        return "<div style='border:1.5px dashed #bbb;border-radius:12px;padding:12px 16px;margin:12px 0'><div style='white-space:nowrap'><b style='font-size:30px;vertical-align:middle'>"+esc(it.front)+"</b> <span style='vertical-align:middle'>"+esc(it.sub)+"</span> <span style='vertical-align:middle;background:#eef6f2;border-radius:999px;padding:2px 10px;white-space:nowrap'>部首："+esc(r[0]||"")+"</span></div>"+(wsWords(it)?"<div style='margin-top:4px'>造詞："+wsWords(it).split("、").map(function(x){return "<span style='white-space:nowrap'>"+esc(x)+"</span>"}).join("、")+"</div>":"")+"<div style='margin-top:8px;white-space:nowrap'>"+wsTrace(it,true)+wsCells(it,true)+"</div></div>"}
+      return "<div style='margin:14px 0;page-break-inside:avoid'><p style='font-size:22px;margin:0 0 6px'><b>"+esc(it.front)+"</b>（"+esc(it.sub)+"）</p>"+wsEnLine(it.front,true,true)+" "+wsEnLine(it.front,true,true)+" "+wsEnLine(it.front,true,false)+"</div>";
     }).join("")+"<hr><h3>答案</h3>"+wsItems.map(function(it){
       return "<p>"+esc(it.front)+"："+esc(it.back)+"（"+esc(it.extra)+"）</p>";
     }).join("");
