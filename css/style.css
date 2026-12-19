@@ -2957,3 +2957,32 @@ body.parent-page .del-account .del-open{color:#a8322a!important;border:2px solid
 .sim-fb.ok b{color:var(--green)}.sim-fb.no b{color:#b3412e}
 .sim-fb .sim-btn{margin-top:8px}
 .sim-none{margin:6px 0 0;font-weight:700}
+
+/* 多孩子檔案（36 號檔） */
+.kids-card{max-width:420px;text-align:left;max-height:88vh;overflow:auto}
+.kids-card h3{text-align:center}
+.kids-sub{text-align:center;font-size:14px;margin:4px 0 12px}
+.kids-list{display:grid;gap:8px;margin:0 0 12px}
+.kid-row{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:2px solid var(--line);border-radius:16px;background:#fff;text-align:left;font:inherit;color:inherit;cursor:pointer}
+button.kid-row:hover{border-color:var(--green2)}
+.kid-row.now{background:#eef8f3;border-color:#bfe0d3;cursor:default}
+.kid-art{flex:none;width:48px;height:48px;display:block}
+.kid-art svg{width:100%;height:100%}
+.kid-name{flex:1;min-width:0;font-weight:900;font-size:17px;line-height:1.3;color:var(--ink,#1f3b34);overflow-wrap:anywhere}
+.kid-name small{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
+.kid-now,.kid-go{flex:none;font-size:13px;font-weight:900;border-radius:999px;padding:4px 10px}
+.kid-now{background:var(--green2);color:#fff}
+.kid-go{background:#fff3da;color:var(--orange-d)}
+.kid-btns{flex:none;display:flex;gap:6px}
+.kid-btns .btn{min-height:40px;padding:6px 12px;font-size:14px;border-radius:12px}
+.kid-btns .kid-del{color:#b3412e;border-color:#f0c4bb}
+.kids-add,.kids-close{width:100%;min-height:50px;border-radius:16px;margin-top:8px;justify-content:center}
+.kids-empty,.kids-note{font-size:14px;font-weight:700;color:var(--muted);margin:4px 0 8px}
+.kids-entry{margin:10px 0}
+.kids-entry[hidden]{display:none}
+.kids-entry-t{font-weight:900;color:var(--green);margin:0 0 8px;font-size:15px}
+.kids-entry .kid-row{margin-bottom:8px}
+.pp-me-row{display:grid;grid-template-columns:1fr;gap:0}
+#petPanel .pp-me-row #ppChange{width:100%}
+#petPanel #ppKids{width:100%;height:auto;min-height:52px;margin-top:10px;border-radius:18px;font-size:clamp(14px,4.2vw,16px);white-space:nowrap;flex-direction:row}
+@media(max-width:360px){.kid-btns{flex-direction:column}}
