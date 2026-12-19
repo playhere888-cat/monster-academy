@@ -2905,3 +2905,21 @@ html .dots i:nth-child(2){width:54px}
 .rescue-form p{margin:8px 0 0;font-size:13px;color:#5b7a72;font-weight:700;line-height:1.5}
 .move-code{width:100%;min-height:70px;font-size:12px;margin-top:6px;border-radius:12px;border:2px solid #9fd3c7;padding:8px;box-sizing:border-box}
 #rescueSpare[hidden]{display:none}
+
+/* 刪除帳號 */
+.del-account h4{margin:0 0 6px;font-size:17px}
+.del-account p{margin:0 0 10px;line-height:1.6}
+.del-account .del-warn{color:#a8322a;font-weight:700}
+.del-account .del-open{border-color:#c2514a!important;color:#a8322a!important}
+.del-confirm.hidden{display:none}
+.del-confirm label{display:block;font-weight:700;margin:4px 0 6px}
+.del-confirm input{width:100%;max-width:240px;min-height:46px;border:2px solid #c2514a;border-radius:12px;padding:6px 12px;font-size:17px;box-sizing:border-box}
+.del-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.del-btns .btn{flex:1 1 140px;min-height:48px;justify-content:center}
+.del-go{background:#c2514a!important;color:#fff!important;border:0!important}
+.del-go:disabled{opacity:.45}
+.del-account .del-open[hidden]{display:none!important}
+body.parent-page .del-account .del-warn{color:#a8322a!important;font-weight:700}
+body.parent-page .del-btns .btn{font-size:16px!important}
+body.parent-page .del-account .del-open{color:#a8322a!important;border:2px solid #c2514a!important}
+.del-btns .btn{flex:1 1 100%}
