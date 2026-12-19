@@ -2817,9 +2817,9 @@ html.xmas .wr-card,html.fest-on .wr-card{background:#fffaf0}
 .ws-rad{margin-top:6px;display:grid;gap:2px}
 .ws-rad span{font-size:15px;color:#4a635e}
 .ws-cells{display:flex;gap:8px;flex:none}
-.ws-cell{width:64px;height:64px;border:2px solid #9db8b0;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;color:#2e8b74;background:linear-gradient(to right,transparent 49%,#d7e6e1 49%,#d7e6e1 51%,transparent 51%),linear-gradient(to bottom,transparent 49%,#d7e6e1 49%,#d7e6e1 51%,transparent 51%),#fff}
+.ws-words .w span.ws-cell{width:64px;height:64px;font-family:"DFKai-SB","BiauKai","KaiTi","標楷體",serif;line-height:1;border:2px solid #9db8b0;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:51px;font-weight:900;color:#2e8b74;background:linear-gradient(to right,transparent 49%,#d7e6e1 49%,#d7e6e1 51%,transparent 51%),linear-gradient(to bottom,transparent 49%,#d7e6e1 49%,#d7e6e1 51%,transparent 51%),#fff}
 .ws-cell:not(.demo){color:transparent}
-@media(max-width:480px){.ws-cell{width:52px;height:52px;font-size:30px}.ws-zh .w{gap:10px;padding:12px}}
+@media(max-width:480px){.ws-words .w span.ws-cell{width:52px;height:52px;font-size:42px}.ws-zh .w{gap:10px;padding:12px}}
 
 .parent-lock-wrap{background:linear-gradient(165deg,#e8f7f0,#fff6e0 55%,#ffe9ec);border:3px solid #bfe3d6;overflow:hidden;position:relative}
 .lock-guard{position:relative;height:104px;margin:2px auto 4px;max-width:340px}
