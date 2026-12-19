@@ -33,6 +33,19 @@ var css=document.createElement("style");css.textContent=[
 ".fold-off{display:none!important}",
 "body.parent-page #parents .report-stat b{font-size:30px}",
 "@media(max-width:560px){.ps-pet{flex-basis:70px;width:70px;height:70px}.ps-nums{grid-template-columns:repeat(2,1fr)}.parent-grid{grid-template-columns:repeat(2,1fr)}.pg-btn{min-height:96px}}",
+".ps-dash{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}",
+".ps-card{background:#fff;border:1.5px solid #e3eee8;border-radius:16px;padding:12px}",
+".ps-card h4{margin:0 0 10px;font-size:14px;color:#173f36}",
+".ps-bars{display:flex;align-items:flex-end;gap:6px;height:74px}",
+".ps-bars i{flex:1;background:linear-gradient(180deg,#2e8b74,#57b598);border-radius:6px 6px 2px 2px;min-height:4px;position:relative}",
+".ps-bars i.today{background:linear-gradient(180deg,#d9a441,#eec25e)}",
+".ps-days{display:flex;gap:6px;margin-top:5px}.ps-days span{flex:1;text-align:center;font-size:11px;color:#5b6872;font-weight:800}",
+".ps-subj{margin:7px 0}.ps-subj label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:#35564c}",
+".ps-track{height:9px;background:#edf3ef;border-radius:99px;overflow:hidden;margin-top:3px}",
+".ps-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#2e8b74,#57b598)}",
+".ps-fill.low{background:linear-gradient(90deg,#c97b84,#e0a3ab)}",
+".ps-empty{color:#5b6872;font-size:13px;font-weight:700}",
+"@media(max-width:560px){.ps-dash{grid-template-columns:1fr}}",
 "@media print{.parent-summary,.parent-grid{display:none!important}}"
 ].join("\n");document.head.appendChild(css);
 
@@ -77,8 +90,24 @@ function renderSummary(){
    if(typeof dayKeyOf==="function")today=(LS.days&&LS.days[dayKeyOf(new Date())])||0}
   if(typeof streakDays==="function")streak=streakDays();
  }catch(e){}
+ var dash="";
+ try{
+  var bars="",days="",max=1,vals=[];
+  for(var d=6;d>=0;d--){var dt=new Date();dt.setDate(dt.getDate()-d);
+   var v=(typeof LS!=="undefined"&&LS.days&&typeof dayKeyOf==="function")?(LS.days[dayKeyOf(dt)]||0):0;
+   vals.push(v);if(v>max)max=v;
+   days+='<span>'+(d===0?"今":"日一二三四五六"[dt.getDay()])+'</span>'}
+  vals.forEach(function(v,i){bars+='<i class="'+(i===6?"today":"")+'" style="height:'+Math.max(6,Math.round(v/max*100))+'%" title="'+v+' 題"></i>'});
+  var subj="";
+  if(typeof LS!=="undefined"&&LS.stats)Object.keys(LS.stats).forEach(function(s){
+   var st=LS.stats[s];if(!st||st.total<3)return;
+   var rate=Math.round(st.correct/st.total*100);
+   subj+='<div class="ps-subj"><label><span>'+esc(s)+'</span><span>'+rate+'%（'+st.correct+'/'+st.total+'）</span></label><div class="ps-track"><div class="ps-fill'+(rate<60?" low":"")+'" style="width:'+rate+'%"></div></div></div>'});
+  dash='<div class="ps-dash"><div class="ps-card"><h4>📊 近 7 天學習量</h4><div class="ps-bars">'+bars+'</div><div class="ps-days">'+days+'</div></div>'+
+   '<div class="ps-card"><h4>🎯 各科正確率</h4>'+(subj||'<div class="ps-empty">練習滿 3 題的科目會出現在這裡</div>')+'</div></div>';
+ }catch(e){}
  sum.innerHTML='<div class="ps-row"><div class="ps-pet">'+(art||"")+'</div><div class="ps-main"><b>'+esc(name)+'・'+esc(petName)+' '+esc(lv)+'</b><span>'+esc(grade)+'　今天已練習 '+today+' 題'+(today?"，做得很好！":"，還沒開始喔")+'</span></div></div>'+
- '<div class="ps-nums"><div><b>'+today+'</b><span>今日題數</span></div><div><b>'+streak+' 天</b><span>連續練習</span></div><div><b>★ '+stars+'</b><span>星星</span></div><div><b>'+wrong+' 題</b><span>錯題待重練</span></div></div>';
+ '<div class="ps-nums"><div><b>'+today+'</b><span>今日題數</span></div><div><b>'+streak+' 天</b><span>連續練習</span></div><div><b>★ '+stars+'</b><span>星星</span></div><div><b>'+wrong+' 題</b><span>錯題待重練</span></div></div>'+dash;
 }
 renderSummary();syncGrid("overview");
 if(window.__openParentPage){var _open=window.__openParentPage;
