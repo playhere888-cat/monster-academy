@@ -209,17 +209,17 @@ var BANK = {
    timed 計時挑戰秒數 · speed 速算秒數 · hint 提示方式 auto自動/button按鈕/none無
    ws 學習單數學題數 · stars 計時/速算三星與二星門檻 */
 var GRADE_DIFF={
-1:{focus:"注音拼讀・簡單國字・20 以內加減・生活常識",opts:3,quizMath:6,quizMixed:6,quizSubj:5,
+1:{focus:"注音拼讀・簡單國字・20 以內加減・生活常識",opts:3,quizMath:8,quizMixed:8,quizSubj:8,
    stage:4,daily:5,timed:90,speed:90,hint:"auto",ws:12,timedStars:[10,6],speedStars:[12,7]},
-2:{focus:"國字詞語・100 以內加減・乘法初步・時間金錢",opts:3,quizMath:8,quizMixed:8,quizSubj:6,
+2:{focus:"國字詞語・100 以內加減・乘法初步・時間金錢",opts:3,quizMath:9,quizMixed:9,quizSubj:9,
    stage:5,daily:6,timed:80,speed:75,hint:"button",ws:15,timedStars:[12,7],speedStars:[14,8]},
-3:{focus:"閱讀理解・乘除與分數初步・自然社會入門・英語基礎句型",opts:4,quizMath:10,quizMixed:10,quizSubj:6,
+3:{focus:"閱讀理解・乘除與分數初步・自然社會入門・英語基礎句型",opts:4,quizMath:10,quizMixed:10,quizSubj:10,
    stage:5,daily:8,timed:70,speed:70,hint:"button",ws:20,timedStars:[13,8],speedStars:[16,10]},
-4:{focus:"段落理解・兩位數乘除／面積周長／小數・英語日常對話",opts:4,quizMath:10,quizMixed:10,quizSubj:8,
+4:{focus:"段落理解・兩位數乘除／面積周長／小數・英語日常對話",opts:4,quizMath:12,quizMixed:12,quizSubj:12,
    stage:6,daily:8,timed:60,speed:60,hint:"button",ws:20,timedStars:[13,8],speedStars:[14,8]},
-5:{focus:"成語修辭與長文・異分母分數／小數乘除／體積・自然實驗・英語文法",opts:4,quizMath:12,quizMixed:12,quizSubj:8,
+5:{focus:"成語修辭與長文・異分母分數／小數乘除／體積・自然實驗・英語文法",opts:4,quizMath:13,quizMixed:13,quizSubj:13,
    stage:6,daily:10,timed:55,speed:55,hint:"none",ws:20,timedStars:[12,7],speedStars:[13,8]},
-6:{focus:"綜合閱讀寫作邏輯・比與比例／速率／圓・綜合應用・英語閱讀",opts:4,quizMath:12,quizMixed:12,quizSubj:8,
+6:{focus:"綜合閱讀寫作邏輯・比與比例／速率／圓・綜合應用・英語閱讀",opts:4,quizMath:15,quizMixed:15,quizSubj:15,
    stage:8,daily:10,timed:50,speed:50,hint:"none",ws:24,timedStars:[11,6],speedStars:[11,7]}
 };
 function diffOf(g){return GRADE_DIFF[g]||GRADE_DIFF[3]}

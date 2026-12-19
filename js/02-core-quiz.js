@@ -481,7 +481,7 @@ return shuffle(qs);
   if(quizSubject==="綜合"){
     var mathN=Math.max(2,Math.round(d.quizMixed/3)),bankN=d.quizMixed-mathN;
  subjectsOf(quizGrade).forEach(function(s){
-preferFresh(shuffle(BANK[quizGrade][s])).slice(0,3).forEach(function(q){
+preferFresh(shuffle(BANK[quizGrade][s])).slice(0,6).forEach(function(q){
         qs.push({q:q[0],opts:q[1],ans:q[2],ex:q[3],subj:s,diff:q[4]||2});
       });
     });
