@@ -68,11 +68,46 @@ var COND_DEFS={
   contestPct:{label:"競賽模擬分數",unit:"分（%）",cumulative:false,
     value:function(){var m=0;(LS.contests||[]).forEach(function(c){if(c.pct>m)m=c.pct});return m}},
   learned:{label:"錯題學會數",unit:"題",cumulative:true,
-    value:function(){return LS.learned}}
+    value:function(){return LS.learned}},
+  /* 2026-12-19 新增條件 */
+  subjCorrect:{label:"指定科目答對題數",unit:"題",cumulative:true,needSubj:true,
+    value:function(r){var st=LS.stats[(r&&r.subj)||"國語"];return st?st.correct:0}},
+  monthCorrect:{label:"本月答對題數",unit:"題",cumulative:false,
+    value:function(){var b=LS.monthly[monthKeyOf(Date.now())];return b?b.correct:0}},
+  accuracy:{label:"正確率",unit:"%",cumulative:false,ratio:true,maxTarget:100,minTotal:20,
+    value:function(r){
+      var c=0,t=0;Object.keys(LS.stats).forEach(function(k){c+=LS.stats[k].correct;t+=LS.stats[k].total});
+      if(!r)return 0;
+      var dt=t-(r.baseTotal||0),dc=c-(r.baseline||0);
+      return dt>=20?Math.round(Math.max(0,dc)/dt*100):0;
+    },
+    totals:function(){var c=0,t=0;Object.keys(LS.stats).forEach(function(k){c+=LS.stats[k].correct;t+=LS.stats[k].total});return{c:c,t:t}}},
+  worldFrag:{label:"世界地圖碎片數",unit:"塊",cumulative:true,
+    value:function(){return worldAllGrades("frag")}},
+  worldBadge:{label:"世界地圖徽章數",unit:"枚",cumulative:true,
+    value:function(){return worldAllGrades("badge")}}
 };
+var RULE_SUBJS=["國語","數學","英文","生活","自然","社會"];
+/* 世界地圖在 14 號檔：各年級加總，還沒載入時回傳 0 */
+function worldAllGrades(kind){
+  if(typeof plusState!=="function"||typeof worldFragments!=="function")return 0;
+  var w=plusState().world||{},n=0;
+  Object.keys(w).forEach(function(g){
+    g=Number(g);if(!(g>=1&&g<=6))return;
+    n+=kind==="badge"?worldBadges(g):worldFragments(g);
+  });
+  return n;
+}
+/* 建立或重設規則時的起點：累計型記當下數值；正確率記當下的答對數與作答數 */
+function ruleBaseline(r){
+  var def=COND_DEFS[r.cond]||COND_DEFS.correct;
+  if(def.ratio){var tt=def.totals();r.baseline=tt.c;r.baseTotal=tt.t;return}
+  r.baseTotal=0;
+  r.baseline=def.cumulative?def.value(r):0;
+}
 function ruleProgress(r){
   var def=COND_DEFS[r.cond]||COND_DEFS.correct;
-  var cur=def.cumulative?Math.max(0,def.value()-(r.baseline||0)):def.value();
+  var cur=def.ratio?def.value(r):def.cumulative?Math.max(0,def.value(r)-(r.baseline||0)):def.value(r);
   return Math.min(cur,r.target);
 }
 function isPayKind(k){return k==="coins"||k==="stars"}
@@ -85,6 +120,8 @@ function ruleStatus(r){
 }
 function condText(r){
   var def=COND_DEFS[r.cond]||COND_DEFS.correct;
+  if(def.needSubj)return (r.subj||"國語")+"答對題數達到 "+r.target+" 題";
+  if(def.ratio)return "正確率達到 "+r.target+"%（從設定起至少答 20 題）";
   return def.label+"達到 "+r.target+" "+def.unit;
 }
 function rewardText(r){
@@ -160,8 +197,14 @@ function renderGoals(){
       '<span class="goal-reward">獎勵：'+esc(rewardText(r))+'</span>'+
       '<div class="goal-bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="'+esc(condText(r))+'進度"><i style="width:'+pct+'%"></i></div>'+
       '<span class="goal-meta">'+(done?(isPayKind(r.kind)?"已達成！獎勵已自動發給你 ★":"已達成！找家長兌換獎勵吧 ★"):
-        "目前 "+prog+" / "+r.target+" "+def.unit+"，還差 "+(r.target-prog)+" "+def.unit)+'</span></div>';
+        ratioMeta(r,prog)||("目前 "+prog+" / "+r.target+" "+def.unit+"，還差 "+(r.target-prog)+" "+def.unit))+'</span></div>';
   }).join("");
+}
+function ratioMeta(r,prog){
+  var def=COND_DEFS[r.cond];if(!def||!def.ratio)return "";
+  var tt=def.totals(),n=Math.max(0,tt.t-(r.baseTotal||0));
+  if(n<20)return "已答 "+n+" 題，再答 "+(20-n)+" 題就開始算正確率";
+  return "目前正確率 "+prog+"%（已答 "+n+" 題），目標 "+r.target+"%";
 }
 function renderPetBadges(){
   var pill=$("petPill");
@@ -249,6 +292,14 @@ function ruleAction(id,act){
   }
   renderRules();renderGoals();renderPetBadges();
 }
+function syncRuleFormCond(){
+  var def=COND_DEFS[$("ruleCond").value]||COND_DEFS.correct;
+  $("ruleSubjField").classList.toggle("hidden",!def.needSubj);
+  var t=$("ruleTarget");
+  t.max=def.maxTarget||10000;
+  if(def.maxTarget&&Number(t.value)>def.maxTarget)t.value=90;
+  $("ruleTargetLabel").textContent=def.ratio?"目標正確率（%）":"目標數字（"+def.unit+"）";
+}
 function syncRuleFormKind(){
   var kind=$("ruleKind").value;
   var pay=isPayKind(kind);
@@ -263,6 +314,7 @@ function syncRuleFormKind(){
 function startEditRule(r){
   editingRuleId=r.id;deleteArmId=null;
   $("ruleCond").value=r.cond;$("ruleTarget").value=r.target;
+  $("ruleSubj").value=r.subj||"國語";syncRuleFormCond();
   $("ruleKind").value=r.kind;$("ruleReward").value=r.reward;
   $("ruleBadge").value=r.badge||"trophy";$("ruleEnabled").checked=!!r.enabled;
   syncRuleFormKind();
@@ -292,6 +344,9 @@ function saveRule(){
   if(!def){$("ruleFormMsg").textContent="請先選達成條件。";return}
   if(target<1){$("ruleFormMsg").textContent="目標數字至少要是 1。";$("ruleTarget").focus();return}
   if(cond==="contestPct"&&target>100){$("ruleFormMsg").textContent="競賽分數目標最多 100 分。";return}
+  if(def&&def.ratio&&target>100){$("ruleFormMsg").textContent="正確率目標最多 100%。";$("ruleTarget").focus();return}
+  var subj=def&&def.needSubj?$("ruleSubj").value:"";
+  if(subj&&RULE_SUBJS.indexOf(subj)<0)subj="國語";
   if(!reward){
     reward=kind==="badge"?"努力徽章":kind==="accessory"?"閃亮配件":"";
     if(!reward){$("ruleFormMsg").textContent="請填獎勵內容，例如「週末多玩 30 分鐘」。";$("ruleReward").focus();return}
@@ -301,21 +356,22 @@ function saveRule(){
   if(editingRuleId){
     var r=findRule(editingRuleId);
     if(r){
-      if(r.cond!==cond||r.achievedAt||r.kind!==kind&&(isPayKind(r.kind)||isPayKind(kind))){
-        r.baseline=def.cumulative?def.value():0;
+      if(r.cond!==cond||(r.subj||"")!==subj||r.achievedAt||r.kind!==kind&&(isPayKind(r.kind)||isPayKind(kind))){
+        r.cond=cond;r.subj=subj;ruleBaseline(r);
         r.achievedAt=null;r.redeemedAt=null;
         LS.badges=LS.badges.filter(function(b){return b.rewardId!==r.id});
       }
-      r.cond=cond;r.target=target;r.kind=kind;r.reward=reward;
+      r.cond=cond;r.subj=subj;r.target=target;r.kind=kind;r.reward=reward;
       r.badge=$("ruleBadge").value;r.enabled=enabled;
       toast("獎勵規則已更新");
     }
     cancelEditRule();
   }else{
-    LS.rewards.push({id:"r"+Date.now().toString(36)+Math.floor(Math.random()*999),
-      cond:cond,target:target,kind:kind,reward:reward,badge:$("ruleBadge").value,
+    var nr={id:"r"+Date.now().toString(36)+Math.floor(Math.random()*999),
+      cond:cond,subj:subj,target:target,kind:kind,reward:reward,badge:$("ruleBadge").value,
       enabled:enabled,createdAt:Date.now(),
-      baseline:def.cumulative?def.value():0,achievedAt:null,redeemedAt:null});
+      baseline:0,baseTotal:0,achievedAt:null,redeemedAt:null};
+    ruleBaseline(nr);LS.rewards.push(nr);
     toast("獎勵規則已新增，孩子端看得到目標了");
   }
   renderRules();renderGoals();renderPetBadges();
@@ -326,7 +382,10 @@ var RULE_PRESETS=[
   {cond:"streak",target:5,kind:"text",reward:"選一本喜歡的故事書",badge:"star"},
   {cond:"stageStars",target:10,kind:"badge",reward:"闖關小達人徽章",badge:"trophy"},
   {cond:"correct",target:30,kind:"stars",reward:"5",badge:"star"},
-  {cond:"streak",target:3,kind:"coins",reward:"30",badge:"trophy"}
+  {cond:"streak",target:3,kind:"coins",reward:"30",badge:"trophy"},
+  {cond:"subjCorrect",subj:"數學",target:30,kind:"stars",reward:"10",badge:"star"},
+  {cond:"accuracy",target:90,kind:"text",reward:"挑一個喜歡的點心",badge:"cookie"},
+  {cond:"worldBadge",target:2,kind:"coins",reward:"50",badge:"rocket"}
 ];
 
 /* ── 家長後台第一步（同台裝置）：積分總覽＋試題對錯明細 ── */
@@ -880,11 +939,12 @@ function sanitizeAdminData(data){
     .filter(function(r){return r&&COND_DEFS[r.cond]})
     .map(function(r){
       return{id:str(r.id,30)||("r"+Math.random().toString(36).slice(2,9)),
-        cond:r.cond,target:Math.max(1,Math.min(10000,num(r.target)||1)),
+        cond:r.cond,subj:RULE_SUBJS.indexOf(r.subj)>=0?r.subj:(COND_DEFS[r.cond].needSubj?"國語":""),
+        target:Math.max(1,Math.min(COND_DEFS[r.cond].maxTarget||10000,num(r.target)||1)),
         kind:["text","badge","accessory","coins","stars"].indexOf(r.kind)>=0?r.kind:"text",
         reward:str(r.reward,40)||"獎勵",badge:str(r.badge,20)||"trophy",
         enabled:r.enabled!==false,createdAt:num(r.createdAt),
-        baseline:num(r.baseline),achievedAt:num(r.achievedAt)||null,
+        baseline:num(r.baseline),baseTotal:num(r.baseTotal),achievedAt:num(r.achievedAt)||null,
         redeemedAt:num(r.redeemedAt)||null};
     });
   LS.badges=(data&&Array.isArray(data.badges)?data.badges:[]).slice(-30)
@@ -969,13 +1029,14 @@ $("downloadMonthly").onclick=function(){
   toast("月報已下載，可以列印或傳給家人");
 };
 $("ruleKind").onchange=syncRuleFormKind;
+$("ruleCond").onchange=syncRuleFormCond;
 $("ruleSave").onclick=saveRule;
 $("ruleCancel").onclick=function(){cancelEditRule();renderRules()};
 document.querySelectorAll("[data-preset]").forEach(function(b){
   b.onclick=function(){
     var p=RULE_PRESETS[Number(b.dataset.preset)];
     cancelEditRule();
-    $("ruleCond").value=p.cond;$("ruleTarget").value=p.target;
+    $("ruleCond").value=p.cond;$("ruleSubj").value=p.subj||"國語";syncRuleFormCond();$("ruleTarget").value=p.target;
     $("ruleKind").value=p.kind;$("ruleReward").value=p.reward;
     $("ruleBadge").value=p.badge;$("ruleEnabled").checked=true;
     syncRuleFormKind();

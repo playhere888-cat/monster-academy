@@ -363,7 +363,7 @@ window.__gatePick=function(kind,val,btn){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261219w4">
+<link rel="stylesheet" href="css/style.css?v=20261219w5">
 </head>
 <body class="gate-open">
 <svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
@@ -1430,6 +1430,9 @@ window.__gatePick=function(kind,val,btn){
             <button class="btn ghost" type="button" data-preset="2">範本：闖關星星 10 顆 → 怪獸徽章</button>
             <button class="btn ghost" type="button" data-preset="3">範本：答對 30 題 → 送 5 顆星星</button>
             <button class="btn ghost" type="button" data-preset="4">範本：連續 3 天 → 送 30 枚金幣</button>
+            <button class="btn ghost" type="button" data-preset="5">範本：數學答對 30 題 → 送 10 顆星星</button>
+            <button class="btn ghost" type="button" data-preset="6">範本：正確率 90% → 挑一個點心</button>
+            <button class="btn ghost" type="button" data-preset="7">範本：世界地圖 2 枚徽章 → 送 50 枚金幣</button>
           </div>
           <div class="admin-grid">
             <div class="admin-field"><label for="ruleCond">達成條件</label>
@@ -1439,8 +1442,18 @@ window.__gatePick=function(kind,val,btn){
                 <option value="stageStars">闖關星星數</option>
                 <option value="contestPct">競賽模擬分數（%）</option>
                 <option value="learned">錯題學會數</option>
+                <option value="subjCorrect">指定科目答對題數</option>
+                <option value="monthCorrect">本月答對題數</option>
+                <option value="accuracy">正確率（%）</option>
+                <option value="worldFrag">世界地圖碎片數</option>
+                <option value="worldBadge">世界地圖徽章數</option>
               </select></div>
-            <div class="admin-field"><label for="ruleTarget">目標數字</label>
+            <div class="admin-field hidden" id="ruleSubjField"><label for="ruleSubj">哪一科</label>
+              <select id="ruleSubj">
+                <option>國語</option><option>數學</option><option>英文</option>
+                <option>生活</option><option>自然</option><option>社會</option>
+              </select></div>
+            <div class="admin-field"><label for="ruleTarget" id="ruleTargetLabel">目標數字（題）</label>
               <input id="ruleTarget" type="number" min="1" max="10000" step="1" value="50"></div>
             <div class="admin-field"><label for="ruleKind">獎勵類型</label>
               <select id="ruleKind">
@@ -1566,6 +1579,7 @@ window.__gatePick=function(kind,val,btn){
     <details class="parent-box" id="updateLog" open><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>更新優化項目（最近更新）</summary>
       <p style="margin:4px 0 0;color:var(--muted);font-weight:700">怪獸學院持續更新中，這裡列最近的更新與優化，讓家長知道孩子玩到的內容有什麼變化。</p>
       <ul class="update-list">
+        <li><span class="update-date">2026/12/19</span><div><b>家長獎勵新增 5 種達成條件</b><p>獎勵規則除了答對題數、連續天數、闖關星星、競賽分數、錯題學會數，現在也可以設：指定科目答對題數（例如數學答對 30 題）、本月答對題數、正確率（從設定起至少答 20 題才開始算）、世界地圖碎片數、世界地圖徽章數。另外新增 3 個範本：數學答對 30 題送 10 顆星星、正確率 90% 挑一個點心、世界地圖 2 枚徽章送 50 枚金幣。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>舊網址 12/26 起停用，以新網址為主</b><p>2026/12/26 00:00 起，打開舊網址（playhere888-cat.github.io/monster-academy）會直接轉到新網址 https://monster-academy.onrender.com ，並自動帶上這台裝置存的進度，不會歸零。在那之前打開舊網址，會跳出搬家視窗，可以先搬。主畫面捷徑請改加新網址。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>怪獸學院搬新家：monster-academy.onrender.com</b><p>網站搬到新網址 https://monster-academy.onrender.com 。在舊網址打開時，會直接跳出搬家視窗，按「帶著進度搬過去」，按一下就會把目前的進度一起帶到新網址，不用重新開始；也可以用家長專區的進度碼複製、貼上還原。舊網址暫時保留，搬過去之後記得把新網址加到主畫面。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>世界地圖改成故事冒險，和「闖關」分開</b><p>每個地點（故事森林、數字山谷、字母港…）有 3 段冒險，每段 1–2 年級 3 題、3–6 年級 5 題；第 3 段最後一題是守護者大題。3–6 年級每段有 3 顆愛心，答錯扣一顆、用完換一批題目重來；1–2 年級答錯不扣，看懂解析再繼續。答對自動往前走。首次完成第 1、2 段各得 1 塊星星碎片，第 3 段得 2 塊和地點徽章，另外也會拿到星星和金幣；前一個地點完成第 1 段就開放下一站，完成 3 個地點開放飛船核心。原本的闖關成績會換算一次（通過幾關就算完成幾段），之後兩邊各算各的。答題一樣會記進學習紀錄和錯題本。</p></div></li>
@@ -1808,26 +1822,26 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </footer>
 
-<script src="js/01-question-bank.js?v=20261219w4"></script>
+<script src="js/01-question-bank.js?v=20261219w5"></script>
 
-<script src="js/02-core-quiz.js?v=20261219w4"></script>
-<script src="js/03-pets.js?v=20261219w4"></script>
-<script src="js/04-challenge.js?v=20261219w4"></script>
-<script src="js/05-progress.js?v=20261219w4"></script>
+<script src="js/02-core-quiz.js?v=20261219w5"></script>
+<script src="js/03-pets.js?v=20261219w5"></script>
+<script src="js/04-challenge.js?v=20261219w5"></script>
+<script src="js/05-progress.js?v=20261219w5"></script>
 
-<script src="js/06-training.js?v=20261219w4"></script>
+<script src="js/06-training.js?v=20261219w5"></script>
 
-<script src="js/07-contest.js?v=20261219w4"></script>
+<script src="js/07-contest.js?v=20261219w5"></script>
 
-<script src="js/08-speak-report-admin.js?v=20261219w4"></script>
+<script src="js/08-speak-report-admin.js?v=20261219w5"></script>
 
-<script src="js/09-add-to-home.js?v=20261219w4"></script>
+<script src="js/09-add-to-home.js?v=20261219w5"></script>
 
-<script src="js/10-eye-care.js?v=20261219w4"></script>
+<script src="js/10-eye-care.js?v=20261219w5"></script>
 
-<script src="js/11-festival.js?v=20261219w4"></script>
+<script src="js/11-festival.js?v=20261219w5"></script>
 
-<script src="js/12-stats-message.js?v=20261219w4"></script>
+<script src="js/12-stats-message.js?v=20261219w5"></script>
 
 
 <!-- 自行設計怪獸 -->
@@ -1860,20 +1874,20 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </div>
 
-<script src="js/13-pet-designer.js?v=20261219w4"></script>
+<script src="js/13-pet-designer.js?v=20261219w5"></script>
 
-<script src="js/14-adventure.js?v=20261219w4"></script>
+<script src="js/14-adventure.js?v=20261219w5"></script>
 
-<script src="js/15-trial.js?v=20261219w4"></script>
-<script src="js/16-question-dedup.js?v=20261219w4"></script>
-<script src="js/17-preview.js?v=20261219w4"></script>
-<script src="js/18-parent-page.js?v=20261219w4"></script>
-<script src="js/19-festival-entry.js?v=20261219w4"></script>
-<script src="js/20-parent-plan.js?v=20261219w4"></script>
-<script src="js/21-autosave.js?v=20261219w4"></script>
-<script src="js/22-textbook-progress.js?v=20261219w4"></script>
-<script src="js/23-page-tabs.js?v=20261219w4"></script>
-<script src="js/24-layout-fit.js?v=20261219w4"></script>
-<script src="js/25-letters.js?v=20261219w4"></script>
-<script src="js/26-auto-next.js?v=20261219w4"></script>
-<script src="js/27-move-host.js?v=20261219w4"></script></body></html>
+<script src="js/15-trial.js?v=20261219w5"></script>
+<script src="js/16-question-dedup.js?v=20261219w5"></script>
+<script src="js/17-preview.js?v=20261219w5"></script>
+<script src="js/18-parent-page.js?v=20261219w5"></script>
+<script src="js/19-festival-entry.js?v=20261219w5"></script>
+<script src="js/20-parent-plan.js?v=20261219w5"></script>
+<script src="js/21-autosave.js?v=20261219w5"></script>
+<script src="js/22-textbook-progress.js?v=20261219w5"></script>
+<script src="js/23-page-tabs.js?v=20261219w5"></script>
+<script src="js/24-layout-fit.js?v=20261219w5"></script>
+<script src="js/25-letters.js?v=20261219w5"></script>
+<script src="js/26-auto-next.js?v=20261219w5"></script>
+<script src="js/27-move-host.js?v=20261219w5"></script></body></html>
