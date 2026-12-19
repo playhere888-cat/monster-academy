@@ -429,8 +429,10 @@ window.petFitWrap=petFitWrap;
 function evoLayer(stage,petId,festOnly){
   /* 節慶期間全站免費穿節慶套裝；節慶過後只有在商店買下並穿上的套裝才會出現。
      festOnly：只畫某個節慶套裝（商店圖示用） */
-  var fest=festOnly||window.__festAccessory||(typeof window.__petFestOutfit==="function"?window.__petFestOutfit():null)||null;
-  var xmas=festOnly?festOnly==="xmas":(document.documentElement.classList.contains("xmas")||fest==="xmas");
+  /* 自己在衣櫥穿上的套裝優先；沒穿才換上當季節慶免費的那套（不會兩套疊在一起） */
+  var worn=typeof window.__petFestOutfit==="function"?window.__petFestOutfit():null;
+  var fest=festOnly||worn||window.__festAccessory||null;
+  var xmas=festOnly||worn?fest==="xmas":(document.documentElement.classList.contains("xmas")||fest==="xmas");
   if(stage<=0&&!xmas&&!fest)return "";
   if(festOnly)stage=0;
   var parts="";
