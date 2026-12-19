@@ -1,0 +1,324 @@
+/* 43：雲端同步前端＋AI適性診斷＋英文語音升級（2026-12-19）
+   雲端：家長帳號（email+密碼）登入後進度上傳/下載，後端為 cloud/ 的
+   Cloudflare Workers+D1（免費方案）；未部署/未登入時完全維持裝置版。
+   適性：依作答明細與錯題本診斷弱點，自動排 7 天路徑，可一鍵套用弱點專練。
+   語音：挑最佳英文語音、慢速示範、同音字/縮寫正規化、逐字模糊評分與回饋。 */
+(function(){
+"use strict";
+function el(id){return document.getElementById(id)}
+function esc2(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+/* ───────── 英文語音升級 ───────── */
+var HOMO={their:"there",there:"there",theyre:"there",to:"to",too:"to",two:"to",
+  for:"for",four:"for",by:"by",buy:"by",bye:"by",see:"see",sea:"see",
+  hear:"hear",here:"here",right:"right",write:"right",know:"know",no:"no",
+  new:"new",knew:"new",one:"one",won:"one",sun:"sun",son:"sun",
+  week:"week",weak:"week",hour:"hour",our:"hour",where:"where",wear:"where",
+  i:"i",eye:"i",you:"you",u:"you",are:"are",r:"are",be:"be",bee:"be"};
+function norm2(s){
+  return String(s||"").toLowerCase()
+    .replace(/’/g,"'").replace(/n't\b/g," not").replace(/'re\b/g," are")
+    .replace(/'m\b/g," am").replace(/'ll\b/g," will").replace(/'ve\b/g," have")
+    .replace(/'s\b/g," is").replace(/'d\b/g," would").replace(/'/g,"")
+    .replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()
+    .split(" ").map(function(w){return HOMO[w]||w}).join(" ");
+}
+function wordSim(a,b){
+  if(a===b)return 1;
+  if(typeof editDistance!=="function")return 0;
+  var d=editDistance(a,b),m=Math.max(a.length,b.length);
+  return m?Math.max(0,1-d/m):0;
+}
+/* 逐字對齊評分：每字找最像的聽到字，平均相似度換星（比舊版整句比例更準） */
+window.__scoreSpeak2=function(target,heardList){
+  var t=norm2(target).split(" ").filter(Boolean),best=0,bestMiss=[];
+  (heardList||[]).forEach(function(h){
+    var hw=norm2(h).split(" ").filter(Boolean);if(!hw.length||!t.length)return;
+    var sum=0,miss=[];
+    t.forEach(function(w){
+      var s=0;hw.forEach(function(x){s=Math.max(s,wordSim(w,x))});
+      sum+=s;if(s<0.75)miss.push(w);
+    });
+    var ratio=sum/t.length;
+    var stars=ratio>=0.92?3:ratio>=0.68?2:ratio>=0.4?1:0;
+    if(stars>best||(stars===best&&miss.length<bestMiss.length)){best=stars;bestMiss=miss}
+  });
+  return{stars:best,miss:bestMiss};
+};
+if(typeof scoreSpeak==="function"){
+  var _score=scoreSpeak;
+  scoreSpeak=function(target,heardList){
+    var r=window.__scoreSpeak2(target,heardList);
+    window.__lastSpeakMiss=r.miss;
+    return Math.max(r.stars,_score(target,heardList));
+  };
+}
+/* 唸完後補一句：哪個字再練一次 */
+if(typeof recordSpeak==="function"){
+  var _rec=recordSpeak;
+  recordSpeak=function(stars,item,source,heardText){
+    _rec(stars,item,source,heardText);
+    var miss=window.__lastSpeakMiss||[];
+    var fb=el("speakFeedback");
+    if(fb&&source==="recognition"&&miss.length&&stars<3)
+      fb.textContent+=" 再練這個字："+miss.slice(0,3).join("、")+"，聽一次示範跟著唸。";
+    window.__lastSpeakMiss=[];
+  };
+}
+/* 最佳英文語音＋慢速示範 */
+function bestEnVoice(){
+  if(!("speechSynthesis" in window))return null;
+  var vs=window.speechSynthesis.getVoices()||[];
+  var pref=["Google US English","Samantha","Microsoft Aria","Microsoft Jenny",
+    "Karen","Daniel","Google UK English Female"];
+  for(var i=0;i<pref.length;i++)
+    for(var j=0;j<vs.length;j++)if(vs[j].name.indexOf(pref[i])>=0)return vs[j];
+  var en=vs.filter(function(v){return /^en[-_]/i.test(v.lang||"")});
+  return en.filter(function(v){return /en[-_]US/i.test(v.lang)})[0]||en[0]||null;
+}
+window.speakEnSlow=function(text){
+  if(!("speechSynthesis" in window))return false;
+  try{
+    window.speechSynthesis.cancel();
+    var words=String(text).trim().split(/\s+/);
+    /* 先逐字慢唸（句子才拆），再整句正常唸一次 */
+    if(words.length>1&&words.length<=8){
+      var u1=new SpeechSynthesisUtterance(words.join(" … "));
+      u1.lang="en-US";u1.rate=0.55;u1.voice=bestEnVoice();
+      window.speechSynthesis.speak(u1);
+    }
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang="en-US";u.rate=words.length>1?0.8:0.7;u.voice=bestEnVoice();
+    window.speechSynthesis.speak(u);
+    return true;
+  }catch(e){return false}
+};
+if(typeof speakText==="function"){
+  var _speak=speakText;
+  speakText=function(text,lang){
+    if(/^en/i.test(lang||"")&&("speechSynthesis" in window)){
+      try{
+        window.speechSynthesis.cancel();
+        var u=new SpeechSynthesisUtterance(text);
+        u.lang="en-US";u.voice=bestEnVoice();
+        u.rate=(typeof currentGrade==="number"&&currentGrade<=2)?0.8:0.88;
+        u.pitch=1.05;
+        window.speechSynthesis.speak(u);
+        return true;
+      }catch(e){}
+    }
+    return _speak(text,lang);
+  };
+}
+function addSlowBtn(){
+  var listen=el("speakListen");
+  if(!listen||el("speakSlow"))return;
+  var b=document.createElement("button");
+  b.type="button";b.id="speakSlow";b.className=listen.className;
+  b.textContent="🐢 慢速示範";
+  b.onclick=function(){
+    if(typeof currentSpeakItem==="function"&&!window.speakEnSlow(currentSpeakItem().text))
+      if(window.toast)toast("這台裝置沒有語音功能，請大人唸給你聽喔");
+  };
+  listen.parentNode.insertBefore(b,listen.nextSibling);
+}
+
+/* ───────── AI 適性診斷：弱點路徑自動排程 ───────── */
+function diagnose(){
+  var log=(typeof LS!=="undefined"&&Array.isArray(LS.answerLog))?LS.answerLog:[];
+  var wrong=(typeof LS!=="undefined"&&Array.isArray(LS.wrong))?LS.wrong:[];
+  var stat={};
+  log.forEach(function(a,i){
+    if(!a||!a.subj)return;
+    var unit=a.unit||(a.subj+"複習"),k=a.subj+"|"+unit;
+    var s=stat[k]||(stat[k]={subj:a.subj,unit:unit,total:0,correct:0,recentWrong:0});
+    s.total++;if(a.right)s.correct++;else if(i<60)s.recentWrong++;
+  });
+  wrong.forEach(function(w){
+    if(!w)return;
+    var subj=w.subj||"綜合",unit=w.unit||(subj+"複習"),k=subj+"|"+unit;
+    var s=stat[k]||(stat[k]={subj:subj,unit:unit,total:0,correct:0,recentWrong:0});
+    s.wrongBook=(s.wrongBook||0)+1;
+  });
+  var rows=Object.keys(stat).map(function(k){
+    var s=stat[k];
+    s.acc=s.total?Math.round(s.correct/s.total*100):null;
+    /* 弱點分數：答對率越低、近期錯越多、錯題本越多，分數越高 */
+    s.score=(s.acc==null?30:(100-s.acc))*0.6+s.recentWrong*6+(s.wrongBook||0)*8
+      +Math.min(20,s.total);
+    return s;
+  }).filter(function(s){return s.total>=3||(s.wrongBook||0)>=2})
+    .sort(function(a,b){return b.score-a.score});
+  return rows;
+}
+window.__diagnose=diagnose;
+function plan7(rows){
+  var days=["今天","明天","第 3 天","第 4 天","第 5 天","第 6 天","第 7 天"];
+  var top=rows.slice(0,4);
+  if(!top.length)return[];
+  return days.map(function(d,i){
+    var r=top[i%top.length];
+    var count=i<2?10:8;
+    return{day:d,subj:r.subj,unit:r.unit,count:count,
+      why:r.acc==null?"錯題本待重練":("答對率 "+r.acc+"%（"+r.correct+"/"+r.total+"）")};
+  });
+}
+function renderAdaptive(){
+  var host=el("weakAssignSettings");
+  if(!host||el("adaptiveBox"))return;
+  var box=document.createElement("div");
+  box.id="adaptiveBox";box.className="progress-code";
+  host.parentNode.insertBefore(box,host);
+  var rows=diagnose(),plan=plan7(rows);
+  if(!plan.length){
+    box.innerHTML="<h4 style=\"color:var(--green);font-size:19px;margin:0 0 6px\">🤖 適性診斷・弱點路徑</h4>"+
+      "<p class=\"visit-note\">練習紀錄還不夠（每個單元至少答 3 題），先讓孩子正常練習幾天，這裡會自動診斷弱點並排好 7 天專練路徑，不用家長手動指派。</p>";
+    return;
+  }
+  var html="<h4 style=\"color:var(--green);font-size:19px;margin:0 0 6px\">🤖 適性診斷・弱點路徑（自動排程）</h4>"+
+    "<p class=\"visit-note\">依最近作答與錯題本自動診斷：最需要加強的是 <b>"+
+    esc2(rows[0].subj)+"・"+esc2(rows[0].unit)+"</b>。已排好 7 天路徑，點「套用今天的專練」就指定給孩子。</p><ul style=\"margin:8px 0;padding-left:20px;line-height:1.9\">";
+  plan.forEach(function(p){
+    html+="<li><b>"+p.day+"</b>："+esc2(p.subj)+"・"+esc2(p.unit)+" "+p.count+" 題（"+esc2(p.why)+"）</li>";
+  });
+  html+="</ul><div class=\"qactions\"><button class=\"btn solid\" id=\"adaptiveApply\" type=\"button\">套用今天的專練</button></div>"+
+    "<p class=\"cloud-status\" id=\"adaptiveStatus\" role=\"status\"></p>";
+  box.innerHTML=html;
+  el("adaptiveApply").onclick=function(){
+    var p=plan[0];
+    try{
+      if(typeof plusState==="function"){
+        plusState().weak={grade:(typeof currentGrade==="number"?currentGrade:3),
+          subject:p.subj,unit:p.unit,count:p.count,
+          note:"適性診斷自動排程："+p.why,active:true,assignedAt:Date.now(),done:0,correct:0,completedAt:0,auto:true};
+      }
+      if(typeof renderWeakChild==="function")renderWeakChild();
+      el("adaptiveStatus").textContent="已指定："+p.subj+"・"+p.unit+" "+p.count+" 題，孩子到「大冒險」就能開始專練。";
+      if(window.toast)toast("已套用今日弱點專練");
+    }catch(e){el("adaptiveStatus").textContent="套用失敗，請改用下方手動指定。"}
+  };
+}
+
+/* ───────── 雲端跨裝置同步（前端串接） ───────── */
+var CLOUD_KEY="ma-cloud-v1";
+function cloudState(){
+  try{return JSON.parse(localStorage.getItem(CLOUD_KEY)||"{}")}catch(e){return{}}
+}
+function cloudSaveState(s){
+  try{localStorage.setItem(CLOUD_KEY,JSON.stringify(s))}catch(e){}
+}
+function cloudApi(path,opts){
+  var s=cloudState();
+  if(!s.api)throw new Error("尚未設定雲端網址");
+  opts=opts||{};
+  var headers={"Content-Type":"application/json"};
+  if(s.token)headers.Authorization="Bearer "+s.token;
+  return fetch(s.api.replace(/\/+$/,"")+path,{
+    method:opts.method||"GET",headers:headers,
+    body:opts.body?JSON.stringify(opts.body):undefined
+  }).then(function(r){
+    return r.json().catch(function(){return{}}).then(function(d){
+      if(!r.ok)throw new Error(d.error||("雲端回應錯誤（"+r.status+"）"));
+      return d;
+    });
+  });
+}
+function renderCloud(){
+  var host=el("cloudParentBox");
+  if(!host||el("cloudSyncBox"))return;
+  var s=cloudState();
+  var box=document.createElement("div");
+  box.id="cloudSyncBox";
+  box.innerHTML=
+    "<h4 style=\"color:var(--green);font-size:19px;margin:14px 0 6px\">☁️ 雲端跨裝置同步（家長帳號）</h4>"+
+    "<p class=\"visit-note\">免費方案（Cloudflare Workers＋D1）。家長註冊帳號後，進度可上傳雲端，換手機登入下載就回來；<b>不註冊也能照常在裝置上玩</b>，進度碼搬移照舊可用。進度含孩子名字與學習紀錄，註冊上傳即表示家長同意存到雲端；忘記密碼無法寄信重設，請同時保存進度碼備份。"+
+    (s.api?"":"目前雲端尚未部署完成，站長部署後會填入網址，屆時即可註冊。")+"</p>"+
+    "<div class=\"admin-grid\">"+
+    "<div class=\"admin-field\"><label for=\"cloudApi\">雲端網址（站長部署後填入）</label>"+
+    "<input id=\"cloudApi\" type=\"url\" placeholder=\"https://monster-academy-cloud.xxx.workers.dev\" value=\""+esc2(s.api||"")+"\"></div>"+
+    "<div class=\"admin-field\"><label for=\"cloudEmail\">家長 Email</label>"+
+    "<input id=\"cloudEmail\" type=\"email\" autocomplete=\"username\" value=\""+esc2(s.email||"")+"\"></div>"+
+    "<div class=\"admin-field\"><label for=\"cloudPass\">密碼（至少 8 碼）</label>"+
+    "<input id=\"cloudPass\" type=\"password\" autocomplete=\"current-password\"></div></div>"+
+    "<div class=\"qactions\" style=\"margin-top:12px\">"+
+    "<button class=\"btn solid\" id=\"cloudLogin\" type=\"button\">登入</button>"+
+    "<button class=\"btn ghost\" id=\"cloudRegister\" type=\"button\">註冊新帳號</button>"+
+    "<button class=\"btn ghost\" id=\"cloudUpload\" type=\"button\">上傳進度</button>"+
+    "<button class=\"btn ghost\" id=\"cloudDownload\" type=\"button\">下載進度</button>"+
+    "<button class=\"btn ghost\" id=\"cloudLogout\" type=\"button\">登出</button></div>"+
+    "<label style=\"display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:700\">"+
+    "<input id=\"cloudAuto\" type=\"checkbox\" "+(s.auto?"checked":"")+"> 自動同步（登入後每 5 分鐘有變更就上傳）</label>"+
+    "<p class=\"cloud-status\" id=\"cloudSyncStatus\" role=\"status\">"+
+    (s.token?("已登入："+esc2(s.email||"")+(s.lastSync?"・上次同步 "+new Date(s.lastSync).toLocaleString("zh-TW"):"")):"尚未登入")+"</p>";
+  host.appendChild(box);
+  function status(t){el("cloudSyncStatus").textContent=t}
+  function readForm(){
+    var st=cloudState();
+    st.api=el("cloudApi").value.trim();st.email=el("cloudEmail").value.trim();
+    cloudSaveState(st);return st;
+  }
+  function auth(path,label){
+    var st=readForm(),pass=el("cloudPass").value;
+    if(!st.api){status("請先填入站長部署的雲端網址。");return}
+    if(!st.email||pass.length<8){status("請填 Email 與至少 8 碼密碼。");return}
+    status(label+"中…");
+    cloudApi(path,{method:"POST",body:{email:st.email,password:pass}})
+      .then(function(d){
+        var s2=cloudState();s2.token=d.token;s2.email=d.email||st.email;
+        cloudSaveState(s2);el("cloudPass").value="";
+        status("已登入："+s2.email+"，可以上傳或下載進度了。");
+      }).catch(function(e){status(label+"失敗："+e.message)});
+  }
+  el("cloudLogin").onclick=function(){auth("/api/login","登入")};
+  el("cloudRegister").onclick=function(){auth("/api/register","註冊")};
+  el("cloudLogout").onclick=function(){
+    var st=cloudState();
+    cloudApi("/api/logout",{method:"POST"}).catch(function(){});
+    delete st.token;cloudSaveState(st);status("已登出，裝置上的進度不受影響。");
+  };
+  el("cloudUpload").onclick=function(){upload(true)};
+  el("cloudDownload").onclick=function(){
+    readForm();status("下載中…");
+    cloudApi("/api/progress").then(function(d){
+      if(!d.code){status("雲端還沒有進度，先在有進度的裝置按「上傳進度」。");return}
+      if(!window.confirm("下載會用雲端進度取代這台裝置目前的進度（舊的會留備份槽），確定嗎？"))return;
+      try{
+        if(typeof restoreProgress==="function")restoreProgress(d.code);
+        var st=cloudState();st.lastSync=Date.now();cloudSaveState(st);
+        status("下載完成，重新整理後就是雲端進度。");
+        setTimeout(function(){location.reload()},800);
+      }catch(e){status("雲端進度格式不正確，沒有覆蓋目前進度。")}
+    }).catch(function(e){status("下載失敗："+e.message)});
+  };
+  el("cloudAuto").onchange=function(){
+    var st=cloudState();st.auto=this.checked;cloudSaveState(st);
+  };
+  function upload(manual){
+    readForm();
+    var st=cloudState();
+    if(!st.token){if(manual)status("請先登入家長帳號。");return}
+    if(window.__previewMode){if(manual)status("預覽模式不上傳進度。");return}
+    var code;
+    try{code=encodeProgress()}catch(e){if(manual)status("目前還沒有可上傳的進度。");return}
+    if(!manual&&st.lastCode===code)return;
+    if(manual)status("上傳中…");
+    cloudApi("/api/progress",{method:"PUT",body:{code:code}})
+      .then(function(){
+        var s2=cloudState();s2.lastSync=Date.now();s2.lastCode=code;cloudSaveState(s2);
+        if(manual)status("上傳完成，換裝置登入下載就回來。");
+      }).catch(function(e){if(manual)status("上傳失敗："+e.message)});
+  }
+  window.__cloudUpload=upload;
+  setInterval(function(){
+    var st=cloudState();
+    if(st.auto&&st.token&&st.api)upload(false);
+  },5*60*1000);
+}
+
+function init(){addSlowBtn();renderAdaptive();renderCloud()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
+else init();
+/* 家長專區是動態顯示，晚一點再補掛一次（冪等） */
+setTimeout(init,1500);
+})();
