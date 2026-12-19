@@ -297,7 +297,7 @@ document.addEventListener("click",function(e){
  if(!document.body.classList.contains("parent-page"))return;
  var t=e.target;
  if(!t||!t.closest||!t.closest("#parents"))return;
- if(t.closest(".parent-tab")||t.closest("#parentBackBtn")||t.closest("#parentDemoExit")||t.closest(".sub-plan")||t.closest(".sub-demo-lock")||
+ if(t.closest(".parent-tab")||t.closest(".pg-btn")||t.closest("#parentBackBtn")||t.closest("#parentDemoExit")||t.closest(".sub-plan")||t.closest(".sub-demo-lock")||
     t.closest("summary")||t.closest("#a2hsOpen")||t.closest("#copyReport")||t.closest("#copyMonthly"))return;
  var btn=t.closest("button,a");
  if(btn){e.preventDefault();e.stopImmediatePropagation();
