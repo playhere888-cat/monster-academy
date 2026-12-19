@@ -2641,3 +2641,4 @@ html.move-open body{overflow:hidden}
 footer .foot-notes .slogan-note a{color:#ffe1a0;font-weight:900;text-decoration:underline;text-underline-offset:3px}
 /* 家長專區「聯絡我們」卡片：內層留言表單去掉外框 */
 #contactBox .contact-in,body.parent-page #parents #contactBox .contact-in{border:0;box-shadow:none;background:transparent;padding:6px 2px 2px;margin:0}
+footer .foot-notes .slogan-note .nb{display:inline-block}

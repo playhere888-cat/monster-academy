@@ -203,7 +203,7 @@ var contactBox=null;
 (function(){
  var box=$("parentMsgBox");if(!box)return;
  contactBox=document.createElement("details");contactBox.className="parent-box";contactBox.id="contactBox";
- contactBox.innerHTML='<summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-notebook"/></svg></span>聯絡我們：寫信給怪獸學院（點開）</summary>';
+ contactBox.innerHTML='<summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-notebook"/></svg></span>聯絡我們：寫信給怪獸學院</summary>';
  var h=box.querySelector("h4");if(h)h.remove();
  box.classList.add("contact-in");
  contactBox.appendChild(box);
