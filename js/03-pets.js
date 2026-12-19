@@ -856,6 +856,7 @@ function adoptPendingGate(){
 }
 function buildGate(){
   adoptPendingGate();
+  var dg=$("designOpenGate");if(dg)dg.parentNode.style.display=profile.pet?"none":"";
   var gg=$("gateGrades");gg.innerHTML="";
   GRADE_ITEMS.forEach(function(it){
     var b=document.createElement("button");b.type="button";b.textContent=it.t;
@@ -869,10 +870,12 @@ function buildGate(){
     var b=document.createElement("button");b.type="button";
     b.className="pet-opt"+(gateSel.pet&&gateSel.pet.id===p.id?" on":"");
     b.setAttribute("aria-pressed",gateSel.pet&&gateSel.pet.id===p.id?"true":"false");
+    var locked=!!profile.pet;
     b.innerHTML=petStageHTML(p.id,gateSel.pet&&gateSel.pet.id===p.id?"happy":"idle",
         profile.pet&&profile.pet.id===p.id?currentPetLevel():1)
-      +"<b>"+p.name+"</b><span>"+p.trait+"</span>";
-    b.onclick=function(){gateSel.pet=p;buildGate();gateCheck()};
+      +"<b>"+p.name+"</b><span>"+(locked?(profile.pet.id===p.id?"我的小怪獸":"滿級領養新怪獸"):p.trait)+"</span>";
+    if(locked&&profile.pet.id!==p.id){b.disabled=true;b.style.opacity=".45"}
+    b.onclick=function(){if(profile.pet)return;gateSel.pet=p;buildGate();gateCheck()};
     gp.appendChild(b);
   });
 }
@@ -899,7 +902,7 @@ function openGate(){
 $("gateStart").addEventListener("click",function(){
   profile.grade=gateSel.grade;
   profile.name=$("gateName").value.trim()||"小朋友";
-  profile.pet=gateSel.pet;
+  if(!profile.pet)profile.pet=gateSel.pet;
   profile.county=$("gateCounty").value;
   profile.school=$("gateSchool").value.trim();
   profile.year=$("gateYear").value;

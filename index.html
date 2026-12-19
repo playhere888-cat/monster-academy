@@ -363,7 +363,7 @@ window.__gatePick=function(kind,val,btn){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261219z4">
+<link rel="stylesheet" href="css/style.css?v=20261219z5">
 </head>
 <body class="gate-open">
 <svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
@@ -538,7 +538,7 @@ window.__gatePick=function(kind,val,btn){
     <button class="btn solid-o" id="ppFeed" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-cookie"/></svg></span><span>餵點心<br><small>10 金幣 · +15 經驗</small></span></button>
     <button class="btn ghost" id="ppShop" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-star"/></svg></span><span>星星商店<br><small>幫怪獸裝扮</small></span></button>
     <button class="btn solid-o" id="ppWardrobe" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-wardrobe"/></svg></span><span>怪獸衣櫥<br><small>換上買過的裝扮</small></span></button>
-    <button class="btn ghost" id="ppChange" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-swap"/></svg></span>換年級／名字／小怪獸</button>
+    <button class="btn ghost" id="ppChange" type="button"><span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-swap"/></svg></span>我的資料（年級／名字）</button>
     <ul class="pet-earn">
       <li><span class="earn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-clipboard"/></svg></span>答對一題：+10 經驗、+2 金幣</li>
       <li><span class="earn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-trophy"/></svg></span>完成一回合練習：+20 經驗和星星</li>
@@ -1582,6 +1582,7 @@ window.__gatePick=function(kind,val,btn){
     <details class="parent-box" id="updateLog" open><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>更新優化項目（最近更新）</summary>
       <p style="margin:4px 0 0;color:var(--muted);font-weight:700">怪獸學院持續更新中，這裡列最近的更新與優化，讓家長知道孩子玩到的內容有什麼變化。</p>
       <ul class="update-list">
+        <li><span class="update-date">2026/12/19</span><div><b>信箱修好、「我的資料」上線</b><p>敲敲話信箱沒信時點了會說明怎麼收到信；面板「換年級／名字／小怪獸」改名「我的資料」，只能改年級和名字，小怪獸一開始選定後不能更換，滿級 Lv.30 後到「我的怪獸們」領養新怪獸。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>免責聲明與來源出處更新</b><p>依現況更新白話版：題庫 10,000 題原創／開放授權、競賽模擬非官方、進度裝置保存、訪客統計與留言、家長密碼與護眼、星星商店無現金價值、等級上限 Lv.30、學習單列印與訂閱公開測試，頁尾與家長專區同步。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>家長上鎖頁縮短</b><p>移除底下示範與先離開按鈕，上方四個標籤改一排小方塊，手機一屏看完。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>家長專區上鎖頁變生動</b><p>怪獸守門員、星球裝飾與色彩方塊標籤進駐上鎖頁，密碼解鎖功能與說明照舊。</p></div></li>
@@ -1593,7 +1594,7 @@ window.__gatePick=function(kind,val,btn){
         <li><span class="update-date">2026/12/19</span><div><b>怪獸最高 Lv.30，滿級可以領養新怪獸；節慶造型改成整套服裝</b><p>怪獸等級最高到 Lv.30。滿級後，小怪獸面板的「我的怪獸們」可以用 500 顆星星領養新怪獸（也可以自己設計一隻），從 Lv.1 重新培養；培養過的怪獸會留著，隨時換回來，星星、金幣和裝扮大家共用。節慶造型改成「節慶套裝」：每個節慶都有一整套衣服、帽子和小配件，例如聖誕大衣、春節唐裝、端午水波上衣。在衣櫥自己穿上的套裝會優先，節慶期間不會再疊上當季那套。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>裝扮自動調整成合適的穿搭</b><p>帽子、臉上小物、衣服會照每隻怪獸的頭頂、眼睛、脖子位置自動對好大小和位置。眼鏡、蛙鏡、墨鏡、面罩照眼睛數量戴：三三三片、阿獨和姊姊一片，圓嘴戴在眼柄上。戴上商店買的帽子時，節慶帽和皇冠會先收起來，不會兩頂疊在一起。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>修正：結算一直重複給經驗和金幣</b><p>練習題、闖關的最後一題答對自動跳到結算後，結算會被一直重按，經驗、金幣、星星重複增加。現在每一回合只結算一次，所有「完成／結算」獎勵也多一道保護：同一筆獎勵 3 秒內只發一次。</p></div></li>
-        <li><span class="update-date">2026/12/19</span><div><b>新增「怪獸衣櫥」，商店可以先試穿</b><p>小怪獸面板的「設計我的怪獸」換成「怪獸衣櫥」：一個小房間，架子上擺著星星商店買過的東西，點一下穿上、再點一下卸下。星星商店只列還沒買的商品，每件都能先按「試穿」看怪獸穿起來的樣子，喜歡再買。想重新設計怪獸，從「換年級／名字／小怪獸」進入。</p></div></li>
+        <li><span class="update-date">2026/12/19</span><div><b>新增「怪獸衣櫥」，商店可以先試穿</b><p>小怪獸面板的「設計我的怪獸」換成「怪獸衣櫥」：一個小房間，架子上擺著星星商店買過的東西，點一下穿上、再點一下卸下。星星商店只列還沒買的商品，每件都能先按「試穿」看怪獸穿起來的樣子，喜歡再買。小怪獸選定後不能更換，滿級後到「我的怪獸們」領養新怪獸。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>練習、挑戰、資源頁上方改成方塊選單</b><p>頁面上方的小標籤改成方塊：每項有圖示、名稱和一句說明（例如「速算・心算比快」「錯題本・答錯的再練一次」），一眼就知道要點哪裡；選中的方塊會變成紅框。方塊下方原本重複的大標題拿掉，版面更精簡。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>拿掉「收起」按鈕</b><p>競賽模擬、考前衝刺、今日學習路徑打開後，不再顯示「收起」按鈕；節慶行事曆的按鈕改成「只看最近 3 個月」。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>家長專區卡片標題精簡</b><p>使用指南各卡片拿掉「（點開）」字樣；頁尾提示改成「想要訂閱碼？來家長專區「聯絡我們」跟怪獸說一聲吧！」，點「聯絡我們」直接開到留言卡片。</p></div></li>
@@ -1842,26 +1843,26 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </footer>
 
-<script src="js/01-question-bank.js?v=20261219z4"></script>
+<script src="js/01-question-bank.js?v=20261219z5"></script>
 
-<script src="js/02-core-quiz.js?v=20261219z4"></script>
-<script src="js/03-pets.js?v=20261219z4"></script>
-<script src="js/04-challenge.js?v=20261219z4"></script>
-<script src="js/05-progress.js?v=20261219z4"></script>
+<script src="js/02-core-quiz.js?v=20261219z5"></script>
+<script src="js/03-pets.js?v=20261219z5"></script>
+<script src="js/04-challenge.js?v=20261219z5"></script>
+<script src="js/05-progress.js?v=20261219z5"></script>
 
-<script src="js/06-training.js?v=20261219z4"></script>
+<script src="js/06-training.js?v=20261219z5"></script>
 
-<script src="js/07-contest.js?v=20261219z4"></script>
+<script src="js/07-contest.js?v=20261219z5"></script>
 
-<script src="js/08-speak-report-admin.js?v=20261219z4"></script>
+<script src="js/08-speak-report-admin.js?v=20261219z5"></script>
 
-<script src="js/09-add-to-home.js?v=20261219z4"></script>
+<script src="js/09-add-to-home.js?v=20261219z5"></script>
 
-<script src="js/10-eye-care.js?v=20261219z4"></script>
+<script src="js/10-eye-care.js?v=20261219z5"></script>
 
-<script src="js/11-festival.js?v=20261219z4"></script>
+<script src="js/11-festival.js?v=20261219z5"></script>
 
-<script src="js/12-stats-message.js?v=20261219z4"></script>
+<script src="js/12-stats-message.js?v=20261219z5"></script>
 
 
 <!-- 自行設計怪獸 -->
@@ -1894,22 +1895,22 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </div>
 
-<script src="js/13-pet-designer.js?v=20261219z4"></script>
+<script src="js/13-pet-designer.js?v=20261219z5"></script>
 
-<script src="js/14-adventure.js?v=20261219z4"></script>
+<script src="js/14-adventure.js?v=20261219z5"></script>
 
-<script src="js/15-trial.js?v=20261219z4"></script>
-<script src="js/16-question-dedup.js?v=20261219z4"></script>
-<script src="js/17-preview.js?v=20261219z4"></script>
-<script src="js/18-parent-page.js?v=20261219z4"></script>
-<script src="js/19-festival-entry.js?v=20261219z4"></script>
-<script src="js/20-parent-plan.js?v=20261219z4"></script>
-<script src="js/21-autosave.js?v=20261219z4"></script>
-<script src="js/22-textbook-progress.js?v=20261219z4"></script>
-<script src="js/23-page-tabs.js?v=20261219z4"></script>
-<script src="js/24-layout-fit.js?v=20261219z4"></script>
-<script src="js/25-letters.js?v=20261219z4"></script>
-<script src="js/26-auto-next.js?v=20261219z4"></script>
-<script src="js/27-move-host.js?v=20261219z4"></script>
-<script src="js/28-wardrobe.js?v=20261219z4"></script>
-<script src="js/29-pet-roster.js?v=20261219z4"></script></body></html>
+<script src="js/15-trial.js?v=20261219z5"></script>
+<script src="js/16-question-dedup.js?v=20261219z5"></script>
+<script src="js/17-preview.js?v=20261219z5"></script>
+<script src="js/18-parent-page.js?v=20261219z5"></script>
+<script src="js/19-festival-entry.js?v=20261219z5"></script>
+<script src="js/20-parent-plan.js?v=20261219z5"></script>
+<script src="js/21-autosave.js?v=20261219z5"></script>
+<script src="js/22-textbook-progress.js?v=20261219z5"></script>
+<script src="js/23-page-tabs.js?v=20261219z5"></script>
+<script src="js/24-layout-fit.js?v=20261219z5"></script>
+<script src="js/25-letters.js?v=20261219z5"></script>
+<script src="js/26-auto-next.js?v=20261219z5"></script>
+<script src="js/27-move-host.js?v=20261219z5"></script>
+<script src="js/28-wardrobe.js?v=20261219z5"></script>
+<script src="js/29-pet-roster.js?v=20261219z5"></script></body></html>

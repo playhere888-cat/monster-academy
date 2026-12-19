@@ -253,7 +253,10 @@ function showNote(){
 }
 function hideNote(){note.classList.remove("show");setTimeout(function(){if(!note.classList.contains("show"))note.hidden=true},500)}
 function openLetters(unreadFirst){
- if(!letters.length)return;
+ if(!letters.length){
+  modal.innerHTML='<div class="ltr-paper"><div class="lp-top"><span class="lp-ic">'+envelopeSVG()+'</span><div><h3 id="letterTitle">敲敲話信箱</h3></div></div><p class="lp-body">還沒有信喔。請家長到家長專區「敲敲話」寫一封信給你，信會出現在這裡。</p><div class="lp-nav"><button class="btn solid lp-close" type="button">知道了</button></div></div>';
+  modal.classList.remove("hidden");return;
+ }
  viewIdx=0;
  if(unreadFirst){
   /* 先看最早的一封未讀 */
@@ -317,7 +320,7 @@ if(panel){
 function renderChild(){
  var u=unread().length;
  if(mailBtn){
-  mailBtn.hidden=!letters.length;
+  mailBtn.hidden=false;
   mailBtn.innerHTML='<span class="btn-ic" aria-hidden="true">'+envelopeSVG()+'</span><span>敲敲話信箱<br><small>'+(u?u+' 封未讀':'重看家長的信')+'</small></span>';
  }
  var pill=$("petPill");
