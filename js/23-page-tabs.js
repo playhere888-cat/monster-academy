@@ -143,6 +143,11 @@ window.addEventListener("hashchange",function(){
 });
 
 function focusBlock(el){
+  /* 在家長專區按「一鍵派題」等要去孩子端的按鈕：先離開家長專區 */
+  if(document.body.classList.contains("parent-page")&&main.contains(el)){
+    var par=document.getElementById("parents"),back=document.getElementById("parentBackBtn");
+    if(par&&!par.contains(el)&&back)back.click();
+  }
   var page=pageOfEl(el),b=blockOf(el);
   if(!page||!b||b.id==="pgSubs")return;
   if(SUBS[page]&&subOfBlock(b)!==curSub[page])setSub(page,subOfBlock(b));
