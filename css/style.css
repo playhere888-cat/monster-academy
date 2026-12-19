@@ -2986,3 +2986,10 @@ button.kid-row:hover{border-color:var(--green2)}
 #petPanel .pp-me-row #ppChange{width:100%}
 #petPanel #ppKids{width:100%;height:auto;min-height:52px;margin-top:10px;border-radius:18px;font-size:clamp(14px,4.2vw,16px);white-space:nowrap;flex-direction:row}
 @media(max-width:360px){.kid-btns{flex-direction:column}}
+
+/* 新版本提示（37 號檔） */
+.update-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:390;display:flex;align-items:center;gap:10px;width:min(440px,calc(100% - 24px));padding:10px 10px 10px 16px;background:#fff;border:3px solid var(--green2);border-radius:20px;box-shadow:var(--shadow);font-weight:900;color:var(--green)}
+.update-bar span{flex:1;min-width:0;font-size:15px;line-height:1.35}
+.update-bar .btn{flex:none;min-height:44px;padding:6px 14px;border-radius:14px;font-size:15px}
+.update-x{flex:none;width:36px;height:36px;border:0;background:none;font-size:24px;line-height:1;color:var(--muted);cursor:pointer}
+@media print{.update-bar{display:none}}
