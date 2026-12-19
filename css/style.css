@@ -3091,3 +3091,5 @@ body.grade-low .shop-card .btn{font-size:17px;padding:10px 6px;white-space:nowra
 #certBox>.cert-grid .cert-card h4{font-size:16px;margin:0 0 4px}
 #certBox>.cert-grid .cert-card p{font-size:13px;margin:4px 0;line-height:1.45}
 @media(max-width:360px){#certBox>.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#certBox>.cert-grid .cert-card{padding:10px}}
+.shop-bubble{white-space:nowrap}@media(max-width:360px){.shop-bubble{font-size:14px;padding:9px 10px}}
+@media(max-width:360px){.shop-bubble{font-size:13px;padding:8px 9px}}

@@ -660,7 +660,7 @@ function renderShop(){
     +petWithEquip(eq,tryIt?"happy":"idle")
     +"<b>"+esc(pet.name)+"</b>"+side
     +'</div><div class="shop-info"><div class="shop-balance"><span>我的星星</span><b>★ '+petState.stars+'</b></div>'
-    +'<p class="shop-bubble">喜歡哪件，先按<b>「試穿」</b>看看！買過的會收進<b>怪獸衣櫥</b>，隨時換裝。</p>'
+    +'<p class="shop-bubble">喜歡就先<b>「試穿」</b>！<br>買了收進<b>怪獸衣櫥</b></p>'
     +'<span class="shop-monthly">✨ 每月 1 號上新品</span>'
     +"</div></div>"
     +'<div class="shop-filters shop-cats" role="group" aria-label="商店分類">'
