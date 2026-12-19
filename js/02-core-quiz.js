@@ -998,6 +998,10 @@ function worksheetNote(){
     wsGrade<=4?"寫出計算過程，單位不要忘記。":
     "寫出完整算式，檢查小數點和單位。";
 }
+var WS_RADICAL={"日":"日部|日出、日光、日子","月":"月部|月亮、月餅、月光","山":"山部|大山、山坡、山頂","水":"水部|水果、河水、喝水","火":"火部|火車、大火、火山","木":"木部|木頭、木瓜、樹木","人":"人部|人們、大人、好人","口":"口部|口渴、人口、門口","春":"日部|春天、春風、春雨","秋":"禾部|秋天、秋風、秋葉","朋":"月部|朋友、親朋、朋輩","學":"子部|學習、學校、學生","校":"木部|學校、校園、校長","快":"心部（忄）|快樂、快速、快跑","樂":"木部|快樂、音樂、樂器","園":"囗部|花園、公園、校園","專":"寸部|專心、專門、專家","注":"水部（氵）|注意、專注、注音","植":"木部|植物、植樹、種植","磁":"石部|磁鐵、磁力、磁場","鄉":"邑部（阝）|家鄉、故鄉、鄉村","圖":"囗部|地圖、圖書、圖片","成":"戈部|成語、成功、完成","語":"言部|語文、語言、成語","擬":"手部（扌）|擬人、模擬、擬定","迫":"辵部（辶）|迫不及待、急迫、壓迫","電":"雨部|電路、電池、電燈","昆":"日部|昆蟲、昆蟲的一生","灣":"水部（氵）|台灣、海灣、港灣","島":"山部|島嶼、寶島、小島","修":"人部（亻）|修辭、修改、修理","辭":"辛部|修辭、辭典、言辭","議":"言部|議論文、會議、建議","論":"言部|議論文、討論、理論","鍥":"金部（釒）|鍥而不捨、鍥刻","捨":"手部（扌）|鍥而不捨、捨不得、捨棄","影":"彡部|影子、電影、影響","酸":"酉部|酸性、酸梅、酸雨","鹼":"鹵部|鹼性、鹼水","史":"口部|歷史、史書、歷史課","悅":"心部（忄）|喜悅、悅耳、愉悅","故":"攴部（攵）|溫故知新、故鄉、故事","劍":"刀部（刂）|刻舟求劍、寶劍、劍客","遺":"辵部（辶）|遺傳、遺失、遺跡","傳":"人部（亻）|遺傳、傳說、傳遞","權":"木部|權利、權力、授權","義務":"羊部（義）|公民義務、義務教育","暖":"日部|暖化、溫暖、暖氣"};
+function wsRadical(it){var r=WS_RADICAL[it.front];if(!r)return"";var a=r.split("|");return '<div class="ws-rad"><span>部首：'+esc(a[0])+'</span><span>造詞：'+esc(a[1])+'</span></div>'}
+function wsCells(it,print){var st=print?"display:inline-block;width:64px;height:64px;border:2px solid #999;vertical-align:middle;text-align:center;line-height:64px;font-size:40px;background:linear-gradient(to right,transparent 49%,#ddd 49%,#ddd 51%,transparent 51%),linear-gradient(to bottom,transparent 49%,#ddd 49%,#ddd 51%,transparent 51%)":"";
+ return '<div class="ws-cells"'+(print?' style="display:inline-block;vertical-align:middle;margin-left:12px"':'')+'><span class="ws-cell demo"'+(print?' style="'+st+'"':'')+'>'+esc(it.front)+'</span><span class="ws-cell"'+(print?' style="'+st+'"':'')+'></span><span class="ws-cell"'+(print?' style="'+st+'"':'')+'></span></div>'}
 function renderWorksheet(){
   var wsIc=wsKind==="math"?"subj-math":wsKind==="chinese"?"brush":"subj-english";
   var html="<h3>"+iconSVG(wsIc,"ws-ic")+worksheetTitle()+"</h3>"+
@@ -1008,7 +1012,9 @@ function renderWorksheet(){
       return "<div>"+(i+1)+". "+esc(it.q)+(wsShowAns?' <span class="ans">'+esc(it.a)+"</span>":"")+"</div>";
     }).join("")+"</div>";
   }else{
-    html+='<div class="ws-words">'+wsItems.map(function(it){
+    html+='<div class="ws-words'+(wsKind==="chinese"?" ws-zh":"")+'">'+wsItems.map(function(it){
+      if(wsKind==="chinese")return '<div class="w"><div class="ws-info"><b>'+esc(it.front)+"</b><span>"+esc(it.sub)+
+        (wsShowAns?" · "+esc(it.back):"")+"</span>"+wsRadical(it)+"</div>"+wsCells(it)+"</div>";
       return '<div class="w"><b>'+esc(it.front)+"</b><span>"+esc(it.sub)+
         (wsShowAns?" · "+esc(it.back)+"（"+esc(it.extra)+"）":"")+
         '</span><div class="trace">'+esc(it.front)+esc(it.front)+esc(it.front)+"</div>"+
@@ -1028,6 +1034,8 @@ $("wsDownload").addEventListener("click",function(){
       "<hr><h3>答案</h3><p>"+wsItems.map(function(it,i){return (i+1)+". "+esc(it.a)}).join("　")+"</p>";
   }else{
     body=wsItems.map(function(it){
+      if(wsKind==="chinese"){var r=(WS_RADICAL[it.front]||"").split("|");
+        return "<div style='border:1.5px dashed #bbb;border-radius:12px;padding:12px 16px;margin:12px 0'><span style='display:inline-block;vertical-align:middle'><b style='font-size:30px'>"+esc(it.front)+"</b>（"+esc(it.sub)+"）<br>部首："+esc(r[0]||"")+"<br>造詞："+esc(r[1]||"")+"</span>"+wsCells(it,true)+"</div>"}
       return "<p style='font-size:22px'><b>"+esc(it.front)+"</b>（"+esc(it.sub)+"）　描寫："+esc(it.front)+" "+esc(it.front)+" "+esc(it.front)+"　自己寫：＿＿＿＿</p>";
     }).join("")+"<hr><h3>答案</h3>"+wsItems.map(function(it){
       return "<p>"+esc(it.front)+"："+esc(it.back)+"（"+esc(it.extra)+"）</p>";
