@@ -70,7 +70,7 @@ if(cv){
   $("traceSpeak").addEventListener("click",function(){
     try{
       var u=new SpeechSynthesisUtterance(traceItem());
-      u.lang=(tKind==="英文")?"en-US":"zh-TW";u.rate=0.8;
+      u.lang=(tKind==="英文")?"en-US":"zh-TW";u.rate=window.speechRate?window.speechRate(u.lang):0.9;
       speechSynthesis.cancel();speechSynthesis.speak(u);
     }catch(err){$("traceMsg").textContent="這台裝置不支援唸讀，請家長唸給孩子聽。"}
   });

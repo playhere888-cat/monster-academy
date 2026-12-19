@@ -130,12 +130,18 @@ function appendConceptMini(fb,subj,grade){
 }
 
 /* ── 語音朗讀（聽力）── */
+/* 語速適中：中文 1–2 年級 0.9、3 年級以上 0.95；英文稍慢一點方便聽清楚（0.85／0.9） */
+function speechRate(lang){
+  var low=(typeof currentGrade==="number"?currentGrade:3)<=2,en=/^en/i.test(lang||"");
+  return en?(low?0.85:0.9):(low?0.9:0.95);
+}
+window.speechRate=speechRate;
 function speakText(text,lang){
   if(!("speechSynthesis" in window))return false;
   try{
     window.speechSynthesis.cancel();
     var u=new SpeechSynthesisUtterance(text);
-    u.lang=lang||"zh-TW";u.rate=(currentGrade<=2?0.82:0.92);
+    u.lang=lang||"zh-TW";u.rate=speechRate(u.lang);
     var voices=window.speechSynthesis.getVoices()||[];
     for(var i=0;i<voices.length;i++){
       if(voices[i].lang&&voices[i].lang.indexOf(u.lang.slice(0,2))===0){u.voice=voices[i];break}
