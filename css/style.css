@@ -2553,3 +2553,5 @@ footer .foot-copy b{font-size:14.5px}
 .world-detail.flash #worldEnter{animation:worldFlash 1.1s ease-out 2}
 @media (prefers-reduced-motion:reduce){.world-detail.flash,.world-detail.flash #worldEnter{animation:none}}
 .world-tip{margin:14px 0 4px;text-align:center;font-weight:800;color:var(--muted);font-size:14.5px}
+/* 答對自動跳下一題：等待時把「下一題」藏起來 */
+.btn.auto-next-wait{display:none!important}

@@ -1,0 +1,52 @@
+/* 答對自動跳下一題（2026-12-19）
+   各作答區答對時，不顯示「下一題」按鈕，約 1 秒後自動前往下一題（最後一題自動看成績）。
+   答錯照舊停下來，顯示正確答案與解析，讓孩子自己按「下一題」。
+   作法：監看回饋框的 class，出現 good 時把對應的下一題按鈕藏起來並稍後代按。 */
+(function(){
+  var PAIRS=[["qFeedback","qNext"],["chFeedback","chNext"],["wrongFeedback","wrongNext"],
+    ["typeFeedback","typeNext"],["weakFeedback","weakNext"],["trialFb","trialNext"]];
+  var DELAY=1100;
+  function modalOpen(){
+    return ["levelup","rewardModal","eyeRest","letterModal","letterNote"].some(function(id){
+      var m=document.getElementById(id);
+      return m&&!m.hidden&&!m.classList.contains("hidden")&&m.getClientRects().length>0;
+    });
+  }
+  function watch(fbId,nextId){
+    var fb=document.getElementById(fbId);
+    if(!fb)return;
+    var n=document.getElementById(nextId);
+    if(fb.__autoNext){
+      /* 下一題按鈕被重新產生時，也要接上監看 */
+      if(n&&!n.__autoNextObs){n.__autoNextObs=true;new MutationObserver(fb.__autoNext).observe(n,{attributes:true,attributeFilter:["class"]})}
+      return;
+    }
+    var timer=null,seq=0;
+    function go(my,tries){
+      var next=document.getElementById(nextId);
+      if(my!==seq||!next||!fb.classList.contains("good"))return;
+      if(!fb.isConnected||!next.isConnected)return;
+      /* 升級、獎勵等彈窗開著時先等它關掉 */
+      if(modalOpen()&&tries<60){timer=setTimeout(function(){go(my,tries+1)},500);return}
+      if(next.classList.contains("auto-next-wait"))next.classList.remove("auto-next-wait");
+      next.click();
+    }
+    function check(){
+      var next=document.getElementById(nextId);
+      var good=fb.classList.contains("show")&&fb.classList.contains("good");
+      if(!good){if(next&&next.classList.contains("auto-next-wait")){clearTimeout(timer);seq++;next.classList.remove("auto-next-wait")}return}
+      if(!next||next.classList.contains("hidden"))return;
+      if(next.classList.contains("auto-next-wait"))return;
+      next.classList.add("auto-next-wait");
+      clearTimeout(timer);var my=++seq;
+      timer=setTimeout(function(){go(my,0)},DELAY);
+    }
+    fb.__autoNext=check;
+    new MutationObserver(check).observe(fb,{attributes:true,attributeFilter:["class"]});
+    if(n){n.__autoNextObs=true;new MutationObserver(check).observe(n,{attributes:true,attributeFilter:["class"]})}
+  }
+  function scan(){PAIRS.forEach(function(p){watch(p[0],p[1])})}
+  scan();
+  /* 題型樂園、弱點專練、試玩的作答區是動態產生的，出現時再接上 */
+  new MutationObserver(function(){scan()}).observe(document.body,{childList:true,subtree:true});
+})();

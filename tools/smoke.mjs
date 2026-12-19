@@ -24,6 +24,7 @@ for (const [w, h] of [[390, 844], [1280, 800]]) {
   p.on('pageerror', e => ok('沒有程式錯誤', false, e.message));
   p.on('response', r => { if (r.status() >= 400 && !r.url().endsWith('favicon.ico')) ok('檔案都能載入', false, r.url().replace(url, '')); });
   await p.addLocatorHandler(p.locator('#levelupOk'), () => p.click('#levelupOk'));
+  await p.addLocatorHandler(p.locator('#a2hsPanel:not(.hidden)'), () => p.evaluate(() => document.getElementById('a2hsOk').click())); // 新使用者會跳一次加入主畫面說明
   try {
     await p.goto(url); await p.waitForFunction(() => window.__entryReady);
     await p.click('#previewStart'); await p.waitForTimeout(3500);
@@ -38,8 +39,16 @@ for (const [w, h] of [[390, 844], [1280, 800]]) {
     await p.click('.pg-sub[data-sub="quiz"]');
     await p.click('#startQuiz');
     for (let i = 0; i < 40 && !(await p.isVisible('#quizResult')); i++) {
-      await p.locator('#qOpts .opt').nth(await p.evaluate(() => quizQs[quizIdx].ans)).click(); await p.click('#qNext');
+      const before = await p.evaluate(() => quizIdx);
+      await p.locator('#qOpts .opt').nth(await p.evaluate(() => quizQs[quizIdx].ans)).click();
+      if (i === 0) ok('答對時不顯示下一題按鈕', !(await p.isVisible('#qNext')));
+      for (let t = 0; t < 40; t++) {
+        if (await p.evaluate(b => quizIdx !== b || !document.getElementById('quizResult').classList.contains('hidden'), before)) break;
+        for (const id of ['levelupOk', 'rewardModalOk', 'a2hsOk']) await p.evaluate(id => { const e = document.getElementById(id); if (e && e.getClientRects().length) e.click(); }, id);
+        await p.waitForTimeout(200);
+      }
     }
+    ok('答對會自動跳下一題直到看成績', await p.isVisible('#quizResult'));
     ok('練習可以做完並看到成績', /答對 (\d+) \/ \1 題/.test(await p.innerText('#quizResult')));
     await p.evaluate(() => { for (let i = 119; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); LS.days[dayKeyOf(d)] = 1; } });
     await p.waitForTimeout(3300); const xp = await p.evaluate(() => petState.xp);
