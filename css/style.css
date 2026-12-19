@@ -2638,3 +2638,4 @@ footer .foot-copy b{font-size:14.5px}
 .move-in .btn{width:100%;min-height:50px;justify-content:center}
 .move-in small{color:var(--muted);font-weight:700}
 html.move-open body{overflow:hidden}
+footer .foot-notes .slogan-note a{color:#ffe1a0;font-weight:900;text-decoration:underline;text-underline-offset:3px}

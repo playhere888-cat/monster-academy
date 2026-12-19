@@ -320,4 +320,19 @@ window.addEventListener("hashchange",function(){
   openParent("overview",false);
 });
 fromUrl();
+/* 頁尾「到家長專區留言索取訂閱碼」：開到說明頁並捲到留言框 */
+(function(){
+ var a=$("sloganMsgLink");if(!a)return;
+ a.addEventListener("click",function(e){
+  e.preventDefault();
+  openParent("msg",false);
+  setTimeout(function(){
+   var box=$("msgBody");
+   if(box&&box.offsetParent){
+    box.scrollIntoView({behavior:"smooth",block:"center"});
+    if(!box.value)box.value="您好，想索取怪獸學院訂閱碼。";
+   }
+  },350);
+ });
+})();
 })();
