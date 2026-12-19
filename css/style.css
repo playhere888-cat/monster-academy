@@ -2943,3 +2943,17 @@ body.parent-page .del-account .del-open{color:#a8322a!important;border:2px solid
 /* 版本對應標示（34 號檔） */
 .ver-tag{display:inline-block;margin:-4px 0 10px;padding:3px 10px;border-radius:999px;background:#eef6f2;color:var(--green);font-size:13px;font-weight:800;line-height:1.45;max-width:100%}
 .ver-tag.hidden{display:none}
+
+/* 答錯練類似題（35 號檔） */
+.sim-wrap{flex-basis:100%;width:100%;margin-top:10px}
+.sim-btn{min-height:44px;width:100%;border-radius:14px;font-size:16px}
+.sim-box{background:#fff;border:2px dashed #bcdcd6;border-radius:16px;padding:12px;color:var(--ink,#1f3b34)}
+.sim-head{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:900;color:var(--green);margin-bottom:6px}
+.sim-head .fb-ic{width:18px;height:18px}
+.sim-q{font-size:18px;font-weight:800;line-height:1.5;margin-bottom:8px;white-space:pre-line}
+.sim-opts{display:grid;gap:8px}
+.sim-opts .opt{min-height:48px}
+.sim-fb{margin-top:8px;font-size:15px;font-weight:700;line-height:1.5}
+.sim-fb.ok b{color:var(--green)}.sim-fb.no b{color:#b3412e}
+.sim-fb .sim-btn{margin-top:8px}
+.sim-none{margin:6px 0 0;font-weight:700}
