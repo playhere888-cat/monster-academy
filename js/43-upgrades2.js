@@ -377,6 +377,104 @@ function checkResetLink(){
       }).catch(function(e){st.textContent=e.message});
   };
 }
+
+/* ───────── 首次建檔後：雲端註冊引導（可略過，只跳一次） ───────── */
+var CLOUD_GUIDE_KEY="ma-cloud-guide-shown";
+function cloudGuideShown(){try{return localStorage.getItem(CLOUD_GUIDE_KEY)==="1"}catch(e){return true}}
+function cloudGuideDone(){try{localStorage.setItem(CLOUD_GUIDE_KEY,"1")}catch(e){}}
+function cloudGuideBusy(){
+  var b=document.body;
+  if(b.classList.contains("gate-open")||b.classList.contains("parent-page"))return true;
+  var ids=["levelup","rewardModal","entryModal","eyeRest","letterModal","a2hsPanel","cloudResetBox"];
+  for(var i=0;i<ids.length;i++){var e=el(ids[i]);
+    if(e&&!e.classList.contains("hidden")&&e.offsetParent!==null)return true;}
+  return false;
+}
+function showCloudGuide(){
+  if(el("cloudGuideBox"))return;
+  var box=document.createElement("div");
+  box.id="cloudGuideBox";box.setAttribute("role","dialog");
+  box.style.cssText="position:fixed;inset:0;z-index:9998;background:rgba(20,50,35,.55);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto";
+  box.innerHTML=
+    "<div style=\"background:#fff;border-radius:20px;max-width:440px;width:100%;padding:22px;color:#24513a;line-height:1.7\">"+
+    "<h3 style=\"margin:0 0 6px;font-size:21px\">☁️ 家長先花 1 分鐘：備份孩子進度</h3>"+
+    "<p style=\"margin:0 0 10px\">進度原本只存在這台裝置，<b>換手機、清瀏覽器資料，進度就會不見</b>。現在註冊家長帳號，進度自動備份到雲端，換任何裝置登入就回來。</p>"+
+    "<p style=\"margin:0 0 12px;background:#eef8f0;border:1px solid #bfe3c8;border-radius:12px;padding:10px 12px\">📌 用<b>常用 Email</b> 註冊，密碼記下來或截圖保存；忘記密碼可寄重設信到 Email。註冊後自動上傳並開啟自動同步。</p>"+
+    "<label style=\"font-weight:700\">家長 Email<br>"+
+    "<input id=\"cloudGuideEmail\" type=\"email\" autocomplete=\"username\" style=\"width:100%;box-sizing:border-box;padding:12px;border:1px solid #bfe3c8;border-radius:12px;font-size:17px;margin:4px 0 10px\"></label>"+
+    "<label style=\"font-weight:700\">密碼（至少 8 碼）<br>"+
+    "<input id=\"cloudGuidePass\" type=\"password\" autocomplete=\"new-password\" style=\"width:100%;box-sizing:border-box;padding:12px;border:1px solid #bfe3c8;border-radius:12px;font-size:17px;margin:4px 0 10px\"></label>"+
+    "<p id=\"cloudGuideStatus\" role=\"status\" style=\"min-height:24px;margin:4px 0\"></p>"+
+    "<div style=\"display:flex;gap:10px;flex-wrap:wrap\">"+
+    "<button class=\"btn solid\" id=\"cloudGuideRegister\" type=\"button\">註冊並備份</button>"+
+    "<button class=\"btn ghost\" id=\"cloudGuideLogin\" type=\"button\">已有帳號，登入</button>"+
+    "<button class=\"btn ghost\" id=\"cloudGuideSkip\" type=\"button\">先略過</button></div>"+
+    "<p style=\"margin:10px 0 0;color:#5b7a68\">略過也能照常玩，只是進度只存這台；之後隨時可到家長專區「雲端跨裝置同步」註冊。</p></div>";
+  document.body.appendChild(box);
+  function status(t){el("cloudGuideStatus").textContent=t}
+  function finish(msg){
+    cloudGuideDone();
+    box.querySelector("div").innerHTML=
+      "<h3 style=\"margin:0 0 6px;font-size:21px\">✅ "+msg+"</h3>"+
+      "<p>之後進度會自動備份到雲端。換裝置時到家長專區登入，按「下載進度」就回來。</p>"+
+      "<button class=\"btn solid\" id=\"cloudGuideOk\" type=\"button\">開始學習</button>";
+    el("cloudGuideOk").onclick=function(){box.remove()};
+  }
+  function saveLogin(d,email){
+    var st=cloudState();st.token=d.token;st.email=d.email||email;st.auto=true;cloudSaveState(st);
+  }
+  function uploadNow(){
+    var code=encodeProgress();
+    return cloudApi("/api/progress",{method:"PUT",body:{code:code}}).then(function(){
+      var st=cloudState();st.lastSync=Date.now();st.lastCode=code;cloudSaveState(st);
+    });
+  }
+  function creds(){
+    var email=el("cloudGuideEmail").value.trim(),pass=el("cloudGuidePass").value;
+    if(email.indexOf("@")<0||pass.length<8){status("請填常用 Email 與至少 8 碼密碼。");return null}
+    return {email:email,pass:pass};
+  }
+  el("cloudGuideSkip").onclick=function(){cloudGuideDone();box.remove()};
+  el("cloudGuideRegister").onclick=function(){
+    var c=creds();if(!c)return;
+    status("註冊中…");
+    cloudApi("/api/register",{method:"POST",body:{email:c.email,password:c.pass}})
+      .then(function(d){saveLogin(d,c.email);status("註冊完成，備份進度中…");return uploadNow()})
+      .then(function(){finish("註冊完成，進度已備份")})
+      .catch(function(e){status("註冊失敗："+e.message+"（已有帳號請按「已有帳號，登入」）")});
+  };
+  el("cloudGuideLogin").onclick=function(){
+    var c=creds();if(!c)return;
+    status("登入中…");
+    cloudApi("/api/login",{method:"POST",body:{email:c.email,password:c.pass}})
+      .then(function(d){
+        saveLogin(d,c.email);
+        return cloudApi("/api/progress").then(function(p){
+          if(p&&p.code&&window.confirm("雲端已有進度，要下載取代這台裝置剛建立的進度嗎？（按取消則改上傳這台的進度）")){
+            restoreProgress(p.code);cloudGuideDone();
+            status("下載完成，重新整理後就是雲端進度。");
+            setTimeout(function(){location.reload()},800);
+            return null;
+          }
+          return uploadNow().then(function(){finish("登入完成，進度已備份")});
+        }).catch(function(){return uploadNow().then(function(){finish("登入完成，進度已備份")})});
+      })
+      .catch(function(e){status("登入失敗："+e.message)});
+  };
+}
+document.addEventListener("click",function(e){
+  var t=e.target&&e.target.closest?e.target.closest("#gateStart"):null;
+  if(!t||t.disabled)return;
+  if(window.__previewMode||window.__autoRestoring)return;
+  if(typeof petState==="undefined"||petState.welcomed)return; /* 只引導首次建檔 */
+  if(cloudGuideShown()||cloudState().token)return;
+  var tries=0;
+  (function wait(){
+    if(++tries>90||cloudGuideShown())return;
+    if(cloudGuideBusy()){setTimeout(wait,700);return;}
+    showCloudGuide();
+  })();
+},true);
 function init(){addSlowBtn();renderAdaptive();renderCloud();checkResetLink()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
 else init();
