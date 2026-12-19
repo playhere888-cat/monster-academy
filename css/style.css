@@ -3093,3 +3093,11 @@ body.grade-low .shop-card .btn{font-size:17px;padding:10px 6px;white-space:nowra
 @media(max-width:360px){#certBox>.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#certBox>.cert-grid .cert-card{padding:10px}}
 .shop-bubble{white-space:nowrap}@media(max-width:360px){.shop-bubble{font-size:14px;padding:9px 10px}}
 @media(max-width:360px){.shop-bubble{font-size:13px;padding:8px 9px}}
+/* QR 搬家（40 號檔） */
+.qr-move{position:fixed;inset:0;z-index:9998;background:rgba(23,63,56,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.qr-in{background:#fff;border-radius:26px;padding:22px 20px;max-width:360px;width:100%;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.qr-in h3{margin:0 0 12px;color:var(--green);font-size:21px}
+.qr-svg{width:min(240px,70vw);height:auto;display:block;margin:0 auto 12px}
+.qr-in p{margin:6px 0;line-height:1.6;font-weight:700;color:#33504a}
+.qr-note{font-size:14.5px;color:var(--muted)}
+.qr-in .btn{margin-top:12px;min-height:50px;padding:10px 30px}
