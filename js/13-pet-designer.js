@@ -45,10 +45,21 @@ function customPetObject(){
 }
 var customPetEntry=customPetObject();
 /* 自行設計已移除：只有舊存檔已有自訂怪獸時才保留顯示，不再開放新設計 */
-var _hasLegacyCustom=false;
-try{var _sv=JSON.parse(localStorage.getItem("monster-academy-progress-v1")||"null");
- _hasLegacyCustom=!!(_sv&&((_sv.profile&&_sv.profile.pet&&_sv.profile.pet.id==="custom")||(_sv.petState&&_sv.petState.roster&&"custom" in _sv.petState.roster)))}catch(e){}
-if(_hasLegacyCustom||(typeof profile!=="undefined"&&profile.pet&&profile.pet.id==="custom"))PETS.push(customPetEntry);
+/* 存檔是 encodeProgress 編碼過的，要用 decodeProgress 讀（2026-12-19 修正：原本用 JSON.parse 讀不到，
+   自訂怪獸的舊存檔整份還原失敗、看起來進度全部遺失） */
+function legacyCustomIn(data){
+ return !!(data&&((data.profile&&data.profile.petId==="custom")||(data.petState&&data.petState.roster&&typeof data.petState.roster==="object"&&"custom" in data.petState.roster)));
+}
+function ensureCustomPet(){if(PETS.indexOf(customPetEntry)<0)PETS.push(customPetEntry)}
+try{
+ ["monster-academy-progress-v1","monster-academy-progress-v1-backup","monster-academy-progress-v1-moved"].some(function(k){
+  var c=localStorage.getItem(k);if(!c)return false;
+  var d=null;try{d=decodeProgress(c)}catch(e){}
+  if(legacyCustomIn(d)){ensureCustomPet();return true}
+  return false;
+ });
+}catch(e){}
+if(typeof profile!=="undefined"&&profile.pet&&profile.pet.id==="custom")ensureCustomPet();
 function refreshCustomPetEntry(){
  var fresh=customPetObject();
  ["name","trait","alt","desc"].forEach(function(k){customPetEntry[k]=fresh[k]});
@@ -201,6 +212,35 @@ function customPetSVG(design,mood){
    +mouth+arms+acc+snack
    +'</g>'+sparkles+'</svg></span>';
 }
+/* ── 舊自訂怪獸：設計跟著進度碼；還原含自訂怪獸的進度碼時先補回這隻再還原 ── */
+if(typeof encodeProgress==="function"&&typeof decodeProgress==="function"&&typeof encodeRawProgress==="function"){
+ var _customEncodeProgress=encodeProgress;
+ encodeProgress=function(){
+   var code=_customEncodeProgress();
+   if(PETS.indexOf(customPetEntry)<0)return code;
+   var data=decodeProgress(code);data.customPet=customDesign;
+   return encodeRawProgress(data);
+ };
+ var _customRestoreProgress=restoreProgress;
+ restoreProgress=function(code){
+   var data=null;try{data=decodeProgress(code)}catch(e){}
+   if(legacyCustomIn(data)){
+     ensureCustomPet();
+     if(data.customPet){
+       customDesign=sanitizeCustom(data.customPet);
+       try{localStorage.setItem("ma-custom-pet",JSON.stringify(customDesign))}catch(e){}
+     }
+     refreshCustomPetEntry();
+   }
+   _customRestoreProgress.apply(this,arguments);
+   if(profile.pet&&profile.pet.id==="custom"){
+     refreshCustomPetEntry();
+     document.querySelectorAll("[data-pet-live]").forEach(function(el){el.dataset.petId="";el.dataset.petLevel=""});
+     try{renderPet()}catch(e){}
+   }
+ };
+}
+refreshCustomPetEntry();
 var _origPetSVG=petSVG;
 petSVG=function(id,mood){
  if(id==="custom")return customPetSVG(customDesign,mood);

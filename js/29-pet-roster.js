@@ -22,6 +22,7 @@ function clampXp(){if(petState.xp>XP_MAX)petState.xp=XP_MAX}
 /* ── 名冊 ── */
 function roster(){
   if(!petState.roster||typeof petState.roster!=="object")petState.roster={};
+  if(restoring)return petState.roster; /* 還原途中 profile.pet 還是舊的，不能把新經驗值寫給舊怪獸 */
   if(profile.pet&&!(profile.pet.id in petState.roster))petState.roster[profile.pet.id]=petState.xp;
   if(profile.pet)petState.roster[profile.pet.id]=petState.xp;
   Object.keys(petState.roster).forEach(function(k){if(petState.roster[k]>XP_MAX)petState.roster[k]=XP_MAX});
@@ -44,8 +45,13 @@ if(_award)window.award=function(){
   return r;
 };
 var _restore=restoreProgress;
+/* 還原進度時，進站「開始」的換怪獸關卡要放行：名冊和經驗值已經由進度碼決定。
+   （2026-12-19 修正：原本會擋下還原、或清空名冊，造成名字怪獸沒換、經驗星星卻換了的混雜進度） */
+var restoring=0;
 restoreProgress=function(code){
-  var r=_restore.apply(this,arguments);settle();renderPet();return r;
+  restoring++;
+  try{var r=_restore.apply(this,arguments)}finally{restoring--}
+  settle();renderPet();return r;
 };
 
 /* ── 換成另一隻已培養的怪獸：沿用進站流程，把全站的名字、圖都換掉 ── */
@@ -59,6 +65,7 @@ function switchTo(p){
 document.addEventListener("click",function(e){
   var b=e.target&&e.target.closest&&e.target.closest("#gateStart");
   if(!b||b.disabled||!gateSel.pet)return;
+  if(restoring){allowChange();return}
   if(!profile.pet){petState.roster={};return} /* 第一次建檔：從選的這隻開始（清掉預覽留下的） */
   var from=profile.pet.id,to=gateSel.pet.id;
   if(from===to)return;
@@ -70,7 +77,10 @@ document.addEventListener("click",function(e){
   }
   r[from]=petState.xp;
   petState.xp=r[to]||0;
+  allowChange();
 },true);
+/* 這次點擊允許 03 號檔換掉 profile.pet，點擊處理完就收回 */
+function allowChange(){window.__allowPetChange=true;setTimeout(function(){window.__allowPetChange=false},0)}
 
 /* ── 進站畫面：已經有怪獸時，沒培養過的怪獸鎖起來 ── */
 var _buildGate=buildGate;

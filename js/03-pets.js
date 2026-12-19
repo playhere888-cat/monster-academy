@@ -976,7 +976,8 @@ function openGate(){
 $("gateStart").addEventListener("click",function(){
   profile.grade=gateSel.grade;
   profile.name=$("gateName").value.trim()||"小朋友";
-  if(!profile.pet)profile.pet=gateSel.pet;
+  /* 「我的資料」不換怪獸；還原進度與「我的怪獸們」切換（29 號檔核准）才換 */
+  if(!profile.pet||window.__allowPetChange)profile.pet=gateSel.pet;
   profile.county=$("gateCounty").value;
   profile.school=$("gateSchool").value.trim();
   profile.year=$("gateYear").value;
