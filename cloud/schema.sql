@@ -39,3 +39,13 @@ CREATE TABLE IF NOT EXISTS progress (
   updated_at   INTEGER NOT NULL,                    -- 整份進度的上傳時間（每塊相同）
   PRIMARY KEY (user_id, chunk_index)
 );
+
+-- 忘記密碼重設連結。只存 token 雜湊，1 小時有效、用過即失效。
+CREATE TABLE IF NOT EXISTS password_resets (
+  token_hash TEXT PRIMARY KEY,                    -- base64 SHA-256
+  user_id    TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL,                    -- 建立後 1 小時
+  used_at    INTEGER NOT NULL DEFAULT 0           -- 0 = 未使用
+);
+CREATE INDEX IF NOT EXISTS idx_resets_user ON password_resets(user_id);

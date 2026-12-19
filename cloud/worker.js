@@ -6,6 +6,8 @@
 //   GET  /api/progress  Authorization: Bearer <token>  -> 200 { code, updatedAt } | 404
 //   PUT  /api/progress  Authorization: Bearer <token>  { code } -> 200 { updatedAt }
 //   POST /api/logout    Authorization: Bearer <token>  -> 200 { ok: true }
+//   POST /api/forgot-password { email }                -> 200 { ok: true }（一律回成功，不洩漏是否註冊）
+//   POST /api/reset-password  { token, password }      -> 200 { ok: true }
 //   GET  /              健康檢查                        -> 200 { ok: true, service: "monster-academy-cloud" }
 //
 // 進度碼相容：code 就是前端 encodeProgress() 產生的 "MA1." + base64 字串，
@@ -27,6 +29,9 @@ const MAX_CODE_CHARS = 5000000; // 進度碼上限 500 萬字
 const CHUNK_CHARS = 500000; // 每列存 50 萬字，避開 D1 單列上限
 const MAX_AUTH_BODY = 16384;
 const MAX_PROGRESS_BODY = MAX_CODE_CHARS + 65536;
+const RESET_TTL_MS = 60 * 60 * 1000; // 重設連結 1 小時有效
+const MAX_RESET_PER_HOUR = 3; // 同一帳號每小時最多寄 3 封
+const DEFAULT_SITE_URL = "https://monster-academy.onrender.com";
 
 // ── CORS ──────────────────────────────────────────────────────────────
 function allowedOrigin(request) {
@@ -332,6 +337,115 @@ async function handleLogout(request, env, origin) {
   return json(origin, 200, { ok: true });
 }
 
+
+// ── 忘記密碼：Email 重設連結 ────────────────────────────────────────────
+// 寄信服務（免費）：優先 Brevo（每天 300 封、驗證單一寄件信箱即可、免自有網域），
+// 其次 Resend（每天 100 封，但寄給家長需先驗證自有網域）。
+// 需要的 secret（Cloudflare 後台 Settings → Variables and Secrets，或 wrangler secret put）：
+//   BREVO_API_KEY 或 RESEND_API_KEY（二選一，不要寫進程式或聊天室）
+//   MAIL_FROM     已驗證的寄件信箱（例如家長看得懂的信箱）
+// 選用：SITE_URL（重設連結指向的網站，預設正式站）
+function mailConfigured(env) {
+  return Boolean(env.MAIL_FROM && (env.BREVO_API_KEY || env.RESEND_API_KEY));
+}
+
+async function sendResetEmail(env, email, resetUrl) {
+  const subject = "怪獸學院：重設家長帳號密碼";
+  const text =
+    "您好，這是怪獸學院家長帳號的密碼重設信。\n\n" +
+    "請點下面的連結設定新密碼（1 小時內有效，只能用一次）：\n" + resetUrl + "\n\n" +
+    "重設後請用新密碼登入，再按「下載進度」把孩子進度找回來。\n" +
+    "如果不是您申請的，請忽略這封信，密碼不會被更改。\n\n怪獸學院";
+  const html =
+    "<div style=\"font-family:sans-serif;line-height:1.8;color:#24513a\">" +
+    "<h2>怪獸學院：重設家長帳號密碼</h2>" +
+    "<p>請點下面的按鈕設定新密碼（1 小時內有效，只能用一次）：</p>" +
+    "<p><a href=\"" + resetUrl + "\" style=\"display:inline-block;background:#2e9e5b;color:#fff;" +
+    "padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold\">設定新密碼</a></p>" +
+    "<p>按鈕打不開時，複製這個網址貼到瀏覽器：<br>" + resetUrl + "</p>" +
+    "<p>重設後請用新密碼登入，再按「下載進度」把孩子進度找回來。<br>" +
+    "如果不是您申請的，請忽略這封信，密碼不會被更改。</p></div>";
+  if (env.BREVO_API_KEY) {
+    const r = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: { "api-key": env.BREVO_API_KEY, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        sender: { name: "怪獸學院", email: env.MAIL_FROM },
+        to: [{ email }],
+        subject, htmlContent: html, textContent: text,
+      }),
+    });
+    if (!r.ok) throw new Error("Brevo 寄信失敗（" + r.status + "）");
+    return;
+  }
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: "怪獸學院 <" + env.MAIL_FROM + ">", to: [email], subject, html, text }),
+  });
+  if (!r.ok) throw new Error("Resend 寄信失敗（" + r.status + "）");
+}
+
+async function handleForgotPassword(request, env, origin) {
+  const { body, error } = await readJsonBody(request, MAX_AUTH_BODY);
+  if (error) return fail(origin, 400, error);
+  const email = normalizeEmail(body.email);
+  if (!email) return fail(origin, 400, "Email 格式不正確");
+  // 一律回成功，不讓人試出哪些 Email 有註冊；mailConfigured 只揭露功能是否已設定
+  const reply = () => json(origin, 200, { ok: true, mailConfigured: mailConfigured(env) });
+  if (!mailConfigured(env)) return reply();
+  const user = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first();
+  if (!user) return reply();
+  const now = Date.now();
+  const recent = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM password_resets WHERE user_id = ? AND created_at > ?",
+  ).bind(user.id, now - 60 * 60 * 1000).first();
+  if (recent && recent.n >= MAX_RESET_PER_HOUR) return reply(); // 太頻繁就默默不寄
+  const token = bytesToBase64Url(crypto.getRandomValues(new Uint8Array(32)));
+  // 舊連結先失效，一次只有一封有效
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM password_resets WHERE user_id = ? AND used_at = 0").bind(user.id),
+    env.DB.prepare(
+      "INSERT INTO password_resets (token_hash, user_id, created_at, expires_at, used_at) VALUES (?, ?, ?, ?, 0)",
+    ).bind(await hashToken(env, token), user.id, now, now + RESET_TTL_MS),
+  ]);
+  const site = String(env.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, "");
+  try {
+    await sendResetEmail(env, email, site + "/?reset=" + encodeURIComponent(token));
+  } catch (e) {
+    console.error("reset email failed:", e && e.message ? e.message : e);
+    // 寄信失敗也回成功（不洩漏帳號存在與否），站長從 Cloudflare log 看得到
+  }
+  return reply();
+}
+
+async function handleResetPassword(request, env, origin) {
+  const { body, error } = await readJsonBody(request, MAX_AUTH_BODY);
+  if (error) return fail(origin, 400, error);
+  if (typeof body.token !== "string" || !body.token) return fail(origin, 400, "重設連結不正確，請重新申請");
+  if (!validPassword(body.password)) return fail(origin, 400, "新密碼至少要 8 個字");
+  const row = await env.DB.prepare(
+    "SELECT user_id, expires_at, used_at FROM password_resets WHERE token_hash = ?",
+  ).bind(await hashToken(env, body.token.trim())).first();
+  if (!row || row.used_at || row.expires_at <= Date.now()) {
+    return fail(origin, 400, "重設連結已失效（超過 1 小時或已用過），請回家長專區重新申請");
+  }
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const hash = await hashPassword(body.password, salt, PBKDF2_ITERATIONS);
+  const now = Date.now();
+  await env.DB.batch([
+    env.DB.prepare(
+      "UPDATE users SET password_hash = ?, password_salt = ?, pbkdf2_iterations = ?, " +
+        "failed_logins = 0, locked_until = 0, updated_at = ? WHERE id = ?",
+    ).bind(bytesToBase64(hash), bytesToBase64(salt), PBKDF2_ITERATIONS, now, row.user_id),
+    env.DB.prepare("UPDATE password_resets SET used_at = ? WHERE token_hash = ?")
+      .bind(now, await hashToken(env, body.token.trim())),
+    // 重設後所有裝置登出，避免舊登入被別人續用
+    env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(row.user_id),
+  ]);
+  return json(origin, 200, { ok: true });
+}
+
 let schemaReady=false;
 async function ensureSchema(env){
   if(schemaReady)return;
@@ -340,6 +454,8 @@ async function ensureSchema(env){
     env.DB.prepare("CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,created_at INTEGER NOT NULL,expires_at INTEGER NOT NULL,last_used_at INTEGER NOT NULL)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions(expires_at)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS password_resets (token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,created_at INTEGER NOT NULL,expires_at INTEGER NOT NULL,used_at INTEGER NOT NULL DEFAULT 0)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_resets_user ON password_resets(user_id)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS progress (user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,chunk_index INTEGER NOT NULL,total_chunks INTEGER NOT NULL,chunk TEXT NOT NULL,updated_at INTEGER NOT NULL,PRIMARY KEY (user_id, chunk_index))")
   ]);
   schemaReady=true;
@@ -374,6 +490,12 @@ export default {
       }
       if (path === "/api/logout" && request.method === "POST") {
         return await handleLogout(request, env, origin);
+      }
+      if (path === "/api/forgot-password" && request.method === "POST") {
+        return await handleForgotPassword(request, env, origin);
+      }
+      if (path === "/api/reset-password" && request.method === "POST") {
+        return await handleResetPassword(request, env, origin);
       }
       if (path.startsWith("/api/")) return fail(origin, 404, "找不到這個功能");
       return fail(origin, 404, "找不到這個頁面");

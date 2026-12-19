@@ -237,8 +237,8 @@ function renderCloud(){
     "<div style=\"background:#eef8f0;border:1px solid #bfe3c8;border-radius:14px;padding:12px 14px;margin:10px 0;color:#24513a;line-height:1.7\">"+
     "<b>📌 註冊小提醒（花 10 秒，進度更安心）</b><br>"+
     "・建議用<b>常用 Email</b> 註冊，比較不會忘記<br>"+
-    "・密碼請<b>記下來或截圖保存</b>（忘記密碼無法寄信重設）<br>"+
-    "・帳號遺失的話，雲端進度就找不回來了，請把帳號密碼收好<br>"+
+    "・密碼請<b>記下來或截圖保存</b>；忘記了可用下方「忘記密碼」寄重設連結到 Email<br>"+
+    "・請用<b>收得到信的常用 Email</b>，重設信才寄得到<br>"+
     "・註冊完成後，馬上按「<b>上傳進度</b>」備份一次<br>"+
     "・再打開下方「<b>自動同步</b>」，之後就自動幫你備份</div>"+
     "<div class=\"admin-grid\">"+
@@ -253,7 +253,8 @@ function renderCloud(){
     "<button class=\"btn ghost\" id=\"cloudRegister\" type=\"button\">註冊新帳號</button>"+
     "<button class=\"btn ghost\" id=\"cloudUpload\" type=\"button\">上傳進度</button>"+
     "<button class=\"btn ghost\" id=\"cloudDownload\" type=\"button\">下載進度</button>"+
-    "<button class=\"btn ghost\" id=\"cloudLogout\" type=\"button\">登出</button></div>"+
+    "<button class=\"btn ghost\" id=\"cloudLogout\" type=\"button\">登出</button>"+
+    "<button class=\"btn ghost\" id=\"cloudForgot\" type=\"button\">忘記密碼</button></div>"+
     "<label style=\"display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:700\">"+
     "<input id=\"cloudAuto\" type=\"checkbox\" "+(s.auto?"checked":"")+"> 自動同步（登入後每 5 分鐘有變更就上傳）</label>"+
     "<p class=\"cloud-status\" id=\"cloudSyncStatus\" role=\"status\">"+
@@ -279,6 +280,16 @@ function renderCloud(){
           :("已登入："+s2.email+"，可以上傳或下載進度了。"));
       }).catch(function(e){status(label+"失敗："+e.message)});
   }
+  el("cloudForgot").onclick=function(){
+    var st=readForm();
+    if(!st.email||st.email.indexOf("@")<0){status("請先在上方填家長 Email，再按「忘記密碼」，重設信會寄到這個信箱。");return}
+    status("寄送重設信中…");
+    cloudApi("/api/forgot-password",{method:"POST",body:{email:st.email}})
+      .then(function(d){
+        if(d&&d.mailConfigured===false){status("重設信功能還在設定中，請先用進度碼保存進度，或聯絡站長。");return}
+        status("如果這個 Email 有註冊，重設信已寄出（1 小時內有效）。請到信箱點連結設定新密碼，沒看到請看垃圾信匣。");
+      }).catch(function(e){status("寄送失敗："+e.message)});
+  };
   el("cloudLogin").onclick=function(){auth("/api/login","登入")};
   el("cloudRegister").onclick=function(){auth("/api/register","註冊")};
   el("cloudLogout").onclick=function(){
@@ -325,7 +336,48 @@ function renderCloud(){
   },5*60*1000);
 }
 
-function init(){addSlowBtn();renderAdaptive();renderCloud()}
+
+/* ───────── 忘記密碼：點 Email 重設連結回站設定新密碼 ───────── */
+function checkResetLink(){
+  var m=/[?&]reset=([^&#]+)/.exec(location.search);
+  if(!m||el("cloudResetBox"))return;
+  var token=decodeURIComponent(m[1]);
+  var box=document.createElement("div");
+  box.id="cloudResetBox";
+  box.setAttribute("role","dialog");
+  box.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(20,50,35,.55);display:flex;align-items:center;justify-content:center;padding:18px";
+  box.innerHTML=
+    "<div style=\"background:#fff;border-radius:20px;max-width:420px;width:100%;padding:22px;color:#24513a;line-height:1.7\">"+
+    "<h3 style=\"margin:0 0 6px;font-size:21px\">☁️ 設定新密碼</h3>"+
+    "<p style=\"margin:0 0 12px\">這是怪獸學院家長帳號的密碼重設。設定好之後，用新密碼到家長專區登入，再按「下載進度」把孩子進度找回來。</p>"+
+    "<label style=\"font-weight:700\">新密碼（至少 8 碼）<br>"+
+    "<input id=\"cloudResetPass\" type=\"password\" autocomplete=\"new-password\" style=\"width:100%;box-sizing:border-box;padding:12px;border:1px solid #bfe3c8;border-radius:12px;font-size:17px;margin:4px 0 10px\"></label>"+
+    "<label style=\"font-weight:700\">再輸入一次<br>"+
+    "<input id=\"cloudResetPass2\" type=\"password\" autocomplete=\"new-password\" style=\"width:100%;box-sizing:border-box;padding:12px;border:1px solid #bfe3c8;border-radius:12px;font-size:17px;margin:4px 0 10px\"></label>"+
+    "<p id=\"cloudResetStatus\" role=\"status\" style=\"min-height:24px;margin:4px 0\"></p>"+
+    "<div style=\"display:flex;gap:10px;flex-wrap:wrap\">"+
+    "<button class=\"btn solid\" id=\"cloudResetGo\" type=\"button\">設定新密碼</button>"+
+    "<button class=\"btn ghost\" id=\"cloudResetClose\" type=\"button\">先不要</button></div></div>";
+  document.body.appendChild(box);
+  function cleanUrl(){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
+  el("cloudResetClose").onclick=function(){cleanUrl();box.remove()};
+  el("cloudResetGo").onclick=function(){
+    var a=el("cloudResetPass").value,b=el("cloudResetPass2").value,st=el("cloudResetStatus");
+    if(a.length<8){st.textContent="新密碼至少要 8 個字。";return}
+    if(a!==b){st.textContent="兩次輸入不一樣，請再確認。";return}
+    st.textContent="設定中…";
+    cloudApi("/api/reset-password",{method:"POST",body:{token:token,password:a}})
+      .then(function(){
+        cleanUrl();
+        box.querySelector("div").innerHTML=
+          "<h3 style=\"margin:0 0 6px;font-size:21px\">✅ 密碼重設完成</h3>"+
+          "<p>請到家長專區「雲端跨裝置同步」用新密碼登入，再按「下載進度」把孩子進度找回來。其他裝置會被登出，重新登入即可。</p>"+
+          "<button class=\"btn solid\" id=\"cloudResetDone\" type=\"button\">知道了</button>";
+        el("cloudResetDone").onclick=function(){box.remove()};
+      }).catch(function(e){st.textContent=e.message});
+  };
+}
+function init(){addSlowBtn();renderAdaptive();renderCloud();checkResetLink()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
 else init();
 /* 家長專區是動態顯示，晚一點再補掛一次（冪等） */

@@ -17,3 +17,13 @@ database_id = "22932d7b-c3f3-44c8-a962-77aff7a0cf21"
 #   npx wrangler secret put SESSION_PEPPER
 # 沒設也能跑；設了之後 session token 雜湊會多混一層。
 # 注意：之後更改 SESSION_PEPPER 會讓所有人重新登入（進度不受影響）。
+
+# 忘記密碼寄信（免費）：二選一設定 secret，不要把 key 寫在這裡或貼聊天室。
+# 推薦 Brevo（每天 300 封、驗證單一寄件信箱即可、免自有網域）：
+#   npx wrangler secret put BREVO_API_KEY
+# 或 Resend（每天 100 封，寄給家長需先驗證自有網域）：
+#   npx wrangler secret put RESEND_API_KEY
+# 寄件信箱（Brevo 已驗證的 sender / Resend 已驗證網域的地址）：
+#   npx wrangler secret put MAIL_FROM
+# 也可以在 Cloudflare 後台 Workers → monster-academy → Settings →
+# Variables and Secrets 新增同名 secret。沒設之前忘記密碼按鈕會提示設定中。

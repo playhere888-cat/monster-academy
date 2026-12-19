@@ -25,6 +25,8 @@
 | GET | `/api/progress` | （Bearer token） | `200 { code, updatedAt }` | `404` 雲端還沒有進度；`401` 登入過期 |
 | PUT | `/api/progress` | `{ code }` | `200 { updatedAt }` | `400` 進度格式不正確；`401` 登入過期 |
 | POST | `/api/logout` | （Bearer token） | `200 { ok: true }` | `401` 登入過期 |
+| POST | `/api/forgot-password` | `{ email }` | `200 { ok: true, mailConfigured }`（一律成功，不洩漏是否註冊） | `400` Email 格式 |
+| POST | `/api/reset-password` | `{ token, password }` | `200 { ok: true }`（所有裝置登出） | `400` 連結失效／密碼不到 8 字 |
 | GET | `/` | — | `200 { ok: true, service: "monster-academy-cloud" }` | 部署後健康檢查用 |
 
 說明：
@@ -123,9 +125,10 @@ curl -X POST https://monster-academy-cloud.<你的子網域>.workers.dev/api/reg
 
 ## 已知限制（上線前要知道）
 
-- **沒有忘記密碼功能**：目前不寄驗證信，家長忘記密碼就登不進去。
-  緩解方式：提醒家長進度碼照樣可以複製保存（本機進度不受影響）；
-  之後要做重設密碼需接寄信服務（例如 Resend 免費方案）。
+- **忘記密碼需先設定寄信 secret**：程式已支援 Email 重設連結（1 小時有效、只能用一次、
+  同帳號每小時最多寄 3 封），但要站長先註冊免費寄信服務並把 API key 設成
+  Cloudflare secret 才會真的寄出（步驟見下方）。沒設之前，前端按「忘記密碼」
+  會顯示「重設信功能還在設定中」，進度碼備份照常可用。
 - **一個帳號一份進度**：多孩子家庭目前只能同步一位孩子的進度（最後上傳的那位）。
   之後可擴充 `progress` 表加 `kid_id` 支援多份。
 - **進度含孩子姓名、學校等資料**：上傳雲端前，前端要讓家長清楚知道並同意，
@@ -141,3 +144,30 @@ curl -X POST https://monster-academy-cloud.<你的子網域>.workers.dev/api/reg
 5. 部署完成後把 Worker 網址（`https://monster-academy-cloud.*.workers.dev`）
    交給前端串接，並用測試帳號實際註冊→上傳→換瀏覽器登入下載驗證一次。
 6. 決定上線文案：家長專區加雲端同步說明與隱私告知（見上方「已知限制」）。
+
+
+## 忘記密碼寄信設定（免費，站長做一次）
+
+評估結論：**用 Brevo**。Resend 免費版每天 100 封，但沒有自有網域時
+只能寄給自己帳號的信箱，寄不到家長；Brevo 免費版每天 300 封，
+驗證一個寄件信箱就能寄給任何家長，不用買網域。程式兩家都支援，
+之後買了網域想換 Resend，改 secret 即可。
+
+1. 到 https://www.brevo.com 免費註冊（不用信用卡），用途選 transactional。
+2. 左下 Settings → Senders, Domains & IPs → Senders → Add a sender：
+   名稱填「怪獸學院」，Email 填站長收得到信的信箱，到信箱點驗證連結，
+   看到 Verified 才算完成。（用 Gmail 等免費信箱寄出時，Brevo 可能把寄件
+   地址換成 @brevosend.com，屬正常現象；信件標題仍是怪獸學院。）
+3. 右上帳號 → SMTP & API → API Keys → Generate a new API key，
+   名稱填 `monster-academy`，複製 key（只顯示一次）。
+   **不要把 key 貼到聊天室或寫進程式。**
+4. 到 Cloudflare 後台 → Workers → `monster-academy` → Settings →
+   Variables and Secrets，新增兩個 secret：
+   - `BREVO_API_KEY` = 上一步的 key
+   - `MAIL_FROM` = 第 2 步驗證過的寄件信箱
+   （或在 `cloud/` 執行 `npx wrangler secret put BREVO_API_KEY` 與
+   `npx wrangler secret put MAIL_FROM`。）
+5. 驗證：家長專區雲端同步填已註冊的 Email → 按「忘記密碼」→
+   信箱收到「怪獸學院：重設家長帳號密碼」→ 點連結設定新密碼 →
+   用新密碼登入下載進度。沒收到先看垃圾信匣；
+   Brevo 後台 Transactional → Logs 可看寄送紀錄。
