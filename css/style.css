@@ -2993,3 +2993,30 @@ button.kid-row:hover{border-color:var(--green2)}
 .update-bar .btn{flex:none;min-height:44px;padding:6px 14px;border-radius:14px;font-size:15px}
 .update-x{flex:none;width:36px;height:36px;border:0;background:none;font-size:24px;line-height:1;color:var(--muted);cursor:pointer}
 @media print{.update-bar{display:none}}
+
+/* 進度備份提醒（38 號檔） */
+.backup-row{margin-top:10px}
+.backup-tip{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--muted)}
+.backup-remind{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff6e0;border:2px solid #f3d48a;border-radius:18px;padding:12px 14px;margin:0 0 14px}
+.backup-remind.hidden{display:none}
+.backup-remind .bk-text{flex:1 1 220px;min-width:0}
+.backup-remind .bk-text b{display:block;color:#7c5310;font-size:16px}
+.backup-remind .bk-text span{display:block;font-size:13.5px;font-weight:700;color:#7a6a4a;margin-top:2px}
+.backup-remind .btn{flex:1 1 140px;min-height:46px;border-radius:14px;justify-content:center}
+.backup-entry{width:100%;margin-top:8px;justify-content:center}
+
+/* 今日任務（39 號檔） */
+.mission{margin:4px 0 16px;padding:0}
+main > .mission{margin:6px 0 18px}
+.mission[hidden]{display:none}
+.mission-btn{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border:0;border-radius:24px;background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;box-shadow:var(--shadow);text-align:left;font:inherit;cursor:pointer}
+.mission-btn.done{background:#fff;color:var(--green);border:3px solid #bfe0d3;box-shadow:none}
+.mission-ic{flex:none;width:54px;height:54px;border-radius:18px;background:#fff;display:grid;place-items:center}
+.mission-btn.done .mission-ic{background:#eef8f3}
+.mission-ic svg{width:32px;height:32px}
+.mission-txt{flex:1;min-width:0}
+.mission-txt b{display:block;font-size:clamp(19px,5.4vw,23px);font-weight:900;line-height:1.25}
+.mission-txt span{display:block;font-size:14px;font-weight:700;opacity:.92;margin-top:3px;line-height:1.4}
+.mission-go{flex:none;font-weight:900;font-size:15px;background:#fff;color:var(--green);border-radius:999px;padding:6px 14px}
+.mission-btn.done .mission-go{background:var(--green2);color:#fff}
+@media(max-width:360px){.mission-btn{padding:14px 12px;gap:10px}.mission-ic{width:44px;height:44px}.mission-go{padding:5px 10px}}

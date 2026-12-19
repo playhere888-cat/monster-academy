@@ -8,7 +8,7 @@
    入口：小怪獸面板「換小朋友」、家長專區「設定 → 孩子檔案」（可刪除）、開頭畫面（沒有存檔時）。 */
 (function(){
 var KEY="monster-academy-progress-v1",STORE="ma-kids-v1";
-var EXTRA=["ma-custom-pet","ma-adapt","ma-recent-q","ma-recent-right-q","ma-letter-from"];
+var EXTRA=["ma-custom-pet","ma-adapt","ma-recent-q","ma-recent-right-q","ma-letter-from","ma-last-backup","ma-mission"];
 var MAX_KIDS=8;
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function load(){
