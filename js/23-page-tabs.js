@@ -6,7 +6,7 @@
    家長專區仍由 18 號檔另開一頁。 */
 (function(){
 var PAGE_OF={
-  quiz:"quiz",typelab:"quiz",wrongbook:"quiz",flash:"quiz",speaking:"quiz",
+  quiz:"quiz",typelab:"quiz",flash:"quiz",speaking:"quiz",
   challenge:"challenge",speed:"challenge",contest:"challenge",sprint:"challenge",
   monsterPlus:"adventure",
   grades:"resource",units:"resource",worksheet:"resource",calendar:"resource"
@@ -15,7 +15,7 @@ var PAGE_OF={
 /* [區塊 id, 名稱, 圖示, 一句說明]：做成方塊，一眼看出每項在做什麼 */
 var SUBS={
   quiz:[["quiz","練習題","pencil","選科目開始練"],["typelab","題型樂園","dice","聽、排、填換著玩"],
-    ["wrongbook","錯題本","notebook","答錯的再練一次"],["flash","字卡","cards","翻卡記生字單字"],
+["flash","字卡","cards","翻卡記生字單字"],
     ["speaking","口說跟讀","speaker","聽完跟著唸"]],
   challenge:[["challenge","每日挑戰","calendar-sun","闖關・計時・每日"],["speed","速算","calc-bolt","心算比快"],
     ["contest","競賽模擬","trophy","盃賽題型計時考"],["sprint","考前衝刺","target","期中期末倒數複習"]],

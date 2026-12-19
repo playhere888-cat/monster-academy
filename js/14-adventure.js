@@ -42,6 +42,13 @@ function openPlusTab(name,scroll){
 document.querySelectorAll("[data-plus-tab]").forEach(function(b){
   b.onclick=function(){openPlusTab(b.dataset.plusTab,false)};
 });
+/* 錯題本搬到大冒險後，舊連結 #wrongbook 自動切到錯題大冒險 */
+function openWrongFromHash(){if(location.hash==="#wrongbook")openPlusTab("wrong",false)}
+window.addEventListener("hashchange",openWrongFromHash);openWrongFromHash();
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest('a[href="#wrongbook"]');
+  if(a)setTimeout(function(){openPlusTab("wrong",false)},0);
+},true);
 var shopPanelBtn=$("ppShop");
 if(shopPanelBtn)shopPanelBtn.onclick=function(){
   $("petPanel").classList.add("hidden");openPlusTab("shop",true);
