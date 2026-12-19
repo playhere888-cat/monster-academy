@@ -732,106 +732,290 @@ function finishTeach(){
 }
 $("teachStart").onclick=startTeach;
 
-/* ═══ 怪獸世界地圖：地點＝科目技能，碎片修復飛船 ═══ */
+/* ═══ 怪獸世界地圖：故事冒險，進度和「闖關」分開算 ═══
+   每個地點 3 段冒險（1–2 年級每段 3 題、不扣愛心；3–6 年級每段 5 題、3 顆愛心），
+   第 3 段最後一題是守護者大題。首次完成第 1、2 段各得 1 塊碎片，第 3 段得 2 塊＋地點徽章。
+   進度存在 plusState().world[年級]={done:{科目:已完成段數}}；第一次打開某年級時，
+   依舊的闖關進度換算一次（通過幾關＝完成幾段，最多 3），之後各算各的。 */
 var WORLD_META={
- "國語":{place:"故事森林",skill:"字詞、注音與閱讀理解",story:"故事森林的樹洞裡藏著一塊星星碎片，讀懂路牌才能找到它。",icon:"subj-chinese"},
- "數學":{place:"數字山谷",skill:"計算、圖形與應用題",story:"數字山谷的吊橋少了幾塊木板，算對題目就能一塊一塊修好。",icon:"subj-math"},
- "英文":{place:"字母港",skill:"單字、句型與聽讀",story:"字母港的船帆寫滿英文，唸對單字，船就會帶你找到碎片。",icon:"subj-english"},
- "生活":{place:"陽光花園",skill:"健康、安全與生活常識",story:"陽光花園的花朵守著碎片，懂生活常識就能走進花園深處。",icon:"subj-life"},
- "自然":{place:"實驗花園",skill:"植物、磁鐵、電路與天文",story:"實驗花園的儀器需要星星能量，觀察和實驗能喚醒碎片。",icon:"subj-science"},
- "社會":{place:"地圖小鎮",skill:"家鄉、台灣與世界知識",story:"地圖小鎮的鐘樓指向碎片的方向，認識家鄉就能找到路。",icon:"subj-social"},
- "綜合":{place:"飛船核心",skill:"五科混合挑戰",story:"最後一塊碎片在飛船核心，需要把所有科目本領一起用上！",icon:"rocket"}
+ "國語":{place:"故事森林",ch:"字",color:"#4f9d6b",guard:"貓頭鷹爺爺",
+   story:"森林的路牌被落葉蓋住了，我們一起讀懂文字，找出藏在樹洞裡的星星碎片！",
+   segs:[["撥開路牌上的落葉","答對一題，就有一片落葉飛走。"],["穿過會說話的樹洞","樹洞會問你問題，答對才會讓路。"],["貓頭鷹爺爺的考驗","守護者貓頭鷹爺爺守著碎片。"]],
+   say:["路牌上好像寫著字……","樹洞在說話耶！","貓頭鷹爺爺睜開眼睛了！"]},
+ "數學":{place:"數字山谷",ch:"數",color:"#3f7bab",guard:"石頭巨人",
+   story:"山谷的吊橋少了好幾塊木板，算對題目就能把木板一塊一塊補回去！",
+   segs:[["補好吊橋的木板","每答對一題，就補上一塊木板。"],["解開寶箱的密碼鎖","密碼藏在算式裡。"],["石頭巨人的考驗","守護者石頭巨人出了一道大題。"]],
+   say:["小心腳下，木板不夠喔！","寶箱的鎖在發光……","石頭巨人站起來了！"]},
+ "英文":{place:"字母港",ch:"A",color:"#c9653d",guard:"燈塔船長",
+   story:"港口的船帆寫滿英文，讀對單字，船就會帶我們出海找碎片！",
+   segs:[["讀懂船帆上的單字","船帆上的字母亮起來了。"],["和海鷗交換暗號","海鷗只聽得懂英文。"],["燈塔船長的考驗","守護者燈塔船長要考你。"]],
+   say:["船帆在風裡飄……","海鷗飛過來了！","燈塔船長在等我們！"]},
+ "生活":{place:"陽光花園",ch:"花",color:"#c4861f",guard:"向日葵阿姨",
+   story:"花園裡的小花需要照顧，懂得生活常識，就能走到花園最深處！",
+   segs:[["幫小花澆水","答對一題，小花就長高一點。"],["找回迷路的蝴蝶","蝴蝶躲在花叢裡。"],["向日葵阿姨的考驗","守護者向日葵阿姨笑咪咪地出題。"]],
+   say:["小花渴了……","蝴蝶飛到哪裡去了？","向日葵阿姨轉過頭來了！"]},
+ "自然":{place:"實驗花園",ch:"實",color:"#6d5ca8",guard:"機器人博士",
+   story:"實驗花園的觀測儀沒電了，觀察和實驗能喚醒裡面的星星碎片！",
+   segs:[["啟動觀測儀","每答對一題，儀器就亮一盞燈。"],["調配神奇藥水","配方要正確才不會冒煙。"],["機器人博士的考驗","守護者機器人博士開機了。"]],
+   say:["觀測儀在閃燈……","藥水在冒泡泡！","機器人博士嗶嗶叫！"]},
+ "社會":{place:"地圖小鎮",ch:"鎮",color:"#b0506f",guard:"鎮長貓",
+   story:"小鎮的鐘樓指向碎片的方向，認識家鄉和台灣，就能找到路！",
+   segs:[["找到小鎮的鐘樓","答對一題，就往鐘樓前進一條街。"],["幫郵差送信","每封信都要送到正確的地方。"],["鎮長貓的考驗","守護者鎮長貓要考考你。"]],
+   say:["鐘樓在哪一邊呢？","郵差的信好多！","鎮長貓戴上眼鏡了！"]},
+ "綜合":{place:"飛船核心",ch:"核",color:"#2f6690",guard:"飛船 AI",
+   story:"最後的碎片在飛船核心，要把所有科目的本領一起用上，才能讓飛船起飛！",
+   segs:[["接上能源線","每一題都可能是不同科目。"],["校正導航系統","導航需要各科知識。"],["飛船 AI 的終極考驗","守護者飛船 AI 出了最後一題。"]],
+   say:["能源線在冒火花！","導航螢幕亮起來了！","飛船 AI 開始倒數！"]}
 };
-var worldSelected="";
-function worldProgress(subject){
-  var st=stageProgress[plusGrade()+"-"+subject]||{unlocked:1,stars:{},scores:{}};
-  var stars=0,passed=0;
-  Object.keys(st.stars||{}).forEach(function(k){
-    stars+=Number(st.stars[k])||0;
-    if(st.stars[k]>0)passed++;
-  });
-  return{stars:stars,passed:passed,unlockedStage:Math.min(6,Math.max(1,st.unlocked||1))};
+var worldView={screen:"map",place:""},worldPlay=null;
+function worldSubs(g){return subjectsOf(g||plusGrade()).concat(["綜合"])}
+function worldQPer(g){return (g||plusGrade())<=2?3:5}
+function worldHearts(g){return (g||plusGrade())<=2?0:3}
+function worldGradeState(g){
+  g=g||plusGrade();
+  var p=plusState();
+  if(!p.world||typeof p.world!=="object")p.world={};
+  if(!p.world[g]){
+    /* 第一次打開：用闖關進度換算一次，不讓孩子歸零 */
+    var done={};
+    worldSubs(g).forEach(function(s){
+      var st=stageProgress[g+"-"+s],passed=0;
+      if(st&&st.stars)Object.keys(st.stars).forEach(function(k){if(st.stars[k]>0)passed++});
+      if(passed)done[s]=Math.min(3,passed);
+    });
+    p.world[g]={done:done};
+  }
+  if(!p.world[g].done||typeof p.world[g].done!=="object")p.world[g].done={};
+  return p.world[g];
 }
-function worldLocations(){
-  var subs=subjectsOf(plusGrade()).concat(["綜合"]);
-  var fragments=subs.reduce(function(n,s){return n+worldProgress(s).stars},0);
-  var passedPlaces=subs.filter(function(s){return worldProgress(s).passed>0}).length;
-  return subs.map(function(s,i){
-    var prog=worldProgress(s),unlocked=false;
-    if(i===0)unlocked=true;
-    else if(s==="綜合")unlocked=passedPlaces>=3||fragments>=9;
-    else unlocked=worldProgress(subs[i-1]).passed>0||fragments>=i*3;
-    return{subject:s,meta:WORLD_META[s],prog:prog,unlocked:unlocked,fragments:fragments};
-  });
+function worldSegDone(s,g){return Math.min(3,Math.max(0,Math.round(Number(worldGradeState(g).done[s])||0)))}
+function worldFragOf(d){return d>=3?4:d}
+function worldFragments(g){
+  return worldSubs(g).reduce(function(n,s){return n+worldFragOf(worldSegDone(s,g))},0);
+}
+function worldBadges(g){return worldSubs(g).filter(function(s){return worldSegDone(s,g)>=3}).length}
+function worldUnlocked(s,g){
+  var list=worldSubs(g),i=list.indexOf(s);
+  if(i<=0)return true;
+  if(s==="綜合")return list.slice(0,-1).filter(function(x){return worldSegDone(x,g)>=3}).length>=3;
+  /* 前一個地點完成第 1 段就開放，不會卡在單一弱科 */
+  return worldSegDone(list[i-1],g)>=1;
+}
+/* 舊版成就「收集碎片」沿用：回傳 stars 欄位給 plusMetrics */
+function worldProgress(subject){
+  var d=worldSegDone(subject);
+  return{stars:worldFragOf(d),passed:d,unlockedStage:Math.min(3,d+1)};
+}
+function worldScrollTop(){
+  var box=$("worldBox");
+  if(box&&box.getBoundingClientRect().top<0)box.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function worldPetHTML(mood){
+  var pet=plusPet();
+  return '<span class="wd-pet">'+petStageHTML(pet.id,mood||"idle",currentPetLevel())+"</span>";
 }
 function renderWorld(){
   var box=$("worldBox");if(!box)return;
-  var locs=worldLocations();
-  var fragments=locs.length?locs[0].fragments:0;
-  var repair=Math.min(100,Math.round(fragments/30*100));
-  var repairText=fragments>=30?"飛船修復完成，可以出發探險了！"
-    :fragments>=20?"飛船快修好了，只差最後的星星能量。"
-    :fragments>=12?"引擎亮起來了，繼續收集碎片。"
-    :fragments>=6?"船身補好一半，燈光恢復了。"
-    :fragments>=1?"第一塊碎片裝上了，飛船有反應了。"
-    :"飛船還在等待第一塊星星碎片。";
-  if(!worldSelected||!locs.some(function(l){return l.subject===worldSelected}))
-    worldSelected=locs[0].subject;
-  var sel=locs.filter(function(l){return l.subject===worldSelected})[0];
-  box.innerHTML='<div class="world-ship"><div><h3>學院飛船修復進度 '+repair+'%</h3>'
-    +"<p>"+esc(repairText)+" 每在闖關拿到一顆星，就多一塊星星碎片；收集 30 塊完成修復。</p>"
-    +'<div class="ship-meter" role="progressbar" aria-valuenow="'+repair+'" aria-valuemin="0" aria-valuemax="100" aria-label="學院飛船修復進度"><i style="width:'+repair+'%"></i></div></div>'
-    +'<div class="ship-frag"><b>★ '+fragments+'</b><span>星星碎片 / 30</span></div></div>'
-    +'<p class="world-tip">點一下地點看介紹，再點一次就出發闖關</p>'
-    +'<div class="world-map" aria-label="怪獸星球世界地圖">'
-    +locs.map(function(l){
-      var starText=l.prog.stars?("★".repeat(Math.min(6,l.prog.stars))+" "+l.prog.stars+" 顆"):"還沒有碎片";
-      return '<button type="button" class="world-node'+(l.subject===worldSelected?" on":"")
-        +(l.unlocked?"":" locked")+'" data-world="'+esc(l.subject)+'" aria-pressed="'
-        +(l.subject===worldSelected?"true":"false")+'">'
-        +'<span class="wn-ic"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#ic-'
-        +l.meta.icon+'"/></svg></span><b>'+esc(l.meta.place)+"</b>"
-        +"<span>"+esc(subjLabel(l.subject,plusGrade()))+"・"+esc(l.meta.skill)+"</span>"
-        +'<span class="wn-stars">'+esc(starText)+"</span>"
-        +"<span>"+(l.unlocked
-          ?"已通過 "+l.prog.passed+" / 6 關・下一關第 "+l.prog.unlockedStage+" 關"
-          :"尚未解鎖，先通過前一個地點")+"</span></button>";
-    }).join("")+"</div>"
-    +'<div class="world-detail"><h3>'+esc(sel.meta.place)+"・"+esc(subjLabel(sel.subject,plusGrade()))+"</h3>"
-    +"<p>"+esc(sel.meta.story)+"</p>"
-    +"<p>技能："+esc(sel.meta.skill)+"。目前收集 ★ "+sel.prog.stars
-    +"，已通過 "+sel.prog.passed+" / 6 關。</p>"
-    +(sel.unlocked
-      ?'<button class="btn solid" type="button" id="worldEnter">前往'+esc(sel.meta.place)+'闖關</button>'
-      :'<button class="btn ghost" type="button" disabled>先通過前一個地點解鎖</button>')
-    +"</div>";
-  function goWorld(l){
-    chSubject=l.subject;chMode="stage";
-    renderChallengeSetup();
-    document.getElementById("challenge").scrollIntoView({behavior:"smooth",block:"start"});
-    toast("來到"+l.meta.place+"，選一關收集星星碎片吧！");
+  /* 作答中或看結果時，別的地方要求重畫（例如報告更新）就先不動畫面 */
+  if(worldView.screen==="play"||worldView.screen==="result")return;
+  if(worldView.screen==="place"&&WORLD_META[worldView.place]&&worldSubs().indexOf(worldView.place)>=0){
+    renderWorldPlace(worldView.place);return;
   }
+  worldView={screen:"map",place:""};
+  var g=plusGrade(),list=worldSubs(g),next="";
+  list.forEach(function(s){if(!next&&worldUnlocked(s,g)&&worldSegDone(s,g)<3)next=s});
+  var frag=worldFragments(g),total=list.length*4,badges=worldBadges(g);
+  var pct=Math.min(100,Math.round(frag/total*100));
+  var msg=frag>=total?"飛船修好了！每個地點都可以再去玩。"
+    :pct>=60?"引擎亮起來了，再幾塊碎片就能起飛！"
+    :pct>=30?"船身補好一部分，燈光恢復了。"
+    :frag?"第一塊碎片裝上了，飛船有反應了！":"飛船還在等第一塊星星碎片。";
+  box.innerHTML='<div class="world-ship"><div><h3>學院飛船修復 '+pct+'%</h3>'
+    +"<p>"+esc(msg)+"</p>"
+    +'<div class="ship-meter" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="學院飛船修復進度"><i style="width:'+pct+'%"></i></div></div>'
+    +'<div class="ship-frag"><b>★ '+frag+'</b><span>碎片 / '+total+(badges?"・徽章 "+badges:"")+'</span></div></div>'
+    +'<p class="world-tip">每個地點 3 段冒險，最後一段有守護者大題。世界地圖的進度和「闖關」分開算。</p>'
+    +'<div class="wd-path">'+list.map(function(s){
+      var M=WORLD_META[s],d=worldSegDone(s,g),u=worldUnlocked(s,g),i=list.indexOf(s);
+      var cls=d>=3?"done":!u?"locked":s===next?"next":"";
+      var status=d>=3?"已完成 ✓":!u?(s==="綜合"?"完成 3 個地點後開放":"先完成"+WORLD_META[list[i-1]].place+"第 1 段")
+        :d?"繼續第 "+(d+1)+" 段":"出發 ▶";
+      return '<button type="button" class="wd-place '+cls+'" data-world="'+esc(s)+'">'
+        +(s===next?'<span class="wd-tag">下一站</span>':"")
+        +'<span class="wd-pic" style="background:'+M.color+'">'+esc(M.ch)+"</span>"
+        +'<span class="wd-txt"><b>'+esc(M.place)+'</b><span class="wd-sub">'+esc(s==="綜合"?"各科混合":subjLabel(s,g))
+        +"・"+(d>=3?"冒險完成":"3 段冒險")+"</span>"
+        +'<span class="wd-segs">'+[0,1,2].map(function(k){return '<i class="'+(k<d?"done":"")+'"></i>'}).join("")+"</span></span>"
+        +'<span class="wd-go">'+esc(status)+"</span></button>";
+    }).join("")+"</div>";
   box.querySelectorAll("[data-world]").forEach(function(b){
     b.onclick=function(){
-      var l=locs.filter(function(x){return x.subject===b.dataset.world})[0];
-      if(!l)return;
-      /* 已選取又解鎖的地點，再點一次直接出發 */
-      if(l.unlocked&&worldSelected===l.subject){goWorld(l);return}
-      worldSelected=l.subject;renderWorld();
-      if(!l.unlocked){
-        var i=locs.indexOf(l),prev=i>0?locs[i-1]:null;
-        toast(l.subject==="綜合"?"先在 3 個地點各通過一關（或收集 9 塊碎片）就能解鎖飛船核心！"
-          :"先在"+(prev?prev.meta.place:"前一個地點")+"通過一關，就能解鎖"+l.meta.place+"！");
+      var s=b.dataset.world,i=list.indexOf(s);
+      if(!worldUnlocked(s,g)){
+        b.classList.remove("wd-shake");void b.offsetWidth;b.classList.add("wd-shake");
+        toast(s==="綜合"?"再完成 3 個地點的 3 段冒險，飛船核心就會打開！"
+          :"先完成「"+WORLD_META[list[i-1]].place+"」的第 1 段冒險就能來這裡！");
+        return;
       }
-      var d=box.querySelector(".world-detail");
-      if(d){
-        d.scrollIntoView({behavior:"smooth",block:"center"});
-        d.classList.remove("flash");void d.offsetWidth;d.classList.add("flash");
-      }
+      worldView={screen:"place",place:s};renderWorldPlace(s);worldScrollTop();
     };
   });
-  var enter=$("worldEnter");
-  if(enter)enter.onclick=function(){goWorld(sel)};
+}
+function renderWorldPlace(s){
+  var box=$("worldBox"),M=WORLD_META[s],g=plusGrade(),d=worldSegDone(s,g),n=worldQPer(g),h=worldHearts(g);
+  box.innerHTML='<button class="wd-back" type="button" id="wdBack">← 回地圖</button>'
+    +'<h3 class="wd-title">'+esc(M.place)+'<small>'+esc(s==="綜合"?"各科混合":subjLabel(s,g))+"</small></h3>"
+    +'<div class="wd-story">'+worldPetHTML(d>=3?"happy":"idle")+'<div class="wd-bubble">'
+    +(d>=3?"<b>"+esc(M.place)+"的碎片都找到了！</b>想再玩一次也可以，重玩不會再給碎片。":esc(M.story))+"</div></div>"
+    +'<div class="wd-trail">'+M.segs.map(function(sg,k){
+      var cls=k<d?"done":k===d?"next":"locked";if(k===2)cls+=" boss";
+      return '<div class="wd-seg '+cls+'"><span class="wd-n">'+(k<d?"✓":k+1)+"</span><span><b>"+esc(sg[0])+"</b><span>"
+        +esc(sg[1])+(k===2?"最後一題是守護者大題。":"")+"・"+(k===2?"★ 碎片 ×2 ＋徽章":"★ 碎片 ×1")+"</span></span></div>";
+    }).join("")+"</div>"
+    +'<p class="wd-rule">每段 '+n+" 題"+(h?"，有 "+h+" 顆愛心，答錯扣一顆，用完就換一批題目重來":"，答錯不扣分，看懂解析再繼續")+"。</p>"
+    +'<button class="btn solid wd-go-btn" type="button" id="wdGo">'
+    +esc(d>=3?"再玩一次第 3 段":"出發：第 "+(d+1)+" 段・"+M.segs[d][0])+"</button>";
+  $("wdBack").onclick=function(){worldView={screen:"map",place:""};renderWorld();worldScrollTop()};
+  $("wdGo").onclick=function(){startWorldSeg(s,Math.min(d,2))};
+}
+function worldDraw(g,s,n,k){
+  var stageNo=[2,4,6][k];
+  var qs=(drawQuestions(g,s,n+(k===2?3:0),stageNo)||[]).filter(function(q){return q&&q.opts&&q.opts.length>=2});
+  if(k===2&&qs.length>n){
+    /* 守護者大題：挑最難的一題放最後 */
+    var hi=0;qs.forEach(function(q,i){if((q.diff||2)>(qs[hi].diff||2))hi=i});
+    var boss=qs.splice(hi,1)[0];qs=qs.slice(0,n-1);qs.push(boss);
+  }
+  return qs.slice(0,n);
+}
+function startWorldSeg(s,k){
+  var g=plusGrade(),n=worldQPer(g);
+  var qs=worldDraw(g,s,n,k);
+  if(qs.length<n){toast("這個地點的題目準備中，先去別的地點吧");return}
+  worldPlay={s:s,k:k,g:g,qs:qs,idx:0,hearts:worldHearts(g),maxHearts:worldHearts(g),marks:[],boss:k===2,timer:0};
+  worldView={screen:"play",place:s};
+  showWorldQ();worldScrollTop();
+}
+function worldHud(){
+  var r=worldPlay;
+  var hearts=r.maxHearts?'<span class="wd-hearts" aria-label="剩下 '+r.hearts+' 顆愛心">'
+    +Array.apply(null,Array(r.maxHearts)).map(function(_,i){return '<span class="'+(i<r.hearts?"":"lost")+'">♥</span>'}).join("")+"</span>":"";
+  var steps='<span class="wd-steps">'+r.qs.map(function(q,i){
+    var c=r.marks[i]===true?"ok":r.marks[i]===false?"bad":i===r.idx?"cur":"";
+    if(r.boss&&i===r.qs.length-1)c+=" bossdot";
+    return '<i class="'+c+'">'+(r.marks[i]===true?"✓":"")+"</i>";
+  }).join("")+"</span>";
+  return {hearts:hearts,steps:steps};
+}
+function showWorldQ(){
+  var r=worldPlay,q=r.qs[r.idx],M=WORLD_META[r.s],isBoss=r.boss&&r.idx===r.qs.length-1,hud=worldHud();
+  var say=isBoss?"<b>"+esc(M.guard)+"：</b>「最後一題，答對我就把碎片交給你！」"
+    :r.idx===0?esc(M.say[r.k]):esc(["我們走到一半了，加油！","再一點點就到了！","你好厲害，繼續前進！","前面有亮光！"][r.idx%4]);
+  $("worldBox").innerHTML='<div class="wd-hud"><button class="wd-back" type="button" id="wdQuit">← 離開冒險</button>'+hud.hearts+"</div>"
+    +'<div class="wd-hud"><b class="wd-ptitle">'+esc(M.place)+"・"+esc(M.segs[r.k][0])+"</b>"+hud.steps+"</div>"
+    +'<div class="wd-story">'+worldPetHTML("idle")+'<div class="wd-bubble" id="wdSay">'+say+"</div></div>"
+    +'<div class="wd-qcard'+(isBoss?" boss":"")+'"><span class="wd-qtag">'
+    +esc(isBoss?"守護者大題":"第 "+(r.idx+1)+" / "+r.qs.length+" 題"+(r.s==="綜合"?"・"+subjLabel(normSubj(q.subj),r.g):""))+"</span>"
+    +'<div class="qtext">'+esc(q.q)+"</div>"
+    +'<div class="opts wd-opts">'+q.opts.map(function(o,i){
+      return '<button type="button" class="opt" data-wopt="'+i+'"><span class="k">'+"ABCD"[i]+"</span><span>"+esc(o)+"</span></button>";
+    }).join("")+"</div>"
+    +'<div class="feedback" id="wdFb" role="status"></div>'
+    +'<div class="qactions"><button class="btn solid hidden" type="button" id="wdCont">看懂了，繼續冒險</button></div></div>';
+  $("wdQuit").onclick=function(){
+    clearTimeout(r.timer);
+    if(r.marks.length&&!confirm("現在離開，這一段要重新開始喔。確定離開嗎？"))return;
+    worldPlay=null;worldView={screen:"place",place:r.s};renderWorld();worldScrollTop();
+  };
+  $("worldBox").querySelectorAll("[data-wopt]").forEach(function(b){
+    b.onclick=function(){answerWorld(Number(b.dataset.wopt),b)};
+  });
+}
+function answerWorld(i,btn){
+  var r=worldPlay;if(!r||r.marks[r.idx]!==undefined)return;
+  var q=r.qs[r.idx],right=i===q.ans;
+  var bs=$("worldBox").querySelectorAll("[data-wopt]");
+  bs.forEach(function(b){b.disabled=true});
+  if(bs[q.ans])bs[q.ans].classList.add("right");
+  r.marks[r.idx]=right;
+  recordAnswer(q,right,"世界地圖",r.g);
+  if(window.petReact)petReact(right);
+  var fb=$("wdFb"),hud=worldHud();
+  var hs=$("worldBox").querySelector(".wd-hearts"),st=$("worldBox").querySelector(".wd-steps");
+  if(right){
+    fb.className="feedback show good";
+    fb.innerHTML="<span><b>答對了！</b>"+esc(q.ex||"")+"</span>";
+    $("wdSay").textContent=["太棒了，前進一步！","答對了，路變亮了！","好厲害，繼續走！"][r.idx%3];
+    if(st)st.outerHTML=hud.steps;
+    r.timer=setTimeout(nextWorldQ,1100);
+    return;
+  }
+  btn.classList.add("wrong");
+  if(r.maxHearts)r.hearts--;
+  hud=worldHud();
+  if(hs)hs.outerHTML=hud.hearts;if(st)st.outerHTML=hud.steps;
+  fb.className="feedback show bad";
+  fb.innerHTML="<span><b>"+(r.maxHearts?"扣一顆愛心！":"再想想！")+"正確答案是「"+esc(q.opts[q.ans])+"」。</b>"+esc(q.ex||"")+"</span>";
+  var out=r.maxHearts&&r.hearts<=0;
+  $("wdSay").textContent=out?"愛心用完了……我們換一批題目再試一次吧！"
+    :r.maxHearts?"沒關係，看懂答案再繼續，還有 "+r.hearts+" 顆愛心！":"沒關係，看懂答案再繼續！";
+  var c=$("wdCont");
+  c.textContent=out?"看結果":"看懂了，繼續冒險";
+  c.classList.remove("hidden");
+  c.onclick=function(){if(out)failWorld();else nextWorldQ()};
+  c.focus();
+}
+function nextWorldQ(){
+  var r=worldPlay;if(!r||worldView.screen!=="play")return;
+  if(r.idx<r.qs.length-1){r.idx++;showWorldQ()}else winWorld();
+}
+function winWorld(){
+  var r=worldPlay,M=WORLD_META[r.s],ws=worldGradeState(r.g);
+  var first=worldSegDone(r.s,r.g)===r.k,gain=0,badge=false;
+  var ok=r.marks.filter(function(x){return x}).length;
+  if(first){
+    ws.done[r.s]=r.k+1;gain=r.k===2?2:1;badge=r.k===2;
+  }
+  recordSession("世界地圖・"+M.place+"第 "+(r.k+1)+" 段",ok,r.qs.length);
+  worldView={screen:"result",place:r.s};
+  var box=$("worldBox");
+  box.innerHTML='<div class="result wd-result">'+worldPetHTML("celebrate")
+    +"<h3>"+esc(r.k===2?M.guard+"把碎片交給你了！":"第 "+(r.k+1)+" 段冒險完成！")+"</h3>"
+    +"<p>答對 "+ok+" / "+r.qs.length+" 題"+(r.maxHearts?"，剩下 "+r.hearts+" 顆愛心":"")+"。</p>"
+    +(gain?'<span class="wd-gain">★ 星星碎片 +'+gain+"</span>":'<span class="wd-gain">重玩不再給碎片，但一樣很棒！</span>')
+    +(badge?'<div class="wd-badge-wrap"><span class="wd-badge" style="background:'+M.color+'">'+esc(M.ch)+"</span><b>得到「"+esc(M.place)+"徽章」</b></div>":"")
+    +'<div class="qactions" style="justify-content:center">'
+    +'<button class="btn solid" type="button" id="wdNext">'+(r.k<2&&first?"繼續第 "+(r.k+2)+" 段":"回地圖看飛船")+"</button>"
+    +'<button class="btn ghost" type="button" id="wdBackPlace">回'+esc(M.place)+"</button></div></div>";
+  var s=r.s,k=r.k;
+  $("wdNext").onclick=function(){
+    if(k<2&&first)startWorldSeg(s,k+1);
+    else{worldView={screen:"map",place:""};renderWorld();worldScrollTop()}
+  };
+  $("wdBackPlace").onclick=function(){worldView={screen:"place",place:s};renderWorld();worldScrollTop()};
+  worldPlay=null;
+  /* 首次完成才給星星、金幣；重玩只給一點經驗 */
+  if(window.award){
+    if(first)award(r.k===2?20:10,r.k===2?10:5,r.k===2?3:1,"世界地圖・"+M.place);
+    else award(5,0,0,"",true);
+  }
+  renderCerts();
+}
+function failWorld(){
+  var r=worldPlay,M=WORLD_META[r.s],s=r.s,k=r.k;
+  recordSession("世界地圖・"+M.place+"第 "+(k+1)+" 段（愛心用完）",r.marks.filter(function(x){return x}).length,r.qs.length);
+  worldView={screen:"result",place:s};worldPlay=null;
+  $("worldBox").innerHTML='<div class="result wd-result">'+worldPetHTML("idle")
+    +"<h3>愛心用完了</h3><p>沒關係！剛剛看過的答案記起來，再挑戰一次會更順利。這一段會換一批題目。</p>"
+    +'<div class="qactions" style="justify-content:center">'
+    +'<button class="btn solid" type="button" id="wdRetry">再挑戰一次</button>'
+    +'<button class="btn ghost" type="button" id="wdBackPlace">回'+esc(M.place)+"</button></div></div>";
+  $("wdRetry").onclick=function(){startWorldSeg(s,k)};
+  $("wdBackPlace").onclick=function(){worldView={screen:"place",place:s};renderWorld();worldScrollTop()};
+}
+function worldReset(){
+  if(worldPlay)clearTimeout(worldPlay.timer);
+  worldPlay=null;worldView={screen:"map",place:""};
 }
 
 /* ═══ 成就證書＋怪獸的信 ═══ */
@@ -839,9 +1023,7 @@ function plusMetrics(){
   var r=reportData();
   var bestContest=0;
   (LS.contests||[]).forEach(function(c){bestContest=Math.max(bestContest,Number(c.pct)||0)});
-  var fragments=subjectsOf(plusGrade()).concat(["綜合"]).reduce(function(n,s){
-    return n+worldProgress(s).stars;
-  },0);
+  var fragments=worldFragments();
   return{streak:streakDays(),correct:r.correct,total:r.total,
     level:currentPetLevel(),stage:stageOf(currentPetLevel()),
     contests:(LS.contests||[]).length,bestContest:bestContest,
@@ -1208,7 +1390,7 @@ function plusRender(){
 var _plusSyncAllGrades=syncAllGrades;
 syncAllGrades=function(g){
   _plusSyncAllGrades(g);
-  teachRun=null;
+  teachRun=null;worldReset();
   var tp=$("teachPlay");
   if(tp&&!tp.classList.contains("hidden")){
     tp.classList.add("hidden");$("teachSetup").classList.remove("hidden");
@@ -1260,6 +1442,19 @@ function sanitizePlus(data){
       correct:Math.max(0,Math.round(Number(src.weak.correct)||0)),
       completedAt:Math.max(0,Number(src.weak.completedAt)||0)};
   }
+  if(src.world&&typeof src.world==="object"){
+    p.world={};
+    Object.keys(src.world).forEach(function(g){
+      var gi=Math.round(Number(g));
+      if(!(gi>=1&&gi<=6)||!src.world[g]||typeof src.world[g].done!=="object"||!src.world[g].done)return;
+      var done={};
+      subjectsOf(gi).concat(["綜合"]).forEach(function(s){
+        var d=Math.min(3,Math.max(0,Math.round(Number(src.world[g].done[s])||0)));
+        if(d)done[s]=d;
+      });
+      p.world[gi]={done:done};
+    });
+  }
   LS.plus=p;
 }
 var _plusEncodeProgress=encodeProgress;
@@ -1274,7 +1469,7 @@ restoreProgress=function(code){
   try{data=decodeProgress(code)}catch(e){}
   _plusRestoreProgress(code);
   sanitizePlus(data);
-  teachRun=null;weakRun=null;
+  teachRun=null;weakRun=null;worldReset();
   $("teachPlay").classList.add("hidden");
   $("teachSetup").classList.remove("hidden");
   $("weakPlay").classList.add("hidden");

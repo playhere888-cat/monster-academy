@@ -2555,3 +2555,73 @@ footer .foot-copy b{font-size:14.5px}
 .world-tip{margin:14px 0 4px;text-align:center;font-weight:800;color:var(--muted);font-size:14.5px}
 /* 答對自動跳下一題：等待時把「下一題」藏起來 */
 .btn.auto-next-wait{display:none!important}
+
+/* ── 世界地圖：故事冒險（和闖關分開） ── */
+.wd-path{position:relative;margin:14px 0 0;padding:4px 0 6px}
+.wd-path:before{content:"";position:absolute;left:44px;top:30px;bottom:30px;border-left:5px dashed #bcdcd6}
+.wd-place{position:relative;display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#fff;border:3px solid var(--line);
+  border-radius:24px;padding:12px 14px;margin:0 0 14px;color:var(--ink);box-shadow:0 6px 16px rgba(58,110,120,.08);font:inherit;cursor:pointer}
+.wd-pic{flex:0 0 62px;height:62px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:24px;color:#fff;
+  border:4px solid #fff;box-shadow:0 0 0 3px var(--line);position:relative;z-index:1}
+.wd-txt{flex:1;min-width:0}
+.wd-txt b{display:block;font-size:19px;color:var(--green);line-height:1.3}
+.wd-sub{display:block;font-size:13.5px;color:var(--muted);font-weight:700}
+.wd-segs{display:flex;gap:6px;margin-top:6px}
+.wd-segs i{width:30px;height:9px;border-radius:9px;background:#e3ece9}
+.wd-segs i.done{background:var(--amber)}
+.wd-go{flex:0 0 auto;max-width:42%;font-weight:900;color:#fff;background:var(--green);border-radius:999px;padding:6px 12px;font-size:14px;text-align:center;line-height:1.35}
+.wd-place.next{border-color:var(--orange);background:#fff8ee}
+.wd-place.next .wd-go{background:var(--orange)}
+.wd-tag{position:absolute;top:-11px;left:84px;background:var(--orange);color:#fff;font-size:12.5px;font-weight:900;border-radius:999px;padding:1px 10px}
+.wd-place.done .wd-go{background:#e9f4ef;color:var(--green)}
+.wd-place.locked{opacity:.62;filter:saturate(.5)}
+.wd-place.locked .wd-go{background:#e6e6e6;color:#666}
+.wd-shake{animation:wdShake .4s}
+@keyframes wdShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.wd-back{background:none;border:0;color:var(--green);font:inherit;font-weight:900;padding:0;font-size:15px;min-height:40px;cursor:pointer}
+.wd-title{color:var(--green);font-size:24px;margin:2px 0 6px}
+.wd-title small{margin-left:8px;font-size:15px;color:var(--muted)}
+.wd-story{display:flex;gap:12px;align-items:flex-end;margin:6px 0 12px}
+.wd-pet{display:block;flex:0 0 86px;width:86px}
+.wd-pet svg{width:100%;height:auto;display:block}
+.wd-bubble{position:relative;flex:1;min-width:0;background:#fff;border-radius:20px;padding:12px 14px;font-weight:700;box-shadow:0 8px 22px rgba(58,110,120,.12)}
+.wd-bubble:after{content:"";position:absolute;left:-10px;bottom:18px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.wd-bubble b{color:var(--orange-d)}
+.wd-trail{display:grid;gap:10px;margin:12px 0}
+.wd-seg{display:flex;gap:12px;align-items:center;background:#fff;border-radius:20px;padding:12px 14px;border:3px solid var(--line)}
+.wd-n{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:#e3ece9;color:var(--muted)}
+.wd-seg b{display:block;font-size:16.5px}
+.wd-seg span span{font-size:13.5px;color:var(--muted);font-weight:700}
+.wd-seg.done .wd-n{background:var(--amber);color:#fff}
+.wd-seg.next{border-color:var(--orange);background:#fff8ee}
+.wd-seg.next .wd-n{background:var(--orange);color:#fff}
+.wd-seg.locked{opacity:.55}
+.wd-seg.boss .wd-n{border-radius:12px}
+.wd-rule{color:var(--muted);font-weight:700;font-size:14.5px;margin:4px 0 10px}
+.wd-go-btn{width:100%}
+.wd-hud{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0}
+.wd-ptitle{color:var(--green);min-width:0}
+.wd-hearts{font-size:24px;letter-spacing:2px;color:#e0504a;white-space:nowrap}
+.wd-hearts .lost{color:#d8d8d8}
+.wd-steps{display:flex;gap:5px;align-items:center;flex:0 0 auto}
+.wd-steps i{width:22px;height:22px;border-radius:50%;background:#e3ece9;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900;color:#fff}
+.wd-steps i.ok{background:var(--green2)}.wd-steps i.bad{background:#e0a090}.wd-steps i.cur{background:var(--orange)}
+.wd-steps i.bossdot{border-radius:6px}
+.wd-qcard{background:#fff;border-radius:24px;padding:16px;box-shadow:0 8px 22px rgba(58,110,120,.12);border:3px solid transparent}
+.wd-qcard.boss{border-color:var(--orange);background:#fffaf2}
+.wd-qtag{display:inline-block;background:var(--mint);color:var(--green);font-weight:900;font-size:13px;border-radius:999px;padding:2px 10px}
+.wd-qcard.boss .wd-qtag{background:var(--orange);color:#fff}
+.wd-qcard .qtext{margin:8px 0 12px}
+.wd-gain{display:inline-block;margin:6px 4px;background:#fff3da;border-radius:999px;padding:6px 14px;font-weight:900;color:var(--orange-d)}
+.wd-badge-wrap{display:grid;justify-items:center;gap:6px;margin:8px 0}
+.wd-badge{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;color:#fff;font-weight:900;font-size:30px;box-shadow:0 0 0 6px #fff3da}
+.wd-result .wd-pet{margin:0 auto;width:110px}
+@media(max-width:520px){.wd-opts{grid-template-columns:1fr}}
+@media(max-width:400px){
+  .wd-place{flex-wrap:wrap;gap:6px 12px;padding:12px}
+  .wd-pic{flex-basis:54px;height:54px;font-size:21px}
+  .wd-txt{flex:1 1 calc(100% - 70px)}
+  .wd-go{max-width:none;margin-left:66px}
+  .wd-tag{left:74px}
+  .wd-path:before{left:39px}
+}
