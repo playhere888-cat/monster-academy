@@ -302,16 +302,55 @@ function xpForLevel(level){ /* 累積到該等級所需的總經驗 */
   for(var l=1;l<level;l++){total+=need;need=80+l*40}
   return total;
 }
-function evoLayer(stage){
+/* ── 穿搭自動對位（2026-12-19）──
+   配件是照標準位置畫的（帽子壓在頭頂約 (107,62)、眼鏡在雙眼中心 (107,94)、
+   鼻子／嘴上方 (107,118)、脖子 (107,150)）。每隻怪獸的頭頂、眼睛、脖子位置不同，
+   這裡記錄各自的 [x, y, 縮放]，畫配件時把整組移過去並縮放，帽子、眼鏡、圍巾才會剛好戴在身上。
+   自訂怪獸沒有資料時照原位置。 */
+var PET_FIT_REF={head:[107,62],eyes:[107,94],nose:[107,118],neck:[107,150]};
+var PET_FIT={
+ coral:{head:[106,56,.9],eyes:[104,90,.78],nose:[78,114,.7],neck:[110,150,1]},
+ tri:{head:[102,64,1],eyes:[102,98,.95],nose:[102,128,.8],neck:[102,170,.95]},
+ quad:{head:[101,48,.72],eyes:[101,86,.56],nose:[101,113,.6],neck:[101,142,.64]},
+ mouth:{head:[107,66,.85],eyes:[108,28,.95],cheek:[107,74,1],nose:[107,102,.9],neck:[107,176,.95]},
+ cyclops:{head:[100,38,.75],eyes:[104,86,.72],nose:[101,128,.6],neck:[100,170,.72]},
+ dotty:{head:[86,88,.7],eyes:[84,127,.55],nose:[85,150,.5],neck:[88,183,.6]}
+};
+/* 各隻怪獸眼睛的位置與大小 [x, y, 半徑]（與 petSVG／petSVGAlt 的 eyes() 相同）；
+   眼鏡類配件照這裡一隻眼睛畫一片。stalk：眼睛長在眼柄上，不畫鏡腳。 */
+var PET_EYES={
+ coral:{eyes:[[84,86,17.5]]},
+ tri:{eyes:[[70,104,15],[108,90,17],[146,104,15]]},
+ quad:{eyes:[[92,86,12.5],[122,86,12.5]]},
+ mouth:{eyes:[[71,34,13.5],[145,32,13.5]],stalk:true},
+ cyclops:{eyes:[[107,92,33]]},
+ dotty:{eyes:[[74,134,13],[110,134,13]]}
+};
+function petFitT(id,kind){
+  var p=PET_FIT[id];
+  if(kind==="cheek"){if(p&&!p.cheek)kind="eyes";else if(!p)return "";}
+  var f=p&&p[kind],r=PET_FIT_REF[kind]||(kind==="cheek"?PET_FIT_REF.eyes:null);
+  if(!f||!r)return "";
+  return "translate("+f[0]+" "+f[1]+") scale("+f[2]+") translate("+(-r[0])+" "+(-r[1])+")";
+}
+function petFitWrap(id,kind,svg){
+  var t=petFitT(id,kind);
+  return t&&svg?'<g transform="'+t+'">'+svg+"</g>":svg;
+}
+window.petFitWrap=petFitWrap;
+function evoLayer(stage,petId){
   /* 節慶期間全站免費穿節慶造型；節慶過後只有在商店買下並穿上的造型才會出現 */
   var fest=window.__festAccessory||(typeof window.__petFestOutfit==="function"?window.__petFestOutfit():null)||null;
   var xmas=document.documentElement.classList.contains("xmas")||fest==="xmas";
   if(stage<=0&&!xmas&&!fest)return "";
   var parts="";
-  if(stage>=2){ /* 圍巾 */
-    parts+='<path d="M58 148 Q107 166 156 148 L152 166 Q107 182 62 166 Z" fill="#e07a4f" stroke="#3a3630" stroke-width="4.5" stroke-linejoin="round"/>'
+  /* 已經戴上商店買的帽子：節慶帽、皇冠就不再疊上去 */
+  var headTaken=typeof window.__petHeadTaken==="function"&&window.__petHeadTaken();
+  var hatOK=stage<4&&!headTaken;
+  if(stage>=2&&!xmas&&!(fest&&/^(cny|dongzhi|eve)$/.test(fest))){ /* 圍巾（節慶圍巾會蓋過，就不重畫） */
+    parts+='<g data-fit="neck"><path d="M58 148 Q107 166 156 148 L152 166 Q107 182 62 166 Z" fill="#e07a4f" stroke="#3a3630" stroke-width="4.5" stroke-linejoin="round"/>'
       +'<path d="M138 160 L146 188 L132 192 L126 166 Z" fill="#d96a3f" stroke="#3a3630" stroke-width="4" stroke-linejoin="round"/>'
-      +'<path d="M66 156 Q107 170 148 156" stroke="#ffd9a8" stroke-width="4" fill="none" stroke-linecap="round"/>';
+      +'<path d="M66 156 Q107 170 148 156" stroke="#ffd9a8" stroke-width="4" fill="none" stroke-linecap="round"/></g>';
   }
   if(stage>=3){ /* 小翅膀 */
     parts+='<g class="evo-wing wl"><path d="M34 104 Q2 84 8 58 Q30 66 40 88 Q52 74 54 96 Q44 112 34 104 Z" fill="#bfe3f2" stroke="#3a3630" stroke-width="4.5" stroke-linejoin="round"/></g>'
@@ -321,18 +360,18 @@ function evoLayer(stage){
     parts+='<g class="evo-spark"><path d="M168 158 l5.5 11 12 1.8 -8.7 8.4 2.1 11.9 -10.9 -5.7 -10.8 5.7 2 -11.9 -8.7 -8.4 12 -1.8 Z" fill="#f0b84a" stroke="#3a3630" stroke-width="3.5" stroke-linejoin="round"/></g>';
   }
   if(stage>=4){ /* 皇冠 + 魔法棒 */
-    parts+='<g><path d="M78 34 L84 12 L98 28 L107 8 L116 28 L130 12 L136 34 Q107 44 78 34 Z" fill="#f6c453" stroke="#3a3630" stroke-width="4.5" stroke-linejoin="round"/>'
-      +'<circle cx="107" cy="30" r="5" fill="#e07a4f" stroke="#3a3630" stroke-width="3"/></g>'
-      +'<g><path d="M178 150 L200 96" stroke="#8a5a3b" stroke-width="7" stroke-linecap="round"/>'
+    if(!headTaken)parts+='<g data-fit="head"><path d="M78 34 L84 12 L98 28 L107 8 L116 28 L130 12 L136 34 Q107 44 78 34 Z" fill="#f6c453" stroke="#3a3630" stroke-width="4.5" stroke-linejoin="round"/>'
+      +'<circle cx="107" cy="30" r="5" fill="#e07a4f" stroke="#3a3630" stroke-width="3"/></g>';
+    parts+='<g><path d="M178 150 L200 96" stroke="#8a5a3b" stroke-width="7" stroke-linecap="round"/>'
       +'<path class="evo-spark" d="M202 66 l6 13 14 2 -10 10 2.4 14 -12.4 -6.6 -12.4 6.6 2.4 -14 -10 -10 14 -2 Z" fill="#f0b84a" stroke="#3a3630" stroke-width="3.5" stroke-linejoin="round"/></g>';
   }
   if(xmas){ /* 聖誕季：紅圍巾（蓋過進化圍巾）＋聖誕帽；皇冠階段保留皇冠不疊帽 */
-    parts+='<path d="M58 148 Q107 166 156 148 L152 166 Q107 182 62 166 Z" fill="#bf5348" stroke="#3a3630" stroke-width="4.5" stroke-linejoin="round"/>'
+    parts+='<g data-fit="neck"><path d="M58 148 Q107 166 156 148 L152 166 Q107 182 62 166 Z" fill="#bf5348" stroke="#3a3630" stroke-width="4.5" stroke-linejoin="round"/>'
       +'<path d="M138 160 L146 190 L131 194 L126 166 Z" fill="#b94a44" stroke="#3a3630" stroke-width="4" stroke-linejoin="round"/>'
       +'<path d="M66 155 Q107 169 148 155 M64 162 Q107 176 150 162" stroke="#f3d9a4" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
-      +'<path d="M133 186 L144 183 M134 191 L145 188" stroke="#f3d9a4" stroke-width="3" stroke-linecap="round"/>';
-    if(stage<4){
-      parts+='<g><path d="M74 48 Q80 14 116 9 Q144 6 154 28 Q138 31 134 46 Q102 56 74 48 Z" fill="#c2514a" stroke="#3a3630" stroke-width="4.5" stroke-linejoin="round"/>'
+      +'<path d="M133 186 L144 183 M134 191 L145 188" stroke="#f3d9a4" stroke-width="3" stroke-linecap="round"/></g>';
+    if(hatOK){
+      parts+='<g data-fit="head"><path d="M74 48 Q80 14 116 9 Q144 6 154 28 Q138 31 134 46 Q102 56 74 48 Z" fill="#c2514a" stroke="#3a3630" stroke-width="4.5" stroke-linejoin="round"/>'
         +'<rect x="70" y="41" width="68" height="15" rx="7.5" transform="rotate(-4 104 48)" fill="#fffaf0" stroke="#3a3630" stroke-width="4"/>'
         +'<circle cx="155" cy="29" r="10" fill="#fffaf0" stroke="#3a3630" stroke-width="4"/></g>';
     }
@@ -340,12 +379,12 @@ function evoLayer(stage){
   if(fest&&fest!=="xmas"){ /* 節慶配件：姊姊本體不變，只疊加配件；皇冠階段不疊帽子 */
     var INK2="#3a3630";
     function festScarf(main,trim){
-      return '<path d="M58 148 Q107 166 156 148 L152 166 Q107 182 62 166 Z" fill="'+main+'" stroke="'+INK2+'" stroke-width="4.5" stroke-linejoin="round"/>'
+      return '<g data-fit="neck"><path d="M58 148 Q107 166 156 148 L152 166 Q107 182 62 166 Z" fill="'+main+'" stroke="'+INK2+'" stroke-width="4.5" stroke-linejoin="round"/>'
         +'<path d="M138 160 L146 190 L131 194 L126 166 Z" fill="'+main+'" stroke="'+INK2+'" stroke-width="4" stroke-linejoin="round"/>'
-        +'<path d="M66 155 Q107 169 148 155 M64 162 Q107 176 150 162" stroke="'+trim+'" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+        +'<path d="M66 155 Q107 169 148 155 M64 162 Q107 176 150 162" stroke="'+trim+'" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>';
     }
     function festPin(inner){
-      return '<g transform="translate(50,170)">'+inner+'</g>';
+      return '<g data-fit="neck"><g transform="translate(50,170)">'+inner+'</g></g>';
     }
     function festFlower(petal,center){
       var s="";
@@ -357,13 +396,13 @@ function evoLayer(stage){
       return s+'<circle cx="0" cy="0" r="5.5" fill="'+center+'" stroke="'+INK2+'" stroke-width="3"/>';
     }
     if(fest==="newyear"){
-      if(stage<4)parts+='<g><path d="M86 44 L107 4 L128 44 Q107 52 86 44 Z" fill="#c25e3a" stroke="'+INK2+'" stroke-width="4.5" stroke-linejoin="round"/>'
+      if(hatOK)parts+='<g data-fit="head"><path d="M86 44 L107 4 L128 44 Q107 52 86 44 Z" fill="#c25e3a" stroke="'+INK2+'" stroke-width="4.5" stroke-linejoin="round"/>'
         +'<path d="M94 30 Q107 36 120 30" stroke="#f3d9a4" stroke-width="4" fill="none" stroke-linecap="round"/>'
         +'<circle cx="107" cy="6" r="7" fill="#d99a2b" stroke="'+INK2+'" stroke-width="3.5"/></g>';
       parts+=festPin('<path d="M0 -13 l3.4 7 7.6 1 -5.5 5.3 1.3 7.5 -6.8 -3.6 -6.7 3.6 1.3 -7.5 -5.5 -5.3 7.6 -1Z" fill="#d99a2b" stroke="'+INK2+'" stroke-width="3" stroke-linejoin="round"/>');
     }else if(fest==="cny"){
       parts+=festScarf("#b03a30","#f3d9a4");
-      if(stage<4)parts+='<g><path d="M78 40 Q84 22 107 22 Q130 22 136 40 Q122 48 107 44 Q92 48 78 40 Z" fill="#f0b84a" stroke="'+INK2+'" stroke-width="4.5" stroke-linejoin="round"/>'
+      if(hatOK)parts+='<g data-fit="head"><path d="M78 40 Q84 22 107 22 Q130 22 136 40 Q122 48 107 44 Q92 48 78 40 Z" fill="#f0b84a" stroke="'+INK2+'" stroke-width="4.5" stroke-linejoin="round"/>'
         +'<ellipse cx="107" cy="26" rx="13" ry="7" fill="#f7d9a0" stroke="'+INK2+'" stroke-width="3.5"/></g>';
     }else if(fest==="lantern"){
       parts+='<g><path d="M184 6 V34" stroke="'+INK2+'" stroke-width="3.5" stroke-linecap="round"/>'
@@ -381,24 +420,24 @@ function evoLayer(stage){
         +'<path d="M188 62 L216 62 L202 76 Z" fill="#f0b84a" stroke="'+INK2+'" stroke-width="3.5" stroke-linejoin="round"/>'
         +'<path d="M188 62 L202 76 L188 90 Z" fill="#2e8b74" stroke="'+INK2+'" stroke-width="3.5" stroke-linejoin="round"/>'
         +'<circle cx="202" cy="62" r="5" fill="#fffaf0" stroke="'+INK2+'" stroke-width="3"/></g>';
-      if(stage<4)parts+='<g><path d="M88 42 L104 10 L124 40 Q106 48 88 42 Z" fill="#5d9db8" stroke="'+INK2+'" stroke-width="4.5" stroke-linejoin="round"/>'
+      if(hatOK)parts+='<g data-fit="head"><path d="M88 42 L104 10 L124 40 Q106 48 88 42 Z" fill="#5d9db8" stroke="'+INK2+'" stroke-width="4.5" stroke-linejoin="round"/>'
         +'<circle cx="104" cy="11" r="6.5" fill="#e07a4f" stroke="'+INK2+'" stroke-width="3.5"/></g>';
     }else if(fest==="qingming"){
-      if(stage<4)parts+='<g><path d="M107 42 Q106 26 98 18" stroke="#4a7c59" stroke-width="5" fill="none" stroke-linecap="round"/>'
+      if(hatOK)parts+='<g data-fit="head"><path d="M107 42 Q106 26 98 18" stroke="#4a7c59" stroke-width="5" fill="none" stroke-linecap="round"/>'
         +'<path d="M100 24 Q84 24 80 8 Q97 7 101 20 M106 20 Q110 4 126 3 Q125 20 109 22" fill="#8fb08a" stroke="'+INK2+'" stroke-width="3.5" stroke-linejoin="round"/></g>';
       parts+=festPin(festFlower("#f2d7dc","#d9a0a8"));
     }else if(fest==="mothers"){
       parts+=festPin(festFlower("#e8a2b8","#b85c7e"));
-      if(stage<4)parts+='<g transform="translate(148,40)">'+festFlower("#f2c4d4","#e0a83c")+'</g>';
+      if(hatOK)parts+='<g data-fit="head"><g transform="translate(148,40)">'+festFlower("#f2c4d4","#e0a83c")+'</g></g>';
     }else if(fest==="dragonboat"){
       parts+=festPin('<path d="M0 -15 L15 10 Q0 17 -15 10 Z" fill="#4a7c59" stroke="'+INK2+'" stroke-width="3.5" stroke-linejoin="round"/>'
         +'<path d="M0 -15 V12 M-15 10 Q0 2 15 10" stroke="#2e5c42" stroke-width="3" fill="none"/>'
         +'<path d="M-6 -6 Q0 -2 6 -6" stroke="#f3d9a4" stroke-width="3.5" fill="none" stroke-linecap="round"/>');
-      if(stage<4)parts+='<g><path d="M76 44 Q107 28 138 44 L132 54 Q107 44 82 54 Z" fill="#5d9db8" stroke="'+INK2+'" stroke-width="4" stroke-linejoin="round"/>'
+      if(hatOK)parts+='<g data-fit="head"><path d="M76 44 Q107 28 138 44 L132 54 Q107 44 82 54 Z" fill="#5d9db8" stroke="'+INK2+'" stroke-width="4" stroke-linejoin="round"/>'
         +'<circle cx="140" cy="40" r="7" fill="#2e7d64" stroke="'+INK2+'" stroke-width="3.5"/>'
         +'<circle cx="142" cy="38" r="2" fill="#fffaf0"/></g>';
     }else if(fest==="fathers"){
-      parts+='<g><path d="M98 146 L116 146 L112 160 L102 160 Z" fill="#3d6b8a" stroke="'+INK2+'" stroke-width="3.5" stroke-linejoin="round"/>'
+      parts+='<g data-fit="neck"><path d="M98 146 L116 146 L112 160 L102 160 Z" fill="#3d6b8a" stroke="'+INK2+'" stroke-width="3.5" stroke-linejoin="round"/>'
         +'<path d="M102 160 L112 160 L116 192 L107 202 L98 192 Z" fill="#2e526b" stroke="'+INK2+'" stroke-width="3.5" stroke-linejoin="round"/>'
         +'<path d="M101 172 L113 168 M102 184 L114 180" stroke="#d99a2b" stroke-width="3.5" stroke-linecap="round"/></g>';
     }else if(fest==="zhongyuan"){
@@ -408,7 +447,7 @@ function evoLayer(stage){
         +'<circle cx="184" cy="50" r="5" fill="#e0b45c"/></g>';
       parts+=festPin(festFlower("#c9bfe0","#e0b45c"));
     }else if(fest==="midautumn"){
-      if(stage<4)parts+='<g><ellipse cx="82" cy="18" rx="10" ry="24" transform="rotate(-14 82 18)" fill="#fffaf0" stroke="'+INK2+'" stroke-width="4"/>'
+      if(hatOK)parts+='<g data-fit="head"><ellipse cx="82" cy="18" rx="10" ry="24" transform="rotate(-14 82 18)" fill="#fffaf0" stroke="'+INK2+'" stroke-width="4"/>'
         +'<ellipse cx="132" cy="18" rx="10" ry="24" transform="rotate(14 132 18)" fill="#fffaf0" stroke="'+INK2+'" stroke-width="4"/>'
         +'<ellipse cx="82" cy="20" rx="4.5" ry="15" transform="rotate(-14 82 20)" fill="#f2c4d4"/>'
         +'<ellipse cx="132" cy="20" rx="4.5" ry="15" transform="rotate(14 132 20)" fill="#f2c4d4"/></g>';
@@ -425,7 +464,7 @@ function evoLayer(stage){
         +'<circle cx="0" cy="0" r="13" fill="#2e5a8a" stroke="'+INK2+'" stroke-width="3.5"/>'
         +'<circle cx="0" cy="0" r="6.5" fill="#ffffff" stroke="'+INK2+'" stroke-width="2.5"/>');
     }else if(fest==="halloween"){
-      if(stage<4)parts+='<g><path d="M72 50 Q74 20 107 18 Q140 20 142 50 Q107 60 72 50 Z" fill="#e07a2e" stroke="'+INK2+'" stroke-width="4.5" stroke-linejoin="round"/>'
+      if(hatOK)parts+='<g data-fit="head"><path d="M72 50 Q74 20 107 18 Q140 20 142 50 Q107 60 72 50 Z" fill="#e07a2e" stroke="'+INK2+'" stroke-width="4.5" stroke-linejoin="round"/>'
         +'<path d="M92 24 Q90 40 92 54 M122 24 Q124 40 122 54" stroke="#b85a1e" stroke-width="3.5" fill="none"/>'
         +'<path d="M107 18 Q108 8 118 6" stroke="#4a7c59" stroke-width="6" fill="none" stroke-linecap="round"/>'
         +'<circle cx="94" cy="38" r="3.5" fill="'+INK2+'"/><circle cx="120" cy="38" r="3.5" fill="'+INK2+'"/>'
@@ -442,7 +481,7 @@ function evoLayer(stage){
         +'<circle cx="11" cy="-4" r="5.5" fill="#ffffff" stroke="'+INK2+'" stroke-width="3"/>');
     }else if(fest==="eve"){
       parts+=festScarf("#2e3a6b","#e8b13c");
-      if(stage<4)parts+='<g><path d="M86 44 L107 4 L128 44 Q107 52 86 44 Z" fill="#2e3a6b" stroke="'+INK2+'" stroke-width="4.5" stroke-linejoin="round"/>'
+      if(hatOK)parts+='<g data-fit="head"><path d="M86 44 L107 4 L128 44 Q107 52 86 44 Z" fill="#2e3a6b" stroke="'+INK2+'" stroke-width="4.5" stroke-linejoin="round"/>'
         +'<path d="M107 16 l2.6 5.4 5.9.8 -4.3 4.1 1 5.8 -5.2 -2.8 -5.2 2.8 1 -5.8 -4.3 -4.1 5.9 -.8Z" fill="#e8b13c"/>'
         +'<circle cx="107" cy="6" r="7" fill="#e8b13c" stroke="'+INK2+'" stroke-width="3.5"/></g>';
     }
@@ -454,6 +493,9 @@ function evoLayer(stage){
       +'<circle cx="107" cy="'+(114-r)+'" r="5" fill="#f0b84a"/><circle cx="'+(107+r*0.72)+'" cy="'+(114+r*0.72)+'" r="4" fill="#e07a4f"/>'
       +'<circle cx="'+(107-r*0.72)+'" cy="'+(114+r*0.72)+'" r="4" fill="#7fb6d9"/></g>';
   }
+  parts=parts.replace(/<g data-fit="(head|neck)">/g,function(m,k){
+    var t=petFitT(petId,k);return t?'<g transform="'+t+'">':"<g>";
+  });
   return '<svg class="evo-layer" viewBox="0 0 214 226" aria-hidden="true" focusable="false">'
     +aura+parts+"</svg>";
 }
@@ -464,7 +506,7 @@ function petStageHTML(id,mood,level){
   /* 在 .pet-art 內疊加配件層，並標記階段供 CSS 縮放/發亮 */
   html=html.replace('data-mood="'+(mood||"idle")+'"',
     'data-mood="'+(mood||"idle")+'" data-stage="'+stage+'"');
-  html=html.replace(/<\/span>$/,evoLayer(stage)+"</span>");
+  html=html.replace(/<\/span>$/,evoLayer(stage,id)+"</span>");
   return html;
 }
 

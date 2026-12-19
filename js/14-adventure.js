@@ -453,27 +453,130 @@ function shopOverlayArt(id){
   }
   return shopOverlayArtMore(id);
 }
-function shopLayer(){
+/* 臉上配件分兩種位置：戴在眼睛上的、鼻子嘴巴附近的；其他臉上小物跟著眼睛 */
+var SHOP_FACE_NOSE=["clown-nose","mustache"],SHOP_FACE_CHEEK=["blush","freckles","band-aid","star-sticker"];
+function shopFitKind(it){
+  if(!it)return "";
+  if(it.slot==="head")return "head";
+  if(it.slot==="face")return SHOP_FACE_NOSE.indexOf(it.id)>=0?"nose":SHOP_FACE_CHEEK.indexOf(it.id)>=0?"cheek":"eyes";
+  if(it.slot==="body")return "neck";
+  return ""; /* 搞怪零件拿在手邊、小夥伴在腳邊，不跟著身體移動 */
+}
+/* 眼鏡類：照怪獸實際的眼睛數量與位置畫（三隻眼三片、一隻眼一片、眼柄上的眼睛也套得到） */
+var shopMaskSeq=0,SHOP_EYEWEAR=["glasses","goggles","heart-glasses","star-shades","hero-mask","monocle","eye-patch"];
+function shopEyewear(petId,id){
+  var info=typeof PET_EYES==="object"&&PET_EYES[petId];
+  if(!info||SHOP_EYEWEAR.indexOf(id)<0)return null;
+  var ink="#3a3630",o=' stroke="'+ink+'" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"';
+  var E=info.eyes.slice().sort(function(a,b){return a[0]-b[0]});
+  /* 鏡片半徑：比眼睛大一圈，但相鄰兩片不要疊太多 */
+  var L=E.map(function(e,i){
+    var want=Math.min(e[2]*1.45,e[2]+12),lim=99;
+    [E[i-1],E[i+1]].forEach(function(n){if(n)lim=Math.min(lim,Math.hypot(n[0]-e[0],n[1]-e[1])/2+1)});
+    return Math.max(e[2]+4,Math.min(want,lim));
+  });
+  function f(n){return Math.round(n*10)/10}
+  function bridges(w,col){
+    var out="";
+    for(var i=0;i<E.length-1;i++){
+      var a=E[i],b=E[i+1],x1=a[0]+L[i]*0.92,x2=b[0]-L[i+1]*0.92;
+      if(x2-x1<2)continue;
+      var y1=a[1]-L[i]*0.3,y2=b[1]-L[i+1]*0.3;
+      out+='<path d="M'+f(x1)+" "+f(y1)+" Q"+f((x1+x2)/2)+" "+f(Math.min(y1,y2)-8)+" "+f(x2)+" "+f(y2)+'" stroke="'+(col||ink)+'" stroke-width="'+w+'" fill="none" stroke-linecap="round"/>';
+    }
+    return out;
+  }
+  function temples(w,col,len){
+    if(info.stalk)return "";
+    var a=E[0],b=E[E.length-1],la=L[0],lb=L[L.length-1];len=len||16;
+    return '<path d="M'+f(a[0]-la*0.95)+" "+f(a[1]-la*0.25)+" L"+f(a[0]-la-len)+" "+f(a[1]-la*0.25-10)
+      +" M"+f(b[0]+lb*0.95)+" "+f(b[1]-lb*0.25)+" L"+f(b[0]+lb+len)+" "+f(b[1]-lb*0.25-10)
+      +'" stroke="'+(col||ink)+'" stroke-width="'+w+'" fill="none" stroke-linecap="round"/>';
+  }
+  function star(cx,cy,R,fill,extra){
+    var pts=[];
+    for(var k=0;k<10;k++){var ang=-Math.PI/2+k*Math.PI/5,rr=k%2?R*0.47:R;pts.push(f(cx+Math.cos(ang)*rr)+" "+f(cy+Math.sin(ang)*rr))}
+    return '<path d="M'+pts.join(" L")+'Z" fill="'+fill+'"'+(extra||"")+"/>";
+  }
+  var parts="";
+  if(id==="glasses"){
+    parts=E.map(function(e,i){return '<circle cx="'+e[0]+'" cy="'+e[1]+'" r="'+f(L[i])+'" fill="rgba(255,255,255,.18)" stroke="'+ink+'" stroke-width="5"/>'}).join("")
+      +bridges(5)+temples(5);
+  }else if(id==="goggles"){
+    parts=temples(13,ink,12)+temples(8,"#2e8b74",12)
+      +E.map(function(e,i){var w=L[i]*2.05,h=L[i]*1.75;
+        return '<rect x="'+f(e[0]-w/2)+'" y="'+f(e[1]-h/2)+'" width="'+f(w)+'" height="'+f(h)+'" rx="'+f(L[i]*0.72)+'" fill="rgba(127,200,230,.45)"'+o+'/>'
+          +'<path d="M'+f(e[0]-w*0.3)+" "+f(e[1]-h*0.25)+" Q"+f(e[0]-w*0.18)+" "+f(e[1]-h*0.36)+" "+f(e[0]-w*0.05)+" "+f(e[1]-h*0.32)+'" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>';
+      }).join("")+bridges(5);
+  }else if(id==="heart-glasses"){
+    parts=E.map(function(e,i){return shopHeart(e[0],e[1]+L[i]*0.1,L[i]*0.82,"rgba(224,96,122,.82)",o)}).join("")+bridges(4.5)+temples(4.5);
+  }else if(id==="star-shades"){
+    parts=E.map(function(e,i){return star(e[0],e[1]+L[i]*0.08,Math.min(L[i]*1.18,e[2]*1.1+10),"#7c6bb3",o)}).join("")+bridges(5);
+  }else if(id==="hero-mask"){
+    /* 一整片面罩，眼睛的地方挖空（用 mask），眼珠看得到 */
+    var top=Math.min.apply(null,E.map(function(e,i){return e[1]-L[i]}));
+    var band="",holes="",rim="";
+    E.forEach(function(e,i){band+='<ellipse cx="'+e[0]+'" cy="'+e[1]+'" rx="'+f(Math.min(L[i]*1.25,e[2]+20))+'" ry="'+f(Math.min(L[i]*0.95,e[2]+13))+'"/>'});
+    for(var i=0;i<E.length-1;i++){var a=E[i],b=E[i+1];
+      band+='<path d="M'+a[0]+" "+f(a[1]-L[i]*0.6)+" L"+b[0]+" "+f(b[1]-L[i+1]*0.6)+" L"+b[0]+" "+f(b[1]+L[i+1]*0.3)+" L"+a[0]+" "+f(a[1]+L[i]*0.3)+'Z"/>';}
+    E.forEach(function(e){
+      var hx=f(e[2]*1.1),hy=f(e[2]*0.85);
+      holes+='<ellipse cx="'+e[0]+'" cy="'+e[1]+'" rx="'+hx+'" ry="'+hy+'" fill="#000"/>';
+      rim+='<ellipse cx="'+e[0]+'" cy="'+e[1]+'" rx="'+hx+'" ry="'+hy+'" fill="none" stroke="'+ink+'" stroke-width="4.5"/>';
+    });
+    var mid="shopMask"+(++shopMaskSeq);
+    parts='<defs><mask id="'+mid+'" maskUnits="userSpaceOnUse" x="-20" y="-20" width="254" height="266"><rect x="-20" y="-20" width="254" height="266" fill="#fff"/>'+holes+"</mask></defs>"
+      +'<g mask="url(#'+mid+')"><g fill="'+ink+'" stroke="'+ink+'" stroke-width="9" stroke-linejoin="round">'+band+'</g><g fill="#2e8b74">'+band+"</g></g>"
+      +rim+star((E[0][0]+E[E.length-1][0])/2,f(top+2),8,"#f0b84a",' stroke="'+ink+'" stroke-width="2.5" stroke-linejoin="round"');
+  }else if(id==="monocle"){
+    var m=E[E.length-1],lm=L[L.length-1]*0.95,ch=Math.min(lm,22);
+    parts='<path d="M'+f(m[0]+lm*0.15)+" "+f(m[1]+lm)+" Q"+f(m[0]+lm*0.15+ch*0.75)+" "+f(m[1]+lm+ch*0.9)+" "+f(m[0]+lm*0.15+ch*0.15)+" "+f(m[1]+lm+ch*1.8)+'" stroke="#f0b84a" stroke-width="3" fill="none" stroke-dasharray="3 4" stroke-linecap="round"/>'
+      +'<circle cx="'+m[0]+'" cy="'+m[1]+'" r="'+f(lm)+'" fill="rgba(255,255,255,.3)" stroke="'+ink+'" stroke-width="6"/>'
+      +'<circle cx="'+m[0]+'" cy="'+m[1]+'" r="'+f(lm)+'" fill="none" stroke="#f0b84a" stroke-width="3"/>'
+      +'<path d="M'+f(m[0]-lm*0.55)+" "+f(m[1]-lm*0.35)+" Q"+f(m[0]-lm*0.38)+" "+f(m[1]-lm*0.65)+" "+f(m[0]-lm*0.1)+" "+f(m[1]-lm*0.65)+'" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+  }else if(id==="eye-patch"){
+    var q=E[E.length-1],rx=q[2]*1.25,ry=q[2]*1.1,lft=E[0];
+    var sx=(E.length>1?lft[0]-L[0]:q[0]-rx)-12;
+    parts='<path d="M'+f(sx)+" "+f(lft[1]-L[0]*0.7)+" Q"+f((sx+q[0]+rx)/2)+" "+f(Math.min(lft[1],q[1])-q[2]*1.6)+" "+f(q[0]+rx+10)+" "+f(q[1]-ry*0.6)+'" stroke="'+ink+'" stroke-width="4" fill="none" stroke-linecap="round"/>'
+      +'<ellipse cx="'+q[0]+'" cy="'+q[1]+'" rx="'+f(rx)+'" ry="'+f(ry)+'" fill="#3a3630"'+o+'/>'+shopStar(q[0],q[1],Math.max(6,q[2]*0.4),"#fffaf0","");
+  }
+  return "<g>"+parts+"</g>";
+}
+function shopFitArt(petId,id,art){
+  var it=shopItem(id),k=shopFitKind(it);
+  if(k==="eyes"){var ew=shopEyewear(petId,id);if(ew)return ew}
+  return k&&window.petFitWrap?petFitWrap(petId,k,art):art;
+}
+function shopLayer(petId){
   var eq=plusState().shop.equipped,parts="";
   ["cape","scarf","gem-badge"].forEach(function(id){
-    if(Object.keys(eq).some(function(k){return eq[k]===id}))parts+=shopOverlayArt(id);
+    if(Object.keys(eq).some(function(k){return eq[k]===id}))parts+=shopFitArt(petId,id,shopOverlayArt(id));
   });
   Object.keys(eq).forEach(function(slot){
     var id=eq[slot];
-    if(id&&["cape","scarf","gem-badge"].indexOf(id)<0)parts+=shopOverlayArt(id);
+    if(id&&["cape","scarf","gem-badge"].indexOf(id)<0)parts+=shopFitArt(petId,id,shopOverlayArt(id));
   });
   return parts?'<svg class="evo-layer shop-layer" viewBox="0 0 214 226" aria-hidden="true" focusable="false">'+parts+"</svg>":"";
 }
 /* 披風畫在怪獸身體後面，前面只留扣子 */
-function shopBackLayer(){
+function shopBackLayer(petId){
   var eq=plusState().shop.equipped;
   var on=Object.keys(eq).some(function(k){return eq[k]==="cape"});
-  return on?'<svg class="evo-layer shop-back" viewBox="0 0 214 226" aria-hidden="true" focusable="false">'+shopOverlayArt("cape-back")+"</svg>":"";
+  if(!on)return "";
+  /* 披風跟著脖子移動，但下襬不能超出畫面 */
+  var f=typeof PET_FIT==="object"&&PET_FIT[petId]&&PET_FIT[petId].neck,art=shopOverlayArt("cape-back");
+  if(f)art='<g transform="translate('+f[0]+" "+Math.min(f[1],222-64*f[2])+") scale("+f[2]+') translate(-107 -150)">'+art+"</g>";
+  return '<svg class="evo-layer shop-back" viewBox="0 0 214 226" aria-hidden="true" focusable="false">'+art+"</svg>";
 }
+/* 戴了商店帽子時，節慶帽和皇冠不再疊上去（03 號檔 evoLayer 讀這個） */
+window.__petHeadTaken=function(){
+  var it=shopItem(plusState().shop.equipped.head);
+  return !!(it&&it.slot==="head");
+};
 /* 商店配件疊到全站每一隻怪獸身上 */
 var _plusPetStageHTML=petStageHTML;
 petStageHTML=function(id,mood,level){
-  var html=_plusPetStageHTML(id,mood,level),layer=shopLayer(),back=shopBackLayer();
+  var html=_plusPetStageHTML(id,mood,level),layer=shopLayer(id),back=shopBackLayer(id);
   if(layer)html=html.replace(/<\/span>$/,layer+"</span>");
   if(back)html=html.replace(/^(<span class="pet-art"[^>]*>)/,"$1"+back);
   return html;
