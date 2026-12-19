@@ -82,7 +82,7 @@ modal.addEventListener("click",function(e){
   var q=eqNow();Object.keys(q).forEach(function(k){q[k]=""});
   changed();toast("配件全部卸下來了");return;
  }
- if(e.target.closest("#wrShop")){close();openPlusTab("shop",true)}
+ if(e.target.closest("#wrShop")){close();window.openShop?window.openShop():openPlusTab("world",true)}
 });
 document.addEventListener("keydown",function(e){
  if(e.key==="Escape"&&!modal.classList.contains("hidden"))close();

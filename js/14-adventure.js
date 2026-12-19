@@ -49,9 +49,21 @@ document.addEventListener("click",function(e){
   var a=e.target.closest&&e.target.closest('a[href="#wrongbook"]');
   if(a)setTimeout(function(){openPlusTab("wrong",false)},0);
 },true);
+function openShop(){
+  renderShop();
+  if(window.__showPage)window.__showPage("shop");
+  window.scrollTo(0,0);
+  try{history.replaceState(null,"",location.pathname+location.search+"#starShop")}catch(e){}
+}
+window.openShop=openShop;
 var shopPanelBtn=$("ppShop");
 if(shopPanelBtn)shopPanelBtn.onclick=function(){
-  $("petPanel").classList.add("hidden");openPlusTab("shop",true);
+  $("petPanel").classList.add("hidden");openShop();
+};
+var shopBackBtn=$("shopBack");
+if(shopBackBtn)shopBackBtn.onclick=function(){
+  if(window.__showPage)window.__showPage("adventure");
+  openPlusTab("world",true);
 };
 
 /* ═══ 星星商店 ═══ */
@@ -852,7 +864,7 @@ function finishTeach(){
     $("teachPlay").classList.add("hidden");
     $("teachSetup").classList.remove("hidden");
   };
-  $("teachToShop").onclick=function(){openPlusTab("shop",true)};
+  $("teachToShop").onclick=function(){openShop()};
 }
 $("teachStart").onclick=startTeach;
 
@@ -938,6 +950,43 @@ function worldPetHTML(mood){
   var pet=plusPet();
   return '<span class="wd-pet">'+petStageHTML(pet.id,mood||"idle",currentPetLevel())+"</span>";
 }
+
+/* 大富翁棋盤：起點→地點格（中間穿插碎片/休息格）→飛船終點，中央放飛船 */
+function worldBoardHTML(list,g,next,frag,total,pct){
+  var cells=[{kind:"start",label:"起點",sub:"出發！"}];
+  list.forEach(function(s,i){
+    cells.push({kind:"place",s:s});
+    if(i<list.length-1)cells.push(i%2?{kind:"rest",label:"休息站",sub:"喘口氣"}:{kind:"frag",label:"碎片格",sub:"★ 收集碎片"});
+  });
+  cells.push({kind:"goal",label:"飛船起飛",sub:frag>=total?"修好了！":"碎片 "+frag+" / "+total});
+  /* 棋盤外圈位置（4x4 外圈共 12 格，超過就往內圈排） */
+  var ring=[[1,1],[1,2],[1,3],[1,4],[2,4],[3,4],[4,4],[4,3],[4,2],[4,1],[3,1],[2,1],[2,2],[2,3],[3,3],[3,2]];
+  var pet=plusPet();
+  var html='<div class="wd-board" role="group" aria-label="大富翁世界地圖棋盤">'
+    +'<div class="wd-center"><b>🚀 學院飛船</b><span>修復 '+pct+'%</span>'
+    +'<div class="ship-meter"><i style="width:'+pct+'%"></i></div>'
+    +'<span>★ 碎片 '+frag+' / '+total+'</span></div>';
+  cells.forEach(function(c,i){
+    var pos=ring[i%ring.length],style='grid-row:'+pos[0]+';grid-column:'+pos[1];
+    if(c.kind!=="place"){
+      html+='<div class="wd-cell '+c.kind+'" style="'+style+'"><span class="wd-cell-ic">'
+        +(c.kind==="start"?"🏁":c.kind==="goal"?"🚀":c.kind==="frag"?"★":"☕")+'</span><b>'+esc(c.label)+'</b><small>'+esc(c.sub)+'</small>'
+        +'<span class="wd-step">'+(i+1)+'</span></div>';
+      return;
+    }
+    var s=c.s,M=WORLD_META[s],d=worldSegDone(s,g),u=worldUnlocked(s,g),idx=list.indexOf(s);
+    var cls=d>=3?"done":!u?"locked":s===next?"next":"";
+    var status=d>=3?"完成 ✓":!u?"🔒 未開放":d?"第 "+(d+1)+" 段":"出發 ▶";
+    html+='<button type="button" class="wd-cell place '+cls+'" style="'+style+';--cell:'+M.color+'" data-world="'+esc(s)+'" aria-label="'+esc(M.place)+'，'+esc(status)+'">'
+      +(s===next?'<span class="wd-token" aria-hidden="true">'+petStageHTML(pet.id,"happy",currentPetLevel())+'</span><span class="wd-tag">下一站</span>':"")
+      +'<span class="wd-cell-ic" style="background:'+M.color+'">'+esc(M.ch)+'</span>'
+      +'<b>'+esc(M.place)+'</b><small>'+esc(s==="綜合"?"各科混合":subjLabel(s,g))+'</small>'
+      +'<span class="wd-segs">'+[0,1,2].map(function(k){return '<i class="'+(k<d?"done":"")+'"></i>'}).join("")+'</span>'
+      +'<span class="wd-cell-status">'+esc(status)+'</span>'
+      +'<span class="wd-step">'+(i+1)+'</span></button>';
+  });
+  return html+'</div>';
+}
 function renderWorld(){
   var box=$("worldBox");if(!box)return;
   /* 作答中或看結果時，別的地方要求重畫（例如報告更新）就先不動畫面 */
@@ -958,20 +1007,8 @@ function renderWorld(){
     +"<p>"+esc(msg)+"</p>"
     +'<div class="ship-meter" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="學院飛船修復進度"><i style="width:'+pct+'%"></i></div></div>'
     +'<div class="ship-frag"><b>★ '+frag+'</b><span>碎片 / '+total+(badges?"・徽章 "+badges:"")+'</span></div></div>'
-    +'<p class="world-tip">每個地點 3 段冒險，最後一段有守護者大題。世界地圖的進度和「闖關」分開算。</p>'
-    +'<div class="wd-path">'+list.map(function(s){
-      var M=WORLD_META[s],d=worldSegDone(s,g),u=worldUnlocked(s,g),i=list.indexOf(s);
-      var cls=d>=3?"done":!u?"locked":s===next?"next":"";
-      var status=d>=3?"已完成 ✓":!u?(s==="綜合"?"完成 3 個地點後開放":"先完成"+WORLD_META[list[i-1]].place+"第 1 段")
-        :d?"繼續第 "+(d+1)+" 段":"出發 ▶";
-      return '<button type="button" class="wd-place '+cls+'" data-world="'+esc(s)+'">'
-        +(s===next?'<span class="wd-tag">下一站</span>':"")
-        +'<span class="wd-pic" style="background:'+M.color+'">'+esc(M.ch)+"</span>"
-        +'<span class="wd-txt"><b>'+esc(M.place)+'</b><span class="wd-sub">'+esc(s==="綜合"?"各科混合":subjLabel(s,g))
-        +"・"+(d>=3?"冒險完成":"3 段冒險")+"</span>"
-        +'<span class="wd-segs">'+[0,1,2].map(function(k){return '<i class="'+(k<d?"done":"")+'"></i>'}).join("")+"</span></span>"
-        +'<span class="wd-go">'+esc(status)+"</span></button>";
-    }).join("")+"</div>";
+    +'<p class="world-tip">像大富翁一樣沿著棋盤格前進：怪獸棋子站在下一站，點地點格子進挑戰，每個地點 3 段冒險，最後一段有守護者大題。</p>'
+    +worldBoardHTML(list,g,next,frag,total,pct);
   box.querySelectorAll("[data-world]").forEach(function(b){
     b.onclick=function(){
       var s=b.dataset.world,i=list.indexOf(s);

@@ -8,7 +8,7 @@
 var PAGE_OF={
   quiz:"quiz",typelab:"quiz",flash:"quiz",speaking:"quiz",
   challenge:"challenge",speed:"challenge",contest:"challenge",sprint:"challenge",
-  monsterPlus:"adventure",
+  monsterPlus:"adventure",starShop:"shop",
   grades:"resource",units:"resource",worksheet:"resource",calendar:"resource"
 };
 /* 頁內小標籤：一次只顯示一個區塊，頁面不會太長 */

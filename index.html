@@ -363,7 +363,7 @@ window.__gatePick=function(kind,val,btn){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261219y4">
+<link rel="stylesheet" href="css/style.css?v=20261219y5">
 </head>
 <body class="gate-open">
 <svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
@@ -759,7 +759,7 @@ window.__gatePick=function(kind,val,btn){
   <section class="sec" id="monsterPlus">
     <div class="sec-head">
       <h2><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-rocket"/></svg></span>怪獸星球大冒險</h2>
-      <p>你當小老師教怪獸、收集星星碎片修復學院飛船，答錯的題目變成小怪獸等你再挑戰！</p>
+      <p>你當小老師教怪獸、沿著棋盤路線前進收集星星碎片修復學院飛船，答錯的題目變成小怪獸等你再挑戰！</p>
     </div>
     <div class="panel">
       <div class="plus-tabs" role="tablist" aria-label="怪獸星球大冒險玩法">
@@ -795,16 +795,23 @@ window.__gatePick=function(kind,val,btn){
         <div id="wrongList"></div>
       </div>
 
-      <div class="plus-panel hidden" data-plus-panel="shop">
-        <p class="plus-lead">答題和挑戰賺到的星星可以在這裡花：買帽子、眼鏡、披風和搞怪零件，穿到你的怪獸身上。買之前可以先試穿；買過的配件收在小怪獸面板的「怪獸衣櫥」，會跟著進度碼保存。</p>
-        <div id="shopBox"></div>
-      </div>
-
       <div class="plus-panel hidden" data-plus-panel="cert">
         <p class="plus-lead">達成里程碑就能下載成就證書，還會收到怪獸寫給你的信。證書可以存成圖片，也可以下載列印版回家印出來。</p>
         <div id="certBox"></div>
         <div id="letterBox"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- 星星商店：獨立頁面（從小怪獸面板進入） -->
+  <section class="sec" id="starShop" aria-label="星星商店">
+    <div class="sec-head">
+      <h2><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-star"/></svg></span>星星商店</h2>
+      <p>答題和挑戰賺到的星星在這裡花：買帽子、眼鏡、披風和搞怪零件，穿到你的怪獸身上。買之前可以先試穿；買過的配件收在小怪獸面板的「怪獸衣櫥」，會跟著進度碼保存。</p>
+    </div>
+    <div class="panel">
+      <button class="wd-back" type="button" id="shopBack">← 回大冒險</button>
+      <div id="shopBox"></div>
     </div>
   </section>
 
@@ -1576,6 +1583,7 @@ window.__gatePick=function(kind,val,btn){
     <details class="parent-box" id="updateLog" open><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>更新優化項目（最近更新）</summary>
       <p style="margin:4px 0 0;color:var(--muted);font-weight:700">怪獸學院持續更新中，這裡列最近的更新與優化，讓家長知道孩子玩到的內容有什麼變化。</p>
       <ul class="update-list">
+        <li><span class="update-date">2026/12/19</span><div><b>星星商店獨立成頁；大冒險改大富翁棋盤地圖</b><p>星星商店從大冒險頁搬出來，點小怪獸面板的「星星商店」直接到獨立商店頁面，買東西、試穿、衣櫥換裝都照舊。大冒險的世界地圖改成大富翁棋盤：沿著格子路線前進，怪獸棋子站在下一站，每個地點格子點一下進對應挑戰，收集碎片修好中央的學院飛船。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>怪獸等級重新分配：五階段一路到 Lv.30</b><p>進化階段改成 Lv.1 幼年期 → Lv.6 成長期 → Lv.12 進化期 → Lv.20 閃亮期 → Lv.30 學院守護者，每個階段都陪孩子練好一陣子才變身，滿級正好是最終型態。經驗曲線也放緩（前期升級快、後期慢慢來），每天答對約 20 題，大約一學期可以練到滿級。原本的經驗值和等級都不會倒退。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>學習單排版改方塊格狀</b><p>資源頁學習單的年級、種類改成方塊格狀選擇，種類小圖置頂、標題置中；產生新學習單整行主按鈕，顯示答案與下載學習單兩欄並排，手機上更好點、不吃字。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>大冒險頁調整：錯題大冒險登場</b><p>大冒險頁的星星商店卡片移除（商店改從小怪獸面板的「星星商店」進入，不用兩個入口），空位換上從練習頁搬來的錯題本，改名「錯題大冒險」：答錯的題目收集起來隔天再挑戰，全部錯題重練、間隔複習都照舊。練習頁因此少一個標籤，更好找。</p></div></li>
@@ -1831,26 +1839,26 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </footer>
 
-<script src="js/01-question-bank.js?v=20261219y4"></script>
+<script src="js/01-question-bank.js?v=20261219y5"></script>
 
-<script src="js/02-core-quiz.js?v=20261219y4"></script>
-<script src="js/03-pets.js?v=20261219y4"></script>
-<script src="js/04-challenge.js?v=20261219y4"></script>
-<script src="js/05-progress.js?v=20261219y4"></script>
+<script src="js/02-core-quiz.js?v=20261219y5"></script>
+<script src="js/03-pets.js?v=20261219y5"></script>
+<script src="js/04-challenge.js?v=20261219y5"></script>
+<script src="js/05-progress.js?v=20261219y5"></script>
 
-<script src="js/06-training.js?v=20261219y4"></script>
+<script src="js/06-training.js?v=20261219y5"></script>
 
-<script src="js/07-contest.js?v=20261219y4"></script>
+<script src="js/07-contest.js?v=20261219y5"></script>
 
-<script src="js/08-speak-report-admin.js?v=20261219y4"></script>
+<script src="js/08-speak-report-admin.js?v=20261219y5"></script>
 
-<script src="js/09-add-to-home.js?v=20261219y4"></script>
+<script src="js/09-add-to-home.js?v=20261219y5"></script>
 
-<script src="js/10-eye-care.js?v=20261219y4"></script>
+<script src="js/10-eye-care.js?v=20261219y5"></script>
 
-<script src="js/11-festival.js?v=20261219y4"></script>
+<script src="js/11-festival.js?v=20261219y5"></script>
 
-<script src="js/12-stats-message.js?v=20261219y4"></script>
+<script src="js/12-stats-message.js?v=20261219y5"></script>
 
 
 <!-- 自行設計怪獸 -->
@@ -1883,22 +1891,22 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </div>
 
-<script src="js/13-pet-designer.js?v=20261219y4"></script>
+<script src="js/13-pet-designer.js?v=20261219y5"></script>
 
-<script src="js/14-adventure.js?v=20261219y4"></script>
+<script src="js/14-adventure.js?v=20261219y5"></script>
 
-<script src="js/15-trial.js?v=20261219y4"></script>
-<script src="js/16-question-dedup.js?v=20261219y4"></script>
-<script src="js/17-preview.js?v=20261219y4"></script>
-<script src="js/18-parent-page.js?v=20261219y4"></script>
-<script src="js/19-festival-entry.js?v=20261219y4"></script>
-<script src="js/20-parent-plan.js?v=20261219y4"></script>
-<script src="js/21-autosave.js?v=20261219y4"></script>
-<script src="js/22-textbook-progress.js?v=20261219y4"></script>
-<script src="js/23-page-tabs.js?v=20261219y4"></script>
-<script src="js/24-layout-fit.js?v=20261219y4"></script>
-<script src="js/25-letters.js?v=20261219y4"></script>
-<script src="js/26-auto-next.js?v=20261219y4"></script>
-<script src="js/27-move-host.js?v=20261219y4"></script>
-<script src="js/28-wardrobe.js?v=20261219y4"></script>
-<script src="js/29-pet-roster.js?v=20261219y4"></script></body></html>
+<script src="js/15-trial.js?v=20261219y5"></script>
+<script src="js/16-question-dedup.js?v=20261219y5"></script>
+<script src="js/17-preview.js?v=20261219y5"></script>
+<script src="js/18-parent-page.js?v=20261219y5"></script>
+<script src="js/19-festival-entry.js?v=20261219y5"></script>
+<script src="js/20-parent-plan.js?v=20261219y5"></script>
+<script src="js/21-autosave.js?v=20261219y5"></script>
+<script src="js/22-textbook-progress.js?v=20261219y5"></script>
+<script src="js/23-page-tabs.js?v=20261219y5"></script>
+<script src="js/24-layout-fit.js?v=20261219y5"></script>
+<script src="js/25-letters.js?v=20261219y5"></script>
+<script src="js/26-auto-next.js?v=20261219y5"></script>
+<script src="js/27-move-host.js?v=20261219y5"></script>
+<script src="js/28-wardrobe.js?v=20261219y5"></script>
+<script src="js/29-pet-roster.js?v=20261219y5"></script></body></html>
