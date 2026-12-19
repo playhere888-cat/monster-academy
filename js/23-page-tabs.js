@@ -6,21 +6,21 @@
    家長專區仍由 18 號檔另開一頁。 */
 (function(){
 var PAGE_OF={
-  quiz:"quiz",typelab:"quiz",flash:"quiz",speaking:"quiz",
+  quiz:"quiz",typelab:"quiz",flash:"quiz",speaking:"quiz",trace:"quiz",
   challenge:"challenge",speed:"challenge",contest:"challenge",sprint:"challenge",
   monsterPlus:"adventure",starShop:"shop",
-  grades:"resource",units:"resource",worksheet:"resource",calendar:"resource"
+  grades:"resource",units:"resource",worksheet:"resource",calendar:"resource",classroom:"resource"
 };
 /* 頁內小標籤：一次只顯示一個區塊，頁面不會太長 */
 /* [區塊 id, 名稱, 圖示, 一句說明]：做成方塊，一眼看出每項在做什麼 */
 var SUBS={
   quiz:[["quiz","練習題","pencil","選科目開始練"],["typelab","題型樂園","dice","聽、排、填換著玩"],
 ["flash","字卡","cards","翻卡記生字單字"],
-    ["speaking","口說跟讀","speaker","聽完跟著唸"]],
+    ["speaking","口說跟讀","speaker","聽完跟著唸"],["trace","觸控描寫","brush","手指描注音國字"]],
   challenge:[["challenge","每日挑戰","calendar-sun","闖關・計時・每日"],["speed","速算","calc-bolt","心算比快"],
     ["contest","競賽模擬","trophy","盃賽題型計時考"],["sprint","考前衝刺","target","期中期末倒數複習"]],
   resource:[["grades","複習重點","books","各年級重點整理"],["worksheet","學習單","printer","選好就能列印"],
-    ["calendar","行事曆","calendar-star","考試與節慶日期"]]
+    ["calendar","行事曆","calendar-star","考試與節慶日期"],["classroom","課室小幫手","dice","抽籤轉盤計時"]]
 };
 var SUB_OF={units:"grades"};
 /* 各分頁對應的選單連結 */
