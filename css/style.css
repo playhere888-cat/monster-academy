@@ -2546,3 +2546,10 @@ footer .foot-copy b{font-size:14.5px}
 .pet-panel .btn small{font-size:12.5px;font-weight:700;color:#5b7a72}
 .pet-panel .btn .btn-ic svg{width:26px;height:26px}
 .pet-panel #ppChange{flex-direction:row}
+
+/* 世界地圖：點地點後下方說明閃一下，提示按鈕在這裡（2026-12-19） */
+@keyframes worldFlash{0%{box-shadow:0 0 0 0 rgba(224,122,79,.55)}70%{box-shadow:0 0 0 12px rgba(224,122,79,0)}100%{box-shadow:0 0 0 0 rgba(224,122,79,0)}}
+.world-detail.flash{animation:worldFlash 1.1s ease-out 2}
+.world-detail.flash #worldEnter{animation:worldFlash 1.1s ease-out 2}
+@media (prefers-reduced-motion:reduce){.world-detail.flash,.world-detail.flash #worldEnter{animation:none}}
+.world-tip{margin:14px 0 4px;text-align:center;font-weight:800;color:var(--muted);font-size:14.5px}

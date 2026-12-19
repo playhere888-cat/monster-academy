@@ -782,6 +782,7 @@ function renderWorld(){
     +"<p>"+esc(repairText)+" 每在闖關拿到一顆星，就多一塊星星碎片；收集 30 塊完成修復。</p>"
     +'<div class="ship-meter" role="progressbar" aria-valuenow="'+repair+'" aria-valuemin="0" aria-valuemax="100" aria-label="學院飛船修復進度"><i style="width:'+repair+'%"></i></div></div>'
     +'<div class="ship-frag"><b>★ '+fragments+'</b><span>星星碎片 / 30</span></div></div>'
+    +'<p class="world-tip">點一下地點看介紹，再點一次就出發闖關</p>'
     +'<div class="world-map" aria-label="怪獸星球世界地圖">'
     +locs.map(function(l){
       var starText=l.prog.stars?("★".repeat(Math.min(6,l.prog.stars))+" "+l.prog.stars+" 顆"):"還沒有碎片";
@@ -804,16 +805,33 @@ function renderWorld(){
       ?'<button class="btn solid" type="button" id="worldEnter">前往'+esc(sel.meta.place)+'闖關</button>'
       :'<button class="btn ghost" type="button" disabled>先通過前一個地點解鎖</button>')
     +"</div>";
-  box.querySelectorAll("[data-world]").forEach(function(b){
-    b.onclick=function(){worldSelected=b.dataset.world;renderWorld()};
-  });
-  var enter=$("worldEnter");
-  if(enter)enter.onclick=function(){
-    chSubject=sel.subject;chMode="stage";
+  function goWorld(l){
+    chSubject=l.subject;chMode="stage";
     renderChallengeSetup();
     document.getElementById("challenge").scrollIntoView({behavior:"smooth",block:"start"});
-    toast("來到"+sel.meta.place+"，選一關收集星星碎片吧！");
-  };
+    toast("來到"+l.meta.place+"，選一關收集星星碎片吧！");
+  }
+  box.querySelectorAll("[data-world]").forEach(function(b){
+    b.onclick=function(){
+      var l=locs.filter(function(x){return x.subject===b.dataset.world})[0];
+      if(!l)return;
+      /* 已選取又解鎖的地點，再點一次直接出發 */
+      if(l.unlocked&&worldSelected===l.subject){goWorld(l);return}
+      worldSelected=l.subject;renderWorld();
+      if(!l.unlocked){
+        var i=locs.indexOf(l),prev=i>0?locs[i-1]:null;
+        toast(l.subject==="綜合"?"先在 3 個地點各通過一關（或收集 9 塊碎片）就能解鎖飛船核心！"
+          :"先在"+(prev?prev.meta.place:"前一個地點")+"通過一關，就能解鎖"+l.meta.place+"！");
+      }
+      var d=box.querySelector(".world-detail");
+      if(d){
+        d.scrollIntoView({behavior:"smooth",block:"center"});
+        d.classList.remove("flash");void d.offsetWidth;d.classList.add("flash");
+      }
+    };
+  });
+  var enter=$("worldEnter");
+  if(enter)enter.onclick=function(){goWorld(sel)};
 }
 
 /* ═══ 成就證書＋怪獸的信 ═══ */
