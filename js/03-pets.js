@@ -827,7 +827,7 @@ function renderPet(){
     (petState.fed?" · 已餵點心 "+petState.fed+" 次":"");
   $("evoTrack").innerHTML=EVO_STAGES.map(function(e,i){
     var evoIc=["evo-seed","evo-sprout","evo-badge","evo-wings","evo-crown"][i]||"star";
-    return '<div class="evo-step'+(i===info.stage?" now":i<info.stage?" done":"")+'">'+iconSVG(evoIc,"evo-ic")+'<b>Lv.'+e.lv+"</b>"+e.name+"</div>";
+    return '<div class="evo-step'+(i===info.stage?" now":i<info.stage?" done":"")+'">'+iconSVG(evoIc,"evo-ic")+'<b>Lv.'+e.lv+"</b>"+e.name.replace("學院","學院<wbr>")+"</div>";
   }).join("");
   $("evoNext").innerHTML=nextStage
     ?'<div class="evo-next-art">'+petStageHTML(profile.pet.id,"idle",nextStage.lv)+"</div>"+

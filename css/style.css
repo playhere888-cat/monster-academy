@@ -2860,3 +2860,19 @@ html.xmas .wr-card,html.fest-on .wr-card{background:#fffaf0}
 /* 頁面底部留白：避開右下角浮動小怪獸按鈕，最後一行文字不被遮住 */
 main.wrap{padding-bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 footer{padding-bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+/* 小怪獸面板功能方塊：餵點心整列、其餘 2×2 等高，字一行不溢出 */
+#petPanel .pp-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+#petPanel .pp-actions .btn{width:auto;height:auto;min-height:0;margin:0;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:18px;font-size:clamp(15px,4.3vw,17px);line-height:1.25;text-align:center;white-space:nowrap;overflow:hidden;position:relative}
+#petPanel .pp-actions .btn>span:not(.btn-ic){display:block;min-width:0;max-width:100%}
+#petPanel .pp-actions .btn .btn-ic{margin:0;flex:none}
+#petPanel .pp-actions .btn .btn-ic svg{width:28px;height:28px}
+#petPanel .pp-actions .btn small{display:block;margin-top:3px;font-size:clamp(11.5px,3.2vw,12.5px);font-weight:700;color:#5b7a72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#petPanel .pp-actions #ppFeed{grid-column:1/-1;flex-direction:row;gap:12px;padding:12px 14px;text-align:left;justify-content:center}
+#petPanel .pp-actions #ppFeed .btn-ic svg{width:34px;height:34px}
+#petPanel .pp-actions #ppLetters[hidden]{display:none}
+#petPanel #ppChange{width:100%;height:auto;min-height:52px;margin-top:10px;border-radius:18px;font-size:clamp(14px,4.2vw,16px)}
+#petPanel .evo-next{padding:12px 12px;gap:12px;margin-top:12px}
+#petPanel .evo-next p{font-size:clamp(13px,3.7vw,14.5px);line-height:1.55}
+#petPanel .evo-next p b{white-space:nowrap}
+#petPanel .evo-step{word-break:keep-all;line-height:1.3}

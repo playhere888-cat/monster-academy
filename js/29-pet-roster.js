@@ -186,6 +186,14 @@ if(panel){
   var chg=$("ppChange");
   if(chg&&chg.parentNode===panel)panel.insertBefore(btn,chg);else panel.appendChild(btn);
   btn.addEventListener("click",function(){panel.classList.add("hidden");open()});
+  /* 功能方塊：餵點心整列，其餘 2×2；我的資料留在最下面 */
+  var grid=document.createElement("div");grid.className="pp-actions";
+  var first=$("ppFeed");
+  if(first&&first.parentNode===panel){
+    panel.insertBefore(grid,first);
+    ["ppFeed","ppShop","ppWardrobe","ppRoster","ppLetters"].forEach(function(id){var el=$(id);if(el)grid.appendChild(el)});
+    if(chg)panel.insertBefore(chg,grid.nextSibling);
+  }
 }
 var _renderPet=renderPet;
 renderPet=function(){
