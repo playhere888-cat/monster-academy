@@ -126,6 +126,7 @@ function subHead(title,desc,key){
  var d=document.createElement("div");d.className="parent-sub-head";
  d.innerHTML="<h3>"+title+"</h3>"+(desc?"<p>"+desc+"</p>":"");
  catEls[key||"overview"].appendChild(d);
+ return d;
 }
 
 /* 總覽：練習報告／積分（加入主畫面在首頁最下方 #a2hsHome） */
@@ -166,7 +167,7 @@ subHead("節慶與行事曆","","eye");
 move("eye",$("festSettings"));
 move("eye",$("calSettings"));
 /* 說明：題庫與更新 */
-subHead("題庫與更新","","msg");
+subHead("題庫更新","","msg");
 move("msg",$("bankMatrixBox"));
 move("msg",updateLogEl);
 /* 更新紀錄：每則只顯示日期、標題與第一行（…），點一下展開全文；
@@ -195,9 +196,36 @@ move("eye",blockOf("progressCode"));
 move("eye",blockOf("parentCodeNew"));
 move("eye",$("cloudParentBox"));
 /* 說明：統計與留言 */
-subHead("使用統計與留言","","msg");
+subHead("使用統計","","msg");
 move("msg",$("visitStatsBox"));
+subHead("聯絡我們","","msg");
 move("msg",$("parentMsgBox"));
+/* 說明頁內容多：上方加小標籤，一次只顯示一組（使用指南／題庫與更新／使用統計／聯絡我們） */
+var msgTabs=null;
+function showMsgGroup(name){
+ if(!msgTabs)return;
+ var el=catEls.msg,cur="";
+ Array.prototype.forEach.call(el.children,function(c){
+  if(c===msgTabs||c.classList.contains("parent-cat-head"))return;
+  if(c.classList.contains("parent-sub-head"))cur=c.textContent.trim();
+  c.classList.toggle("msg-off",!!cur&&cur!==name);
+ });
+ msgTabs.querySelectorAll("button").forEach(function(b){
+  var on=b.dataset.msgTab===name;
+  b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false");
+ });
+}
+(function(){
+ var el=catEls.msg,names=[];
+ Array.prototype.forEach.call(el.querySelectorAll(":scope > .parent-sub-head"),function(h){names.push(h.textContent.trim())});
+ if(names.length<2)return;
+ msgTabs=document.createElement("div");msgTabs.className="msg-tabs";msgTabs.setAttribute("role","tablist");msgTabs.setAttribute("aria-label","說明分類");
+ msgTabs.innerHTML=names.map(function(n){return '<button type="button" role="tab" data-msg-tab="'+n+'">'+n+"</button>"}).join("");
+ var head=el.querySelector(".parent-cat-head");
+ el.insertBefore(msgTabs,head?head.nextSibling:el.firstChild);
+ msgTabs.querySelectorAll("button").forEach(function(b){b.onclick=function(){showMsgGroup(b.dataset.msgTab)}});
+ showMsgGroup(names[0]);
+})();
 /* 原「家長後台」外框已搬空，收起來 */
 var admin=$("parentAdmin");if(admin)admin.style.display="none";
 
@@ -325,7 +353,7 @@ fromUrl();
  var a=$("sloganMsgLink");if(!a)return;
  a.addEventListener("click",function(e){
   e.preventDefault();
-  openParent("msg",false);
+  openParent("msg",false);showMsgGroup("聯絡我們");
   setTimeout(function(){
    var box=$("msgBody");
    if(box&&box.offsetParent){

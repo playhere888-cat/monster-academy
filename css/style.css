@@ -2639,3 +2639,10 @@ footer .foot-copy b{font-size:14.5px}
 .move-in small{color:var(--muted);font-weight:700}
 html.move-open body{overflow:hidden}
 footer .foot-notes .slogan-note a{color:#ffe1a0;font-weight:900;text-decoration:underline;text-underline-offset:3px}
+/* 家長專區「說明」頁的小標籤 */
+body.parent-page #parents .msg-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 6px}
+body.parent-page #parents .msg-tabs button{border:1px solid var(--pp-line);background:#fff;color:var(--pp-muted);font:inherit;font-weight:700;
+  font-size:clamp(12.5px,3.6vw,15px);border-radius:999px;padding:6px 2px;min-height:40px;cursor:pointer;white-space:nowrap;min-width:0}
+body.parent-page #parents #parentCat-msg .msg-tabs ~ .parent-sub-head{display:none}
+body.parent-page #parents .msg-tabs button.on{background:var(--pp-accent-d);border-color:var(--pp-accent-d);color:#fff}
+body.parent-page #parents .msg-off{display:none!important}
