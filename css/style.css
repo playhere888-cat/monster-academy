@@ -2893,3 +2893,15 @@ html .dots i:nth-child(2){width:54px}
 .wd-cell.next .wd-cell-ic{display:none}
 @media(max-width:380px){.wd-cell.next .wd-token{width:44px;height:44px}}
 .wd-cell.next .wd-step{display:none}
+
+/* 找回進度：開頭畫面貼進度碼、上一份進度 */
+.rescue{margin:0 0 12px;text-align:center}
+.rescue-link{background:none;border:0;color:#1c5a50;font:inherit;font-weight:900;font-size:15.5px;text-decoration:underline;text-underline-offset:4px;padding:6px 4px;cursor:pointer}
+.rescue-spare{width:100%;margin-top:8px;min-height:48px;font-size:15px;white-space:normal}
+.rescue-form{margin-top:8px;text-align:left}
+.rescue-form.hidden{display:none}
+.rescue-form textarea{width:100%;min-height:86px;border:2px solid #9fd3c7;border-radius:14px;padding:10px;font-size:14px;font-family:inherit;resize:vertical;box-sizing:border-box}
+.rescue-form .btn{width:100%;margin-top:8px;min-height:50px;justify-content:center}
+.rescue-form p{margin:8px 0 0;font-size:13px;color:#5b7a72;font-weight:700;line-height:1.5}
+.move-code{width:100%;min-height:70px;font-size:12px;margin-top:6px;border-radius:12px;border:2px solid #9fd3c7;padding:8px;box-sizing:border-box}
+#rescueSpare[hidden]{display:none}

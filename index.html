@@ -363,7 +363,7 @@ window.__gatePick=function(kind,val,btn){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261219z20">
+<link rel="stylesheet" href="css/style.css?v=20261219z21">
 </head>
 <body class="gate-open">
 <svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
@@ -1604,6 +1604,7 @@ window.__gatePick=function(kind,val,btn){
     <details class="parent-box" id="updateLog" open><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>更新優化項目（最近更新）</summary>
       <p style="margin:4px 0 0;color:var(--muted);font-weight:700">怪獸學院持續更新中，這裡列最近的更新與優化，讓家長知道孩子玩到的內容有什麼變化。</p>
       <ul class="update-list">
+        <li><span class="update-date">2026/12/19</span><div><b>修正搬家後進度不見；新增找回進度</b><p>修正：新網址原本已經有一份進度時，搬家選「改用舊網址的進度」後，重新載入時會被畫面上原本那份蓋回去，看起來像進度不見。已經遇到的話，回舊網址再按一次「帶著進度搬過去」就好（舊網址的進度還在）。新增：開頭畫面多了「已經有進度？貼上進度碼接著玩」，從主畫面新圖示打開是空的也能直接貼上；這台裝置留著上一份進度時，開頭畫面與家長專區會出現「找回上一份進度」，換回前會先問，現在這份也會留一份可以再換回來。舊網址搬家視窗多一顆「複製進度碼（備用）」。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>朗讀語速調整得更適中</b><p>題目朗讀、聽力與描寫時的唸字速度調成適中：中文 1–2 年級稍慢、3 年級以上接近平常說話速度；英文比中文再慢一點，方便聽清楚每個字。原本偏慢、聽起來拖拖的問題改善了。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>大冒險棋盤：怪獸棋子站進下一站格子</b><p>世界地圖上的怪獸棋子原本貼在格子右上角，會被切掉、跟「下一站」標籤疊在一起；現在怪獸直接站在下一站的格子中間，標籤在上、地名在下，一眼就看到要去哪。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>練習題數依年級調整：8～15 題</b><p>一回合練習的題數改成跟著年級增加：1 年級 8 題、2 年級 9 題、3 年級 10 題、4 年級 12 題、5 年級 13 題、6 年級 15 題。綜合練習、數學和各科單獨練習都一樣；低年級題目短、不會太累，高年級練得更完整。</p></div></li>
@@ -1877,45 +1878,46 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </footer>
 
-<script src="js/01-question-bank.js?v=20261219z20"></script>
+<script src="js/01-question-bank.js?v=20261219z21"></script>
 
-<script src="js/02-core-quiz.js?v=20261219z20"></script>
-<script src="js/03-pets.js?v=20261219z20"></script>
-<script src="js/04-challenge.js?v=20261219z20"></script>
-<script src="js/05-progress.js?v=20261219z20"></script>
+<script src="js/02-core-quiz.js?v=20261219z21"></script>
+<script src="js/03-pets.js?v=20261219z21"></script>
+<script src="js/04-challenge.js?v=20261219z21"></script>
+<script src="js/05-progress.js?v=20261219z21"></script>
 
-<script src="js/06-training.js?v=20261219z20"></script>
+<script src="js/06-training.js?v=20261219z21"></script>
 
-<script src="js/07-contest.js?v=20261219z20"></script>
+<script src="js/07-contest.js?v=20261219z21"></script>
 
-<script src="js/08-speak-report-admin.js?v=20261219z20"></script>
+<script src="js/08-speak-report-admin.js?v=20261219z21"></script>
 
-<script src="js/09-add-to-home.js?v=20261219z20"></script>
+<script src="js/09-add-to-home.js?v=20261219z21"></script>
 
-<script src="js/10-eye-care.js?v=20261219z20"></script>
+<script src="js/10-eye-care.js?v=20261219z21"></script>
 
-<script src="js/11-festival.js?v=20261219z20"></script>
+<script src="js/11-festival.js?v=20261219z21"></script>
 
-<script src="js/12-stats-message.js?v=20261219z20"></script>
+<script src="js/12-stats-message.js?v=20261219z21"></script>
 
 
-<script src="js/13-pet-designer.js?v=20261219z20"></script>
+<script src="js/13-pet-designer.js?v=20261219z21"></script>
 
-<script src="js/14-adventure.js?v=20261219z20"></script>
+<script src="js/14-adventure.js?v=20261219z21"></script>
 
-<script src="js/15-trial.js?v=20261219z20"></script>
-<script src="js/16-question-dedup.js?v=20261219z20"></script>
-<script src="js/17-preview.js?v=20261219z20"></script>
-<script src="js/18-parent-page.js?v=20261219z20"></script>
-<script src="js/19-festival-entry.js?v=20261219z20"></script>
-<script src="js/20-parent-plan.js?v=20261219z20"></script>
-<script src="js/21-autosave.js?v=20261219z20"></script>
-<script src="js/22-textbook-progress.js?v=20261219z20"></script>
-<script src="js/23-page-tabs.js?v=20261219z20"></script>
-<script src="js/24-layout-fit.js?v=20261219z20"></script>
-<script src="js/25-letters.js?v=20261219z20"></script>
-<script src="js/26-auto-next.js?v=20261219z20"></script>
-<script src="js/27-move-host.js?v=20261219z20"></script>
-<script src="js/28-wardrobe.js?v=20261219z20"></script>
-<script src="js/29-pet-roster.js?v=20261219z20"></script>
-<script src="js/30-touch-classroom.js?v=20261219z20"></script></body></html>
+<script src="js/15-trial.js?v=20261219z21"></script>
+<script src="js/16-question-dedup.js?v=20261219z21"></script>
+<script src="js/17-preview.js?v=20261219z21"></script>
+<script src="js/18-parent-page.js?v=20261219z21"></script>
+<script src="js/19-festival-entry.js?v=20261219z21"></script>
+<script src="js/20-parent-plan.js?v=20261219z21"></script>
+<script src="js/21-autosave.js?v=20261219z21"></script>
+<script src="js/22-textbook-progress.js?v=20261219z21"></script>
+<script src="js/23-page-tabs.js?v=20261219z21"></script>
+<script src="js/24-layout-fit.js?v=20261219z21"></script>
+<script src="js/25-letters.js?v=20261219z21"></script>
+<script src="js/26-auto-next.js?v=20261219z21"></script>
+<script src="js/27-move-host.js?v=20261219z21"></script>
+<script src="js/28-wardrobe.js?v=20261219z21"></script>
+<script src="js/29-pet-roster.js?v=20261219z21"></script>
+<script src="js/30-touch-classroom.js?v=20261219z21"></script>
+<script src="js/31-progress-rescue.js?v=20261219z21"></script></body></html>

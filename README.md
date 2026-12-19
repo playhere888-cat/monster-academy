@@ -58,3 +58,5 @@
 3. **操作測試**（`tools/smoke.mjs`）：用手機與電腦尺寸實際操作主要流程，失敗會開 issue。
 
 本機檢查：`node tools/check.mjs`
+
+| `js/31-progress-rescue.js` | 找回進度：開頭畫面「已經有進度？貼上進度碼」、這台裝置上一份進度（`-backup`／`-moved`）在開頭畫面與家長專區「找回上一份進度」，還原後立即存檔 |
