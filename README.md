@@ -62,3 +62,4 @@
 | `js/31-progress-rescue.js` | 找回進度：開頭畫面「已經有進度？貼上進度碼」、這台裝置上一份進度（`-backup`／`-moved`）在開頭畫面與家長專區「找回上一份進度」，還原後立即存檔 |
 | `js/32-delete-account.js` | 家長專區「設定」最下面「刪除帳號，重新開始」：輸入「刪除」後清掉這台裝置的存檔與設定（保留訪客計數旗標），回到開頭畫面 |
 | `js/33-unit-worksheet.js` | 學習單「依單元出卷」：`UNIT_GEN`（課綱代碼→出題器）＋`makeMath`／題庫依 `mathCodeOf` 篩選，選版本、學期、單元、題數、題型出數學單元卷；其他科從題庫出選擇題卷。包裝 `setWsGrade`、`genWorksheet`、`renderWorksheet`、標題與下載 |
+| `js/34-version-tag.js` | 版本對應標示：練習、挑戰的數學題目下方 `.ver-tag` 標出課本單元（選了版本只顯示該版，否則三家並列；以前年級標「複習」）；`verTagText(g,題目)`，不用兜底規則，認不出題型不標 |

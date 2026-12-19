@@ -2939,3 +2939,7 @@ body.parent-page .del-account .del-open{color:#a8322a!important;border:2px solid
 .ws-unit-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px 22px;font-size:17px;font-weight:500}
 .ws-choice .ws-opts{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px;font-size:15.5px}
 @media print{.ws-unit-items{grid-template-columns:1fr 1fr}}
+
+/* 版本對應標示（34 號檔） */
+.ver-tag{display:inline-block;margin:-4px 0 10px;padding:3px 10px;border-radius:999px;background:#eef6f2;color:var(--green);font-size:13px;font-weight:800;line-height:1.45;max-width:100%}
+.ver-tag.hidden{display:none}
