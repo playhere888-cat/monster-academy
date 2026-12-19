@@ -19,13 +19,13 @@
 | `js/05-progress.js` | 進度碼、錯題本、家長報告 |
 | `js/06-training.js` | 每日目標、認知遊戲 |
 | `js/07-contest.js` | 競賽模擬 |
-| `js/08-speak-report-admin.js` | 英文口說、月報、獎勵、家長密碼 |
+| `js/08-speak-report-admin.js` | 英文口說、月報、獎勵規則（自訂文字、徽章、配件，或直接送星星／金幣，達成時自動發放）、家長密碼 |
 | `js/09-add-to-home.js` | 加入主畫面提示 |
 | `js/10-eye-care.js` | 護眼休息鎖定 |
 | `js/11-festival.js` | 節慶主題、行事曆 |
 | `js/12-stats-message.js` | 訪客統計、留言 |
 | `js/13-pet-designer.js` | 自行設計怪獸 |
-| `js/14-adventure.js` | 教怪獸、世界地圖、星星商店、證書、弱點專練 |
+| `js/14-adventure.js` | 教怪獸、世界地圖、星星商店、證書、弱點專練。商店一般商品 56 件（原有 14 件、2026 年 12 月新品 37 件、2027 年 1 月新品 5 件，每月 1 號依 `month` 自動上架），另有節慶造型 16 套；欄位：頭上、臉上、身上、搞怪零件、小夥伴、節慶造型 |
 | `js/15-trial.js` | 試玩 3 題 |
 | `js/16-question-dedup.js` | 出題去重 |
 | `js/17-preview.js` | 預覽模式 |
