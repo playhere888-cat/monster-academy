@@ -856,7 +856,6 @@ function adoptPendingGate(){
 }
 function buildGate(){
   adoptPendingGate();
-  var dg=$("designOpenGate");if(dg)dg.parentNode.style.display=profile.pet?"none":"";
   var gg=$("gateGrades");gg.innerHTML="";
   GRADE_ITEMS.forEach(function(it){
     var b=document.createElement("button");b.type="button";b.textContent=it.t;

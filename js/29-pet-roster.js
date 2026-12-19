@@ -3,7 +3,7 @@
    - 等級最高 Lv.30，經驗值停在滿級。
    - 每隻培養過的怪獸各自記經驗值：petState.roster = { 怪獸id: 經驗值 }，
      目前陪學的那隻以 petState.xp 為準，換怪獸時互相交換。舊存檔只有目前這隻。
-   - 目前的怪獸到 Lv.30，才能花 500 顆星星領養一隻新怪獸（含自己設計），從 Lv.1 重新培養。
+   - 目前的怪獸到 Lv.30，才能花 500 顆星星領養一隻新怪獸，從 Lv.1 重新培養。
    - 已經有怪獸的小朋友，進站畫面只能選培養過的怪獸；沒領養的顯示鎖定。
    星星、金幣、商店配件全部怪獸共用。 */
 (function(){
@@ -96,56 +96,12 @@ buildGate=function(){
       };
     }
   });
-  var d=$("designOpenGate");
-  if(d)d.classList.toggle("pet-locked",!owned("custom"));
 };
-/* 自己設計的怪獸：還沒領養時不能直接從進站畫面設計（領養流程會打開設計器） */
-var adoptingCustom=false;
-document.addEventListener("click",function(e){
-  var b=e.target&&e.target.closest&&e.target.closest("#designOpenGate");
-  if(!b||!profile.pet||owned("custom")||adoptingCustom)return;
-  e.preventDefault();e.stopImmediatePropagation();
-  toast(isMax()?"到小怪獸面板的「我的怪獸們」，用 ★"+PRICE+" 領養並設計新怪獸！"
-    :"目前的怪獸練到 Lv.30，就能用 ★"+PRICE+" 領養一隻自己設計的怪獸！");
-},true);
-/* 設計器存檔：領養中就扣星星、從 Lv.1 開始；已經培養過的自訂怪獸換過去時交換經驗值 */
-var designFrom=null;
-document.addEventListener("click",function(e){
-  var b=e.target&&e.target.closest&&e.target.closest("#designSave");
-  if(!b)return;
-  designFrom=profile.pet?profile.pet.id:null;
-  var adopting=adoptingCustom;
-  setTimeout(function(){
-    if(!profile.pet||!designFrom||profile.pet.id!=="custom"||designFrom==="custom"){adoptingCustom=false;roster();renderPet();return}
-    var r=petState.roster||{};
-    r[designFrom]=petState.xp;
-    if(adopting){
-      petState.stars-=PRICE;
-      r.custom=0;petState.xp=0;
-      celebrate(petById("custom"));
-    }else petState.xp=r.custom||0;
-    adoptingCustom=false;
-    renderPet();
-    document.querySelectorAll("[data-pet-live]").forEach(function(el){el.dataset.petId="";el.dataset.petLevel=""});
-    if(typeof syncLivePets==="function")syncLivePets();
-    if(typeof refreshPetArt==="function")refreshPetArt();
-    render();
-  },0);
-},true);
-var dc=$("designClose");
-if(dc)dc.addEventListener("click",function(){adoptingCustom=false});
-
 /* ── 領養 ── */
 function adopt(p){
   if(!p||owned(p.id))return;
   if(!isMax()){toast("目前的怪獸練到 Lv.30 才能領養新怪獸");return}
   if(petState.stars<PRICE){toast("星星還不夠，還差 "+(PRICE-petState.stars)+" 顆");return}
-  if(p.id==="custom"){
-    if(!window.confirm("要花 ★"+PRICE+" 領養一隻自己設計的怪獸嗎？\n設計好按「存成我的怪獸」就完成領養，從 Lv.1 開始培養。"))return;
-    adoptingCustom=true;close();
-    if(typeof openDesigner==="function")openDesigner();
-    return;
-  }
   if(!window.confirm("要花 ★"+PRICE+" 領養「"+p.name+"」嗎？\n"+profile.pet.name+"會留在「我的怪獸們」，隨時可以換回來。"+p.name+"從 Lv.1 開始培養。"))return;
   petState.stars-=PRICE;
   roster()[p.id]=0;
@@ -177,15 +133,15 @@ function render(){
     else foot='<button type="button" class="btn solid-o" data-rs-adopt="'+p.id+'"'+(max&&petState.stars>=PRICE?"":" disabled")+'>★'+PRICE+" 領養</button>";
     return '<div class="rs-card'+(active?" on":"")+(isOwned?"":" locked")+'">'
       +'<div class="rs-art">'+petStageHTML(p.id,active?"happy":"idle",lv)+"</div>"
-      +"<b>"+esc(p.id==="custom"&&!isOwned?"自己設計一隻":p.name)+"</b>"
+      +"<b>"+esc(p.name)+"</b>"
       +"<small>"+(isOwned?"Lv."+lv+(lv>=MAX_LV?" 滿級畢業":"")+"":esc(p.trait))+"</small>"+foot+"</div>";
   }
   var need=max?"":"<p class=\"rs-need\">"+esc(profile.pet.name)+"目前 Lv."+info.level+"，練到 <b>Lv."+MAX_LV+" 滿級</b>就能用 ★"+PRICE+" 領養新怪獸（還差 "+(XP_MAX-petState.xp)+" 經驗值）。</p>";
   var short=max&&petState.stars<PRICE?'<p class="rs-need">你有 ★'+petState.stars+"，還差 "+(PRICE-petState.stars)+" 顆星星就能領養。</p>":"";
   modal.innerHTML='<div class="wr-card">'
     +'<button type="button" class="wr-x" data-rs-close aria-label="關閉">×</button>'
-    +'<h3 id="rosterTitle">我的怪獸們</h3>'
-    +'<p class="wr-lead">每隻怪獸最高 Lv.'+MAX_LV+'。滿級後可以用 ★'+PRICE+' 領養新怪獸，從 Lv.1 重新培養；培養過的怪獸都會留在這裡，隨時換回來。星星、金幣和裝扮大家共用。</p>'
+    +'<h3 id="rosterTitle">我的怪獸們・咕嚕星球</h3>'
+    +'<p class="wr-lead">咕嚕星球住著姊姊、三三、阿手、圓嘴、阿獨、點點 6 隻怪獸。每隻怪獸最高 Lv.'+MAX_LV+'。滿級後可以用 ★'+PRICE+' 領養新怪獸，從 Lv.1 重新培養；培養過的怪獸都會留在這裡，隨時換回來。星星、金幣和裝扮大家共用。</p>'
     +'<h4 class="rs-h">培養過的怪獸</h4><div class="rs-grid">'+mine.map(function(p){return card(p,true)}).join("")+"</div>"
     +(others.length?'<h4 class="rs-h">可以領養的怪獸</h4>'+need+short+'<div class="rs-grid">'+others.map(function(p){return card(p,false)}).join("")+"</div>":'<p class="rs-need">全部怪獸都領養了，太厲害了！</p>')
     +"</div>";

@@ -1,7 +1,5 @@
 "use strict";
-/* ═══════════ 自行設計怪獸：身體／顏色／眼睛／觸角／嘴巴／手臂／尾巴／花紋／配件 ═══════════
-   自訂怪獸加入 PETS 成為第 7 隻，可與既有 6 隻切換；
-   進化階段、節慶配件、心情表情都沿用 petStageHTML，設計併入進度碼。 */
+/* 舊自訂怪獸相容顯示（自行設計功能已移除，僅保留舊存檔渲染） */
 var CUSTOM_OPTS={
  shape:[["round","圓圓身體"],["tall","高高身體"],["wide","胖胖身體"],["drop","水滴身體"]],
  color:[["cream","奶油粉","#f7e6d6","#d98a76"],["mint","薄荷綠","#dff0dc","#4a9e7f"],
@@ -46,7 +44,11 @@ function customPetObject(){
    " 隻眼睛，是獨一無二的陪學夥伴。答對題目牠會開心跳舞，升級進化還會得到徽章、圍巾、翅膀和皇冠！"};
 }
 var customPetEntry=customPetObject();
-PETS.push(customPetEntry);
+/* 自行設計已移除：只有舊存檔已有自訂怪獸時才保留顯示，不再開放新設計 */
+var _hasLegacyCustom=false;
+try{var _sv=JSON.parse(localStorage.getItem("monster-academy-progress-v1")||"null");
+ _hasLegacyCustom=!!(_sv&&((_sv.profile&&_sv.profile.pet&&_sv.profile.pet.id==="custom")||(_sv.petState&&_sv.petState.roster&&"custom" in _sv.petState.roster)))}catch(e){}
+if(_hasLegacyCustom||(typeof profile!=="undefined"&&profile.pet&&profile.pet.id==="custom"))PETS.push(customPetEntry);
 function refreshCustomPetEntry(){
  var fresh=customPetObject();
  ["name","trait","alt","desc"].forEach(function(k){customPetEntry[k]=fresh[k]});
@@ -204,166 +206,3 @@ petSVG=function(id,mood){
  if(id==="custom")return customPetSVG(customDesign,mood);
  return _origPetSVG(id,mood);
 };
-/* ── 設計器介面 ── */
-function eyeOptIcon(n){
- var sets={1:[[26,17,15]],2:[[17,17,13],[43,17,13]],
-   3:[[30,11,10],[15,27,10],[45,27,10]],
-   4:[[11,17,9],[29,17,9],[47,17,9],[65,17,9]]};
- var w=n===4?76:n===1?52:60;
- return '<svg class="eye-opt-ic" viewBox="0 0 '+w+' 40" aria-hidden="true" focusable="false">'
-  +sets[n].map(function(e){
-    var pr=e[2]*0.52;
-    return '<circle cx="'+e[0]+'" cy="'+e[1]+'" r="'+e[2]+'" fill="#ffffff" stroke="#3a3630" stroke-width="3"/>'
-     +'<circle cx="'+e[0]+'" cy="'+e[1]+'" r="'+pr+'" fill="#241f1a"/>'
-     +'<circle cx="'+(e[0]-pr*0.34)+'" cy="'+(e[1]-pr*0.4)+'" r="'+(pr*0.34)+'" fill="#ffffff"/>'
-     +'<circle cx="'+(e[0]+pr*0.36)+'" cy="'+(e[1]+pr*0.42)+'" r="'+(pr*0.16)+'" fill="#ffffff"/>';
-  }).join("")+'</svg>';
-}
-function customOptionGroup(key,label){
- return '<div class="design-group"><h4>'+label+'</h4><div class="design-opts" data-design-key="'+key+'">'
-  +CUSTOM_OPTS[key].map(function(o){
-    if(key==="color")return '<button type="button" class="design-opt color-opt" data-design-val="'+o[0]+'" aria-pressed="false">'
-      +'<span class="color-dot" style="background:'+o[2]+';border-color:'+o[3]+'"></span>'+o[1]+'</button>';
-    if(key==="eyes")return '<button type="button" class="design-opt eye-opt" data-design-val="'+o[0]+'" aria-pressed="false">'
-      +eyeOptIcon(o[0])+'<span>'+o[1]+'</span></button>';
-    return '<button type="button" class="design-opt" data-design-val="'+o[0]+'" aria-pressed="false">'+o[1]+'</button>';
-  }).join("")+'</div></div>';
-}
-function buildDesigner(){
- var box=$("designGroups");if(!box||box.dataset.built)return;
- box.dataset.built="1";
- box.innerHTML=customOptionGroup("shape","身體形狀")+customOptionGroup("color","身體顏色")
-  +customOptionGroup("eyes","眼睛")+customOptionGroup("antenna","觸角")
-  +customOptionGroup("mouth","嘴巴")+customOptionGroup("arms","手臂")
-  +customOptionGroup("tail","尾巴")+customOptionGroup("pattern","花紋")
-  +customOptionGroup("accessory","配件");
- box.querySelectorAll("[data-design-key]").forEach(function(group){
-   var key=group.dataset.designKey;
-   group.querySelectorAll("[data-design-val]").forEach(function(btn){
-     btn.onclick=function(){
-       var v=btn.dataset.designVal;
-       customDraft[key]=(key==="eyes"||key==="arms")?Number(v):v;
-       renderDesigner();
-     };
-   });
- });
-}
-function renderDesigner(){
- buildDesigner();
- document.querySelectorAll("[data-design-key]").forEach(function(group){
-   var key=group.dataset.designKey;
-   group.querySelectorAll("[data-design-val]").forEach(function(btn){
-     var on=String(customDraft[key])===btn.dataset.designVal;
-     btn.classList.toggle("on",on);
-     btn.setAttribute("aria-pressed",on?"true":"false");
-   });
- });
- var nameInput=$("designName");
- if(nameInput&&document.activeElement!==nameInput)nameInput.value=customDraft.name;
- $("designPreview").innerHTML=customPetSVG(customDraft,"idle");
- $("designPreviewName").textContent=customDraft.name||"我的怪獸";
- /* 進化預覽：五階段都套用同一隻自訂怪獸 */
- var savedDesign=customDesign;
- customDesign=Object.assign({},customDraft);
- $("designEvo").innerHTML=EVO_STAGES.map(function(e){
-   return '<div class="design-evo-step">'+petStageHTML("custom","idle",e.lv)
-     +'<b>Lv.'+e.lv+'</b><span>'+e.name+'</span></div>';
- }).join("");
- customDesign=savedDesign;
-}
-function openDesigner(){
- customDraft=Object.assign({},customDesign);
- $("designer").classList.remove("hidden");
- document.body.classList.add("gate-open");
- renderDesigner();
- $("designName").focus();
-}
-function closeDesigner(){
- $("designer").classList.add("hidden");
- if($("gate").classList.contains("hidden"))document.body.classList.remove("gate-open");
-}
-function saveCustomDesign(){
- customDraft.name=$("designName").value.trim().slice(0,8)||"我的怪獸";
- customDesign=sanitizeCustom(customDraft);
- try{localStorage.setItem("ma-custom-pet",JSON.stringify(customDesign))}catch(e){}
- refreshCustomPetEntry();
- gateSel.pet=customPetEntry;
- buildGate();gateCheck();
- closeDesigner();
- if(profile.pet){
-   profile.pet=customPetEntry;
-   document.querySelectorAll("[data-pet-live]").forEach(function(el){
-     el.dataset.petId="";el.dataset.petLevel="";});
-   $("petTag").innerHTML="陪學小怪獸 <b>"+esc(customDesign.name)+"</b> · 點我聽打氣話";
-   $("petDesc").textContent=customPetEntry.desc;
-   $("foxBubble").textContent="嗨，"+profile.name+"！我是"+customDesign.name+"，你親手設計的怪獸，今天一起複習吧！";
-   var heroPet=$("foxImg");
-   heroPet.title="點"+customDesign.name+"說話";
-   heroPet.setAttribute("aria-label","陪學小怪獸"+customDesign.name+"，點一下聽打氣話");
-   renderPet();
- }
- toast(customDesign.name+" 設計完成！已經選好牠陪你學習 ★");
-}
-var CUSTOM_RANDOM_NAMES=["小泡泡","阿捲","星星獸","小薄荷","咕嚕","小彩虹","阿圓","跳跳","小月亮","布丁獸","小旋風","糖糖獸"];
-$("designOpenGate").onclick=openDesigner;
-/* 小怪獸面板的「設計我的怪獸」已改成「怪獸衣櫥」（28 號檔）；設計怪獸從「換年級／名字／小怪獸」進入 */
-$("designClose").onclick=closeDesigner;
-$("designSave").onclick=saveCustomDesign;
-$("designRandom").onclick=function(){
- var keys=["shape","color","eyes","antenna","mouth","arms","tail","pattern","accessory"];
- keys.forEach(function(k){
-   var opts=CUSTOM_OPTS[k];
-   customDraft[k]=opts[Math.floor(Math.random()*opts.length)][0];
- });
- renderDesigner();
-};
-$("designRandomName").onclick=function(){
- customDraft.name=CUSTOM_RANDOM_NAMES[Math.floor(Math.random()*CUSTOM_RANDOM_NAMES.length)];
- $("designName").value=customDraft.name;renderDesigner();
-};
-$("designName").addEventListener("input",function(){
- customDraft.name=this.value.slice(0,8);
- $("designPreviewName").textContent=customDraft.name||"我的怪獸";
-});
-$("designer").addEventListener("click",function(e){if(e.target===this)closeDesigner()});
-document.addEventListener("keydown",function(e){
- if(e.key==="Escape"&&!$("designer").classList.contains("hidden"))closeDesigner();
-});
-/* ── 設計併入進度碼；還原時先套用設計再走原本流程 ── */
-if(typeof encodeProgress==="function"&&typeof decodeProgress==="function"
-    &&typeof encodeRawProgress==="function"){
- var _customEncodeProgress=encodeProgress;
- encodeProgress=function(){
-   var data=decodeProgress(_customEncodeProgress());
-   data.customPet=customDesign;
-   return encodeRawProgress(data);
- };
- var _customRestoreProgress=restoreProgress;
- restoreProgress=function(code){
-   var data=null;
-   try{data=decodeProgress(code)}catch(e){}
-   if(data&&data.customPet){
-     customDesign=sanitizeCustom(data.customPet);
-     try{localStorage.setItem("ma-custom-pet",JSON.stringify(customDesign))}catch(e){}
-     refreshCustomPetEntry();
-   }
-   _customRestoreProgress(code);
-   refreshCustomPetEntry();
-   buildGate();gateCheck();
-   if(profile.pet&&profile.pet.id==="custom"){
-     document.querySelectorAll("[data-pet-live]").forEach(function(el){
-       el.dataset.petId="";el.dataset.petLevel="";});
-     renderPet();
-   }
- };
-}
-refreshCustomPetEntry();
-buildGate();gateCheck();
-/* 家長專區在畫面中央時收起怪獸膠囊，避免壓住後台內容 */
-(function(){
- var sec=$("parents");
- if(!sec||!("IntersectionObserver" in window))return;
- new IntersectionObserver(function(es){
-   document.body.classList.toggle("in-parents",es[0].isIntersecting);
- },{rootMargin:"-35% 0px -35% 0px"}).observe(sec);
-})();
