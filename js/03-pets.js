@@ -940,7 +940,8 @@ function buildGate(){
     gg.appendChild(b);
   });
   var gp=$("gatePets");gp.innerHTML="";
-  PETS.filter(function(p){return p.planet!=="bobo"||(typeof petState!=="undefined"&&petState.roster&&p.id in petState.roster)||(profile.pet&&profile.pet.id===p.id)}).forEach(function(p){
+  var dg=$("designOpenGate");if(dg)dg.parentNode.style.display=profile.pet?"none":"";
+  PETS.filter(function(p){return p.planet!=="custom"||!profile.pet||profile.pet.id===p.id||(typeof petState!=="undefined"&&petState.roster&&p.id in petState.roster)}).filter(function(p){return p.planet!=="bobo"||(typeof petState!=="undefined"&&petState.roster&&p.id in petState.roster)||(profile.pet&&profile.pet.id===p.id)}).forEach(function(p){
     var b=document.createElement("button");b.type="button";
     b.dataset.pet=p.id;b.className="pet-opt"+(gateSel.pet&&gateSel.pet.id===p.id?" on":"");
     b.setAttribute("aria-pressed",gateSel.pet&&gateSel.pet.id===p.id?"true":"false");

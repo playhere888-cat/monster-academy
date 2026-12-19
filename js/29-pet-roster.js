@@ -111,6 +111,7 @@ buildGate=function(){
 };
 /* ── 領養 ── */
 function adopt(p){
+  if(p&&p.planet==="custom"){toast("自己設計的怪獸只有第一次建檔時可以設計");return}
   if(!p||owned(p.id))return;
   if(p.planet==="bobo"&&!boboOpen()){toast("啵啵星球 2027/1/1 登場，敬請期待！");return}
   if(!isMax()){toast("目前的怪獸練到 Lv.30 才能領養新怪獸");return}
@@ -138,7 +139,7 @@ function render(){
   if(modal.classList.contains("hidden")||!profile.pet)return;
   var r=roster(),max=isMax(),info=levelInfo(petState.xp);
   var mine=PETS.filter(function(p){return owned(p.id)});
-  var others=PETS.filter(function(p){return !owned(p.id)});
+  var others=PETS.filter(function(p){return !owned(p.id)&&p.planet!=="custom"});
   function card(p,isOwned){
     var active=profile.pet.id===p.id,lv=isOwned?lvOf(p.id):1;
     var foot;
@@ -154,7 +155,7 @@ function render(){
   var need=max?"":"<p class=\"rs-need\">"+esc(profile.pet.name)+"目前 Lv."+info.level+"，練到 <b>Lv."+MAX_LV+" 滿級</b>就能用 ★"+PRICE+" 領養新怪獸（還差 "+(XP_MAX-petState.xp)+" 經驗值）。</p>";
   var short=max&&petState.stars<PRICE?'<p class="rs-need">你有 ★'+petState.stars+"，還差 "+(PRICE-petState.stars)+" 顆星星就能領養。</p>":"";
   function planetSection(planetId,title,note){
-    var list=PETS.filter(function(p){return (p.planet||"gulu")===planetId});
+    var list=PETS.filter(function(p){return (p.planet||"gulu")===planetId||(planetId==="gulu"&&p.planet==="custom"&&owned(p.id))});
     if(!list.length)return "";
     return '<h4 class="rs-h">'+title+'</h4>'+(note?'<p class="rs-need">'+note+"</p>":"")
       +'<div class="rs-grid">'+list.map(function(p){return card(p,owned(p.id))}).join("")+"</div>";
