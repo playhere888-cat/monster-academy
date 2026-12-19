@@ -3054,3 +3054,40 @@ body.grade-low .shop-card .btn{font-size:17px;padding:10px 6px;white-space:nowra
 /* 試穿中的兩個按鈕：一樣大小、不換行（窄欄時上下排滿寬） */
 .shop-try-acts .btn,body.grade-low .shop-try-acts .btn{flex:1 1 100%;font-size:16px;padding:8px 6px;white-space:nowrap;justify-content:center;min-width:0;min-height:46px}
 .shop-trying{font-size:15px;line-height:1.5}
+/* 商店上方改成活潑橫幅：小一點的怪獸、星星徽章、對話泡泡（2026-12-19） */
+#shopBack{display:none}
+.shop-top{grid-template-columns:200px minmax(0,1fr)!important;gap:16px!important;align-items:center!important;background:linear-gradient(120deg,#fff4dc 0%,#fde8ee 55%,#e4f4f8 100%);border-radius:26px;padding:14px;margin-bottom:6px!important}
+.shop-top .shop-preview{background:#fff;border-radius:22px;padding:10px 8px;box-shadow:0 4px 14px rgba(120,80,40,.12)}
+.shop-top .shop-preview>span{display:block;font-size:13px;color:var(--muted);font-weight:800;line-height:1.4;margin-top:2px}
+.shop-info{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+.shop-balance{display:inline-flex!important;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 16px 6px 12px;box-shadow:0 3px 10px rgba(194,90,50,.15);font-size:15px!important;color:var(--muted)!important}
+.shop-balance span{font-weight:800}
+.shop-balance b{font-size:26px;color:#c85a32;font-weight:900;line-height:1.1}
+.shop-bubble{position:relative;margin:0;background:#fff;border-radius:18px;padding:12px 14px;font-size:17px;font-weight:800;line-height:1.55;color:#33504a;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.shop-bubble::before{content:"";position:absolute;left:-9px;top:20px;border:9px solid transparent;border-right-color:#fff;border-left:0}
+.shop-bubble b{color:#c85a32}
+.shop-monthly{background:#e0607a;color:#fff;font-weight:900;font-size:14px;border-radius:999px;padding:4px 12px}
+@media(max-width:640px){
+ .shop-top{grid-template-columns:118px minmax(0,1fr)!important;gap:12px!important;padding:10px;border-radius:22px}
+ .shop-top .shop-preview .pet-art{max-width:92px}
+ .shop-top .shop-preview>span{font-size:12px}
+ .shop-info{gap:8px}
+ .shop-balance b{font-size:22px}
+ .shop-bubble{font-size:15.5px;padding:10px 12px}
+}
+@media(max-width:340px){.shop-top{grid-template-columns:96px minmax(0,1fr)!important}.shop-top .shop-preview .pet-art{max-width:78px}.shop-bubble{font-size:14.5px}}
+.shop-balance,.shop-monthly{white-space:nowrap}
+.shop-preview .shop-trying{font-size:13px}
+.shop-preview .shop-trying b{display:inline;font-size:inherit;color:#b5502f}
+@media(max-width:360px){.shop-balance span{display:none}.shop-monthly{font-size:12.5px;padding:4px 10px}}
+@media(max-width:360px){.shop-card .btn,body.grade-low .shop-card .btn{font-size:14px;padding:8px 2px}}
+.cert-done{margin:10px 0 14px;border:2px dashed var(--line);border-radius:18px;padding:10px 12px;background:#fbfdfb}
+.cert-done summary{cursor:pointer;font-weight:900;color:var(--green);padding:4px 2px;font-size:16px}
+.cert-done[open] summary{margin-bottom:10px}
+.cert-new{color:#c2445f}
+/* 成就：未完成卡片精簡雙欄 */
+#certBox>.cert-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:10px}
+#certBox>.cert-grid .cert-card{padding:12px;border-radius:18px;min-width:0}
+#certBox>.cert-grid .cert-card h4{font-size:16px;margin:0 0 4px}
+#certBox>.cert-grid .cert-card p{font-size:13px;margin:4px 0;line-height:1.45}
+@media(max-width:360px){#certBox>.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#certBox>.cert-grid .cert-card{padding:10px}}

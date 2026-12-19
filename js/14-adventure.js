@@ -659,8 +659,9 @@ function renderShop(){
   box.innerHTML='<div class="shop-top"><div class="shop-preview'+(tryIt?" is-trying":"")+'" id="shopPreview">'
     +petWithEquip(eq,tryIt?"happy":"idle")
     +"<b>"+esc(pet.name)+"</b>"+side
-    +'</div><div><div class="shop-balance">你有 ★ '+petState.stars+' 顆星星</div>'
-    +'<p class="plus-lead" style="margin-top:6px">先按「試穿」看看怪獸穿起來的樣子，喜歡再買。買過的配件會收進<b>怪獸衣櫥</b>，隨時換裝。<b>每個月 1 號推出新商品！</b></p>'
+    +'</div><div class="shop-info"><div class="shop-balance"><span>我的星星</span><b>★ '+petState.stars+'</b></div>'
+    +'<p class="shop-bubble">喜歡哪件，先按<b>「試穿」</b>看看！買過的會收進<b>怪獸衣櫥</b>，隨時換裝。</p>'
+    +'<span class="shop-monthly">✨ 每月 1 號上新品</span>'
     +"</div></div>"
     +'<div class="shop-filters shop-cats" role="group" aria-label="商店分類">'
     +filters.map(function(f){
@@ -1199,7 +1200,12 @@ function plusMetrics(){
     level:currentPetLevel(),stage:stageOf(currentPetLevel()),
     contests:(LS.contests||[]).length,bestContest:bestContest,
     teachFull:plusState().teach.full,fragments:fragments,
-    shopOwned:plusState().shop.owned.length};
+    shopOwned:plusState().shop.owned.length,
+    subj:function(k){var st=LS.stats&&LS.stats[k];return st?st.correct:0},
+    stageStars:typeof stageStarsTotal==="function"?stageStarsTotal():0,
+    badges:typeof worldAllGrades==="function"?worldAllGrades("badge"):0,
+    pets:(typeof petState!=="undefined"&&petState.roster)?Object.keys(petState.roster).length:1,
+    acc:r.total>=100?Math.round(r.correct/r.total*100):0};
 }
 function milestones(){
   var m=plusMetrics(),pet=plusPet().name;
@@ -1227,7 +1233,83 @@ function milestones(){
    {id:"world10",title:"飛船修理員",desc:"收集 10 塊星星碎片",cur:m.fragments,target:10,unit:"塊",
     letter:"飛船的燈亮起來了！你收集的星星碎片，讓整個怪獸星球都暖暖的。"},
    {id:"shop3",title:"裝扮設計師",desc:"在星星商店買下 3 件配件",cur:m.shopOwned,target:3,unit:"件",
-    letter:"你幫我挑的配件好好看。穿上它們，我覺得自己是全學院最有型的怪獸！"}
+    letter:"你幫我挑的配件好好看。穿上它們，我覺得自己是全學院最有型的怪獸！"},
+   {id:"streak14",title:"兩週不放棄",desc:"連續練習 14 天",cur:m.streak,target:14,unit:"天",
+    letter:"兩個星期每天都見到你，這是我最期待的時光。你的堅持比任何魔法都厲害！"},
+   {id:"streak30",title:"一個月的約定",desc:"連續練習 30 天",cur:m.streak,target:30,unit:"天",
+    letter:"整整一個月！我們每天的小約定，變成了你的超能力。"},
+   {id:"streak60",title:"六十天毅力星",desc:"連續練習 60 天",cur:m.streak,target:60,unit:"天",
+    letter:"六十天了，你的毅力讓整個怪獸星球都在鼓掌。"},
+   {id:"streak100",title:"百日傳說",desc:"連續練習 100 天",cur:m.streak,target:100,unit:"天",
+    letter:"一百天！你已經是學院裡的傳說了，我好驕傲能當你的夥伴。"},
+   {id:"correct10",title:"第一個十題",desc:"累計答對 10 題",cur:m.correct,target:10,unit:"題",
+    letter:"十題答對了！這是我們冒險的第一步，接下來還有好多驚喜。"},
+   {id:"correct20",title:"二十題起步",desc:"累計答對 20 題",cur:m.correct,target:20,unit:"題",
+    letter:"二十題！你越答越順手，我也越來越有精神了。"},
+   {id:"correct200",title:"兩百題探險家",desc:"累計答對 200 題",cur:m.correct,target:200,unit:"題",
+    letter:"兩百題答對，你的知識背包越來越滿，走到哪裡都不怕。"},
+   {id:"correct500",title:"五百題學者",desc:"累計答對 500 題",cur:m.correct,target:500,unit:"題",
+    letter:"五百題！你像一本會走路的小百科，我每天都在跟你學。"},
+   {id:"correct800",title:"八百題勇者",desc:"累計答對 800 題",cur:m.correct,target:800,unit:"題",
+    letter:"八百題答對，難題遇到你都要投降了！"},
+   {id:"correct1000",title:"千題英雄",desc:"累計答對 1000 題",cur:m.correct,target:1000,unit:"題",
+    letter:"一千題！你是怪獸學院的千題英雄，名字要刻在星星牆上。"},
+   {id:"correct1500",title:"一千五百題",desc:"累計答對 1500 題",cur:m.correct,target:1500,unit:"題",
+    letter:"一千五百題，每一題都是你努力的腳印，排起來比銀河還長。"},
+   {id:"correct2000",title:"兩千題博士",desc:"累計答對 2000 題",cur:m.correct,target:2000,unit:"題",
+    letter:"兩千題！我要幫你戴上博士帽，你真的太厲害了。"},
+   {id:"correct3000",title:"三千題宗師",desc:"累計答對 3000 題",cur:m.correct,target:3000,unit:"題",
+    letter:"三千題答對，你已經是學院宗師，連守護者都來向你請教。"},
+   {id:"total100",title:"練習一百次",desc:"累計作答 100 題",cur:m.total,target:100,unit:"題",
+    letter:"不管答對答錯，你都認真想過一百次。認真本身就很了不起！"},
+   {id:"total500",title:"練習五百次",desc:"累計作答 500 題",cur:m.total,target:500,unit:"題",
+    letter:"五百次練習，你的大腦已經長出好多新的小路了。"},
+   {id:"total1000",title:"練習一千次",desc:"累計作答 1000 題",cur:m.total,target:1000,unit:"題",
+    letter:"一千次挑戰！錯了再試、試了又會，這就是學習的魔法。"},
+   {id:"acc80",title:"神準小射手",desc:"作答滿 100 題，答對率達 80%",cur:m.acc,target:80,unit:"%",
+    letter:"答得又多又準，你像神射手一樣，一箭一箭射中答案！"},
+   {id:"lv5",title:"Lv.5 小夥伴",desc:"讓怪獸升到 Lv.5",cur:m.level,target:5,unit:"級",
+    letter:"我升到 Lv.5 了！謝謝你每天陪我練功。"},
+   {id:"lv10",title:"Lv.10 好搭檔",desc:"讓怪獸升到 Lv.10",cur:m.level,target:10,unit:"級",
+    letter:"Lv.10！我們是最有默契的好搭檔。"},
+   {id:"lv20",title:"Lv.20 強力組合",desc:"讓怪獸升到 Lv.20",cur:m.level,target:20,unit:"級",
+    letter:"Lv.20，我感覺自己充滿力量，都是你給我的！"},
+   {id:"lv30",title:"滿級守護者",desc:"讓怪獸升到 Lv.30 滿級",cur:m.level,target:30,unit:"級",
+    letter:"我滿級了！從今以後我會一直守護你，也歡迎新夥伴加入我們。"},
+   {id:"evo2",title:"第二次進化",desc:"讓怪獸進化到進化期",cur:m.stage,target:2,unit:"階段",
+    letter:"我又進化了！身體變得更強壯，可以陪你去更遠的地方。"},
+   {id:"evo4",title:"學院守護者",desc:"讓怪獸進化成學院守護者",cur:m.stage,target:4,unit:"階段",
+    letter:"我戴上皇冠成為學院守護者了，這頂皇冠一半是你的。"},
+   {id:"zh100",title:"國語小作家",desc:"國語累計答對 100 題",cur:m.subj('國語'),target:100,unit:"題",
+    letter:"你認識好多字和詞，以後一定能寫出很棒的故事給我聽。"},
+   {id:"math100",title:"數學小神算",desc:"數學累計答對 100 題",cur:m.subj('數學'),target:100,unit:"題",
+    letter:"數字到了你手上就乖乖聽話，你是數學小神算！"},
+   {id:"en100",title:"英文小達人",desc:"英文累計答對 100 題",cur:m.subj('英文'),target:100,unit:"題",
+    letter:"Great job! 你的英文讓我也學會好多單字了。"},
+   {id:"sci50",title:"自然小博士",desc:"自然累計答對 50 題",cur:m.subj('自然'),target:50,unit:"題",
+    letter:"你對大自然好好奇，下次帶我去看看星星和小昆蟲吧！"},
+   {id:"soc50",title:"社會小達人",desc:"社會累計答對 50 題",cur:m.subj('社會'),target:50,unit:"題",
+    letter:"你知道好多地方和故事，跟你在一起像去環遊世界。"},
+   {id:"life50",title:"生活觀察家",desc:"生活累計答對 50 題",cur:m.subj('生活'),target:50,unit:"題",
+    letter:"你很會觀察身邊的小事，生活裡處處都是學問呢。"},
+   {id:"stars9",title:"闖關九顆星",desc:"闖關收集 9 顆星",cur:m.stageStars,target:9,unit:"顆",
+    letter:"九顆星星亮晶晶，闖關之路你越走越穩了。"},
+   {id:"stars18",title:"闖關全星",desc:"闖關收集 18 顆星",cur:m.stageStars,target:18,unit:"顆",
+    letter:"十八顆星全部收集！你是闖關大師。"},
+   {id:"contest5",title:"競賽常客",desc:"完成 5 次競賽模擬",cur:m.contests,target:5,unit:"次",
+    letter:"五次競賽，你越來越不怕大考場，真勇敢。"},
+   {id:"contest100",title:"競賽滿分",desc:"競賽模擬拿到 100 分",cur:m.bestContest,target:100,unit:"分",
+    letter:"滿分！我在旁邊跳了一百下慶祝！"},
+   {id:"teach30",title:"金牌小老師",desc:"在教怪獸完全教對 30 題",cur:m.teachFull,target:30,unit:"題",
+    letter:"金牌小老師，你教得好清楚，我全部都學會了。"},
+   {id:"world3",title:"碎片收集者",desc:"收集 3 塊星星碎片",cur:m.fragments,target:3,unit:"塊",
+    letter:"第一批星星碎片到手，飛船發出小小的嗡嗡聲。"},
+   {id:"badge3",title:"地圖徽章三枚",desc:"在世界地圖得到 3 枚徽章",cur:m.badges,target:3,unit:"枚",
+    letter:"三枚地圖徽章！你走過好多地方，故事越來越精彩。"},
+   {id:"shop10",title:"時尚收藏家",desc:"在星星商店買下 10 件配件",cur:m.shopOwned,target:10,unit:"件",
+    letter:"十件配件，我的衣櫥滿滿的，每天都能換新造型！"},
+   {id:"pets2",title:"怪獸大家庭",desc:"領養第 2 隻怪獸",cur:m.pets,target:2,unit:"隻",
+    letter:"我們有新家人了！我會好好照顧新來的小夥伴。"}
   ].map(function(x){
     x.unlocked=x.cur>=x.target;
     x.pet=pet;
@@ -1305,8 +1387,16 @@ function renderCerts(){
   box.innerHTML='<div class="plus-stats"><span class="plus-stat">已解鎖 '+unlocked+" / "+list.length
     +' 張證書</span><span class="plus-stat">怪獸的信 '+(list.filter(function(m){
       return m.unlocked&&read.indexOf(m.id)<0;
-    }).length)+' 封未讀</span></div><div class="cert-grid">'
-    +list.map(function(m){
+    }).length)+' 封未讀</span></div>'
+    +(function(){
+      /* 完成的成就收進「已完成」摺疊（新信排前面）；未完成依進度排前面 */
+      var todo=list.filter(function(m){return !m.unlocked}).sort(function(a,b){return b.cur/b.target-a.cur/a.target});
+      var fresh=list.filter(function(m){return m.unlocked&&read.indexOf(m.id)<0});
+      var done=fresh.concat(list.filter(function(m){return m.unlocked&&read.indexOf(m.id)>=0}));
+      return (done.length?'<details class="cert-done"'+(renderCerts.open?" open":"")+'><summary>已完成 '+done.length+' 個成就'+(fresh.length?'・<span class="cert-new">'+fresh.length+' 封新信</span>':"")+'（點開看證書和信）</summary><div class="cert-grid">'+done.map(card).join("")+"</div></details>":"")
+        +(todo.length?'<div class="cert-grid">'+todo.map(card).join("")+"</div>":'<p class="plus-lead">全部成就都完成了，太厲害了！</p>');
+    })();
+  function card(m){
       var pct=Math.min(100,Math.round(m.cur/m.target*100));
       return '<div class="cert-card'+(m.unlocked?" unlocked":"")+'"><h4>'
         +(m.unlocked?"★ ":"")+esc(m.title)+"</h4><p>"+esc(m.desc)+"</p>"
@@ -1319,9 +1409,10 @@ function renderCerts(){
           +'<button class="btn ghost" type="button" data-cert-print="'+m.id+'">下載列印版</button>'
           +'<button class="btn solid-o" type="button" data-letter-open="'+m.id+'">'
           +(read.indexOf(m.id)>=0?"再看怪獸的信":"打開怪獸的信")+"</button></div>"
-          :'<div class="cert-actions"><button class="btn ghost" type="button" disabled>達成後解鎖證書與信</button></div>')
+          :"")
         +"</div>";
-    }).join("")+"</div>";
+  }
+  var dt=box.querySelector(".cert-done");if(dt)dt.addEventListener("toggle",function(){renderCerts.open=dt.open});
   function find(id){return list.filter(function(m){return m.id===id})[0]}
   box.querySelectorAll("[data-cert-png]").forEach(function(b){
     b.onclick=function(){downloadCertPNG(find(b.dataset.certPng))};
@@ -1597,7 +1688,7 @@ function sanitizePlus(data){
   if(src.certs&&Array.isArray(src.certs.read)){
     p.certs.read=src.certs.read.filter(function(id){
       return milestones().some(function(m){return m.id===id});
-    }).slice(0,30);
+    }).slice(0,80);
   }
   if(src.weak&&typeof src.weak==="object"){
     var g=Math.min(6,Math.max(1,Math.round(Number(src.weak.grade)||3)));
