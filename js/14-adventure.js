@@ -102,6 +102,21 @@ var SHOP_ITEMS=[
  {id:"flag",month:"2026-12",name:"加油小旗",slot:"fun",slotName:"搞怪零件",price:8,desc:"幫自己加油打氣",color:"#e07a4f"},
  {id:"puppy",month:"2026-12",name:"小狗夥伴",slot:"pal",slotName:"小夥伴",price:16,desc:"耳朵垂垂的小狗",color:"#e8c77a"},
  {id:"butterfly",month:"2026-12",name:"蝴蝶夥伴",slot:"pal",slotName:"小夥伴",price:14,desc:"飛來飛去的小蝴蝶",color:"#b48ad6"},
+ {id:"sprout",month:"2026-12",name:"頭頂小芽",slot:"head",slotName:"頭上",price:6,desc:"每天學習就會長大",color:"#5fae7a"},
+ {id:"headphones",month:"2026-12",name:"音樂耳機",slot:"head",slotName:"頭上",price:13,desc:"邊聽英文邊學習",color:"#5d9db8"},
+ {id:"tiara",month:"2026-12",name:"銀色后冠",slot:"head",slotName:"頭上",price:19,desc:"鑲著小寶石的后冠",color:"#c9d6e8"},
+ {id:"unicorn-horn",month:"2026-12",name:"獨角獸角",slot:"head",slotName:"頭上",price:17,desc:"金光閃閃的魔法角",color:"#f6c453"},
+ {id:"freckles",month:"2026-12",name:"可愛雀斑",slot:"face",slotName:"臉上",price:4,desc:"臉頰上的小點點",color:"#b07a4f"},
+ {id:"band-aid",month:"2026-12",name:"OK 繃",slot:"face",slotName:"臉上",price:5,desc:"勇敢的小怪獸",color:"#f0c79a"},
+ {id:"eye-patch",month:"2026-12",name:"海盜眼罩",slot:"face",slotName:"臉上",price:9,desc:"搭配海盜頭巾更有型",color:"#3a3630"},
+ {id:"suspenders",month:"2026-12",name:"紅色吊帶",slot:"body",slotName:"身上",price:8,desc:"復古小紳士",color:"#c2514a"},
+ {id:"heart-locket",month:"2026-12",name:"愛心墜子",slot:"body",slotName:"身上",price:11,desc:"把愛掛在胸前",color:"#e0607a"},
+ {id:"paintbrush",month:"2026-12",name:"小畫筆",slot:"fun",slotName:"搞怪零件",price:9,desc:"畫出你的想像",color:"#5d9db8"},
+ {id:"telescope",month:"2026-12",name:"天文望遠鏡",slot:"fun",slotName:"搞怪零件",price:15,desc:"晚上一起看星星",color:"#7c6bb3"},
+ {id:"bubbles",month:"2026-12",name:"泡泡棒",slot:"fun",slotName:"搞怪零件",price:7,desc:"吹出一串泡泡",color:"#7fc8e6"},
+ {id:"fish-bowl",month:"2026-12",name:"金魚夥伴",slot:"pal",slotName:"小夥伴",price:15,desc:"魚缸裡的小金魚",color:"#f0a04a"},
+ {id:"bee",month:"2026-12",name:"蜜蜂夥伴",slot:"pal",slotName:"小夥伴",price:13,desc:"嗡嗡嗡的勤勞小蜜蜂",color:"#f6d25a"},
+ {id:"snail",month:"2026-12",name:"蝸牛夥伴",slot:"pal",slotName:"小夥伴",price:12,desc:"慢慢來也沒關係",color:"#c98a5a"},
  /* 2027 年 1 月：冬季新品 */
  {id:"beanie",month:"2027-01",name:"毛線毛帽",slot:"head",slotName:"頭上",price:10,desc:"冬天戴最暖和",color:"#4a86b8"},
  {id:"earmuffs",month:"2027-01",name:"毛絨耳罩",slot:"head",slotName:"頭上",price:9,desc:"耳朵不怕冷風",color:"#f2a7bb"},
@@ -279,6 +294,59 @@ function shopOverlayArtMore(id){
       +'<circle cx="21" cy="191" r="3" fill="#fff" opacity=".7"/><circle cx="43" cy="191" r="3" fill="#fff" opacity=".7"/>'
       +'<ellipse cx="32" cy="199" rx="3.2" ry="12" fill="'+ink+'"/>'
       +'<path d="M30 188 Q27 180 22 180 M34 188 Q37 180 42 180" stroke="'+ink+'" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>';
+    case "sprout":return '<g><path d="M107 36 Q105 22 108 12" stroke="'+ink+'" stroke-width="8" fill="none" stroke-linecap="round"/>'
+      +'<path d="M107 36 Q105 22 108 12" stroke="#5fae7a" stroke-width="4" fill="none" stroke-linecap="round"/>'
+      +'<path d="M107 16 Q92 2 84 12 Q96 22 107 16Z" fill="#7fcb8f"'+o3+'/><path d="M108 12 Q124 -2 132 8 Q120 18 108 12Z" fill="#7fcb8f"'+o3+'/></g>';
+    case "headphones":return '<g><path d="M54 84 Q56 22 107 20 Q158 22 160 84" stroke="'+ink+'" stroke-width="11" fill="none" stroke-linecap="round"/>'
+      +'<path d="M54 84 Q56 22 107 20 Q158 22 160 84" stroke="#5d9db8" stroke-width="6" fill="none" stroke-linecap="round"/>'
+      +'<rect x="38" y="74" width="22" height="32" rx="9" fill="#f6c453"'+o+'/><rect x="154" y="74" width="22" height="32" rx="9" fill="#f6c453"'+o+'/>'
+      +'<path d="M168 72 l3 -8 M174 76 l6 -5" stroke="'+ink+'" stroke-width="3" stroke-linecap="round"/></g>';
+    case "tiara":return '<g><path d="M78 48 L84 30 L95 40 L107 18 L119 40 L130 30 L136 48 Q107 40 78 48Z" fill="#dfe7f2"'+o+'/>'
+      +'<circle cx="107" cy="32" r="4.5" fill="#e0607a"'+o3+'/><circle cx="86" cy="38" r="3" fill="#7fc8e6"/><circle cx="128" cy="38" r="3" fill="#7fc8e6"/></g>';
+    case "unicorn-horn":return '<g><path d="M97 42 L107 2 L117 42Z" fill="#f6c453"'+o+'/>'
+      +'<path d="M100 32 L114 27 M102 21 L111 17 M104 11 L109 9" stroke="#d99a2b" stroke-width="3" stroke-linecap="round"/>'
+      +'<circle cx="94" cy="42" r="5" fill="#f2a7bb"'+o3+'/><circle cx="120" cy="42" r="5" fill="#b48ad6"'+o3+'/></g>';
+    case "freckles":return '<g fill="#b07a4f"><circle cx="50" cy="112" r="2.6"/><circle cx="59" cy="116" r="2.6"/><circle cx="52" cy="121" r="2.6"/>'
+      +'<circle cx="164" cy="112" r="2.6"/><circle cx="155" cy="116" r="2.6"/><circle cx="162" cy="121" r="2.6"/></g>';
+    case "band-aid":return '<g transform="rotate(-25 156 118)"><rect x="140" y="111" width="32" height="14" rx="7" fill="#f0c79a"'+o3+'/>'
+      +'<rect x="151" y="113" width="10" height="10" rx="2" fill="#e3ab7c"/>'
+      +'<circle cx="145" cy="116" r="1.2" fill="#c98a5a"/><circle cx="145" cy="120" r="1.2" fill="#c98a5a"/><circle cx="167" cy="116" r="1.2" fill="#c98a5a"/><circle cx="167" cy="120" r="1.2" fill="#c98a5a"/></g>';
+    case "eye-patch":return '<g><path d="M40 80 Q107 62 178 84" stroke="'+ink+'" stroke-width="4" fill="none" stroke-linecap="round"/>'
+      +'<ellipse cx="138" cy="95" rx="21" ry="18" fill="#3a3630"'+o3+'/>'+shopStar(138,95,7,"#fffaf0","")+'</g>';
+    case "suspenders":return '<g><path d="M82 136 L90 198 M132 136 L124 198" stroke="'+ink+'" stroke-width="11" stroke-linecap="round"/>'
+      +'<path d="M82 136 L90 198 M132 136 L124 198" stroke="#c2514a" stroke-width="6" stroke-linecap="round"/>'
+      +'<circle cx="89" cy="190" r="4.5" fill="#f6c453"'+o3+'/><circle cx="125" cy="190" r="4.5" fill="#f6c453"'+o3+'/></g>';
+    case "heart-locket":return '<g><path d="M68 138 Q107 168 146 138" stroke="#f0b84a" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+      +shopHeart(107,166,13,"#e0607a",o3)+'<ellipse cx="102" cy="160" rx="3" ry="2" fill="#fff" opacity=".7"/></g>';
+    case "paintbrush":return '<g><path d="M166 174 L188 116" stroke="'+ink+'" stroke-width="10" stroke-linecap="round"/>'
+      +'<path d="M166 174 L188 116" stroke="#e8c77a" stroke-width="5" stroke-linecap="round"/>'
+      +'<path d="M187 118 L193 104" stroke="'+ink+'" stroke-width="11" stroke-linecap="round"/><path d="M187 118 L193 104" stroke="#c9c2b5" stroke-width="6" stroke-linecap="round"/>'
+      +'<path d="M191 106 Q196 88 206 80 Q206 96 197 108Z" fill="#5d9db8"'+o3+'/>'
+      +'<circle cx="200" cy="130" r="4" fill="#e0607a"/><circle cx="208" cy="116" r="3" fill="#f6c453"/></g>';
+    case "telescope":return '<g><path d="M180 152 L168 186 M180 152 L194 186" stroke="'+ink+'" stroke-width="4" stroke-linecap="round"/>'
+      +'<path d="M160 148 L196 106 L210 118 L174 160Z" fill="#7c6bb3"'+o+'/>'
+      +'<path d="M184 120 L198 132" stroke="#f6c453" stroke-width="4"/>'
+      +'<ellipse cx="203" cy="112" rx="5" ry="9" transform="rotate(40 203 112)" fill="#7fc8e6"'+o3+'/>'+shopStar(196,82,6,"#f6c453","")+'</g>';
+    case "bubbles":return '<g><path d="M170 178 L186 130" stroke="'+ink+'" stroke-width="5" stroke-linecap="round"/>'
+      +'<circle cx="189" cy="120" r="10" fill="none" stroke="'+ink+'" stroke-width="4"/>'
+      +'<circle cx="200" cy="92" r="10" fill="rgba(127,200,230,.3)" stroke="#7fc8e6" stroke-width="3"/><circle cx="184" cy="72" r="7" fill="rgba(127,200,230,.3)" stroke="#7fc8e6" stroke-width="3"/>'
+      +'<circle cx="205" cy="62" r="5" fill="rgba(127,200,230,.3)" stroke="#7fc8e6" stroke-width="3"/>'
+      +'<path d="M195 87 Q197 84 200 84 M181 69 Q182 67 184 67" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>';
+    case "fish-bowl":return '<g><circle cx="30" cy="205" r="18" fill="rgba(127,200,230,.45)"'+o+'/>'
+      +'<path d="M14 200 Q30 196 46 200" stroke="#5d9db8" stroke-width="2.5" fill="none"/>'
+      +'<ellipse cx="30" cy="188" rx="11" ry="3.5" fill="#eaf6fb"'+o3+'/>'
+      +'<path d="M35 209 L42 203 L42 215Z" fill="#f0a04a"'+o3+'/><ellipse cx="28" cy="209" rx="8" ry="5.5" fill="#f0a04a"'+o3+'/>'
+      +'<circle cx="24.5" cy="208" r="1.6" fill="'+ink+'"/><circle cx="22" cy="198" r="2" fill="#fff" opacity=".8"/></g>';
+    case "bee":return '<g><ellipse cx="25" cy="190" rx="7" ry="10" transform="rotate(-20 25 190)" fill="rgba(255,255,255,.85)"'+o3+'/>'
+      +'<ellipse cx="36" cy="189" rx="7" ry="10" transform="rotate(20 36 189)" fill="rgba(255,255,255,.85)"'+o3+'/>'
+      +'<ellipse cx="30" cy="204" rx="14" ry="10" fill="#f6d25a"'+o3+'/>'
+      +'<path d="M25 195.5 L25 212.5 M33 195 L33 213" stroke="'+ink+'" stroke-width="4"/>'
+      +'<circle cx="40" cy="201" r="2" fill="'+ink+'"/><path d="M16 204 L11 204" stroke="'+ink+'" stroke-width="3" stroke-linecap="round"/></g>';
+    case "snail":return '<g><path d="M8 221 L46 221 Q54 216 50 208 L44 206 L42 216 L12 216Z" fill="#9bd8c0"'+o3+'/>'
+      +'<path d="M46 207 L44 195 M50 208 L53 197" stroke="'+ink+'" stroke-width="3" stroke-linecap="round"/>'
+      +'<circle cx="44" cy="193" r="2.6" fill="'+ink+'"/><circle cx="53" cy="195" r="2.6" fill="'+ink+'"/>'
+      +'<circle cx="26" cy="204" r="14" fill="#c98a5a"'+o+'/>'
+      +'<path d="M26 197 a7 7 0 1 1 -7 7 a4.5 4.5 0 1 1 4.5 -4.5" stroke="'+ink+'" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
     case "beanie":return '<g><path d="M74 56 Q76 20 107 18 Q138 20 140 56Z" fill="#4a86b8"'+o+'/>'
       +'<path d="M84 30 L84 52 M96 22 L96 54 M107 20 L107 55 M118 22 L118 54 M130 30 L130 52" stroke="#3a6f99" stroke-width="3"/>'
       +'<path d="M70 52 Q107 62 144 52 L144 64 Q107 76 70 64Z" fill="#fffaf0"'+o+'/>'
@@ -318,7 +386,11 @@ var SHOP_VB={"star-cap":"52 14 110 72","party-hat":"74 -10 66 76","explorer-hat"
   "cat-ears":"62 2 90 62","flower-crown":"56 24 102 36","bandana":"62 12 112 60","propeller-cap":"70 -2 74 64",
   "star-sticker":"44 104 126 30","monocle":"112 68 54 96","clown-nose":"92 93 30 30","tie":"88 134 38 64",
   "bell-collar":"54 132 106 46","ice-cream":"160 62 44 104","magnifier":"160 104 58 76","flag":"166 58 50 122",
-  "puppy":"4 186 52 40","butterfly":"6 174 52 46"};
+  "puppy":"4 186 52 40","butterfly":"6 174 52 46",
+  "sprout":"80 -2 56 42","headphones":"32 12 150 98","tiara":"72 14 70 38","unicorn-horn":"86 -4 42 52",
+  "freckles":"44 104 126 24","band-aid":"136 100 40 36","eye-patch":"34 62 148 56","suspenders":"72 128 70 76",
+  "heart-locket":"62 132 90 52","paintbrush":"158 74 56 106","telescope":"154 72 62 118","bubbles":"162 50 54 132",
+  "fish-bowl":"6 180 50 46","bee":"6 176 46 40","snail":"4 186 54 40"};
 function shopIcon(item){
   if(!item.fest){
     var real=shopOverlayArt(item.id==="cape"?"cape-back":item.id);
