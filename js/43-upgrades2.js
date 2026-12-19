@@ -399,7 +399,8 @@ function showCloudGuide(){
     "<div style=\"background:#fff;border-radius:20px;max-width:440px;width:100%;padding:22px;color:#24513a;line-height:1.7\">"+
     "<h3 style=\"margin:0 0 6px;font-size:21px\">☁️ 家長先花 1 分鐘：備份孩子進度</h3>"+
     "<p style=\"margin:0 0 10px\">進度原本只存在這台裝置，<b>換手機、清瀏覽器資料，進度就會不見</b>。現在註冊家長帳號，進度自動備份到雲端，換任何裝置登入就回來。</p>"+
-    "<p style=\"margin:0 0 12px;background:#eef8f0;border:1px solid #bfe3c8;border-radius:12px;padding:10px 12px\">📌 用<b>常用 Email</b> 註冊，密碼記下來或截圖保存；忘記密碼可寄重設信到 Email。註冊後自動上傳並開啟自動同步。</p>"+
+    "<p style=\"margin:0 0 12px;background:#eef8f0;border:1px solid #bfe3c8;border-radius:12px;padding:10px 12px\">📌 用<b>常用 Email</b> 註冊，密碼記下來或截圖保存；註冊後自動上傳並開啟自動同步。</p>"+
+    "<p style=\"margin:0 0 12px;color:#2e7d4f;font-weight:700\">🔑 忘記密碼可 Email 重設，不用擔心帳號遺失。</p>"+
     "<label style=\"font-weight:700\">家長 Email<br>"+
     "<input id=\"cloudGuideEmail\" type=\"email\" autocomplete=\"username\" style=\"width:100%;box-sizing:border-box;padding:12px;border:1px solid #bfe3c8;border-radius:12px;font-size:17px;margin:4px 0 10px\"></label>"+
     "<label style=\"font-weight:700\">密碼（至少 8 碼）<br>"+
