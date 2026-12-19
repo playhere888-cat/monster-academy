@@ -202,8 +202,9 @@ function renderAdaptive(){
 
 /* ───────── 雲端跨裝置同步（前端串接） ───────── */
 var CLOUD_KEY="ma-cloud-v1";
+var CLOUD_DEFAULT_API="https://monster-academy.playhere888.workers.dev";
 function cloudState(){
-  try{return JSON.parse(localStorage.getItem(CLOUD_KEY)||"{}")}catch(e){return{}}
+  try{var s=JSON.parse(localStorage.getItem(CLOUD_KEY)||"{}");if(!s.api)s.api=CLOUD_DEFAULT_API;return s}catch(e){return{api:CLOUD_DEFAULT_API}}
 }
 function cloudSaveState(s){
   try{localStorage.setItem(CLOUD_KEY,JSON.stringify(s))}catch(e){}
@@ -233,9 +234,9 @@ function renderCloud(){
   box.innerHTML=
     "<h4 style=\"color:var(--green);font-size:19px;margin:14px 0 6px\">☁️ 雲端跨裝置同步（家長帳號）</h4>"+
     "<p class=\"visit-note\">免費方案（Cloudflare Workers＋D1）。家長註冊帳號後，進度可上傳雲端，換手機登入下載就回來；<b>不註冊也能照常在裝置上玩</b>，進度碼搬移照舊可用。進度含孩子名字與學習紀錄，註冊上傳即表示家長同意存到雲端；忘記密碼無法寄信重設，請同時保存進度碼備份。"+
-    (s.api?"":"目前雲端尚未部署完成，站長部署後會填入網址，屆時即可註冊。")+"</p>"+
+    ""+"</p>"+
     "<div class=\"admin-grid\">"+
-    "<div class=\"admin-field\"><label for=\"cloudApi\">雲端網址（站長部署後填入）</label>"+
+    "<div class=\"admin-field\"><label for=\"cloudApi\">雲端網址（已預設，不用改）</label>"+
     "<input id=\"cloudApi\" type=\"url\" placeholder=\"https://monster-academy-cloud.xxx.workers.dev\" value=\""+esc2(s.api||"")+"\"></div>"+
     "<div class=\"admin-field\"><label for=\"cloudEmail\">家長 Email</label>"+
     "<input id=\"cloudEmail\" type=\"email\" autocomplete=\"username\" value=\""+esc2(s.email||"")+"\"></div>"+
