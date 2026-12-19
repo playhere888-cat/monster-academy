@@ -17,7 +17,7 @@
   /* 找「和現在不同、看起來比較完整」的一份 */
   function spare(){
     var cur=get(KEY),best=null,ci=cur?info(cur):null;
-    ["-moved","-backup"].forEach(function(s){
+    ["-moved","-backup","-backup2","-snapshot"].forEach(function(s){
       var c=get(KEY+s);if(!c||c===cur)return;var i=info(c);if(!i)return;
       if(ci&&ci.name===i.name&&ci.xp===i.xp&&ci.grade===i.grade)return; /* 和現在這份一樣 */
       if(!best||i.xp>best.i.xp)best={code:c,i:i,key:KEY+s};
@@ -53,7 +53,7 @@
       +(sp?'<button class="btn ghost rescue-spare" type="button" data-rs="spare">找回這台的上一份進度：'+esc(sp.i.name)+'（'+sp.i.grade+' 年級・Lv.'+sp.i.lv+'）</button>':"")
       +'<div class="rescue-form hidden"><textarea aria-label="貼上進度碼" placeholder="把進度碼整段貼在這裡"></textarea>'
       +'<button class="btn solid" type="button" data-rs="go">還原進度</button>'
-      +'<p>進度碼在原本那台／原本那個網址的「家長專區 → 保存進度」按「產生進度碼」取得。</p></div>';
+      +'<p>進度存在這台裝置這個網址裡：舊網址、新網址、LINE、主畫面圖示各存各的，不會自動互通。進度碼在原本那台／原本那個網址的「家長專區 → 保存進度」按「產生進度碼」取得，貼到這裡就能接著玩。</p></div>';
     var note=card.querySelector(".entry-note");
     card.insertBefore(box,note||null);
     var form=box.querySelector(".rescue-form"),ta=box.querySelector("textarea");

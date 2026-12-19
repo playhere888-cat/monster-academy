@@ -24,13 +24,27 @@
   }
   window.__autoRestoring=false;
   document.documentElement.classList.remove("has-save");
+  function info(code){try{var d=decodeProgress(code);return{name:d.profile.name,pet:d.profile.petId,xp:Number(d.petState&&d.petState.xp)||0}}catch(e){return null}}
+  var snapAt=0;
   function save(){
     if(window.__loadFailed)return; /* 程式不完整時不存，避免蓋掉完整進度 */
     if(window.__previewMode||!profile.grade||!profile.name||!profile.pet)return;
     try{
       var code=encodeProgress();
       if(code===last)return;
+      var cur=localStorage.getItem(KEY);
+      if(cur&&cur!==code){
+        var a=info(cur),b=info(code);
+        /* 換了名字/怪獸或經驗倒退（新帳號、還原出錯）先把舊的留進備份槽，絕不直接蓋掉 */
+        if(a&&b&&(a.name!==b.name||a.pet!==b.pet||b.xp<a.xp)){
+          var old=localStorage.getItem(KEY+"-backup");
+          if(old&&old!==cur)localStorage.setItem(KEY+"-backup2",old);
+          localStorage.setItem(KEY+"-backup",cur);
+        }
+      }
       localStorage.setItem(KEY,code);last=code;
+      /* 每分鐘留一份快照，萬一主存檔損壞還有上一份可救 */
+      if(Date.now()-snapAt>60000){snapAt=Date.now();localStorage.setItem(KEY+"-snapshot",code)}
     }catch(e){}
   }
   setInterval(save,3000);
