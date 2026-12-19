@@ -12,10 +12,15 @@ var PAGE_OF={
   grades:"resource",units:"resource",worksheet:"resource",calendar:"resource"
 };
 /* 頁內小標籤：一次只顯示一個區塊，頁面不會太長 */
+/* [區塊 id, 名稱, 圖示, 一句說明]：做成方塊，一眼看出每項在做什麼 */
 var SUBS={
-  quiz:[["quiz","練習題"],["typelab","題型樂園"],["wrongbook","錯題本"],["flash","字卡"],["speaking","口說跟讀"]],
-  challenge:[["challenge","每日挑戰"],["speed","速算"],["contest","競賽模擬"],["sprint","考前衝刺"]],
-  resource:[["grades","複習重點"],["worksheet","學習單"],["calendar","行事曆"]]
+  quiz:[["quiz","練習題","pencil","選科目開始練"],["typelab","題型樂園","dice","聽、排、填換著玩"],
+    ["wrongbook","錯題本","notebook","答錯的再練一次"],["flash","字卡","cards","翻卡記生字單字"],
+    ["speaking","口說跟讀","speaker","聽完跟著唸"]],
+  challenge:[["challenge","每日挑戰","calendar-sun","闖關・計時・每日"],["speed","速算","calc-bolt","心算比快"],
+    ["contest","競賽模擬","trophy","盃賽題型計時考"],["sprint","考前衝刺","target","期中期末倒數複習"]],
+  resource:[["grades","複習重點","books","各年級重點整理"],["worksheet","學習單","printer","選好就能列印"],
+    ["calendar","行事曆","calendar-star","考試與節慶日期"]]
 };
 var SUB_OF={units:"grades"};
 /* 各分頁對應的選單連結 */
@@ -55,8 +60,11 @@ function renderSubs(page){
   var list=SUBS[page];
   if(!list){bar.innerHTML="";return}
   var on=curSub[page]||list[0][0];
+  bar.style.setProperty("--pg-cols",list.length);
   bar.innerHTML=list.map(function(x){
-    return '<button type="button" role="tab" class="pg-sub'+(x[0]===on?" on":"")+'" aria-selected="'+(x[0]===on)+'" data-sub="'+x[0]+'">'+x[1]+"</button>";
+    return '<button type="button" role="tab" class="pg-sub'+(x[0]===on?" on":"")+'" aria-selected="'+(x[0]===on)+'" data-sub="'+x[0]+'">'
+      +'<span class="pg-sub-t">'+(x[2]?'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#ic-'+x[2]+'"/></svg>':"")
+      +'<b>'+x[1]+"</b></span>"+(x[3]?'<span class="pg-sub-d">'+x[3]+"</span>":"")+"</button>";
   }).join("");
 }
 bar.addEventListener("click",function(e){

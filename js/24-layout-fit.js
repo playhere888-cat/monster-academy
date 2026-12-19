@@ -5,7 +5,7 @@
    2. 右下角浮動小怪獸：捲動時先收到右邊；停下來時如果下面有文字或按鈕，
       只露出一小截，點一下才完整出來，避免蓋住內容。 */
 (function(){
-var FIT_SEL=[".nav-in a",".pg-sub",".plus-tab",".parent-tab",".shop-filter",".type-tab",
+var FIT_SEL=[".nav-in a",".pg-sub-t b",".plus-tab",".parent-tab",".shop-filter",".type-tab",
   ".btn",".tag",".badge",".path-step b",".shop-card h4",".gcard h3",".sec-head h2"].join(",");
 var MIN_RATIO=0.72;
 

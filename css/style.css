@@ -2645,3 +2645,19 @@ footer .foot-notes .slogan-note .nb{display:inline-block}
 
 /* 展開後不顯示「收起」按鈕（2026-12-19） */
 .fold:not(.folded)>.fold-toggle{display:none!important}
+
+/* 頁內小標籤改成方塊（2026-12-19）：圖示＋名稱＋一句說明，每列 2 個，單數時最後一個佔滿 */
+.pg-subs,.pg-subs:is(*){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:760px;margin:16px auto 8px;
+  background:#fff;border:2.5px solid var(--line);border-radius:26px;padding:12px}
+.pg-subs:empty{display:none!important}
+.pg-sub,.pg-subs .pg-sub{flex:none!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:72px;padding:8px 6px!important;border-radius:20px;border:2.5px solid var(--line);background:#fff;color:var(--green);text-align:center}
+.pg-sub:last-child:nth-child(odd){grid-column:1/-1}
+.pg-sub-t{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+.pg-sub-t svg{width:28px;height:28px;flex:none}
+.pg-sub-t b{font-size:18px;font-weight:900;line-height:1.25}
+.pg-sub-d{font-size:13.5px;font-weight:800;color:var(--muted);line-height:1.35}
+.pg-sub.on{background:#fbe9e4;border-color:#c0503f;color:#b5452f}
+.pg-sub.on .pg-sub-d{color:#6b4a40}
+@media(min-width:720px){.pg-subs,.pg-subs:is(*){grid-template-columns:repeat(var(--pg-cols,4),minmax(0,1fr))}.pg-sub:last-child:nth-child(odd){grid-column:auto}}
+@media(max-width:350px){.pg-sub-t b{font-size:16px}.pg-sub-t svg{width:24px;height:24px}.pg-sub-d{font-size:12.5px}}
