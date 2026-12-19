@@ -2787,3 +2787,22 @@ html.xmas .wr-card,html.fest-on .wr-card{background:#fffaf0}
 .wd-cell.place.next{padding-top:22px}
 .wd-token{top:-20px;right:-8px;width:40px;height:40px}
 .wd-cell .wd-tag{top:-11px}
+
+.shop-filters{flex-wrap:nowrap;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.shop-filters::-webkit-scrollbar{display:none}
+.shop-filter{flex:0 0 auto;white-space:nowrap}
+@media(max-width:640px){
+ .shop-top{grid-template-columns:118px minmax(0,1fr);gap:12px;margin-bottom:10px}
+ .shop-preview{max-width:none;padding:10px 6px;border-radius:20px}
+ .shop-preview .pet-art{max-width:96px}
+ .shop-preview b{font-size:17px}
+ .shop-balance{font-size:18px}
+ .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .shop-card{padding:12px 8px;border-radius:20px}
+ .shop-card .shop-ic{width:58px;height:58px;margin-bottom:4px}
+ .shop-card .shop-ic svg{width:44px;height:44px}
+ .shop-card h4{font-size:16.5px;white-space:nowrap}
+ .shop-card p{font-size:12.5px;margin:2px 0 6px}
+ .shop-price{margin-bottom:6px;font-size:14px}
+ .shop-btns .btn{min-height:44px;font-size:15px}
+}

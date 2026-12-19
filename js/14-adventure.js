@@ -612,7 +612,7 @@ function refreshPetArt(){
   });
   if(typeof profile!=="undefined"&&profile.pet)renderPet();
 }
-var shopFilter="all",shopTry="";
+var shopFilter="new",shopTry="";
 /* 暫時換上某些配件再畫怪獸（試穿、衣櫥預覽用），畫完還原 */
 function petWithEquip(eq,mood){
   var p=plusState(),pet=plusPet(),old=p.shop.equipped,html;
@@ -635,7 +635,7 @@ function renderShop(){
   /* 已經買過的不再出現在商店，去衣櫥換裝 */
   var forSale=SHOP_ITEMS.filter(function(it){return shopReleased(it)&&p.shop.owned.indexOf(it.id)<0});
   var newCount=forSale.filter(shopIsNew).length;
-  if(shopFilter==="new"&&!newCount)shopFilter="all";
+  if(shopFilter==="new"&&!newCount)shopFilter="head";
   var filters=(newCount?[["new","本月新品"]]:[]).concat([["all","全部"],["head","帽子"],["face","臉上"],["body","身上"],["fun","搞怪零件"],["pal","小夥伴"],["fest","節慶套裝"]]);
   var items=forSale.filter(function(it){
     return shopFilter==="all"||(shopFilter==="new"?shopIsNew(it):it.slot===shopFilter);
