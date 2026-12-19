@@ -27,6 +27,8 @@ function roster(){
   Object.keys(petState.roster).forEach(function(k){if(petState.roster[k]>XP_MAX)petState.roster[k]=XP_MAX});
   return petState.roster;
 }
+var BOBO_LAUNCH=new Date(2027,0,1);
+function boboOpen(){return new Date()>=BOBO_LAUNCH}
 function owned(id){return Object.prototype.hasOwnProperty.call(roster(),id)}
 function petById(id){for(var i=0;i<PETS.length;i++)if(PETS[i].id===id)return PETS[i];return null}
 function lvOf(id){return levelInfo(profile.pet&&profile.pet.id===id?petState.xp:(roster()[id]||0)).level}
@@ -76,8 +78,8 @@ buildGate=function(){
   _buildGate.apply(this,arguments);
   if(!profile.pet)return; /* 第一次建檔：隨便選 */
   var btns=$("gatePets").querySelectorAll(".pet-opt");
-  PETS.forEach(function(p,i){
-    var b=btns[i];if(!b)return;
+  PETS.forEach(function(p){
+    var b=$("gatePets").querySelector('[data-pet="'+p.id+'"]');if(!b)return;
     if(owned(p.id)){
       if(p.id!==profile.pet.id){
         var art=b.querySelector(".pet-art");
@@ -100,6 +102,7 @@ buildGate=function(){
 /* ── 領養 ── */
 function adopt(p){
   if(!p||owned(p.id))return;
+  if(p.planet==="bobo"&&!boboOpen()){toast("啵啵星球 2027/1/1 登場，敬請期待！");return}
   if(!isMax()){toast("目前的怪獸練到 Lv.30 才能領養新怪獸");return}
   if(petState.stars<PRICE){toast("星星還不夠，還差 "+(PRICE-petState.stars)+" 顆");return}
   if(!window.confirm("要花 ★"+PRICE+" 領養「"+p.name+"」嗎？\n"+profile.pet.name+"會留在「我的怪獸們」，隨時可以換回來。"+p.name+"從 Lv.1 開始培養。"))return;
@@ -130,6 +133,7 @@ function render(){
     var foot;
     if(active)foot='<span class="rs-now">陪學中</span>';
     else if(isOwned)foot='<button type="button" class="btn ghost" data-rs-switch="'+p.id+'">換牠陪我</button>';
+    else if(p.planet==="bobo"&&!boboOpen())foot='<span class="rs-now">2027/1/1 即將登場</span>';
     else foot='<button type="button" class="btn solid-o" data-rs-adopt="'+p.id+'"'+(max&&petState.stars>=PRICE?"":" disabled")+'>★'+PRICE+" 領養</button>";
     return '<div class="rs-card'+(active?" on":"")+(isOwned?"":" locked")+'">'
       +'<div class="rs-art">'+petStageHTML(p.id,active?"happy":"idle",lv)+"</div>"
@@ -138,12 +142,20 @@ function render(){
   }
   var need=max?"":"<p class=\"rs-need\">"+esc(profile.pet.name)+"目前 Lv."+info.level+"，練到 <b>Lv."+MAX_LV+" 滿級</b>就能用 ★"+PRICE+" 領養新怪獸（還差 "+(XP_MAX-petState.xp)+" 經驗值）。</p>";
   var short=max&&petState.stars<PRICE?'<p class="rs-need">你有 ★'+petState.stars+"，還差 "+(PRICE-petState.stars)+" 顆星星就能領養。</p>":"";
+  function planetSection(planetId,title,note){
+    var list=PETS.filter(function(p){return (p.planet||"gulu")===planetId});
+    if(!list.length)return "";
+    return '<h4 class="rs-h">'+title+'</h4>'+(note?'<p class="rs-need">'+note+"</p>":"")
+      +'<div class="rs-grid">'+list.map(function(p){return card(p,owned(p.id))}).join("")+"</div>";
+  }
   modal.innerHTML='<div class="wr-card">'
     +'<button type="button" class="wr-x" data-rs-close aria-label="關閉">×</button>'
-    +'<h3 id="rosterTitle">我的怪獸們・咕嚕星球</h3>'
-    +'<p class="wr-lead">咕嚕星球住著姊姊、三三、阿手、圓嘴、阿獨、點點 6 隻怪獸。每隻怪獸最高 Lv.'+MAX_LV+'。滿級後可以用 ★'+PRICE+' 領養新怪獸，從 Lv.1 重新培養；培養過的怪獸都會留在這裡，隨時換回來。星星、金幣和裝扮大家共用。</p>'
-    +'<h4 class="rs-h">培養過的怪獸</h4><div class="rs-grid">'+mine.map(function(p){return card(p,true)}).join("")+"</div>"
-    +(others.length?'<h4 class="rs-h">可以領養的怪獸</h4>'+need+short+'<div class="rs-grid">'+others.map(function(p){return card(p,false)}).join("")+"</div>":'<p class="rs-need">全部怪獸都領養了，太厲害了！</p>')
+    +'<h3 id="rosterTitle">我的怪獸們</h3>'
+    +'<p class="wr-lead">每隻怪獸最高 Lv.'+MAX_LV+'。滿級後可以用 ★'+PRICE+' 領養新怪獸，從 Lv.1 重新培養；培養過的怪獸都會留在這裡，隨時換回來。星星、金幣和裝扮大家共用。</p>'
+    +need+short
+    +planetSection("gulu","🪐 咕嚕星球","姊姊、三三、阿手、圓嘴、阿獨、點點")
+    +planetSection("bobo","🫧 啵啵星球",boboOpen()?"泡泡、芽芽、雲雲、亮亮、波波、糖糖，2027/1/1 已登場，可以領養！":"新星球預告：泡泡、芽芽、雲雲、亮亮、波波、糖糖，2027/1/1 登場，現在先看看，1/1 起滿級就能領養。")
+    +(others.length?"":'<p class="rs-need">全部怪獸都領養了，太厲害了！</p>')
     +"</div>";
 }
 function open(){

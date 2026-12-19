@@ -1,18 +1,31 @@
 "use strict";
 /* ═══════════ 小寵物養成：選年級＋小名＋自選寵物 ═══════════ */
+var PET_PLANETS=[{id:"gulu",name:"咕嚕星球"},{id:"bobo",name:"啵啵星球",launch:"2027-01-01"}];
 var PETS=[
- {id:"coral",name:"姊姊",trait:"學院原型・姊姊親手畫的",alt:"珊瑚紅條紋觸角、奶油粉圓胖身體、大眼睛小尖牙的怪獸姊姊插畫",
+ {id:"coral",planet:"gulu",name:"姊姊",trait:"學院原型・姊姊親手畫的",alt:"珊瑚紅條紋觸角、奶油粉圓胖身體、大眼睛小尖牙的怪獸姊姊插畫",
   desc:"姊姊是怪獸學院的原型，是姊姊親手畫的。珊瑚紅觸角會輕輕晃，她最喜歡陪小朋友讀課文、背單字、算數學，累了就點點她，她會張開小尖牙幫你加油。"},
- {id:"tri",name:"三三",trait:"三隻眼睛看得清",alt:"矮胖圓身、三隻大眼睛、雙觸角圓球的怪獸三三插畫",
+ {id:"tri",planet:"gulu",name:"三三",trait:"三隻眼睛看得清",alt:"矮胖圓身、三隻大眼睛、雙觸角圓球的怪獸三三插畫",
   desc:"三三矮矮胖胖，頭上兩根觸角、三隻眼睛一起看，題目再小字都看得清清楚楚。牠個性穩重，最會陪你檢查答案、找錯字。"},
- {id:"quad",name:"阿手",trait:"四隻手超忙碌",alt:"瘦高身體、四隻手臂、頭頂綠色小尖髮的怪獸阿手插畫",
+ {id:"quad",planet:"gulu",name:"阿手",trait:"四隻手超忙碌",alt:"瘦高身體、四隻手臂、頭頂綠色小尖髮的怪獸阿手插畫",
   desc:"阿手瘦瘦高高，長了四隻手，一次可以翻字卡、寫算式、指重點。牠動作快又熱心，速算和計時挑戰找牠準沒錯。"},
- {id:"mouth",name:"圓嘴",trait:"大嘴巴愛朗讀",alt:"圓滾滾身體、超大嘴巴滿口小牙、眼睛長在眼柄上的怪獸圓嘴插畫",
+ {id:"mouth",planet:"gulu",name:"圓嘴",trait:"大嘴巴愛朗讀",alt:"圓滾滾身體、超大嘴巴滿口小牙、眼睛長在眼柄上的怪獸圓嘴插畫",
   desc:"圓嘴圓滾滾的，嘴巴大得可以一口唸完一整課課文。牠最愛大聲朗讀和背單字，跟著牠唸，記得特別牢。"},
- {id:"cyclops",name:"阿獨",trait:"一隻大眼最專心",alt:"長長身體、只有一隻超大眼睛、頭頂捲捲觸角的怪獸阿獨插畫",
+ {id:"cyclops",planet:"gulu",name:"阿獨",trait:"一隻大眼最專心",alt:"長長身體、只有一隻超大眼睛、頭頂捲捲觸角的怪獸阿獨插畫",
   desc:"阿獨身體長長的，只有一隻超大的眼睛，專心起來誰都比不上。牠會陪你盯著一題慢慢想，想通了再往下一題。"},
- {id:"dotty",name:"點點",trait:"小隻長尾巴",alt:"小小身體、滿身彩色圓斑點、雙觸角加長長捲尾巴的怪獸點點插畫",
-  desc:"點點是家族裡最小隻的，滿身彩色斑點，還有一條長長的捲尾巴。牠好奇又活潑，最喜歡陪你探索自然和社會的新知識。"}
+ {id:"dotty",planet:"gulu",name:"點點",trait:"小隻長尾巴",alt:"小小身體、滿身彩色圓斑點、雙觸角加長長捲尾巴的怪獸點點插畫",
+  desc:"點點是家族裡最小隻的，滿身彩色斑點，還有一條長長的捲尾巴。牠好奇又活潑，最喜歡陪你探索自然和社會的新知識。"},
+ {id:"bobo",planet:"bobo",name:"泡泡",trait:"泡泡耳朵咕嚕咕嚕",alt:"圓圓身體、泡泡耳朵的怪獸泡泡插畫",
+  desc:"泡泡來自啵啵星球，耳朵像兩顆大泡泡，開心時會啵啵響。牠最會陪你把難題拆成小泡泡，一顆一顆慢慢解。"},
+ {id:"sprout",planet:"bobo",name:"芽芽",trait:"頭頂小芽天天長大",alt:"梨形身體、頭頂綠色小芽的怪獸芽芽插畫",
+  desc:"芽芽頭頂長著小芽，每天學一點就長大一點。牠最喜歡自然和生活課，陪你觀察植物、天氣和身邊的小變化。"},
+ {id:"cloudy",planet:"bobo",name:"雲雲",trait:"軟綿綿雲朵身體",alt:"雲朵形身體、小翅膀的怪獸雲雲插畫",
+  desc:"雲雲身體像一朵雲，軟軟的、慢慢的。牠陪你讀課文和造句，想法像雲一樣越飄越豐富。"},
+ {id:"glint",planet:"bobo",name:"亮亮",trait:"星星觸角會發亮",alt:"星星觸角、深藍身體的怪獸亮亮插畫",
+  desc:"亮亮的觸角是小星星，想通題目時會亮起來。牠最愛數學和挑戰，陪你在黑夜裡找到答案的光。"},
+ {id:"wavy",planet:"bobo",name:"波波",trait:"波浪尾巴游來游去",alt:"波浪身體、魚尾巴的怪獸波波插畫",
+  desc:"波波有波浪花紋和魚尾巴，像在知識海裡游泳。牠陪你背英文單字，一波一波記得牢。"},
+ {id:"candy",planet:"bobo",name:"糖糖",trait:"糖果角甜甜的",alt:"糖果螺旋角、粉紅身體的怪獸糖糖插畫",
+  desc:"糖糖頭上有糖果螺旋角，個性甜甜的。牠最會陪你練國語生字和造詞，寫對了就給你大大的鼓勵。"}
 ];
 
 /* ── 怪獸家族：依兒童手繪原型重繪的 SVG（側面站姿、條紋觸角、背鱗、
@@ -263,6 +276,57 @@ function petSVGAlt(id,mood){
       +mouth(107,140,40),
       107,166,54);
   }
+
+  if(id==="bobo"){
+    return wrap(antenna(72,74,52,44,17,"#a8d8e8")+antenna(142,74,162,44,17,"#f2c4d4","ear-r")
+      +feet([[76,190],[138,190]],"#6db3c9")
+      +'<ellipse cx="107" cy="134" rx="66" ry="62" fill="#e3f2f7"'+O+'/>'
+      +spots([[56,104,9,"#a8d8e8"],[160,110,8,"#f2c4d4"],[64,166,7,"#bfe3d0"],[152,164,7,"#f6e3a8"]])
+      +'<circle cx="76" cy="92" r="10" fill="#ffffff" opacity=".65"/><circle cx="140" cy="84" r="7" fill="#ffffff" opacity=".6"/>'
+      +brows(66,92,148,92)+eyes([[86,118,14,-2,1],[128,118,14,2,1]])+mouth(107,146,40)
+      +arm("armL",46,142,22,130,16,"#6db3c9")+arm("armR",168,142,192,130,16,"#6db3c9"),107,168,66);
+  }
+  if(id==="sprout"){
+    return wrap(feet([[80,190],[134,190]],"#7fae7d")
+      +'<path d="M107 52 Q150 78 156 132 Q160 188 107 196 Q54 188 58 132 Q64 78 107 52Z" fill="#e8f2dc"'+O+'/>'
+      +'<path d="M107 54 Q104 34 88 28 Q102 18 112 34 Q124 16 138 26 Q126 44 107 54Z" fill="#7fb069"'+O+'/>'
+      +spots([[72,120,8,"#b9d99a"],[144,128,9,"#f2c4d4"],[80,168,7,"#a8d8e8"]])
+      +brows(70,96,144,96)+eyes([[88,120,13.5,-2,1],[126,120,13.5,2,1]])+mouth(107,148,38)
+      +arm("armL",60,146,36,134,16,"#7fae7d")+arm("armR",154,146,178,134,16,"#7fae7d"),107,170,60);
+  }
+  if(id==="cloudy"){
+    return wrap(feet([[80,188],[134,188]],"#9db8d2")
+      +'<path d="M52 150 Q30 150 32 126 Q34 104 56 102 Q58 76 86 72 Q96 50 122 58 Q146 50 156 74 Q182 78 180 104 Q196 112 190 134 Q184 154 160 152 L64 154 Q54 154 52 150Z" fill="#f4f7fb"'+O+'/>'
+      +spots([[62,128,7,"#cfe3f2"],[156,124,8,"#f2d7e4"],[107,84,6,"#f6e3a8"]])
+      +brows(70,96,144,96)+eyes([[88,118,13,-2,1],[126,118,13,2,1]])+mouth(107,140,36)
+      +arm("armL",48,140,26,128,15,"#9db8d2")+arm("armR",168,140,190,128,15,"#9db8d2"),107,162,68);
+  }
+  if(id==="glint"){
+    var star='<g class="ear"><path d="M107 12 L114 30 L133 31 L118 42 L123 60 L107 49 L91 60 L96 42 L81 31 L100 30Z" fill="#f6c453"'+O+'/></g>';
+    return wrap(star+feet([[80,190],[134,190]],"#5d7fa8")
+      +'<path d="M62 96 Q62 58 107 56 Q152 58 152 96 L156 158 Q156 194 107 196 Q58 194 58 158Z" fill="#dfe8f5"'+O+'/>'
+      +spots([[74,112,7,"#f6c453"],[142,120,8,"#a79ac4"],[84,170,7,"#84bfa5"],[134,168,6,"#f2c4d4"]])
+      +brows(70,88,144,88)+eyes([[88,112,14,-2,1],[126,112,14,2,1]])+mouth(107,140,40)
+      +arm("armL",60,146,36,134,16,"#5d7fa8")+arm("armR",154,146,178,134,16,"#5d7fa8"),107,166,60);
+  }
+  if(id==="wavy"){
+    return wrap(feet([[84,192]],"#4a9e9e")
+      +'<path d="M140 156 Q182 140 190 108 Q168 104 158 122 Q150 96 128 92 L132 150Z" fill="#7fc8bc"'+O+'/>'
+      +'<path d="M58 92 Q58 54 104 52 Q150 54 150 96 L148 160 Q146 196 104 196 Q62 196 60 160Z" fill="#e0f2ee"'+O+'/>'
+      +'<path d="M62 118 Q84 106 104 118 Q126 130 148 118 M62 146 Q84 134 104 146 Q126 158 148 146" stroke="#4a9e9e" stroke-width="8" fill="none" stroke-linecap="round" opacity=".7"/>'
+      +antenna(104,54,104,30,11,"#f2a65a")
+      +brows(66,82,142,82)+eyes([[84,104,13.5,-2,1],[124,104,13.5,2,1]])+mouth(104,128,38)
+      +arm("armL",60,140,36,128,16,"#4a9e9e"),104,162,62);
+  }
+  if(id==="candy"){
+    return wrap(antenna(74,72,54,40,15,"#f2a0b5")+antenna(140,72,160,40,15,"#a8d8e8","ear-r")
+      +feet([[80,190],[134,190]],"#d97b9c")
+      +'<ellipse cx="107" cy="134" rx="62" ry="62" fill="#fdeef2"'+O+'/>'
+      +'<path d="M62 104 Q107 88 152 104 M58 140 Q107 124 156 140" stroke="#f2a0b5" stroke-width="10" fill="none" stroke-linecap="round" opacity=".65"/>'
+      +spots([[70,166,7,"#a8d8e8"],[146,164,7,"#f6e3a8"]])
+      +brows(70,94,144,94)+eyes([[88,118,14,-2,1],[126,118,14,2,1]])+mouth(107,146,40)
+      +arm("armL",48,144,24,132,16,"#d97b9c")+arm("armR",166,144,190,132,16,"#d97b9c"),107,168,62);
+  }
   /* dotty：小隻 · 滿身斑點 · 長捲尾 */
   var tail='<g class="tail"><path d="M138 158 C176 168 200 150 196 122 C193 102 174 98 168 112 C163 124 174 132 182 126" stroke="'+INK+'" stroke-width="21" fill="none" stroke-linecap="round"/>'
     +'<path d="M138 158 C176 168 200 150 196 122 C193 102 174 98 168 112 C163 124 174 132 182 126" stroke="#6d9db0" stroke-width="13" fill="none" stroke-linecap="round"/>'
@@ -402,7 +466,13 @@ var PET_FIT={
  quad:{head:[101,48,.72],eyes:[101,86,.56],nose:[101,113,.6],neck:[101,142,.64]},
  mouth:{head:[107,66,.85],eyes:[108,28,.95],cheek:[107,74,1],nose:[107,102,.9],neck:[107,176,.95]},
  cyclops:{head:[100,38,.75],eyes:[104,86,.72],nose:[101,128,.6],neck:[100,170,.72]},
- dotty:{head:[86,88,.7],eyes:[84,127,.55],nose:[85,150,.5],neck:[88,183,.6]}
+ dotty:{head:[86,88,.7],eyes:[84,127,.55],nose:[85,150,.5],neck:[88,183,.6]},
+ bobo:{head:[107,72,.95],eyes:[107,118,.8],nose:[107,140,.7],neck:[107,178,.95]},
+ sprout:{head:[107,52,.8],eyes:[107,120,.75],nose:[107,142,.65],neck:[107,178,.85]},
+ cloudy:{head:[107,58,.9],eyes:[107,118,.75],nose:[107,136,.65],neck:[107,168,.9]},
+ glint:{head:[107,56,.85],eyes:[107,112,.8],nose:[107,134,.7],neck:[107,176,.85]},
+ wavy:{head:[104,52,.85],eyes:[104,104,.75],nose:[104,124,.65],neck:[104,172,.85]},
+ candy:{head:[107,72,.9],eyes:[107,118,.8],nose:[107,140,.7],neck:[107,178,.9]}
 };
 /* 各隻怪獸眼睛的位置與大小 [x, y, 半徑]（與 petSVG／petSVGAlt 的 eyes() 相同）；
    眼鏡類配件照這裡一隻眼睛畫一片。stalk：眼睛長在眼柄上，不畫鏡腳。 */
@@ -412,7 +482,13 @@ var PET_EYES={
  quad:{eyes:[[92,86,12.5],[122,86,12.5]]},
  mouth:{eyes:[[71,34,13.5],[145,32,13.5]],stalk:true},
  cyclops:{eyes:[[107,92,33]]},
- dotty:{eyes:[[74,134,13],[110,134,13]]}
+ dotty:{eyes:[[74,134,13],[110,134,13]]},
+ bobo:{eyes:[[86,118,14],[128,118,14]]},
+ sprout:{eyes:[[88,120,13.5],[126,120,13.5]]},
+ cloudy:{eyes:[[88,118,13],[126,118,13]]},
+ glint:{eyes:[[88,112,14],[126,112,14]]},
+ wavy:{eyes:[[84,104,13.5],[124,104,13.5]]},
+ candy:{eyes:[[88,118,14],[126,118,14]]}
 };
 function petFitT(id,kind){
   var p=PET_FIT[id];
@@ -864,9 +940,9 @@ function buildGate(){
     gg.appendChild(b);
   });
   var gp=$("gatePets");gp.innerHTML="";
-  PETS.forEach(function(p){
+  PETS.filter(function(p){return p.planet!=="bobo"||(typeof petState!=="undefined"&&petState.roster&&p.id in petState.roster)||(profile.pet&&profile.pet.id===p.id)}).forEach(function(p){
     var b=document.createElement("button");b.type="button";
-    b.className="pet-opt"+(gateSel.pet&&gateSel.pet.id===p.id?" on":"");
+    b.dataset.pet=p.id;b.className="pet-opt"+(gateSel.pet&&gateSel.pet.id===p.id?" on":"");
     b.setAttribute("aria-pressed",gateSel.pet&&gateSel.pet.id===p.id?"true":"false");
     var locked=!!profile.pet;
     b.innerHTML=petStageHTML(p.id,gateSel.pet&&gateSel.pet.id===p.id?"happy":"idle",
