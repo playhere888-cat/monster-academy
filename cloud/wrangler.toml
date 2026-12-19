@@ -1,5 +1,5 @@
 # 怪獸學院雲端同步 — Cloudflare Workers + D1（免費方案）
-# 這是範本：database_id 要換成自己建立 D1 後拿到的值（見 README.md）。
+# database_id 為使用者建立的 D1 資料庫（非密鑰）。
 # 不要把任何真密鑰寫進這個檔案；secret 用 `npx wrangler secret put` 設定。
 
 name = "monster-academy-cloud"
@@ -8,12 +8,10 @@ compatibility_date = "2025-01-01"
 workers_dev = true
 
 # D1 資料庫綁定：worker.js 裡用 env.DB 存取。
-# 建立指令：npx wrangler d1 create monster-academy
-# 指令輸出會給 database_id，把下面 REPLACE_WITH_D1_DATABASE_ID 換掉。
 [[d1_databases]]
 binding = "DB"
 database_name = "monster-academy"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "22932d7b-c3f3-44c8-a962-77aff7a0cf21"
 
 # 選用 secret（不寫在這裡，部署前用指令設定，見 README.md）：
 #   npx wrangler secret put SESSION_PEPPER
