@@ -2840,3 +2840,5 @@ html.xmas .wr-card,html.fest-on .wr-card{background:#fffaf0}
 .parent-lock-wrap .btn.ghost{border-radius:16px}
 .parent-lock-wrap .lock-row input{border-radius:16px;border-color:#2e8b74;background:#fff}
 @media(max-width:480px){.lock-guard{height:112px}.lock-monster{width:96px;height:96px}.lock-ic{right:34px}}
+
+.rs-tabs{display:flex;gap:8px;margin:14px 0 4px}.rs-tabs button{flex:1;padding:12px 8px;border-radius:16px;border:2px solid #cfe6e2;background:#fff;font:inherit;font-weight:900;font-size:16px;color:#1c5a50;cursor:pointer}.rs-tabs button.on{background:#1f7a66;border-color:#1f7a66;color:#fff}

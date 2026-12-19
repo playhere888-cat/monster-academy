@@ -123,6 +123,7 @@ var modal=document.createElement("div");
 modal.className="wr-modal roster-modal hidden";modal.id="petRoster";
 modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-labelledby","rosterTitle");
 document.body.appendChild(modal);
+var planetTab=null;
 function render(){
   if(modal.classList.contains("hidden")||!profile.pet)return;
   var r=roster(),max=isMax(),info=levelInfo(petState.xp);
@@ -153,18 +154,23 @@ function render(){
     +'<h3 id="rosterTitle">我的怪獸們</h3>'
     +'<p class="wr-lead">每隻怪獸最高 Lv.'+MAX_LV+'。滿級後可以用 ★'+PRICE+' 領養新怪獸，從 Lv.1 重新培養；培養過的怪獸都會留在這裡，隨時換回來。星星、金幣和裝扮大家共用。</p>'
     +need+short
-    +planetSection("gulu","🪐 咕嚕星球","姊姊、三三、阿手、圓嘴、阿獨、點點")
-    +planetSection("bobo","🫧 啵啵星球",boboOpen()?"泡泡、芽芽、雲雲、亮亮、波波、糖糖，2027/1/1 已登場，可以領養！":"新星球預告：泡泡、芽芽、雲雲、亮亮、波波、糖糖，2027/1/1 登場，現在先看看，1/1 起滿級就能領養。")
+    +'<div class="rs-tabs" role="tablist"><button type="button" role="tab" data-rs-planet="gulu" class="'+(planetTab==="gulu"?"on":"")+'">🪐 咕嚕星球</button><button type="button" role="tab" data-rs-planet="bobo" class="'+(planetTab==="bobo"?"on":"")+'">🫧 啵啵星球</button></div>'
+    +(planetTab==="bobo"
+      ?planetSection("bobo","🫧 啵啵星球",boboOpen()?"泡泡、芽芽、雲雲、亮亮、波波、糖糖，2027/1/1 已登場，可以領養！":"新星球預告：泡泡、芽芽、雲雲、亮亮、波波、糖糖，2027/1/1 登場，現在先看看，1/1 起滿級就能領養。")
+      :planetSection("gulu","🪐 咕嚕星球","姊姊、三三、阿手、圓嘴、阿獨、點點"))
     +(others.length?"":'<p class="rs-need">全部怪獸都領養了，太厲害了！</p>')
     +"</div>";
 }
 function open(){
+  planetTab=(profile.pet&&profile.pet.planet)||"gulu";
   modal.classList.remove("hidden");render();
   var c=modal.querySelector(".wr-card");if(c)c.scrollTop=0;
 }
 function close(){modal.classList.add("hidden")}
 modal.addEventListener("click",function(e){
   if(e.target===modal||e.target.closest("[data-rs-close]")){close();return}
+  var tb=e.target.closest("[data-rs-planet]");
+  if(tb){planetTab=tb.getAttribute("data-rs-planet");render();return}
   var s=e.target.closest("[data-rs-switch]");
   if(s){var p=petById(s.getAttribute("data-rs-switch"));close();switchTo(p);if(p)toast("換成「"+p.name+"」陪你學習！");return}
   var a=e.target.closest("[data-rs-adopt]");
