@@ -39,17 +39,29 @@
   }
   if(!isOld)return;
 
-  /* ── 舊網址：顯示搬家提示 ── */
+  /* ── 舊網址：開頁直接跳出搬家視窗 ── */
+  function hasProgress(){
+    try{return !!localStorage.getItem(KEY)}catch(e){return false}
+  }
   function build(){
     if(document.getElementById("moveHost"))return;
+    var name="";
+    try{var sv=localStorage.getItem(KEY);if(sv)name=decodeProgress(sv).profile.name||""}catch(e){}
     var bar=document.createElement("div");
-    bar.id="moveHost";bar.className="move-host";bar.setAttribute("role","region");bar.setAttribute("aria-label","網站搬家");
-    bar.innerHTML='<div class="move-in"><b>怪獸學院搬新家了！</b>'
-      +'<span>新網址：monster-academy.onrender.com。按下面的按鈕，進度會一起帶過去。</span>'
-      +'<div class="move-btns"><a class="btn solid" id="moveGo" href="'+NEW_ORIGIN+'/">帶著進度搬過去</a>'
-      +'<button class="btn ghost" type="button" id="moveLater">之後再說</button></div></div>';
-    document.body.insertBefore(bar,document.body.firstChild);
-    document.getElementById("moveGo").onclick=function(e){
+    bar.id="moveHost";bar.className="move-host";
+    bar.setAttribute("role","dialog");bar.setAttribute("aria-modal","true");bar.setAttribute("aria-labelledby","moveTitle");
+    bar.innerHTML='<div class="move-in"><div class="move-ic" aria-hidden="true">🚀</div>'
+      +'<h2 id="moveTitle">怪獸學院搬新家了！</h2>'
+      +'<p>新網址是<br><b class="move-url">monster-academy<wbr>.onrender.com</b></p>'
+      +(name?'<p>按下面的按鈕，<b>'+esc(name)+'</b> 的進度、星星和怪獸會一起帶過去，接著玩就好。</p>'
+        :'<p>按下面的按鈕前往新網址。</p>')
+      +'<a class="btn solid" id="moveGo" href="'+NEW_ORIGIN+'/">'+(name?"帶著進度搬過去":"前往新網址")+'</a>'
+      +'<button class="btn ghost" type="button" id="moveLater">先留在這裡</button>'
+      +'<small>搬過去之後，記得把新網址加到主畫面。</small></div>';
+    document.body.appendChild(bar);
+    document.documentElement.classList.add("move-open");
+    var go=document.getElementById("moveGo");
+    go.onclick=function(){
       var code="";
       try{
         if(!window.__previewMode&&typeof profile!=="undefined"&&profile.name&&profile.pet)code=encodeProgress();
@@ -58,8 +70,10 @@
       this.href=NEW_ORIGIN+"/"+(code?"#move="+encodeURIComponent(code):"");
     };
     document.getElementById("moveLater").onclick=function(){
-      bar.remove();try{sessionStorage.setItem("maMoveLater","1")}catch(e){}
+      bar.remove();document.documentElement.classList.remove("move-open");
+      try{sessionStorage.setItem("maMoveLater","1")}catch(e){}
     };
+    setTimeout(function(){try{go.focus()}catch(e){}},50);
   }
   var later=false;try{later=sessionStorage.getItem("maMoveLater")==="1"}catch(e){}
   if(!later)build();

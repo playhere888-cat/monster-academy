@@ -24,7 +24,7 @@ node tools/smoke.mjs    # 操作測試，需先 npm install --no-save playwright
 ```
 
 - 兩項都過才推。推上 `main` 後，GitHub Pages（舊網址）與 Render（新網址 https://monster-academy.onrender.com ，靜態網站 `monster-academy`，自動部署 main）都會更新。
-- 搬家（`js/27-move-host.js`，2026-12-19）：舊網址 github.io 頂端顯示「帶著進度搬過去」，把進度碼放在新網址 `#move=` 後面；新網址收到就寫入存檔並重新載入（已有不同進度時先問，舊的存到 `-backup`）。canonical、og、sitemap 已改新網址；hits.sh 計數鍵維持舊網址以延續訪客數。
+- 搬家（`js/27-move-host.js`，2026-12-19）：舊網址 github.io 開頁直接跳出搬家視窗，把進度碼放在新網址 `#move=` 後面；新網址收到就寫入存檔並重新載入（已有不同進度時先問，舊的存到 `-backup`）。canonical、og、sitemap 已改新網址；hits.sh 計數鍵維持舊網址以延續訪客數。
 - 測試不可連外，避免被算進訪客數，也不可真的送出留言。
 - `.github/workflows/guard.yml` 會在每次推送後重跑檢查；被舊檔覆蓋時自動還原，對方內容留在 `overwritten/` 分支。
 
