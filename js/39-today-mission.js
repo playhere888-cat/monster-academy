@@ -82,6 +82,7 @@ showResult=function(){
   return r;
 };
 /* 從練習區自己按開始或離開，就不算任務 */
+var _sq=startQuiz;startQuiz=function(){active=false;return _sq.apply(this,arguments)}; /* 弱點專練等程式呼叫 startQuiz 也算一般練習 */
 $("startQuiz").addEventListener("click",function(){active=false},true);
 $("qQuit").addEventListener("click",function(){active=false});
 

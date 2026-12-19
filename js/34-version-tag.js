@@ -57,7 +57,7 @@ function putTag(qEl,g,q){
 if(typeof showQuestion==="function"){
   var _sq=showQuestion;
   showQuestion=function(){var r=_sq.apply(this,arguments);
-    try{putTag($("qText"),quizGrade,quizQs[quizIdx])}catch(e){}return r};
+    try{var q=quizQs[quizIdx];putTag($("qText"),(q&&q.grade)||quizGrade,q)}catch(e){}return r};
 }
 if(typeof showChQuestion==="function"){
   var _sc=showChQuestion;
