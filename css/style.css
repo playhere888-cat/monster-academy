@@ -2752,7 +2752,7 @@ html.xmas .wr-card,html.fest-on .wr-card{background:#fffaf0}
 #worksheet .qactions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #worksheet #wsGen{grid-column:1/-1;min-height:60px;font-size:19px}
 #worksheet #wsAnswers,#worksheet #wsDownload{border-radius:18px;min-height:58px;padding:10px 6px;font-size:16px;white-space:normal}
-@media(max-width:360px){#wsKinds .pill{font-size:14.5px}}
+@media(max-width:360px){#wsKinds .pill{font-size:14.5px}#worksheet #wsAnswers,#worksheet #wsDownload{font-size:14.5px;padding:10px 4px}}
 
 /* 大富翁棋盤世界地圖 */
 .wd-board{position:relative;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,minmax(86px,auto));gap:8px;margin:14px 0 4px;padding:10px;border:3px solid var(--line);border-radius:24px;background:linear-gradient(160deg,#eef8f3,#fdf6e3)}
@@ -2923,3 +2923,19 @@ body.parent-page .del-account .del-warn{color:#a8322a!important;font-weight:700}
 body.parent-page .del-btns .btn{font-size:16px!important}
 body.parent-page .del-account .del-open{color:#a8322a!important;border:2px solid #c2514a!important}
 .del-btns .btn{flex:1 1 100%}
+
+/* 依單元出卷 */
+.ws-unit.hidden{display:none}
+.ws-unit .lab small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+.ws-unit{background:#f4faf7;border:2px solid var(--line);border-radius:20px;padding:12px 12px 2px;margin:0 0 14px}
+#worksheet .ws-unit .pill{min-height:46px;padding:8px 6px;font-size:15.5px;border-radius:14px}
+#worksheet .ws-unit .sel-row{margin-bottom:12px}
+#worksheet .ws-unit .sel-row.ws-count{grid-template-columns:repeat(4,1fr)}
+#worksheet .ws-count .pill{white-space:nowrap;padding:8px 2px}
+#worksheet .ws-unit-list{grid-template-columns:repeat(2,1fr)}
+#worksheet .ws-unit-list .pill{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;text-align:left;padding:8px 10px;line-height:1.3}
+.ws-unit-list .pill small{font-size:12px;font-weight:800;opacity:.75}
+.ws-unit-note{font-size:14px;font-weight:700;color:#7c5310;background:#fff6e0;border-radius:12px;padding:8px 12px;margin:8px 0}
+.ws-unit-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px 22px;font-size:17px;font-weight:500}
+.ws-choice .ws-opts{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px;font-size:15.5px}
+@media print{.ws-unit-items{grid-template-columns:1fr 1fr}}
