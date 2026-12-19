@@ -233,8 +233,14 @@ function renderCloud(){
   box.id="cloudSyncBox";
   box.innerHTML=
     "<h4 style=\"color:var(--green);font-size:19px;margin:14px 0 6px\">☁️ 雲端跨裝置同步（家長帳號）</h4>"+
-    "<p class=\"visit-note\">免費方案（Cloudflare Workers＋D1）。家長註冊帳號後，進度可上傳雲端，換手機登入下載就回來；<b>不註冊也能照常在裝置上玩</b>，進度碼搬移照舊可用。進度含孩子名字與學習紀錄，註冊上傳即表示家長同意存到雲端；忘記密碼無法寄信重設，請同時保存進度碼備份。"+
-    ""+"</p>"+
+    "<p class=\"visit-note\">免費方案（Cloudflare Workers＋D1）。家長註冊帳號後，進度可上傳雲端，換手機登入下載就回來；<b>不註冊也能照常在裝置上玩</b>，進度碼搬移照舊可用。進度含孩子名字與學習紀錄，註冊上傳即表示家長同意存到雲端。</p>"+
+    "<div style=\"background:#eef8f0;border:1px solid #bfe3c8;border-radius:14px;padding:12px 14px;margin:10px 0;color:#24513a;line-height:1.7\">"+
+    "<b>📌 註冊小提醒（花 10 秒，進度更安心）</b><br>"+
+    "・建議用<b>常用 Email</b> 註冊，比較不會忘記<br>"+
+    "・密碼請<b>記下來或截圖保存</b>（忘記密碼無法寄信重設）<br>"+
+    "・帳號遺失的話，雲端進度就找不回來了，請把帳號密碼收好<br>"+
+    "・註冊完成後，馬上按「<b>上傳進度</b>」備份一次<br>"+
+    "・再打開下方「<b>自動同步</b>」，之後就自動幫你備份</div>"+
     "<div class=\"admin-grid\">"+
     "<div class=\"admin-field\"><label for=\"cloudApi\">雲端網址（已預設，不用改）</label>"+
     "<input id=\"cloudApi\" type=\"url\" placeholder=\"https://monster-academy-cloud.xxx.workers.dev\" value=\""+esc2(s.api||"")+"\"></div>"+
@@ -268,7 +274,9 @@ function renderCloud(){
       .then(function(d){
         var s2=cloudState();s2.token=d.token;s2.email=d.email||st.email;
         cloudSaveState(s2);el("cloudPass").value="";
-        status("已登入："+s2.email+"，可以上傳或下載進度了。");
+        status(label==="註冊"
+          ?("註冊完成！已登入："+s2.email+"。請馬上按「上傳進度」備份一次，再打開下方「自動同步」。")
+          :("已登入："+s2.email+"，可以上傳或下載進度了。"));
       }).catch(function(e){status(label+"失敗："+e.message)});
   }
   el("cloudLogin").onclick=function(){auth("/api/login","登入")};
