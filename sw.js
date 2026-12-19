@@ -3,7 +3,7 @@
    - js/css/圖片：網址帶 ?v= 版本，先用快取，沒有才抓；存新版時刪掉同一檔案的舊版本。
    - 只處理本站；其他網站（訪客計數等）不經過這裡。
    改這個檔案的行為時，把 CACHE 換新名字，舊快取會在啟用時清掉。 */
-var CACHE="ma-cache-v1";
+var CACHE="ma-cache-v2";
 var ROOT=new URL("./",self.registration.scope).href;
 
 self.addEventListener("install",function(e){
