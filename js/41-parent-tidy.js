@@ -118,6 +118,7 @@ css.textContent=[
 document.head.appendChild(css);
 
 function run(){
+  document.querySelectorAll("#parents .fold-off").forEach(function(el){el.classList.remove("fold-off")});
   ["detail","eye","msg"].forEach(function(k){try{foldCat(k)}catch(e){}});
   try{tidyOverview()}catch(e){}
   try{foldReportCols()}catch(e){}
