@@ -343,7 +343,7 @@ fromUrl();
    var box=$("msgBody");
    if(box&&box.offsetParent){
     box.scrollIntoView({behavior:"smooth",block:"center"});
-    if(!box.value)box.value="您好，想索取怪獸學院訂閱碼。";
+    if(!box.value)box.value="嗨，怪獸學院！想跟你們要一組訂閱碼～";
    }
   },350);
  });
