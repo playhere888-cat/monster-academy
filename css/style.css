@@ -2674,3 +2674,48 @@ footer .foot-notes .slogan-note .nb{display:inline-block}
 #grades>.sec-head .more-info{font-size:12.5px!important;line-height:1.55;margin:0;opacity:.8}
 #wrongbook>.sec-head{margin:0 0 8px}
 #wrongbook>.sec-head #wrongCountLine{font-size:14.5px;margin:0}
+
+/* ═══ 怪獸衣櫥（28 號檔）＋ 商店試穿 ═══ */
+.wr-modal{position:fixed;inset:0;z-index:371;background:rgba(28,60,70,.55);display:grid;place-items:center;padding:14px}
+.wr-modal.hidden{display:none}
+.wr-card{position:relative;width:min(720px,100%);max-height:calc(100dvh - 28px);overflow:auto;background:#fffaf0;border-radius:28px;padding:18px 16px 16px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.wr-card h3{margin:0 40px 10px;text-align:center;color:var(--green);font-size:23px}
+.wr-x{position:absolute;top:10px;right:12px;width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:26px;line-height:1;color:var(--green);cursor:pointer}
+.wr-room{position:relative;height:258px;border-radius:22px;overflow:hidden;border:3px solid #e3c79f;
+ background:linear-gradient(#fbe9d0 0 68%,#d9a46c 68% 70%,#e8b884 70%);background-color:#fbe9d0}
+.wr-room::before{content:"";position:absolute;inset:0 0 32% 0;background:radial-gradient(circle,#f6d8b0 2px,transparent 2.5px) 0 0/22px 22px;opacity:.8}
+.wr-room::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(150,95,50,.18) 58px 60px)}
+.wr-deco{position:absolute;left:0;top:0;width:100%;height:auto;z-index:1}
+.wr-rug{position:absolute;left:50%;bottom:10px;width:190px;height:34px;transform:translateX(-50%);border-radius:50%;background:#e07a4f;box-shadow:inset 0 0 0 6px #f0b84a,inset 0 0 0 9px #e07a4f;z-index:1}
+.wr-pet{position:absolute;left:50%;bottom:18px;width:156px;transform:translateX(-50%);z-index:2}
+.wr-pet .pet-art{max-width:156px;margin:0 auto}
+.wr-now{margin:10px 0 2px;text-align:center;font-weight:800;color:var(--green);font-size:16px}
+.wr-lead{margin:0 0 10px;text-align:center;color:var(--muted);font-weight:700;font-size:14px}
+.wr-empty{margin:14px 0;text-align:center;color:var(--muted);font-weight:800;font-size:16px;line-height:1.7}
+.wr-closet{background:#c98c55;border-radius:20px;padding:8px;display:grid;gap:8px}
+.wr-shelf{background:#fff3df;border-radius:14px;padding:8px 8px 10px;box-shadow:inset 0 -8px 0 #e3b986}
+.wr-shelf h4{margin:0 2px 6px;font-size:15px;color:#8a5a3b;display:flex;justify-content:space-between;align-items:baseline}
+.wr-shelf h4 small{font-size:12.5px;color:#a77a55}
+.wr-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:7px;padding-bottom:6px}
+.wr-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:7px 4px 6px;border:2.5px solid #ecd6b8;border-radius:16px;background:#fff;cursor:pointer;font:inherit;color:var(--green)}
+.wr-item .wr-ic{display:flex;width:54px;height:54px;align-items:center;justify-content:center}
+.wr-item .wr-ic svg{width:50px;height:50px}
+.wr-item b{font-size:13px;line-height:1.25;max-width:100%;overflow-wrap:anywhere}
+.wr-item.on{border-color:var(--green2);background:#eefaf2;box-shadow:0 0 0 2px #bfe6cf}
+.wr-tag{position:absolute;top:-8px;right:-4px;background:var(--green2);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 7px}
+.wr-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.wr-acts .btn{min-height:52px;flex:1 1 140px}
+@media(min-width:700px){.wr-room{height:290px;max-width:460px;margin:0 auto}.wr-pet{width:180px}.wr-pet .pet-art{max-width:180px}.wr-rug{width:210px}}
+@media(max-width:360px){.wr-items{grid-template-columns:repeat(3,minmax(0,1fr))}.wr-room{height:228px}.wr-pet,.wr-pet .pet-art{width:136px;max-width:136px}.wr-rug{width:160px}}
+html.xmas .wr-card,html.fest-on .wr-card{background:#fffaf0}
+#ppWardrobe small{font-weight:700}
+.shop-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shop-btns .btn{min-height:48px;padding:6px 8px}
+.shop-card.trying{border-color:#e07a4f;background:#fff4ec}
+.shop-preview.is-trying{box-shadow:0 0 0 3px #e07a4f}
+.shop-trying{display:block;font-weight:800;color:#b5502f;margin-top:2px}
+.shop-trying b{display:inline;color:#b5502f;font-size:inherit}
+.shop-try-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.shop-try-acts .btn{min-height:48px;flex:1 1 120px}
+.shop-short{display:block;margin-top:6px;font-size:13.5px;color:var(--muted);font-weight:700}
+.shop-empty{text-align:center;font-weight:800;color:var(--muted);padding:20px 8px}

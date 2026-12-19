@@ -21,21 +21,23 @@
       if(n&&!n.__autoNextObs){n.__autoNextObs=true;new MutationObserver(fb.__autoNext).observe(n,{attributes:true,attributeFilter:["class"]})}
       return;
     }
-    var timer=null,seq=0;
+    var timer=null,seq=0,fired=false;
     function go(my,tries){
       var next=document.getElementById(nextId);
       if(my!==seq||!next||!fb.classList.contains("good"))return;
       if(!fb.isConnected||!next.isConnected)return;
       /* 升級、獎勵等彈窗開著時先等它關掉 */
       if(modalOpen()&&tries<60){timer=setTimeout(function(){go(my,tries+1)},500);return}
+      /* 同一次答對只代按一次（避免最後一題「看結算」被一直重按、重複發獎勵） */
+      fired=true;
       if(next.classList.contains("auto-next-wait"))next.classList.remove("auto-next-wait");
       next.click();
     }
     function check(){
       var next=document.getElementById(nextId);
       var good=fb.classList.contains("show")&&fb.classList.contains("good");
-      if(!good){if(next&&next.classList.contains("auto-next-wait")){clearTimeout(timer);seq++;next.classList.remove("auto-next-wait")}return}
-      if(!next||next.classList.contains("hidden"))return;
+      if(!good){fired=false;if(next&&next.classList.contains("auto-next-wait")){clearTimeout(timer);seq++;next.classList.remove("auto-next-wait")}return}
+      if(fired||!next||next.classList.contains("hidden")||!next.getClientRects().length)return;
       if(next.classList.contains("auto-next-wait"))return;
       next.classList.add("auto-next-wait");
       clearTimeout(timer);var my=++seq;

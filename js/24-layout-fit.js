@@ -85,6 +85,8 @@ css.textContent=[
 ].join("\n");
 document.head.appendChild(css);
 var timer=0,heldOpen=0;
+/* 小怪獸面板打開時不收起，面板上的按鈕一點就有反應 */
+function panelOpen(){var pp=document.getElementById("petPanel");return !!(pp&&!pp.classList.contains("hidden"))}
 
 function coversContent(){
   if(widget.classList.contains("hidden"))return false;
@@ -107,11 +109,12 @@ function coversContent(){
   return hit;
 }
 function settle(){
+  if(panelOpen()){widget.classList.remove("pet-tuck");return}
   if(Date.now()<heldOpen){widget.classList.remove("pet-tuck");return}
   widget.classList.toggle("pet-tuck",coversContent());
 }
 window.addEventListener("scroll",function(){
-  if(Date.now()<heldOpen)return;
+  if(Date.now()<heldOpen||panelOpen())return;
   widget.classList.add("pet-tuck");
   clearTimeout(timer);timer=setTimeout(settle,700);
 },{passive:true});
@@ -120,6 +123,7 @@ window.addEventListener("resize",function(){clearTimeout(timer);timer=setTimeout
 /* 收起時第一下點擊只把小怪獸拉出來，不觸發原本的動作 */
 widget.addEventListener("click",function(e){
   if(widget.classList.contains("pet-tuck")){
+    if(panelOpen()&&e.target.closest&&e.target.closest("#petPanel")){widget.classList.remove("pet-tuck");return}
     e.preventDefault();e.stopPropagation();
     widget.classList.remove("pet-tuck");
     heldOpen=Date.now()+5000;

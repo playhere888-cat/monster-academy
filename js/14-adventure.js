@@ -485,49 +485,74 @@ function refreshPetArt(){
   });
   if(typeof profile!=="undefined"&&profile.pet)renderPet();
 }
-var shopFilter="all";
+var shopFilter="all",shopTry="";
+/* 暫時換上某些配件再畫怪獸（試穿、衣櫥預覽用），畫完還原 */
+function petWithEquip(eq,mood){
+  var p=plusState(),pet=plusPet(),old=p.shop.equipped,html;
+  p.shop.equipped=eq;
+  try{html=petStageHTML(pet.id,mood||"idle",currentPetLevel())}finally{p.shop.equipped=old}
+  return html;
+}
+function shopEquippedNames(eq){
+  return Object.keys(eq).map(function(k){var it=shopItem(eq[k]);return it?it.name:""}).filter(Boolean);
+}
 function renderShop(){
   var box=$("shopBox");if(!box)return;
   var p=plusState(),pet=plusPet();
-  var equippedNames=Object.keys(p.shop.equipped).map(function(k){
-    var it=shopItem(p.shop.equipped[k]);return it?it.name:"";
-  }).filter(Boolean);
-  var newCount=SHOP_ITEMS.filter(shopIsNew).length;
+  var tryIt=shopItem(shopTry);
+  if(tryIt&&p.shop.owned.indexOf(tryIt.id)>=0)tryIt=null;
+  if(!tryIt)shopTry="";
+  var eq={};Object.keys(p.shop.equipped).forEach(function(k){eq[k]=p.shop.equipped[k]});
+  if(tryIt)eq[tryIt.slot]=tryIt.id;
+  var equippedNames=shopEquippedNames(p.shop.equipped);
+  /* 已經買過的不再出現在商店，去衣櫥換裝 */
+  var forSale=SHOP_ITEMS.filter(function(it){return shopReleased(it)&&p.shop.owned.indexOf(it.id)<0});
+  var newCount=forSale.filter(shopIsNew).length;
   if(shopFilter==="new"&&!newCount)shopFilter="all";
   var filters=(newCount?[["new","本月新品"]]:[]).concat([["all","全部"],["head","帽子"],["face","臉上"],["body","身上"],["fun","搞怪零件"],["pal","小夥伴"],["fest","節慶造型"]]);
-  var items=SHOP_ITEMS.filter(function(it){
-    if(!shopReleased(it))return false;
+  var items=forSale.filter(function(it){
     return shopFilter==="all"||(shopFilter==="new"?shopIsNew(it):it.slot===shopFilter);
   });
-  /* 全部：本月新品排最前面 */
   if(shopFilter==="all")items=items.filter(shopIsNew).concat(items.filter(function(it){return !shopIsNew(it)}));
-  box.innerHTML='<div class="shop-top"><div class="shop-preview">'
-    +petStageHTML(pet.id,"idle",currentPetLevel())
-    +"<b>"+esc(pet.name)+"</b><span>目前裝扮："+(equippedNames.length?esc(equippedNames.join("、")):"還沒有配件")+"</span>"
-    +(equippedNames.length?'<div style="margin-top:10px"><button class="btn ghost" type="button" id="shopRemoveAll">全部卸下</button></div>':"")
+  var side=tryIt
+    ?'<span class="shop-trying">試穿中：<b>'+esc(tryIt.name)+'</b>（★ '+tryIt.price+'）</span>'
+      +'<div class="shop-try-acts"><button class="btn solid-o" type="button" data-shop-buy="'+tryIt.id+'"'+(petState.stars<tryIt.price?" disabled":"")+'>買下來</button>'
+      +'<button class="btn ghost" type="button" id="shopTryOff">不試了</button></div>'
+      +(petState.stars<tryIt.price?'<span class="shop-short">還差 '+(tryIt.price-petState.stars)+' 顆星星</span>':"")
+    :"<span>目前裝扮："+(equippedNames.length?esc(equippedNames.join("、")):"還沒有配件")+"</span>"
+      +(p.shop.owned.length?'<div style="margin-top:10px"><button class="btn ghost" type="button" id="shopToWardrobe">到怪獸衣櫥換裝</button></div>':"");
+  box.innerHTML='<div class="shop-top"><div class="shop-preview'+(tryIt?" is-trying":"")+'" id="shopPreview">'
+    +petWithEquip(eq,tryIt?"happy":"idle")
+    +"<b>"+esc(pet.name)+"</b>"+side
     +'</div><div><div class="shop-balance">你有 ★ '+petState.stars+' 顆星星</div>'
-    +'<p class="plus-lead" style="margin-top:6px">完成練習、闖關和每日挑戰都能賺星星。買下配件會自動穿上，同一個位置一次穿一件。<b>每個月 1 號推出新商品！</b></p>'
+    +'<p class="plus-lead" style="margin-top:6px">先按「試穿」看看怪獸穿起來的樣子，喜歡再買。買過的配件會收進<b>怪獸衣櫥</b>，隨時換裝。<b>每個月 1 號推出新商品！</b></p>'
     +'<div class="shop-filters" role="group" aria-label="商店分類">'
     +filters.map(function(f){
       return '<button type="button" class="shop-filter'+(shopFilter===f[0]?" on":"")+'" data-shop-filter="'+f[0]+'">'+f[1]+"</button>";
     }).join("")+"</div></div></div>"
-    +'<div class="shop-grid">'
+    +(items.length?'<div class="shop-grid">'
     +items.map(function(it){
-      var owned=p.shop.owned.indexOf(it.id)>=0;
-      var equipped=p.shop.equipped[it.slot]===it.id;
       var freeNow=festOutfitActive(it);
-      if(freeNow&&!owned)return '<div class="shop-card equipped"><span class="shop-ic">'+shopIcon(it)+"</span>"
+      if(freeNow)return '<div class="shop-card equipped"><span class="shop-ic">'+shopIcon(it)+"</span>"
         +"<h4>"+esc(it.name)+"</h4><p>"+esc(it.slotName)+"・現在是"+esc(FEST[it.fest].name)+"，全部怪獸免費穿戴中</p>"
         +'<div class="shop-price">活動中免費</div><button class="btn ghost" type="button" disabled>節慶結束後開賣</button></div>';
-      var btn=equipped?'<button class="btn ghost" type="button" data-shop-remove="'+it.id+'">卸下來</button>'
-        :owned?'<button class="btn solid" type="button" data-shop-wear="'+it.id+'">穿上去</button>'
-        :'<button class="btn solid-o" type="button" data-shop-buy="'+it.id+'"'+(petState.stars<it.price?" disabled":"")+">用 ★ "+it.price+" 買</button>";
-      return '<div class="shop-card'+(equipped?" equipped":"")+(shopIsNew(it)?" is-new":"")+'">'+(shopIsNew(it)?'<span class="shop-new">本月新品</span>':"")+'<span class="shop-ic">'+shopIcon(it)+"</span>"
+      var trying=tryIt&&tryIt.id===it.id;
+      return '<div class="shop-card'+(trying?" trying":"")+(shopIsNew(it)?" is-new":"")+'">'+(shopIsNew(it)?'<span class="shop-new">本月新品</span>':"")+'<span class="shop-ic">'+shopIcon(it)+"</span>"
         +"<h4>"+esc(it.name)+"</h4><p>"+esc(it.slotName)+"・"+esc(it.desc)+"</p>"
-        +'<div class="shop-price">'+(equipped?"穿戴中":owned?"已經買了":"★ "+it.price+" 顆星星")+"</div>"+btn+"</div>";
-    }).join("")+"</div>";
+        +'<div class="shop-price">★ '+it.price+" 顆星星</div>"
+        +'<div class="shop-btns"><button class="btn ghost" type="button" data-shop-try="'+it.id+'">'+(trying?"試穿中":"試穿")+"</button>"
+        +'<button class="btn solid-o" type="button" data-shop-buy="'+it.id+'"'+(petState.stars<it.price?" disabled":"")+">買</button></div></div>";
+    }).join("")+"</div>"
+    :'<p class="shop-empty">'+(forSale.length?"這一類都買齊了！看看別的分類吧。":"商店的東西全部買齊了！下個月 1 號會有新商品。")+"</p>");
   box.querySelectorAll("[data-shop-filter]").forEach(function(b){
     b.onclick=function(){shopFilter=b.dataset.shopFilter;renderShop()};
+  });
+  box.querySelectorAll("[data-shop-try]").forEach(function(b){
+    b.onclick=function(){
+      shopTry=shopTry===b.dataset.shopTry?"":b.dataset.shopTry;renderShop();
+      var pv=$("shopPreview");
+      if(shopTry&&pv){var r=pv.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)pv.scrollIntoView({behavior:"smooth",block:"center"})}
+    };
   });
   box.querySelectorAll("[data-shop-buy]").forEach(function(b){
     b.onclick=function(){
@@ -537,32 +562,16 @@ function renderShop(){
       petState.stars-=it.price;
       p.shop.owned.push(it.id);
       p.shop.equipped[it.slot]=it.id;
+      shopTry="";
       refreshPetArt();renderShop();renderCerts();
       if(window.confetti)confetti();
-      toast("買到「"+it.name+"」，"+pet.name+"已經穿上了！");
+      toast("買到「"+it.name+"」，"+pet.name+"已經穿上了！收在怪獸衣櫥裡");
     };
   });
-  box.querySelectorAll("[data-shop-wear]").forEach(function(b){
-    b.onclick=function(){
-      var it=shopItem(b.dataset.shopWear);if(!it)return;
-      p.shop.equipped[it.slot]=it.id;
-      refreshPetArt();renderShop();
-      toast(pet.name+"穿上「"+it.name+"」了！");
-    };
-  });
-  box.querySelectorAll("[data-shop-remove]").forEach(function(b){
-    b.onclick=function(){
-      var it=shopItem(b.dataset.shopRemove);if(!it)return;
-      p.shop.equipped[it.slot]="";
-      refreshPetArt();renderShop();
-      toast("已經卸下「"+it.name+"」");
-    };
-  });
-  var removeAll=$("shopRemoveAll");
-  if(removeAll)removeAll.onclick=function(){
-    ["head","face","body","fun","pal","fest"].forEach(function(k){p.shop.equipped[k]=""});
-    refreshPetArt();renderShop();toast("配件全部卸下來了");
-  };
+  var off=$("shopTryOff");
+  if(off)off.onclick=function(){shopTry="";renderShop()};
+  var wd=$("shopToWardrobe");
+  if(wd)wd.onclick=function(){if(window.openWardrobe)window.openWardrobe()};
 }
 
 /* ═══ 教怪獸：孩子當老師 ═══ */

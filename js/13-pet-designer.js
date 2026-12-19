@@ -306,7 +306,7 @@ function saveCustomDesign(){
 }
 var CUSTOM_RANDOM_NAMES=["小泡泡","阿捲","星星獸","小薄荷","咕嚕","小彩虹","阿圓","跳跳","小月亮","布丁獸","小旋風","糖糖獸"];
 $("designOpenGate").onclick=openDesigner;
-$("designOpenPanel").onclick=function(){$("petPanel").classList.add("hidden");openDesigner()};
+/* 小怪獸面板的「設計我的怪獸」已改成「怪獸衣櫥」（28 號檔）；設計怪獸從「換年級／名字／小怪獸」進入 */
 $("designClose").onclick=closeDesigner;
 $("designSave").onclick=saveCustomDesign;
 $("designRandom").onclick=function(){

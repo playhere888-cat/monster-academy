@@ -145,7 +145,7 @@ function beginPlay(meta){
   $("chSetup").classList.add("hidden");
   $("chResult").classList.add("hidden");
   $("chPlay").classList.remove("hidden");
-  ch.idx=0;ch.score=0;ch.correct=0;ch.combo=0;ch.bestCombo=0;ch.answeredCount=0;
+  ch.finished=false;ch.idx=0;ch.score=0;ch.correct=0;ch.combo=0;ch.bestCombo=0;ch.answeredCount=0;
   ch.runId++;ch.metaBase=meta;
   $("chPlay").scrollIntoView({behavior:"smooth",block:"start"});
   $("chMeta").textContent=meta;
@@ -190,7 +190,7 @@ $("chTimedStart").addEventListener("click",function(){
   ch.timer=setInterval(function(){
     if(run!==ch.runId){clearInterval(ch.timer);return}
     ch.left=total-(Date.now()-start)/1000;
-    if(ch.left<=0){finishChallenge();return}
+    if(ch.left<=0){if(!ch.finished)finishChallenge();return}
     $("chTimer").textContent=Math.ceil(ch.left);
     setBar("chBar",ch.left/total);
   },100);
@@ -276,6 +276,7 @@ function answerCh(i,btn){
   next.classList.remove("hidden");next.focus();
 }
 $("chNext").addEventListener("click",function(){
+  if(ch.finished)return;
   if(ch.idx<ch.qs.length-1){ch.idx++;showChQuestion()}else finishChallenge();
 });
 $("chQuit").addEventListener("click",function(){
@@ -288,6 +289,8 @@ $("chQuit").addEventListener("click",function(){
 });
 function starsFor(ratio){return ratio>=0.9?3:ratio>=0.6?2:ratio>=0.4?1:0}
 function finishChallenge(){
+  if(ch.finished)return; /* 同一回合只結算一次 */
+  ch.finished=true;
   clearInterval(ch.timer);ch.runId++;window.__timedPlaying=false;
   if(window.flushPendingLevelup)setTimeout(window.flushPendingLevelup,700);
   if(window.petSetBase){petSetBase("idle");setPetMood("happy",2200)}
