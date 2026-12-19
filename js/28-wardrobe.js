@@ -22,7 +22,13 @@ var ROOM_ART='<svg class="wr-deco" viewBox="0 0 360 150" preserveAspectRatio="xM
 function eqNow(){return plusState().shop.equipped}
 function ownedItems(){
  var p=plusState();
- return p.shop.owned.map(shopItem).filter(Boolean);
+ var list=p.shop.owned.map(shopItem).filter(Boolean);
+ var free=typeof window.__festFreeItem==="function"?window.__festFreeItem():null;
+ if(free&&p.shop.owned.indexOf(free.id)<0)list.push(free); /* 節慶期間免費出現在衣櫥 */
+ return list;
+}
+function isFreeFest(it){
+ return !!(it&&it.fest&&window.__festAccessory===it.fest&&plusState().shop.owned.indexOf(it.id)<0);
 }
 var modal=document.createElement("div");
 modal.className="wr-modal hidden";modal.id="wardrobe";
@@ -39,7 +45,7 @@ function render(){
     var on=eq[it.slot]===it.id;
     return '<button type="button" class="wr-item'+(on?" on":"")+'" data-wr="'+it.id+'" aria-pressed="'+on+'">'
      +'<span class="wr-ic">'+shopIcon(it)+'</span><b>'+esc(it.name)+'</b>'
-     +(on?'<span class="wr-tag">穿著中</span>':"")+'</button>';
+     +(on?'<span class="wr-tag">穿著中</span>':(isFreeFest(it)?'<span class="wr-tag">節慶免費</span>':""))+'</button>';
    }).join("")+'</div></div>';
  }).join("");
  modal.innerHTML='<div class="wr-card">'
@@ -50,7 +56,7 @@ function render(){
   +(items.length?'<p class="wr-now">'+(names.length?"現在穿著："+esc(names.join("、")):"現在沒穿配件")+'</p>':"")
   +(items.length
    ?'<p class="wr-lead">點一下穿上，再點一下卸下。</p><div class="wr-closet">'+shelves+'</div>'
-   :'<p class="wr-empty">衣櫥還空空的～<br>去星星商店試穿看看，買下的東西都會收在這裡！</p>')
+   :'<p class="wr-empty">衣櫥還空空的～<br>去星星商店試穿看看，買下的東西都會收在這裡！節慶期間套裝會免費出現在這裡喔。</p>')
   +'<div class="wr-acts">'
   +(names.length?'<button type="button" class="btn ghost" id="wrOff">全部卸下</button>':"")
   +'<button type="button" class="btn solid-o" id="wrShop">去星星商店逛逛</button></div></div>';

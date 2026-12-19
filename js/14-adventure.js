@@ -143,21 +143,29 @@ var SHOP_ITEMS=[
  {id:"cocoa",month:"2027-01",name:"熱可可杯",slot:"fun",slotName:"搞怪零件",price:9,desc:"冒著熱氣的熱可可",color:"#8a5a3b"},
  {id:"penguin",month:"2027-01",name:"企鵝夥伴",slot:"pal",slotName:"小夥伴",price:18,desc:"搖搖擺擺的小企鵝",color:"#3a3630"}
 ];
-/* 節慶造型：節慶期間全站怪獸免費自動穿上；節慶結束後怪獸恢復原樣，造型改在商店販售 */
+/* 節慶造型：節慶期間在衣櫥免費點選穿戴（不自動穿）；節慶結束收回，改在商店販售，買過永久保留 */
 var FEST_OUTFIT_IDS=["newyear","cny","lantern","children","qingming","mothers","dragonboat","fathers",
   "zhongyuan","midautumn","teachers","national","halloween","dongzhi","xmas","eve"];
 if(typeof FEST==="object")FEST_OUTFIT_IDS.forEach(function(k){
   if(!FEST[k])return;
   SHOP_ITEMS.push({id:"fest-"+k,fest:k,name:FEST[k].name+"套裝",slot:"fest",slotName:"節慶套裝",price:15,
-    desc:"衣服＋帽子＋小配件一整套，節慶期間免費穿",color:FEST[k].a||"#c2514a"});
+    desc:"衣服＋帽子＋小配件一整套，節慶期間衣櫥免費穿",color:FEST[k].a||"#c2514a"});
 });
 function shopMonthNow(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)}
 function shopReleased(it){return !it.month||it.month<=shopMonthNow()}
 function shopIsNew(it){return !!it.month&&it.month===shopMonthNow()}
 function festOutfitActive(it){return !!(it&&it.fest&&window.__festAccessory===it.fest)}
 window.__petFestOutfit=function(){
-  var id=plusState().shop.equipped.fest,it=shopItem(id);
-  return it&&it.fest?it.fest:null;
+  var shop=plusState().shop,id=shop.equipped.fest,it=shopItem(id);
+  if(!it||!it.fest)return null;
+  if(shop.owned.indexOf(id)>=0)return it.fest; /* 買過的永久保留 */
+  if(window.__festAccessory===it.fest)return it.fest; /* 節慶期間免費穿 */
+  shop.equipped.fest=""; /* 節慶結束未購買：收回商店 */
+  return null;
+};
+window.__festFreeItem=function(){
+  var k=window.__festAccessory;
+  return k?shopItem("fest-"+k):null;
 };
 function shopItem(id){
   for(var i=0;i<SHOP_ITEMS.length;i++)if(SHOP_ITEMS[i].id===id)return SHOP_ITEMS[i];
@@ -661,8 +669,8 @@ function renderShop(){
     +items.map(function(it){
       var freeNow=festOutfitActive(it);
       if(freeNow)return '<div class="shop-card equipped"><span class="shop-ic">'+shopIcon(it)+"</span>"
-        +"<h4>"+esc(it.name)+"</h4><p>"+esc(it.slotName)+"・現在是"+esc(FEST[it.fest].name)+"，全部怪獸免費穿戴中</p>"
-        +'<div class="shop-price">活動中免費</div><button class="btn ghost" type="button" disabled>節慶結束後開賣</button></div>';
+        +"<h4>"+esc(it.name)+"</h4><p>"+esc(it.slotName)+"・現在是"+esc(FEST[it.fest].name)+"，到怪獸衣櫥免費點選穿戴</p>"
+        +'<div class="shop-price">節慶期間衣櫥免費</div><button class="btn ghost" type="button" disabled>節慶結束後開賣</button></div>';
       var trying=tryIt&&tryIt.id===it.id;
       return '<div class="shop-card'+(trying?" trying":"")+(shopIsNew(it)?" is-new":"")+'">'+(shopIsNew(it)?'<span class="shop-new">本月新品</span>':"")+'<span class="shop-ic">'+shopIcon(it)+"</span>"
         +"<h4>"+esc(it.name)+"</h4><p>"+esc(it.slotName)+"・"+esc(it.desc)+"</p>"
