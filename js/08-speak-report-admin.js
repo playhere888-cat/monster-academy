@@ -517,6 +517,7 @@ function clearParentPassword(){
   parentUnlocked=false;
 }
 function renderAdminLock(){
+  var lm=$("lockMonster");if(lm&&!lm.innerHTML&&typeof petSVG==="function"){try{lm.innerHTML=petStageHTML(LS.pet||"coral","idle",LS.level||1)}catch(e){}}
   var section=$("parents"),lock=$("parentLock");
   if(!section||!lock)return;
   var needsSetup=!LS.parentCodeHash;
