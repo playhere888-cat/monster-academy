@@ -287,10 +287,10 @@ function petSVGAlt(id,mood){
    本體永遠不變（姊姊保留手繪原型），只疊加體型縮放、光圈與配件 */
 var EVO_STAGES=[
  {lv:1,name:"幼年期",gain:"剛來到怪獸學院，小小隻的"},
- {lv:3,name:"成長期",gain:"長大一點，得到星星徽章"},
- {lv:5,name:"進化期",gain:"圍上小圍巾，斑點和觸角發亮"},
- {lv:8,name:"閃亮期",gain:"長出小翅膀，星星光圈圍繞"},
- {lv:10,name:"學院守護者",gain:"戴上皇冠、拿起魔法棒，守護學院"}
+ {lv:6,name:"成長期",gain:"長大一點，得到星星徽章"},
+ {lv:12,name:"進化期",gain:"圍上小圍巾，斑點和觸角發亮"},
+ {lv:20,name:"閃亮期",gain:"長出小翅膀，星星光圈圍繞"},
+ {lv:30,name:"學院守護者",gain:"戴上皇冠、拿起魔法棒，守護學院"}
 ];
 function stageOf(level){
   var st=0;
@@ -299,7 +299,7 @@ function stageOf(level){
 }
 function xpForLevel(level){ /* 累積到該等級所需的總經驗 */
   var total=0,need=80;
-  for(var l=1;l<level;l++){total+=need;need=80+l*40}
+  for(var l=1;l<level;l++){total+=need;need=80+l*30}
   return total;
 }
 /* ── 穿搭自動對位（2026-12-19）──
@@ -708,7 +708,7 @@ function renderVersionSummary(){
 
 function levelInfo(xp){
   var level=1,need=80,remain=xp;
-  while(remain>=need){remain-=need;level++;need=80+(level-1)*40}
+  while(remain>=need){remain-=need;level++;need=80+(level-1)*30}
   return{level:level,into:remain,need:need,
     title:EVO_STAGES[stageOf(level)].name,stage:stageOf(level)};
 }
