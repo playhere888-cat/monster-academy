@@ -64,7 +64,7 @@ for (const [w, h] of [[390, 844], [1280, 800]]) {
     ok('入口插圖比例正確', await p.evaluate(() => [...document.querySelectorAll('.entry img')].every(e => Math.abs(e.clientWidth / e.clientHeight - 2.11) < .05)));
     ok('沒有左右超出畫面', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await p.click('.nav-in a[href="#parents"]'); await p.fill('#parentSetupCode', '2468'); await p.fill('#parentSetupCode2', '2468'); await p.click('#parentSetupSave');
-    for (const t of await p.locator('.parent-tab').all()) { await t.click(); const k = await t.getAttribute('data-parent-cat'); ok(`家長專區 ${k}`, await p.isVisible(`#parentCat-${k}`)); }
+    for (const t of await p.locator('.pg-btn').all()) { await t.click(); const k = await t.getAttribute('data-cat'); ok(`家長專區 ${k}`, await p.isVisible(`#parentCat-${k}`)); }
   } catch (e) { ok(`流程中斷（寬 ${w}）`, false, e.message.split('\n').slice(0, 3).join(' ')); }
   await ctx.close();
 }
