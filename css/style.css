@@ -2886,3 +2886,10 @@ html .dots i:nth-child(4){background:url("data:image/svg+xml,<svg xmlns='http://
 html .dots i{width:46px;height:46px;border:0!important;border-radius:0!important;box-shadow:none!important}
 html .dots i:nth-child(2){width:54px}
 @media (max-width:360px){html .dots i{width:36px;height:36px}html .dots i:nth-child(2){width:42px}}
+
+/* 大冒險棋盤：怪獸棋子站進「下一站」格子裡（原本貼在角落被切到、疊到標籤），地點名稱在下面，圖示先收起 */
+.wd-cell.place.next{padding-top:20px}
+.wd-cell.next .wd-token{position:relative;top:auto;right:auto;width:52px;height:52px;margin:0 auto -2px;flex:none}
+.wd-cell.next .wd-cell-ic{display:none}
+@media(max-width:380px){.wd-cell.next .wd-token{width:44px;height:44px}}
+.wd-cell.next .wd-step{display:none}
