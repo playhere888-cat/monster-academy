@@ -307,6 +307,94 @@ function xpForLevel(level){ /* 累積到該等級所需的總經驗 */
    鼻子／嘴上方 (107,118)、脖子 (107,150)）。每隻怪獸的頭頂、眼睛、脖子位置不同，
    這裡記錄各自的 [x, y, 縮放]，畫配件時把整組移過去並縮放，帽子、眼鏡、圍巾才會剛好戴在身上。
    自訂怪獸沒有資料時照原位置。 */
+/* ── 節慶套裝的衣服（2026-12-19）：每個節慶一件衣服，搭配原本的帽子與配件 ──
+   畫在脖子到肚子（標準位置），用 data-fit="neck" 跟著各隻怪獸對位。 */
+var FEST_SUIT_KEYS=["newyear","cny","lantern","children","qingming","mothers","dragonboat","fathers",
+  "zhongyuan","midautumn","teachers","national","halloween","dongzhi","xmas","eve"];
+function festGarment(k){
+  var I="#3a3630",so=' stroke="'+I+'" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"';
+  function torso(fill){return '<path d="M60 148 Q107 164 154 148 Q168 172 163 204 Q107 219 51 204 Q46 172 60 148Z" fill="'+fill+'"'+so+'/>'}
+  function line(d,col,w){return '<path d="'+d+'" stroke="'+col+'" stroke-width="'+(w||5)+'" fill="none" stroke-linecap="round"/>'}
+  function hem(col){return line("M56 199 Q107 213 158 199",col,6)}
+  function round(col){return line("M80 152 Q107 168 134 152",col,6)}
+  function mandarin(col){return '<path d="M86 150 Q107 160 128 150 L127 160 Q107 169 87 160Z" fill="'+col+'" stroke="'+I+'" stroke-width="3.5" stroke-linejoin="round"/>'
+    +line("M107 166 V210",I,3.5)
+    +[176,190].map(function(y){return line("M99 "+y+" H115",col,4.5)+'<circle cx="107" cy="'+y+'" r="3.2" fill="'+col+'" stroke="'+I+'" stroke-width="2"/>'}).join("")}
+  function vneck(col){return '<path d="M84 152 L107 184 L130 152" fill="'+col+'" stroke="'+I+'" stroke-width="3.5" stroke-linejoin="round"/>'}
+  function buttons(col,ys){return (ys||[176,190]).map(function(y){return '<circle cx="107" cy="'+y+'" r="4" fill="'+col+'" stroke="'+I+'" stroke-width="2.5"/>'}).join("")}
+  function star(cx,cy,r,col){var p=[];for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*0.45:r;p.push((cx+Math.cos(a)*rr).toFixed(1)+" "+(cy+Math.sin(a)*rr).toFixed(1))}
+    return '<path d="M'+p.join(" L")+'Z" fill="'+col+'" stroke="'+I+'" stroke-width="2" stroke-linejoin="round"/>'}
+  var g="";
+  switch(k){
+  case "newyear":g=torso("#e07a4f")+round("#f3d9a4")+hem("#f3d9a4")+star(107,178,7,"#f6c453")+star(84,192,5,"#f6c453")+star(130,192,5,"#f6c453");break;
+  case "cny":g=torso("#c0392b")+mandarin("#f0c060")+hem("#f0c060")
+    +'<rect x="125" y="170" width="18" height="18" rx="2" transform="rotate(45 134 179)" fill="#f0c060" stroke="'+I+'" stroke-width="2.5"/>'
+    +'<text x="134" y="185" font-size="14" font-weight="900" fill="#b03a30" text-anchor="middle" font-family="\'Noto Sans TC\',sans-serif">福</text>';break;
+  case "lantern":g=torso("#f2c4d4")+mandarin("#b04a6b")+hem("#b04a6b")
+    +'<ellipse cx="134" cy="184" rx="9" ry="10" fill="#e0504a" stroke="'+I+'" stroke-width="2.5"/>'+line("M134 172 V174 M134 194 V199","#e0a83c",3);break;
+  case "children":g=torso("#fffaf0")+'<path d="M66 150 Q107 166 148 150 L140 176 L107 168 L74 176Z" fill="#5d9db8" stroke="'+I+'" stroke-width="3.5" stroke-linejoin="round"/>'
+    +line("M76 156 Q107 170 138 156","#fffaf0",3)+'<path d="M100 170 L114 170 L111 186 L107 190 L103 186Z" fill="#e0504a" stroke="'+I+'" stroke-width="2.5" stroke-linejoin="round"/>'+hem("#5d9db8");break;
+  case "qingming":g=torso("#a8c79f")+vneck("#4a7c59")+hem("#4a7c59")
+    +'<path d="M128 186 Q134 172 146 172 Q144 186 130 190Z" fill="#4a7c59" stroke="'+I+'" stroke-width="2.5" stroke-linejoin="round"/>';break;
+  case "mothers":g=torso("#f2c4d4")+round("#fffaf0")
+    +'<path d="M54 198 Q62 208 70 200 Q78 210 86 202 Q94 212 102 203 Q110 212 118 203 Q126 212 134 202 Q142 210 150 200 Q156 206 160 198" stroke="#b85c7e" stroke-width="4" fill="none" stroke-linecap="round"/>'
+    +'<path d="M107 192 C96 184 99 175 107 180 C115 175 118 184 107 192Z" fill="#e05a7e" stroke="'+I+'" stroke-width="2.5"/>';break;
+  case "dragonboat":g=torso("#7fb6d9")+round("#2e7d64")
+    +'<path d="M54 196 Q62 188 70 196 Q78 204 86 196 Q94 188 102 196 Q110 204 118 196 Q126 188 134 196 Q142 204 150 196 Q156 190 160 196" stroke="#2e7d64" stroke-width="5" fill="none" stroke-linecap="round"/>';break;
+  case "fathers":g=torso("#cfe3f0")+'<path d="M88 150 L100 164 L107 152 L114 164 L126 150" fill="#fffaf0" stroke="'+I+'" stroke-width="3.5" stroke-linejoin="round"/>'
+    +'<path d="M128 176 H146 V188 H128Z" fill="none" stroke="#3d6b8a" stroke-width="3" stroke-linejoin="round"/>'+hem("#3d6b8a");break;
+  case "zhongyuan":g=torso("#c9bfe0")+mandarin("#7a6a9c")+hem("#7a6a9c")
+    +[0,72,144,216,288].map(function(d){var a=d*Math.PI/180;return '<circle cx="'+(134+Math.cos(a)*5).toFixed(1)+'" cy="'+(182+Math.sin(a)*5).toFixed(1)+'" r="4" fill="#f2d7dc" stroke="'+I+'" stroke-width="1.8"/>'}).join("")
+    +'<circle cx="134" cy="182" r="2.5" fill="#e0b45c"/>';break;
+  case "midautumn":g=torso("#3d5a80")+mandarin("#f0b84a")+hem("#f0b84a")
+    +'<path d="M140 172 A10 10 0 1 0 140 192 A8 8 0 1 1 140 172Z" fill="#f0b84a" stroke="'+I+'" stroke-width="2.5"/>';break;
+  case "teachers":g=torso("#a77a55")+vneck("#f3d9a4")+hem("#f3d9a4")
+    +'<path d="M124 178 L134 182 L144 178 V194 L134 198 L124 194Z" fill="#fffaf0" stroke="'+I+'" stroke-width="2.5" stroke-linejoin="round"/>'+line("M134 182 V198",I,2);break;
+  case "national":g=torso("#2e5a8a")+round("#fffaf0")+hem("#fffaf0")
+    +'<path d="M66 156 L150 200" stroke="'+I+'" stroke-width="13" stroke-linecap="round"/><path d="M66 156 L150 200" stroke="#c2514a" stroke-width="8" stroke-linecap="round"/>'
+    +[0,72,144,216,288].map(function(d){var a=(d-90)*Math.PI/180;return '<circle cx="'+(84+Math.cos(a)*5).toFixed(1)+'" cy="'+(190+Math.sin(a)*5).toFixed(1)+'" r="4" fill="#f6dbe4" stroke="'+I+'" stroke-width="1.8"/>'}).join("")
+    +'<circle cx="84" cy="190" r="2.4" fill="#e0b45c"/>';break;
+  case "halloween":g=torso("#6b4a8a")+vneck("#e07a2e")+hem("#e07a2e")
+    +[174,190].map(function(y){return '<circle cx="107" cy="'+y+'" r="5" fill="#e07a2e" stroke="'+I+'" stroke-width="2.5"/>'+line("M107 "+(y-5)+" V"+(y-8),"#4a7c59",2.5)}).join("");break;
+  case "dongzhi":g=torso("#7fb6d9")+round("#fffaf0")
+    +line("M54 178 Q107 192 160 178","#fffaf0",4)+line("M54 190 Q107 204 160 190","#fffaf0",4)
+    +'<path d="M54 200 Q107 214 160 200" stroke="#fffaf0" stroke-width="7" stroke-dasharray="2 7" fill="none" stroke-linecap="round"/>';break;
+  case "xmas":g=torso("#c2514a")
+    +'<path d="M78 151 Q107 170 136 151" stroke="'+I+'" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M78 151 Q107 170 136 151" stroke="#fffaf0" stroke-width="9" fill="none" stroke-linecap="round"/>'
+    +'<path d="M55 186 Q107 199 159 186" stroke="'+I+'" stroke-width="11" fill="none"/>'
+    +'<rect x="98" y="185" width="18" height="13" rx="2" fill="#f0b84a" stroke="'+I+'" stroke-width="2.5"/><rect x="104" y="189" width="6" height="5" fill="#3a3630"/>'
+    +'<path d="M54 202 Q107 217 160 202" stroke="'+I+'" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M54 202 Q107 217 160 202" stroke="#fffaf0" stroke-width="8" fill="none" stroke-linecap="round"/>'
+    +buttons("#fffaf0",[172]);break;
+  case "eve":g=torso("#2e3a6b")+vneck("#e8b13c")+hem("#e8b13c")+buttons("#e8b13c",[190])
+    +star(80,180,4.5,"#e8b13c")+star(140,176,4.5,"#e8b13c")+star(128,196,3.5,"#fffaf0")+star(88,198,3.5,"#fffaf0");break;
+  default:return "";
+  }
+  return '<g data-fit="neck">'+g+"</g>";
+}
+/* 原本沒有帽子的節慶，套裝補一頂（戴了商店帽子或皇冠階段不畫） */
+function festExtraHat(k){
+  var I="#3a3630",so=' stroke="'+I+'" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"';
+  function plum(cx,cy,col){return [0,72,144,216,288].map(function(d){var a=(d-90)*Math.PI/180;
+    return '<circle cx="'+(cx+Math.cos(a)*5).toFixed(1)+'" cy="'+(cy+Math.sin(a)*5).toFixed(1)+'" r="4" fill="'+col+'" stroke="'+I+'" stroke-width="1.8"/>'}).join("")
+    +'<circle cx="'+cx+'" cy="'+cy+'" r="2.4" fill="#e0b45c"/>'}
+  var g="";
+  switch(k){
+  case "lantern":g='<path d="M76 52 Q107 30 138 52" stroke="'+I+'" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M76 52 Q107 30 138 52" stroke="#b04a6b" stroke-width="6" fill="none" stroke-linecap="round"/>'
+    +'<ellipse cx="124" cy="34" rx="9" ry="10" fill="#e0504a"'+so+'/><path d="M124 46 V54" stroke="#e0a83c" stroke-width="3" stroke-linecap="round"/>';break;
+  case "fathers":g='<path d="M78 52 Q78 24 108 22 Q136 24 140 46 Q154 48 158 56 Q128 60 78 52Z" fill="#3d6b8a"'+so+'/>'
+    +'<path d="M84 46 Q110 52 138 46" stroke="#2e526b" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="108" cy="24" r="4" fill="#2e526b"/>';break;
+  case "zhongyuan":g='<ellipse cx="104" cy="40" rx="34" ry="15" fill="#9d8fc4"'+so+'/><path d="M78 50 Q107 58 134 50" stroke="'+I+'" stroke-width="4" fill="none" stroke-linecap="round"/>'+plum(122,36,"#f2d7dc");break;
+  case "teachers":g='<path d="M80 52 Q78 22 107 20 Q136 22 134 52 Q107 58 80 52Z" fill="#7c5a36"'+so+'/>'
+    +'<path d="M81 44 Q107 50 133 44" stroke="#f3d9a4" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="107" cy="18" r="6" fill="#7c5a36"'+so+'/>';break;
+  case "national":g='<ellipse cx="104" cy="40" rx="34" ry="15" fill="#2e5a8a"'+so+'/><path d="M78 50 Q107 58 134 50" stroke="'+I+'" stroke-width="4" fill="none" stroke-linecap="round"/>'
+    +'<path d="M104 25 V18" stroke="'+I+'" stroke-width="4" stroke-linecap="round"/>'+plum(124,38,"#f6dbe4");break;
+  case "dongzhi":g='<path d="M78 52 Q78 18 107 16 Q136 18 136 52Z" fill="#7fb6d9"'+so+'/>'
+    +'<rect x="74" y="42" width="66" height="14" rx="6" fill="#fffaf0"'+so+'/><path d="M86 44 V54 M98 44 V54 M110 44 V54 M122 44 V54" stroke="#c9dfe8" stroke-width="3"/>'
+    +'<circle cx="107" cy="14" r="9" fill="#fffaf0"'+so+'/>';break;
+  default:return "";
+  }
+  return '<g data-fit="head">'+g+"</g>";
+}
 var PET_FIT_REF={head:[107,62],eyes:[107,94],nose:[107,118],neck:[107,150]};
 var PET_FIT={
  coral:{head:[106,56,.9],eyes:[104,90,.78],nose:[78,114,.7],neck:[110,150,1]},
@@ -338,16 +426,19 @@ function petFitWrap(id,kind,svg){
   return t&&svg?'<g transform="'+t+'">'+svg+"</g>":svg;
 }
 window.petFitWrap=petFitWrap;
-function evoLayer(stage,petId){
-  /* 節慶期間全站免費穿節慶造型；節慶過後只有在商店買下並穿上的造型才會出現 */
-  var fest=window.__festAccessory||(typeof window.__petFestOutfit==="function"?window.__petFestOutfit():null)||null;
-  var xmas=document.documentElement.classList.contains("xmas")||fest==="xmas";
+function evoLayer(stage,petId,festOnly){
+  /* 節慶期間全站免費穿節慶套裝；節慶過後只有在商店買下並穿上的套裝才會出現。
+     festOnly：只畫某個節慶套裝（商店圖示用） */
+  var fest=festOnly||window.__festAccessory||(typeof window.__petFestOutfit==="function"?window.__petFestOutfit():null)||null;
+  var xmas=festOnly?festOnly==="xmas":(document.documentElement.classList.contains("xmas")||fest==="xmas");
   if(stage<=0&&!xmas&&!fest)return "";
+  if(festOnly)stage=0;
   var parts="";
   /* 已經戴上商店買的帽子：節慶帽、皇冠就不再疊上去 */
-  var headTaken=typeof window.__petHeadTaken==="function"&&window.__petHeadTaken();
+  var headTaken=!festOnly&&typeof window.__petHeadTaken==="function"&&window.__petHeadTaken();
   var hatOK=stage<4&&!headTaken;
-  if(stage>=2&&!xmas&&!(fest&&/^(cny|dongzhi|eve)$/.test(fest))){ /* 圍巾（節慶圍巾會蓋過，就不重畫） */
+  var suitOn=xmas||(fest&&FEST_SUIT_KEYS.indexOf(fest)>=0);
+  if(stage>=2&&!suitOn){ /* 圍巾（穿節慶套裝時由衣服取代） */
     parts+='<g data-fit="neck"><path d="M58 148 Q107 166 156 148 L152 166 Q107 182 62 166 Z" fill="#e07a4f" stroke="#3a3630" stroke-width="4.5" stroke-linejoin="round"/>'
       +'<path d="M138 160 L146 188 L132 192 L126 166 Z" fill="#d96a3f" stroke="#3a3630" stroke-width="4" stroke-linejoin="round"/>'
       +'<path d="M66 156 Q107 170 148 156" stroke="#ffd9a8" stroke-width="4" fill="none" stroke-linecap="round"/></g>';
@@ -365,19 +456,18 @@ function evoLayer(stage,petId){
     parts+='<g><path d="M178 150 L200 96" stroke="#8a5a3b" stroke-width="7" stroke-linecap="round"/>'
       +'<path class="evo-spark" d="M202 66 l6 13 14 2 -10 10 2.4 14 -12.4 -6.6 -12.4 6.6 2.4 -14 -10 -10 14 -2 Z" fill="#f0b84a" stroke="#3a3630" stroke-width="3.5" stroke-linejoin="round"/></g>';
   }
-  if(xmas){ /* 聖誕季：紅圍巾（蓋過進化圍巾）＋聖誕帽；皇冠階段保留皇冠不疊帽 */
-    parts+='<g data-fit="neck"><path d="M58 148 Q107 166 156 148 L152 166 Q107 182 62 166 Z" fill="#bf5348" stroke="#3a3630" stroke-width="4.5" stroke-linejoin="round"/>'
-      +'<path d="M138 160 L146 190 L131 194 L126 166 Z" fill="#b94a44" stroke="#3a3630" stroke-width="4" stroke-linejoin="round"/>'
-      +'<path d="M66 155 Q107 169 148 155 M64 162 Q107 176 150 162" stroke="#f3d9a4" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
-      +'<path d="M133 186 L144 183 M134 191 L145 188" stroke="#f3d9a4" stroke-width="3" stroke-linecap="round"/></g>';
+  if(xmas){ /* 聖誕季：聖誕大衣＋聖誕帽；戴了別的帽子或皇冠階段就不疊帽 */
+    parts+=festGarment("xmas");
     if(hatOK){
       parts+='<g data-fit="head"><path d="M74 48 Q80 14 116 9 Q144 6 154 28 Q138 31 134 46 Q102 56 74 48 Z" fill="#c2514a" stroke="#3a3630" stroke-width="4.5" stroke-linejoin="round"/>'
         +'<rect x="70" y="41" width="68" height="15" rx="7.5" transform="rotate(-4 104 48)" fill="#fffaf0" stroke="#3a3630" stroke-width="4"/>'
         +'<circle cx="155" cy="29" r="10" fill="#fffaf0" stroke="#3a3630" stroke-width="4"/></g>';
     }
   }
-  if(fest&&fest!=="xmas"){ /* 節慶配件：姊姊本體不變，只疊加配件；皇冠階段不疊帽子 */
+  if(fest&&fest!=="xmas"){ /* 節慶套裝：衣服＋帽子＋配件；皇冠階段不疊帽子 */
     var INK2="#3a3630";
+    parts+=festGarment(fest);
+    if(hatOK)parts+=festExtraHat(fest);
     function festScarf(main,trim){
       return '<g data-fit="neck"><path d="M58 148 Q107 166 156 148 L152 166 Q107 182 62 166 Z" fill="'+main+'" stroke="'+INK2+'" stroke-width="4.5" stroke-linejoin="round"/>'
         +'<path d="M138 160 L146 190 L131 194 L126 166 Z" fill="'+main+'" stroke="'+INK2+'" stroke-width="4" stroke-linejoin="round"/>'
@@ -401,7 +491,6 @@ function evoLayer(stage,petId){
         +'<circle cx="107" cy="6" r="7" fill="#d99a2b" stroke="'+INK2+'" stroke-width="3.5"/></g>';
       parts+=festPin('<path d="M0 -13 l3.4 7 7.6 1 -5.5 5.3 1.3 7.5 -6.8 -3.6 -6.7 3.6 1.3 -7.5 -5.5 -5.3 7.6 -1Z" fill="#d99a2b" stroke="'+INK2+'" stroke-width="3" stroke-linejoin="round"/>');
     }else if(fest==="cny"){
-      parts+=festScarf("#b03a30","#f3d9a4");
       if(hatOK)parts+='<g data-fit="head"><path d="M78 40 Q84 22 107 22 Q130 22 136 40 Q122 48 107 44 Q92 48 78 40 Z" fill="#f0b84a" stroke="'+INK2+'" stroke-width="4.5" stroke-linejoin="round"/>'
         +'<ellipse cx="107" cy="26" rx="13" ry="7" fill="#f7d9a0" stroke="'+INK2+'" stroke-width="3.5"/></g>';
     }else if(fest==="lantern"){
@@ -474,13 +563,11 @@ function evoLayer(stage,petId){
         +'<circle cx="-5" cy="0" r="2.4" fill="'+INK2+'"/><circle cx="5" cy="0" r="2.4" fill="'+INK2+'"/>'
         +'<path d="M-6 7 Q0 11 6 7" stroke="'+INK2+'" stroke-width="3" fill="none" stroke-linecap="round"/>');
     }else if(fest==="dongzhi"){
-      parts+=festScarf("#f2d7dc","#ffffff");
       parts+=festPin('<path d="M-16 -2 H16 Q14 13 0 14 Q-14 13 -16 -2 Z" fill="#5d9db8" stroke="'+INK2+'" stroke-width="3.5" stroke-linejoin="round"/>'
         +'<circle cx="-8" cy="-6" r="6.5" fill="#ffffff" stroke="'+INK2+'" stroke-width="3"/>'
         +'<circle cx="3" cy="-8" r="7" fill="#f2c4d4" stroke="'+INK2+'" stroke-width="3"/>'
         +'<circle cx="11" cy="-4" r="5.5" fill="#ffffff" stroke="'+INK2+'" stroke-width="3"/>');
     }else if(fest==="eve"){
-      parts+=festScarf("#2e3a6b","#e8b13c");
       if(hatOK)parts+='<g data-fit="head"><path d="M86 44 L107 4 L128 44 Q107 52 86 44 Z" fill="#2e3a6b" stroke="'+INK2+'" stroke-width="4.5" stroke-linejoin="round"/>'
         +'<path d="M107 16 l2.6 5.4 5.9.8 -4.3 4.1 1 5.8 -5.2 -2.8 -5.2 2.8 1 -5.8 -4.3 -4.1 5.9 -.8Z" fill="#e8b13c"/>'
         +'<circle cx="107" cy="6" r="7" fill="#e8b13c" stroke="'+INK2+'" stroke-width="3.5"/></g>';
@@ -494,6 +581,7 @@ function evoLayer(stage,petId){
       +'<circle cx="'+(107-r*0.72)+'" cy="'+(114+r*0.72)+'" r="4" fill="#7fb6d9"/></g>';
   }
   parts=parts.replace(/<g data-fit="(head|neck)">/g,function(m,k){
+    if(festOnly)return k==="head"?'<g transform="translate(0 92)">':"<g>"; /* 商店圖示：帽子疊在衣服正上方 */
     var t=petFitT(petId,k);return t?'<g transform="'+t+'">':"<g>";
   });
   return '<svg class="evo-layer" viewBox="0 0 214 226" aria-hidden="true" focusable="false">'
@@ -712,7 +800,9 @@ window.award=function(xp,coins,stars,label,quiet){
       var ns=EVO_STAGES[after.stage+1];
       $("levelupText").textContent=profile.name+"，"+profile.pet.name+"現在是 Lv."+after.level+"「"+after.title+"」："+
         EVO_STAGES[after.stage].gain+"。"+
-        (ns?"再 "+(xpForLevel(ns.lv)-petState.xp)+" 經驗值，就能進化成「"+ns.name+"」！":"已經是最終型態了！");
+        (ns?"再 "+(xpForLevel(ns.lv)-petState.xp)+" 經驗值，就能進化成「"+ns.name+"」！"
+          :after.level>=30?"滿級了！到小怪獸面板的「我的怪獸們」，可以用 500 顆星星領養新怪獸，重新培養。"
+          :"已經是最終型態了！繼續練到 Lv.30 滿級，就能領養新怪獸。");
       $("levelup").classList.remove("hidden");
       confetti();
     };

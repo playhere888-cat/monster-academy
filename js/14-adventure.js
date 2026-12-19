@@ -129,8 +129,8 @@ var FEST_OUTFIT_IDS=["newyear","cny","lantern","children","qingming","mothers","
   "zhongyuan","midautumn","teachers","national","halloween","dongzhi","xmas","eve"];
 if(typeof FEST==="object")FEST_OUTFIT_IDS.forEach(function(k){
   if(!FEST[k])return;
-  SHOP_ITEMS.push({id:"fest-"+k,fest:k,name:FEST[k].name+"造型",slot:"fest",slotName:"節慶造型",price:15,
-    desc:"節慶期間免費穿，過節後可以買來收藏",color:FEST[k].a||"#c2514a"});
+  SHOP_ITEMS.push({id:"fest-"+k,fest:k,name:FEST[k].name+"套裝",slot:"fest",slotName:"節慶套裝",price:15,
+    desc:"衣服＋帽子＋小配件一整套，節慶期間免費穿",color:FEST[k].a||"#c2514a"});
 });
 function shopMonthNow(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)}
 function shopReleased(it){return !it.month||it.month<=shopMonthNow()}
@@ -392,6 +392,11 @@ var SHOP_VB={"star-cap":"52 14 110 72","party-hat":"74 -10 66 76","explorer-hat"
   "heart-locket":"62 132 90 52","paintbrush":"158 74 56 106","telescope":"154 72 62 118","bubbles":"162 50 54 132",
   "fish-bowl":"6 180 50 46","bee":"6 176 46 40","snail":"4 186 54 40"};
 function shopIcon(item){
+  /* 節慶套裝：畫出整套衣服、帽子和配件 */
+  if(item.fest&&typeof evoLayer==="function"){
+    var suit=evoLayer(0,"",item.fest).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");
+    if(suit)return '<svg viewBox="40 92 134 130" aria-hidden="true" focusable="false">'+suit+"</svg>";
+  }
   if(!item.fest){
     var real=shopOverlayArt(item.id==="cape"?"cape-back":item.id);
     if(real)return '<svg viewBox="'+(SHOP_VB[item.id]||"0 0 214 226")+'" aria-hidden="true" focusable="false">'+real+"</svg>";
@@ -612,7 +617,7 @@ function renderShop(){
   var forSale=SHOP_ITEMS.filter(function(it){return shopReleased(it)&&p.shop.owned.indexOf(it.id)<0});
   var newCount=forSale.filter(shopIsNew).length;
   if(shopFilter==="new"&&!newCount)shopFilter="all";
-  var filters=(newCount?[["new","本月新品"]]:[]).concat([["all","全部"],["head","帽子"],["face","臉上"],["body","身上"],["fun","搞怪零件"],["pal","小夥伴"],["fest","節慶造型"]]);
+  var filters=(newCount?[["new","本月新品"]]:[]).concat([["all","全部"],["head","帽子"],["face","臉上"],["body","身上"],["fun","搞怪零件"],["pal","小夥伴"],["fest","節慶套裝"]]);
   var items=forSale.filter(function(it){
     return shopFilter==="all"||(shopFilter==="new"?shopIsNew(it):it.slot===shopFilter);
   });

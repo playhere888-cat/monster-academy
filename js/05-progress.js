@@ -396,7 +396,12 @@ var x=a.split("-"),y=b.split("-");return x[0]-y[0]||x[1]-y[1]||x[2]-y[2];
 return out;
 }
 var ps=data.petState||{};
-petState={xp:num(ps.xp),coins:num(ps.coins),stars:num(ps.stars),fed:num(ps.fed),welcomed:true};
+/* 每隻培養過的怪獸各自的經驗值（29 號檔，2026-12-19）；舊存檔沒有就由 29 號檔補上目前這隻 */
+var roster={};
+if(ps.roster&&typeof ps.roster==="object")Object.keys(ps.roster).slice(0,12).forEach(function(k){
+if(/^[a-z]{2,12}$/.test(k))roster[k]=num(ps.roster[k]);
+});
+petState={xp:num(ps.xp),coins:num(ps.coins),stars:num(ps.stars),fed:num(ps.fed),welcomed:true,roster:roster};
 stageProgress={};
 if(data.stageProgress&&typeof data.stageProgress==="object"){
 Object.keys(data.stageProgress).slice(0,60).forEach(function(k){

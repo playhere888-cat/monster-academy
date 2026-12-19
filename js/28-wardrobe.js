@@ -5,7 +5,7 @@
    狀態沿用 plusState().shop（owned／equipped），不新增存檔欄位。 */
 (function(){
 if(typeof plusState!=="function"||typeof SHOP_ITEMS==="undefined")return;
-var SLOTS=[["head","帽子架"],["face","臉上小物"],["body","衣服和披風"],["fun","搞怪零件"],["pal","小夥伴"],["fest","節慶造型"]];
+var SLOTS=[["head","帽子架"],["face","臉上小物"],["body","衣服和披風"],["fun","搞怪零件"],["pal","小夥伴"],["fest","節慶套裝"]];
 var ROOM_ART='<svg class="wr-deco" viewBox="0 0 360 150" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false">'
  +'<path d="M0 14 Q45 34 90 14 Q135 34 180 14 Q225 34 270 14 Q315 34 360 14" stroke="#c98c55" stroke-width="2.5" fill="none"/>'
  +[22,67,112,157,202,247,292,337].map(function(x,i){
