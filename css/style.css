@@ -2642,3 +2642,6 @@ footer .foot-notes .slogan-note a{color:#ffe1a0;font-weight:900;text-decoration:
 /* 家長專區「聯絡我們」卡片：內層留言表單去掉外框 */
 #contactBox .contact-in,body.parent-page #parents #contactBox .contact-in{border:0;box-shadow:none;background:transparent;padding:6px 2px 2px;margin:0}
 footer .foot-notes .slogan-note .nb{display:inline-block}
+
+/* 展開後不顯示「收起」按鈕（2026-12-19） */
+.fold:not(.folded)>.fold-toggle{display:none!important}

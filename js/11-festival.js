@@ -517,7 +517,7 @@ window.__renderCalendar=function(){
   });
   html+="</div>";
   if(more>0)html+='<div class="cal-more"><button class="btn ghost" id="calMore" type="button" aria-expanded="'+calShowAll+'">'
-    +(calShowAll?"收起，只看最近 3 個月":"看全年（還有 "+more+" 項）")+'</button></div>';
+    +(calShowAll?"只看最近 3 個月":"看全年（還有 "+more+" 項）")+'</button></div>';
   box.innerHTML=html;
   var btn=document.getElementById("calMore");
   if(btn)btn.onclick=function(){

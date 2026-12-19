@@ -1056,7 +1056,7 @@ $("wsDownload").addEventListener("click",function(){
     nav.style.marginBottom=open?(before-nav.offsetHeight)+"px":"";
     toggle.setAttribute("aria-expanded",open?"true":"false");
     var current=box.querySelector("a.nav-more.on");
-    text.textContent=open?"收起":current?"更多・目前在"+current.textContent.trim():"更多";
+    text.textContent=current?"更多・目前在"+current.textContent.trim():"更多";
   }
   function isOpen(){return !box.classList.contains("nav-collapsed")}
   toggle.addEventListener("click",function(){setOpen(!isOpen())});
@@ -1083,7 +1083,7 @@ $("wsDownload").addEventListener("click",function(){
     sec.classList.toggle("folded",!open);
     btn.classList.toggle("solid",!open);btn.classList.toggle("ghost",open);
     btn.setAttribute("aria-expanded",open?"true":"false");
-    btn.querySelector(".fold-text").textContent=open?"收起":btn.dataset.openText;
+    btn.querySelector(".fold-text").textContent=btn.dataset.openText;
   }
   function openFromHash(hash){
     var id=String(hash||"").slice(1);
