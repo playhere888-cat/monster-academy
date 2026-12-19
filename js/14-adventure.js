@@ -956,7 +956,7 @@ function worldBoardHTML(list,g,next,frag,total,pct){
   var cells=[{kind:"start",label:"起點",sub:"出發！"}];
   list.forEach(function(s,i){
     cells.push({kind:"place",s:s});
-    if(i<list.length-1)cells.push(i%2?{kind:"rest",label:"休息站",sub:"喘口氣"}:{kind:"frag",label:"碎片格",sub:"★ 收集碎片"});
+    if(i<list.length-2)cells.push(i%2?{kind:"rest",label:"休息站",sub:"喘口氣"}:{kind:"frag",label:"碎片格",sub:"★ 收集"});
   });
   cells.push({kind:"goal",label:"飛船起飛",sub:frag>=total?"修好了！":"碎片 "+frag+" / "+total});
   /* 棋盤外圈位置（4x4 外圈共 12 格，超過就往內圈排） */
