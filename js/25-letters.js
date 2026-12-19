@@ -318,7 +318,7 @@ function renderChild(){
  var u=unread().length;
  if(mailBtn){
   mailBtn.hidden=!letters.length;
-  mailBtn.innerHTML='<span class="btn-ic" aria-hidden="true">'+envelopeSVG()+'</span>敲敲話信箱'+(u?'<span class="ltr-badge">'+u+' 封未讀</span>':"");
+  mailBtn.innerHTML='<span class="btn-ic" aria-hidden="true">'+envelopeSVG()+'</span><span>敲敲話信箱<br><small>'+(u?u+' 封未讀':'重看家長的信')+'</small></span>';
  }
  var pill=$("petPill");
  if(pill){

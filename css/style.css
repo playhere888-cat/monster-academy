@@ -2806,3 +2806,7 @@ html.xmas .wr-card,html.fest-on .wr-card{background:#fffaf0}
  .shop-price{margin-bottom:6px;font-size:14px}
  .shop-btns .btn{min-height:44px;font-size:15px}
 }
+
+.pet-panel .btn:not(#ppChange){height:92px;min-height:92px;margin-top:10px}
+.pet-panel #ppChange{height:56px;min-height:56px;margin-top:10px}
+.pet-panel .btn small{white-space:nowrap}

@@ -219,7 +219,7 @@ renderPet=function(){
   if(!profile.pet)return;
   var info=levelInfo(petState.xp);
   if(btn)btn.innerHTML='<span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-paw"/></svg></span><span>我的怪獸們<br><small>'
-    +(info.level>=MAX_LV?"滿級了！★"+PRICE+" 領養新怪獸":"Lv."+MAX_LV+" 滿級後可領養新怪獸")+"</small></span>";
+    +(info.level>=MAX_LV?"滿級了！★"+PRICE+" 領養新怪獸":"滿級後領養新怪獸")+"</small></span>";
   var t=$("ppXpText"),n=$("evoNext");
   if(info.level>=MAX_LV){
     $("pillLevel").textContent="Lv."+MAX_LV+" 滿級";
