@@ -1,0 +1,66 @@
+"use strict";
+/* ═══ 搬家到新網址（Render）═══
+   舊網址（github.io）頂端顯示「帶著進度搬家」：把進度碼放在新網址的 # 後面
+   （# 後面的內容不會傳到伺服器）。新網址讀到 #move= 就寫入存檔、清掉網址再重新載入，
+   由 21 號檔照平常方式還原。舊網址保留，舊的主畫面捷徑一樣能用。 */
+(function(){
+  var NEW_ORIGIN="https://monster-academy.onrender.com";
+  var KEY="monster-academy-progress-v1";
+  var host=location.hostname;
+  var isOld=/github\.io$/.test(host)||!!window.__forceMoveSource;
+  var isNew=location.origin===NEW_ORIGIN||window.__forceMoveTarget;
+
+  /* ── 新網址：接收進度 ── */
+  var m=/^#move=(.+)$/.exec(location.hash||"");
+  if(m&&(isNew||!isOld)){
+    var code="";
+    try{code=decodeURIComponent(m[1])}catch(e){}
+    try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+    var ok=false;
+    try{var d=decodeProgress(code);ok=!!(d&&d.profile&&d.profile.name&&d.profile.petId)}catch(e){}
+    if(!ok){toast("搬家用的進度碼不完整，請回舊網址再按一次搬家");return}
+    var cur=null;try{cur=localStorage.getItem(KEY)}catch(e){}
+    if(cur&&cur!==code&&!confirm("這個網址已經有一份進度。要改用舊網址帶來的進度（"
+      +d.profile.name+"）嗎？\n按「取消」會保留這裡原本的進度。"))return;
+    try{
+      if(cur&&cur!==code)localStorage.setItem(KEY+"-backup",cur);
+      localStorage.setItem(KEY,code);
+      sessionStorage.setItem("maMovedIn","1");
+    }catch(e){toast("瀏覽器不允許存檔，請改用家長專區的進度碼貼上還原");return}
+    location.reload();
+    return;
+  }
+  if(isNew){
+    var moved=false;try{moved=sessionStorage.getItem("maMovedIn")==="1";sessionStorage.removeItem("maMovedIn")}catch(e){}
+    if(moved)setTimeout(function(){
+      alert("搬家完成！進度都帶過來了。\n\n記得把這個新網址加到主畫面：Safari 下方的「分享」→「加入主畫面」。");
+    },800);
+    return;
+  }
+  if(!isOld)return;
+
+  /* ── 舊網址：顯示搬家提示 ── */
+  function build(){
+    if(document.getElementById("moveHost"))return;
+    var bar=document.createElement("div");
+    bar.id="moveHost";bar.className="move-host";bar.setAttribute("role","region");bar.setAttribute("aria-label","網站搬家");
+    bar.innerHTML='<div class="move-in"><b>怪獸學院搬新家了！</b>'
+      +'<span>新網址：monster-academy.onrender.com。按下面的按鈕，進度會一起帶過去。</span>'
+      +'<div class="move-btns"><a class="btn solid" id="moveGo" href="'+NEW_ORIGIN+'/">帶著進度搬過去</a>'
+      +'<button class="btn ghost" type="button" id="moveLater">之後再說</button></div></div>';
+    document.body.insertBefore(bar,document.body.firstChild);
+    document.getElementById("moveGo").onclick=function(e){
+      var code="";
+      try{
+        if(!window.__previewMode&&typeof profile!=="undefined"&&profile.name&&profile.pet)code=encodeProgress();
+        else code=localStorage.getItem(KEY)||"";
+      }catch(err){}
+      this.href=NEW_ORIGIN+"/"+(code?"#move="+encodeURIComponent(code):"");
+    };
+    document.getElementById("moveLater").onclick=function(){
+      bar.remove();try{sessionStorage.setItem("maMoveLater","1")}catch(e){}
+    };
+  }
+  var later=false;try{later=sessionStorage.getItem("maMoveLater")==="1"}catch(e){}
+  if(!later)build();
+})();

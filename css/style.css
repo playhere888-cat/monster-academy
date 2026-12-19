@@ -2625,3 +2625,10 @@ footer .foot-copy b{font-size:14.5px}
   .wd-tag{left:74px}
   .wd-path:before{left:39px}
 }
+
+/* ── 搬家提示（只在舊網址顯示） ── */
+.move-host{background:#fff3da;border-bottom:3px solid #e8cf9e;padding:12px 16px;position:relative;z-index:50}
+.move-in{max-width:760px;margin:0 auto;display:grid;gap:6px;color:#6b4513;font-weight:700}
+.move-in b{font-size:18px;color:#a84a28}
+.move-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.move-btns .btn{min-height:44px}

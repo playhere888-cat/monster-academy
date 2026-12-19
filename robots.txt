@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://playhere888-cat.github.io/monster-academy/sitemap.xml
+Sitemap: https://monster-academy.onrender.com/sitemap.xml

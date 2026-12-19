@@ -1,8 +1,8 @@
 # 怪獸學院
 
-國小 1–6 年級免費課業複習網站：<https://playhere888-cat.github.io/monster-academy/>
+國小 1–6 年級免費課業複習網站：<https://monster-academy.onrender.com/>（舊網址 <https://playhere888-cat.github.io/monster-academy/> 保留，會提示帶進度搬家）
 
-純靜態網頁，不需要編譯，推上 `main` 後由 GitHub Pages 發布。
+純靜態網頁，不需要編譯，推上 `main` 後由 Render 與 GitHub Pages 同時發布。
 
 > **修改前請先抓 `main` 最新版。** 這個網站已拆成多個檔案，請勿用舊的單一 `index.html`（約 1.9 MB）整份覆蓋，否則選單、進度與護眼等修正會全部消失。
 
@@ -38,6 +38,7 @@
 | `js/24-layout-fit.js` | 版面自動調整：短文字放不下時縮小字體；右下角小怪獸會蓋住內容時自動收到旁邊 |
 | `js/25-letters.js` | 敲敲話：家長寫信給孩子，孩子上線時小怪獸通知有信、讀信與回心情；信件存在進度（`letters`） |
 | `js/26-auto-next.js` | 答對自動跳下一題（答錯仍停下來看解析） |
+| `js/27-move-host.js` | 搬家到新網址 monster-academy.onrender.com：舊網址顯示搬家提示，用網址 # 帶進度碼過去自動還原 |
 | `img/` | 插圖與圖示 |
 
 ## 修改時注意
