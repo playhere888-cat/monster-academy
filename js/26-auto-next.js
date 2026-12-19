@@ -52,3 +52,18 @@
   /* 題型樂園、弱點專練、試玩的作答區是動態產生的，出現時再接上 */
   new MutationObserver(function(){scan()}).observe(document.body,{childList:true,subtree:true});
 })();
+
+/* 獎勵總防線（2026-12-19）：同一種「完成／結算／達成」獎勵 3 秒內只發一次，
+   避免任何按鈕被連按或重複觸發時一直加經驗、金幣、星星。每題答對的小獎勵不受影響。 */
+(function(){
+  if(!window.award)return;
+  var inner=window.award,last={};
+  window.award=function(xp,coins,stars,label,quiet){
+    if(label&&/結算|完成|達成/.test(label)){
+      var k=label+"|"+xp+"|"+coins+"|"+stars,now=Date.now();
+      if(last[k]&&now-last[k]<3000)return;
+      last[k]=now;
+    }
+    return inner.apply(this,arguments);
+  };
+})();

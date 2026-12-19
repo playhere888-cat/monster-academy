@@ -545,7 +545,8 @@ function answer(i,btn){
   next.classList.remove("hidden");next.focus();
 }
 $("qNext").addEventListener("click",function(){
-  if(quizIdx<quizQs.length-1){quizIdx++;showQuestion()}else showResult();
+  if(quizIdx>=quizQs.length)return; /* 已經看過成績：同一回合不重複結算 */
+  if(quizIdx<quizQs.length-1){quizIdx++;showQuestion()}else{quizIdx=quizQs.length;showResult()}
 });
 $("qQuit").addEventListener("click",function(){
   $("quizPlay").classList.add("hidden");
