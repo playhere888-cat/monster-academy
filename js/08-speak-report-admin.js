@@ -446,7 +446,7 @@ function renderAnswerLog(){
   });
   $("ansCountLine").textContent=LS.answerLog.length
     ?"共記錄 "+LS.answerLog.length+" 題，符合篩選 "+rows.length+" 題"+
-      (rows.length>50?"，先顯示最近 50 題":"")+"。"
+      (rows.length>50?"，最多顯示最近 50 題":"")+"。點一題看答案與解析。"
     :"明細從現在開始記錄：孩子答完題，這裡就會出現每一題的對錯。";
   if(!rows.length){
     list.innerHTML='<div class="empty-note">'+(LS.answerLog.length
@@ -454,20 +454,25 @@ function renderAnswerLog(){
       :"還沒有作答明細。陪孩子完成一回合練習或挑戰，再回來這裡看。")+'</div>';
     return;
   }
-  list.innerHTML=rows.slice(0,50).map(function(a){
-    return '<div class="ans-item'+(a.right?"":" wrong")+'">'+
-      '<div class="ans-head"><span class="wi-subj">'+esc(a.subj)+'</span>'+
-      '<span class="wi-subj">'+esc(a.unit)+'</span>'+
-      (a.source?'<span class="wi-subj">'+esc(a.source)+'</span>':"")+
-      '<span class="ans-badge'+(a.right?"":" wrong")+'">'+(a.right?"答對":"答錯")+'</span>'+
-      '<span class="ans-time">'+fmtTime(a.t)+'</span></div>'+
-      '<p class="ans-q">'+esc(a.q)+'</p>'+
+  /* 精簡列表：一題一行（對錯、科目、題目），點開看答案與解析；先列 10 題 */
+  var shown=renderAnswerLog.more||10;
+  list.innerHTML=rows.slice(0,Math.min(shown,50)).map(function(a){
+    return '<details class="ans-item ans-row'+(a.right?"":" wrong")+'"><summary>'+
+      '<span class="ans-mark'+(a.right?"":" wrong")+'" aria-label="'+(a.right?"答對":"答錯")+'">'+(a.right?"✓":"✗")+'</span>'+
+      '<span class="ans-subj">'+esc(a.subj)+'</span>'+
+      '<span class="ans-qt">'+esc(a.q)+'</span>'+
+      '<span class="ans-time">'+fmtTime(a.t)+'</span></summary>'+
+      '<div class="ans-body"><p class="ans-q">'+esc(a.q)+'</p>'+
+      '<p class="ans-line">'+esc(a.unit)+(a.source?"・"+esc(a.source):"")+'</p>'+
       '<p class="ans-line">孩子的答案：<b class="'+(a.right?"correct":"given-wrong")+'">'+
         esc(a.given||"（未作答）")+'</b></p>'+
       (a.right?"":'<p class="ans-line">正確答案：<b class="correct">'+esc(a.correct||"")+'</b></p>')+
       (a.ex?'<p class="ans-ex">解析：'+esc(a.ex)+'</p>':"")+
-      '</div>';
-  }).join("");
+      '</div></details>';
+  }).join("")
+  +(rows.length>shown&&shown<50?'<button type="button" class="btn ghost ans-more">再看 '+Math.min(20,Math.min(rows.length,50)-shown)+' 題</button>':"");
+  var mb=list.querySelector(".ans-more");
+  if(mb)mb.onclick=function(){renderAnswerLog.more=shown+20;renderAnswerLog()};
 }
 function renderAdminStep1(){
   if(LS.parentCodeHash&&!parentUnlocked)return;

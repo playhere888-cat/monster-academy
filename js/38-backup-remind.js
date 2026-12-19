@@ -60,7 +60,8 @@ function pickFile(){
 window.backupFile=backupFile;
 
 /* 家長專區「保存進度」 */
-var codeBox=document.querySelector(".progress-code");
+var pcEl=document.getElementById("progressCode");
+var codeBox=(pcEl&&pcEl.closest&&pcEl.closest(".progress-code"))||document.querySelector(".progress-code");
 if(codeBox){
   var acts=codeBox.querySelector(".qactions");
   var row=document.createElement("div");row.className="qactions backup-row";
