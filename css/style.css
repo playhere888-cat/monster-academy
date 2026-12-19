@@ -2822,8 +2822,8 @@ html.xmas .wr-card,html.fest-on .wr-card{background:#fffaf0}
 @media(max-width:480px){.ws-cell{width:52px;height:52px;font-size:30px}.ws-zh .w{gap:10px;padding:12px}}
 
 .parent-lock-wrap{background:linear-gradient(165deg,#e8f7f0,#fff6e0 55%,#ffe9ec);border:3px solid #bfe3d6;overflow:hidden;position:relative}
-.lock-guard{position:relative;height:128px;margin:2px auto 4px;max-width:340px}
-.lock-monster{position:absolute;left:50%;top:2px;transform:translateX(-50%);width:112px;height:112px;display:block}
+.lock-guard{position:relative;height:104px;margin:2px auto 4px;max-width:340px}
+.lock-monster{position:absolute;left:50%;top:2px;transform:translateX(-50%);width:92px;height:92px;display:block}
 .lock-monster svg{width:100%;height:100%}
 .lock-ic{position:absolute;right:52px;bottom:2px;width:52px;height:52px;margin:0;border-radius:18px;background:#fff;box-shadow:0 6px 14px rgba(31,111,95,.22);display:flex;align-items:center;justify-content:center}
 .lock-ic svg{width:34px;height:34px}
@@ -2833,8 +2833,8 @@ html.xmas .wr-card,html.fest-on .wr-card{background:#fffaf0}
 .lock-planet svg,.lock-star svg{width:100%;height:100%}
 @keyframes lockFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .lock-bubble{display:inline-block;background:#fff;border:2.5px solid #2e8b74;color:#1c5a50;font-weight:900;border-radius:999px;padding:8px 16px;margin:2px 0 12px;font-size:15.5px}
-.lock-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 16px}
-.lock-chips span{font-weight:900;font-size:14.5px;border-radius:14px;padding:8px 14px;color:#fff}
+.lock-chips{display:flex;flex-wrap:nowrap;gap:6px;justify-content:center;margin:0 0 12px}
+.lock-chips span{font-weight:900;font-size:13px;border-radius:12px;padding:6px 9px;color:#fff;white-space:nowrap}
 .lock-chips .c1{background:#2e8b74}.lock-chips .c2{background:#e07a4f}.lock-chips .c3{background:#dd9a2e}.lock-chips .c4{background:#5d8a96}
 .parent-lock-wrap .btn.solid{border-radius:18px;padding:14px 26px;font-size:18px;box-shadow:0 6px 0 #155e4d}
 .parent-lock-wrap .btn.ghost{border-radius:16px}

@@ -1107,9 +1107,6 @@ $("parentResetCode").onclick=function(){
   renderAdminLock();
   $("parentSetupCode").focus();
 };
-$("parentLockLeave").onclick=function(){
-  document.getElementById("top").scrollIntoView({behavior:"smooth"});
-};
 $("parentCodeSave").onclick=function(){
   var code=$("parentCodeNew").value.trim();
   if(!/^\d{4,6}$/.test(code)){

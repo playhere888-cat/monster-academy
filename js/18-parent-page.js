@@ -221,16 +221,6 @@ entry.innerHTML='<p>家長後台另開一頁，分成六個分類，不用再往
  '<button class="btn solid" id="parentEntryOpen" type="button">進入家長專區</button>';
 section.insertBefore(entry,tabs);
 
-/* 鎖定畫面加示範入口 */
-var lockBox=section.querySelector(".lock-box");
-if(lockBox){
- var demoBtn=document.createElement("button");
- demoBtn.className="btn ghost";demoBtn.type="button";demoBtn.id="parentDemoOpen";
- demoBtn.textContent="先看示範版面（不用密碼）";
- var row=document.createElement("div");row.className="lock-row";row.appendChild(demoBtn);
- lockBox.appendChild(row);
- demoBtn.addEventListener("click",function(){setDemo(true);showCat(currentCat,false)});
-}
 
 /* ── 開關頁面 ── */
 var currentCat="overview",savedScroll=0,openedFromGate=false;
@@ -297,8 +287,6 @@ var demoExit=$("parentDemoExit");
 if(demoExit)demoExit.addEventListener("click",function(){
  if(window.__previewMode){closeParent()}else{setDemo(false);window.scrollTo(0,0)}
 });
-var leave=$("parentLockLeave");
-if(leave)leave.onclick=function(){closeParent()};
 document.addEventListener("click",function(e){
  var a=e.target&&e.target.closest?e.target.closest('a[href="#parents"]'):null;
  if(a){e.preventDefault();openParent("overview",false)}
