@@ -2848,3 +2848,7 @@ html.xmas .wr-card,html.fest-on .wr-card{background:#fffaf0}
 /* 觸控描寫 */
 .trace-wrap{max-width:420px;margin:10px auto}
 #traceCanvas{width:100%;height:auto;display:block;border:3px solid #bfe3d6;border-radius:24px;touch-action:none;background:#fffdf6;cursor:crosshair}
+
+/* 頁面底部留白：避開右下角浮動小怪獸按鈕，最後一行文字不被遮住 */
+main.wrap{padding-bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer{padding-bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
