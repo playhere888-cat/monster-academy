@@ -57,7 +57,7 @@
         :'<p>按下面的按鈕前往新網址。</p>')
       +'<a class="btn solid" id="moveGo" href="'+NEW_ORIGIN+'/">'+(name?"帶著進度搬過去":"前往新網址")+'</a>'
       +'<button class="btn ghost" type="button" id="moveLater">先留在這裡</button>'
-      +'<small>搬過去之後，記得把新網址加到主畫面。</small></div>';
+      +'<small>舊網址 <b>12/26</b> 起停用，到時會自動帶著進度轉到新網址。搬過去之後，記得把新網址加到主畫面。</small></div>';
     document.body.appendChild(bar);
     document.documentElement.classList.add("move-open");
     var go=document.getElementById("moveGo");

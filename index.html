@@ -2,6 +2,16 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<script>/* 舊網址（github.io）2026/12/26 00:00（台北）起停用：直接帶著存檔進度轉到新網址，不再顯示舊頁面 */
+(function(){try{
+var old=/github\.io$/.test(location.hostname)||window.__forceMoveSource;
+var cut=Date.parse("2026-12-26T00:00:00+08:00");
+if(!old||!(Date.now()>=cut||window.__moveCutoverTest))return;
+var code="";try{code=localStorage.getItem("monster-academy-progress-v1")||""}catch(e){}
+document.documentElement.style.visibility="hidden";
+location.replace("https://monster-academy.onrender.com/"+(code?"#move="+encodeURIComponent(code):""));
+}catch(e){}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <!-- 加入主畫面當 App：全螢幕開啟、主畫面名稱與圖示 -->
@@ -353,7 +363,7 @@ window.__gatePick=function(kind,val,btn){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261219w3">
+<link rel="stylesheet" href="css/style.css?v=20261219w4">
 </head>
 <body class="gate-open">
 <svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
@@ -1556,6 +1566,7 @@ window.__gatePick=function(kind,val,btn){
     <details class="parent-box" id="updateLog" open><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>更新優化項目（最近更新）</summary>
       <p style="margin:4px 0 0;color:var(--muted);font-weight:700">怪獸學院持續更新中，這裡列最近的更新與優化，讓家長知道孩子玩到的內容有什麼變化。</p>
       <ul class="update-list">
+        <li><span class="update-date">2026/12/19</span><div><b>舊網址 12/26 起停用，以新網址為主</b><p>2026/12/26 00:00 起，打開舊網址（playhere888-cat.github.io/monster-academy）會直接轉到新網址 https://monster-academy.onrender.com ，並自動帶上這台裝置存的進度，不會歸零。在那之前打開舊網址，會跳出搬家視窗，可以先搬。主畫面捷徑請改加新網址。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>怪獸學院搬新家：monster-academy.onrender.com</b><p>網站搬到新網址 https://monster-academy.onrender.com 。在舊網址打開時，會直接跳出搬家視窗，按「帶著進度搬過去」，按一下就會把目前的進度一起帶到新網址，不用重新開始；也可以用家長專區的進度碼複製、貼上還原。舊網址暫時保留，搬過去之後記得把新網址加到主畫面。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>世界地圖改成故事冒險，和「闖關」分開</b><p>每個地點（故事森林、數字山谷、字母港…）有 3 段冒險，每段 1–2 年級 3 題、3–6 年級 5 題；第 3 段最後一題是守護者大題。3–6 年級每段有 3 顆愛心，答錯扣一顆、用完換一批題目重來；1–2 年級答錯不扣，看懂解析再繼續。答對自動往前走。首次完成第 1、2 段各得 1 塊星星碎片，第 3 段得 2 塊和地點徽章，另外也會拿到星星和金幣；前一個地點完成第 1 段就開放下一站，完成 3 個地點開放飛船核心。原本的闖關成績會換算一次（通過幾關就算完成幾段），之後兩邊各算各的。答題一樣會記進學習紀錄和錯題本。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>答對自動跳下一題</b><p>練習、挑戰闖關、錯題重練、題型樂園、弱點專練與試玩，答對後不用再按「下一題」，看一下「答對了」約 1 秒就自動換題，最後一題自動看成績；答錯仍會停下來顯示正確答案與解析，看懂再按「下一題」。升級或獎勵視窗跳出時，會等關掉後才換題。</p></div></li>
@@ -1797,26 +1808,26 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </footer>
 
-<script src="js/01-question-bank.js?v=20261219w3"></script>
+<script src="js/01-question-bank.js?v=20261219w4"></script>
 
-<script src="js/02-core-quiz.js?v=20261219w3"></script>
-<script src="js/03-pets.js?v=20261219w3"></script>
-<script src="js/04-challenge.js?v=20261219w3"></script>
-<script src="js/05-progress.js?v=20261219w3"></script>
+<script src="js/02-core-quiz.js?v=20261219w4"></script>
+<script src="js/03-pets.js?v=20261219w4"></script>
+<script src="js/04-challenge.js?v=20261219w4"></script>
+<script src="js/05-progress.js?v=20261219w4"></script>
 
-<script src="js/06-training.js?v=20261219w3"></script>
+<script src="js/06-training.js?v=20261219w4"></script>
 
-<script src="js/07-contest.js?v=20261219w3"></script>
+<script src="js/07-contest.js?v=20261219w4"></script>
 
-<script src="js/08-speak-report-admin.js?v=20261219w3"></script>
+<script src="js/08-speak-report-admin.js?v=20261219w4"></script>
 
-<script src="js/09-add-to-home.js?v=20261219w3"></script>
+<script src="js/09-add-to-home.js?v=20261219w4"></script>
 
-<script src="js/10-eye-care.js?v=20261219w3"></script>
+<script src="js/10-eye-care.js?v=20261219w4"></script>
 
-<script src="js/11-festival.js?v=20261219w3"></script>
+<script src="js/11-festival.js?v=20261219w4"></script>
 
-<script src="js/12-stats-message.js?v=20261219w3"></script>
+<script src="js/12-stats-message.js?v=20261219w4"></script>
 
 
 <!-- 自行設計怪獸 -->
@@ -1849,20 +1860,20 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </div>
 
-<script src="js/13-pet-designer.js?v=20261219w3"></script>
+<script src="js/13-pet-designer.js?v=20261219w4"></script>
 
-<script src="js/14-adventure.js?v=20261219w3"></script>
+<script src="js/14-adventure.js?v=20261219w4"></script>
 
-<script src="js/15-trial.js?v=20261219w3"></script>
-<script src="js/16-question-dedup.js?v=20261219w3"></script>
-<script src="js/17-preview.js?v=20261219w3"></script>
-<script src="js/18-parent-page.js?v=20261219w3"></script>
-<script src="js/19-festival-entry.js?v=20261219w3"></script>
-<script src="js/20-parent-plan.js?v=20261219w3"></script>
-<script src="js/21-autosave.js?v=20261219w3"></script>
-<script src="js/22-textbook-progress.js?v=20261219w3"></script>
-<script src="js/23-page-tabs.js?v=20261219w3"></script>
-<script src="js/24-layout-fit.js?v=20261219w3"></script>
-<script src="js/25-letters.js?v=20261219w3"></script>
-<script src="js/26-auto-next.js?v=20261219w3"></script>
-<script src="js/27-move-host.js?v=20261219w3"></script></body></html>
+<script src="js/15-trial.js?v=20261219w4"></script>
+<script src="js/16-question-dedup.js?v=20261219w4"></script>
+<script src="js/17-preview.js?v=20261219w4"></script>
+<script src="js/18-parent-page.js?v=20261219w4"></script>
+<script src="js/19-festival-entry.js?v=20261219w4"></script>
+<script src="js/20-parent-plan.js?v=20261219w4"></script>
+<script src="js/21-autosave.js?v=20261219w4"></script>
+<script src="js/22-textbook-progress.js?v=20261219w4"></script>
+<script src="js/23-page-tabs.js?v=20261219w4"></script>
+<script src="js/24-layout-fit.js?v=20261219w4"></script>
+<script src="js/25-letters.js?v=20261219w4"></script>
+<script src="js/26-auto-next.js?v=20261219w4"></script>
+<script src="js/27-move-host.js?v=20261219w4"></script></body></html>
