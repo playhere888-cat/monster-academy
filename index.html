@@ -363,7 +363,7 @@ window.__gatePick=function(kind,val,btn){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261219z10">
+<link rel="stylesheet" href="css/style.css?v=20261219z11">
 </head>
 <body class="gate-open">
 <svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
@@ -1251,36 +1251,6 @@ window.__gatePick=function(kind,val,btn){
     </div>
   </section>
 
-  <!-- 課室小幫手 -->
-  <section class="sec" id="classroom">
-    <div class="sec-head"><h2>課室小幫手</h2><p>抽籤、幸運轉盤、倒數計時，老師和家長都好用。</p></div>
-    <div class="panel">
-      <label class="lab" for="classNames">班級名單（一行一個名字或座號）</label>
-      <textarea id="classNames" class="class-names" rows="5" placeholder="例如：&#10;1 號&#10;2 號&#10;小明"></textarea>
-      <p class="type-note">名單只存在這台裝置的瀏覽器裡，不會上傳。</p>
-      <div class="qactions">
-        <span>快速產生號碼</span>
-        <input id="classFrom" type="number" min="1" value="1" aria-label="從幾號" class="class-num"> 號到
-        <input id="classTo" type="number" min="1" value="30" aria-label="到幾號" class="class-num"> 號
-        <button class="btn ghost" id="classQuick" type="button">產生</button>
-      </div>
-      <div class="class-result" id="classResult" role="status">準備好了嗎？</div>
-      <div class="qactions">
-        <button class="btn solid" id="classDraw" type="button">隨機抽籤（不重複）</button>
-        <button class="btn solid-o" id="classWheel" type="button">幸運轉盤</button>
-      </div>
-      <div class="class-timer" id="classTimer">00:00</div>
-      <div class="qactions">
-        <button class="btn ghost" type="button" data-timer-min="1">1 分鐘</button>
-        <button class="btn ghost" type="button" data-timer-min="3">3 分鐘</button>
-        <button class="btn ghost" type="button" data-timer-min="5">5 分鐘</button>
-        <button class="btn ghost" type="button" data-timer-min="10">10 分鐘</button>
-        <button class="btn solid" id="timerStart" type="button">開始計時</button>
-        <button class="btn ghost" id="timerStop" type="button">暫停</button>
-      </div>
-      <p class="type-note" id="classMsg" role="status"></p>
-    </div>
-  </section>
 
   <!-- 家長指南 -->
   <section class="sec" id="parents">
@@ -1634,7 +1604,8 @@ window.__gatePick=function(kind,val,btn){
     <details class="parent-box" id="updateLog" open><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>更新優化項目（最近更新）</summary>
       <p style="margin:4px 0 0;color:var(--muted);font-weight:700">怪獸學院持續更新中，這裡列最近的更新與優化，讓家長知道孩子玩到的內容有什麼變化。</p>
       <ul class="update-list">
-        <li><span class="update-date">2026/12/19</span><div><b>新增觸控描寫與課室小幫手</b><p>練習頁新增「觸控描寫」：注音、國字、數字、英文免列印用手指描，描好有星星鼓勵、還能唸給你聽。資源頁新增「課室小幫手」：隨機抽籤不重複、幸運轉盤、倒數計時，名單只存在這台裝置。學習單加上年齡建議與列印小訣竅。全部免費。</p></div></li>
+        <li><span class="update-date">2026/12/19</span><div><b>移除課室小幫手</b><p>資源頁的課室小幫手（抽籤、轉盤、倒數計時）已移除，頁面更簡潔；觸控描寫與學習單年齡列印指引保留。</p></div></li>
+        <li><span class="update-date">2026/12/19</span><div><b>新增觸控描寫</b><p>練習頁新增「觸控描寫」：注音、國字、數字、英文免列印用手指描，描好有星星鼓勵、還能唸給你聽。學習單加上年齡建議與列印小訣竅。全部免費。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>新星球預告：啵啵星球 2027/1/1 登場</b><p>「我的怪獸們」新增啵啵星球 6 隻新怪獸預告：泡泡、芽芽、雲雲、亮亮、波波、糖糖，與咕嚕星球並列呈現。2027/1/1 前先看看，1/1 起目前怪獸滿級 Lv.30 就能用 500 星星領養。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>節慶套裝改到衣櫥免費穿</b><p>怪獸不再自動穿節慶造型；節慶期間套裝免費出現在怪獸衣櫥，點選才穿上，節慶結束後收回、改到星星商店用星星購買，買過的永久保留。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>咕嚕星球居民定案</b><p>自行設計怪獸功能移除，保留原本 6 隻：姊姊、三三、阿手、圓嘴、阿獨、點點，牠們的家叫做「咕嚕星球」。已經設計過怪獸的舊進度仍可正常顯示陪學。</p></div></li>
@@ -1899,45 +1870,45 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </footer>
 
-<script src="js/01-question-bank.js?v=20261219z10"></script>
+<script src="js/01-question-bank.js?v=20261219z11"></script>
 
-<script src="js/02-core-quiz.js?v=20261219z10"></script>
-<script src="js/03-pets.js?v=20261219z10"></script>
-<script src="js/04-challenge.js?v=20261219z10"></script>
-<script src="js/05-progress.js?v=20261219z10"></script>
+<script src="js/02-core-quiz.js?v=20261219z11"></script>
+<script src="js/03-pets.js?v=20261219z11"></script>
+<script src="js/04-challenge.js?v=20261219z11"></script>
+<script src="js/05-progress.js?v=20261219z11"></script>
 
-<script src="js/06-training.js?v=20261219z10"></script>
+<script src="js/06-training.js?v=20261219z11"></script>
 
-<script src="js/07-contest.js?v=20261219z10"></script>
+<script src="js/07-contest.js?v=20261219z11"></script>
 
-<script src="js/08-speak-report-admin.js?v=20261219z10"></script>
+<script src="js/08-speak-report-admin.js?v=20261219z11"></script>
 
-<script src="js/09-add-to-home.js?v=20261219z10"></script>
+<script src="js/09-add-to-home.js?v=20261219z11"></script>
 
-<script src="js/10-eye-care.js?v=20261219z10"></script>
+<script src="js/10-eye-care.js?v=20261219z11"></script>
 
-<script src="js/11-festival.js?v=20261219z10"></script>
+<script src="js/11-festival.js?v=20261219z11"></script>
 
-<script src="js/12-stats-message.js?v=20261219z10"></script>
+<script src="js/12-stats-message.js?v=20261219z11"></script>
 
 
-<script src="js/13-pet-designer.js?v=20261219z10"></script>
+<script src="js/13-pet-designer.js?v=20261219z11"></script>
 
-<script src="js/14-adventure.js?v=20261219z10"></script>
+<script src="js/14-adventure.js?v=20261219z11"></script>
 
-<script src="js/15-trial.js?v=20261219z10"></script>
-<script src="js/16-question-dedup.js?v=20261219z10"></script>
-<script src="js/17-preview.js?v=20261219z10"></script>
-<script src="js/18-parent-page.js?v=20261219z10"></script>
-<script src="js/19-festival-entry.js?v=20261219z10"></script>
-<script src="js/20-parent-plan.js?v=20261219z10"></script>
-<script src="js/21-autosave.js?v=20261219z10"></script>
-<script src="js/22-textbook-progress.js?v=20261219z10"></script>
-<script src="js/23-page-tabs.js?v=20261219z10"></script>
-<script src="js/24-layout-fit.js?v=20261219z10"></script>
-<script src="js/25-letters.js?v=20261219z10"></script>
-<script src="js/26-auto-next.js?v=20261219z10"></script>
-<script src="js/27-move-host.js?v=20261219z10"></script>
-<script src="js/28-wardrobe.js?v=20261219z10"></script>
-<script src="js/29-pet-roster.js?v=20261219z10"></script>
-<script src="js/30-touch-classroom.js?v=20261219z10"></script></body></html>
+<script src="js/15-trial.js?v=20261219z11"></script>
+<script src="js/16-question-dedup.js?v=20261219z11"></script>
+<script src="js/17-preview.js?v=20261219z11"></script>
+<script src="js/18-parent-page.js?v=20261219z11"></script>
+<script src="js/19-festival-entry.js?v=20261219z11"></script>
+<script src="js/20-parent-plan.js?v=20261219z11"></script>
+<script src="js/21-autosave.js?v=20261219z11"></script>
+<script src="js/22-textbook-progress.js?v=20261219z11"></script>
+<script src="js/23-page-tabs.js?v=20261219z11"></script>
+<script src="js/24-layout-fit.js?v=20261219z11"></script>
+<script src="js/25-letters.js?v=20261219z11"></script>
+<script src="js/26-auto-next.js?v=20261219z11"></script>
+<script src="js/27-move-host.js?v=20261219z11"></script>
+<script src="js/28-wardrobe.js?v=20261219z11"></script>
+<script src="js/29-pet-roster.js?v=20261219z11"></script>
+<script src="js/30-touch-classroom.js?v=20261219z11"></script></body></html>

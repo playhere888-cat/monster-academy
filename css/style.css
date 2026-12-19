@@ -2843,11 +2843,6 @@ html.xmas .wr-card,html.fest-on .wr-card{background:#fffaf0}
 
 .rs-tabs{display:flex;gap:8px;margin:14px 0 4px}.rs-tabs button{flex:1;padding:12px 8px;border-radius:16px;border:2px solid #cfe6e2;background:#fff;font:inherit;font-weight:900;font-size:16px;color:#1c5a50;cursor:pointer}.rs-tabs button.on{background:#1f7a66;border-color:#1f7a66;color:#fff}
 
-/* 觸控描寫 + 課室小幫手 */
+/* 觸控描寫 */
 .trace-wrap{max-width:420px;margin:10px auto}
 #traceCanvas{width:100%;height:auto;display:block;border:3px solid #bfe3d6;border-radius:24px;touch-action:none;background:#fffdf6;cursor:crosshair}
-.class-names{width:100%;box-sizing:border-box;border:2px solid #cfe6e2;border-radius:16px;padding:12px;font:inherit;font-weight:700;color:#1c5a50}
-.class-num{width:64px;border:2px solid #cfe6e2;border-radius:12px;padding:8px;font:inherit;font-weight:900;text-align:center}
-.class-result{text-align:center;font-size:34px;font-weight:900;color:#1c5a50;background:#e8f7f0;border:3px dashed #2e8b74;border-radius:24px;padding:22px 12px;margin:16px 0;min-height:44px;word-break:break-word}
-.class-timer{text-align:center;font-size:56px;font-weight:900;color:#1f7a66;margin:18px 0 6px;font-variant-numeric:tabular-nums}
-@media(max-width:480px){.class-result{font-size:28px}.class-timer{font-size:46px}}

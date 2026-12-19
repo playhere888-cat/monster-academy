@@ -9,7 +9,7 @@ var PAGE_OF={
   quiz:"quiz",typelab:"quiz",flash:"quiz",speaking:"quiz",trace:"quiz",
   challenge:"challenge",speed:"challenge",contest:"challenge",sprint:"challenge",
   monsterPlus:"adventure",starShop:"shop",
-  grades:"resource",units:"resource",worksheet:"resource",calendar:"resource",classroom:"resource"
+  grades:"resource",units:"resource",worksheet:"resource",calendar:"resource"
 };
 /* 頁內小標籤：一次只顯示一個區塊，頁面不會太長 */
 /* [區塊 id, 名稱, 圖示, 一句說明]：做成方塊，一眼看出每項在做什麼 */
@@ -20,7 +20,7 @@ var SUBS={
   challenge:[["challenge","每日挑戰","calendar-sun","闖關・計時・每日"],["speed","速算","calc-bolt","心算比快"],
     ["contest","競賽模擬","trophy","盃賽題型計時考"],["sprint","考前衝刺","target","期中期末倒數複習"]],
   resource:[["grades","複習重點","books","各年級重點整理"],["worksheet","學習單","printer","選好就能列印"],
-    ["calendar","行事曆","calendar-star","考試與節慶日期"],["classroom","課室小幫手","dice","抽籤轉盤計時"]]
+    ["calendar","行事曆","calendar-star","考試與節慶日期"]]
 };
 var SUB_OF={units:"grades"};
 /* 各分頁對應的選單連結 */

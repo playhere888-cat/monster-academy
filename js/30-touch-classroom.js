@@ -1,5 +1,5 @@
 "use strict";
-/* ═══ 觸控描寫 + 課室小幫手（原創實作，只參考玩法概念）═══ */
+/* ═══ 觸控描寫（原創實作，只參考玩法概念）═══ */
 (function(){
 function $(id){return document.getElementById(id)}
 
@@ -77,81 +77,4 @@ if(cv){
   drawGuide();traceUI();
 }
 
-/* ── 課室小幫手：抽籤 / 轉盤 / 計時（名單只存這台裝置）── */
-var LS_KEY="monster-academy-classroom-v1",drawn=[];
-function names(){
-  return ($("classNames").value||"").split(/\n+/).map(function(s){return s.trim()}).filter(Boolean).slice(0,60);
-}
-function saveNames(){try{localStorage.setItem(LS_KEY,$("classNames").value)}catch(e){}}
-if($("classNames")){
-  try{$("classNames").value=localStorage.getItem(LS_KEY)||""}catch(e){}
-  $("classNames").addEventListener("input",function(){saveNames();drawn=[];classMsg("名單已更新，抽過的紀錄重新開始。")});
-  $("classQuick").addEventListener("click",function(){
-    var a=parseInt($("classFrom").value,10),b=parseInt($("classTo").value,10);
-    if(!(a>=1&&b>=a&&b-a<100)){classMsg("請輸入正確號碼範圍，例如 1 到 30。");return}
-    var out=[];for(var i=a;i<=b;i++)out.push(i+" 號");
-    $("classNames").value=out.join("\n");saveNames();drawn=[];
-    classMsg("已產生 "+out.length+" 個號碼，可以開始抽了！");
-  });
-  $("classDraw").addEventListener("click",function(){
-    var all=names();if(!all.length){classMsg("先輸入名單或產生號碼喔！");return}
-    var pool=all.filter(function(n){return drawn.indexOf(n)<0});
-    if(!pool.length){drawn=[];pool=all;classMsg("全班都抽過了，重新開始一輪！")}
-    var pick=pool[Math.floor(Math.random()*pool.length)];
-    drawn.push(pick);
-    $("classResult").textContent="🎉 "+pick;
-    classMsg("已抽 "+drawn.length+" / "+all.length+"，抽過的不會重複。");
-  });
-  $("classWheel").addEventListener("click",function(){
-    var all=names();if(!all.length){classMsg("先輸入名單或產生號碼喔！");return}
-    var ticks=0,total=18+Math.floor(Math.random()*10);
-    var btn=$("classWheel");btn.disabled=true;
-    var iv=setInterval(function(){
-      $("classResult").textContent="🌀 "+all[Math.floor(Math.random()*all.length)];
-      if(++ticks>=total){
-        clearInterval(iv);btn.disabled=false;
-        var pick=all[Math.floor(Math.random()*all.length)];
-        $("classResult").textContent="🎡 "+pick;
-        classMsg("轉盤停在「"+pick+"」！");
-      }
-    },90);
-  });
-}
-function classMsg(t){var el=$("classMsg");if(el)el.textContent=t}
-
-/* 倒數計時 */
-var timerIv=null,timerLeft=0;
-function timerShow(){
-  var m=Math.floor(timerLeft/60),s=timerLeft%60;
-  $("classTimer").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
-}
-if($("classTimer")){
-  document.querySelectorAll("[data-timer-min]").forEach(function(b){
-    b.addEventListener("click",function(){
-      clearInterval(timerIv);timerLeft=parseInt(b.dataset.timerMin,10)*60;timerShow();
-      classMsg("計時 "+b.dataset.timerMin+" 分鐘，按開始！");
-    });
-  });
-  $("timerStart").addEventListener("click",function(){
-    if(timerLeft<=0){classMsg("先選一個時間（1／3／5／10 分鐘）。");return}
-    clearInterval(timerIv);
-    timerIv=setInterval(function(){
-      timerLeft--;timerShow();
-      if(timerLeft<=0){
-        clearInterval(timerIv);
-        $("classResult").textContent="⏰ 時間到！";
-        classMsg("時間到，大家把手放下來休息一下。");
-        try{
-          var AC=window.AudioContext||window.webkitAudioContext;
-          if(AC){var ac=new AC(),o=ac.createOscillator(),g=ac.createGain();
-            o.frequency.value=880;o.connect(g);g.connect(ac.destination);
-            g.gain.setValueAtTime(0.15,ac.currentTime);
-            o.start();o.stop(ac.currentTime+0.6);}
-        }catch(e){}
-      }
-    },1000);
-  });
-  $("timerStop").addEventListener("click",function(){clearInterval(timerIv);classMsg("計時暫停。")});
-  timerShow();
-}
 })();
