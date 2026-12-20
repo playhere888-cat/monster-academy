@@ -14,21 +14,29 @@ try{
   });
 }catch(e){}
 var zyOn=false;try{zyOn=localStorage.getItem("ma-zhuyin")==="1"}catch(e){}
+var zyBusy=false;
 function zyApply(root){
-  if(!root||!zyOn)return;
+  if(!root||!zyOn||zyBusy)return;
+  zyBusy=true;
+  try{
   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
   nodes.forEach(function(n){
-    if(!/[\u4e00-\u9fff]/.test(n.nodeValue))return;
-    if(n.parentNode&&n.parentNode.tagName==="RT")return;
+    if(!n.parentNode)return;
+    /* 已包過注音的字（ruby/rt 內）絕不再包：舊版只擋 rt，ruby 裡的字會被
+       MutationObserver 反覆重包成巢狀 ruby，畫面凍結當機（2026-12-20 修） */
+    if(n.parentNode.closest&&n.parentNode.closest("ruby,rt"))return;
+    var chars=n.nodeValue.split("");
+    if(!chars.some(function(ch){return zyMap[ch]}))return;
     var frag=document.createDocumentFragment(),buf="";
     function flush(){if(buf){frag.appendChild(document.createTextNode(buf));buf=""}}
-    n.nodeValue.split("").forEach(function(ch){
+    chars.forEach(function(ch){
       if(zyMap[ch]){flush();var r=el("ruby");r.innerHTML=ch+"<rt style=\"font-size:.45em\">"+zyMap[ch]+"</rt>";frag.appendChild(r)}
       else buf+=ch;
     });flush();
     n.parentNode.replaceChild(frag,n);
   });
+  }finally{zyBusy=false}
 }
 var quizSetup=$("quizSetup");
 if(quizSetup){
