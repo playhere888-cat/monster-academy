@@ -3316,3 +3316,54 @@ html.fest-on:not(.xmas) #worksheet #wsAnswers.is-on{background:var(--fest-a);bor
   .cal-count b{display:inline}
   .cal-tag{white-space:nowrap}
 }
+
+/* ═══ 連續天數保護卡、卡關提示、每週家長摘要（2026-12-20，57–59 號檔）═══ */
+.shield-chip{display:inline-flex;align-items:center;gap:4px;margin:4px 0 0;padding:3px 10px 3px 6px;border:2px solid #9fc9e6;
+  background:#eaf5fd;color:#1f5f8b;border-radius:999px;font-family:inherit;font-weight:900;font-size:13.5px;cursor:pointer;min-height:30px}
+.shield-chip .chip-ic{width:18px;height:18px;flex:0 0 18px}
+.week-dots i.shield{background:#9fc9e6;border-color:#6aa9d4;color:#fff}
+.streak-pop .levelup-card{position:relative;overflow:hidden}
+.sp-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#ff9f43,#ff6b3d);color:#fff;
+  border-radius:999px;padding:6px 18px 6px 10px;font-weight:900;font-size:18px;box-shadow:0 6px 16px rgba(255,107,61,.3)}
+.sp-badge b{font-size:34px;line-height:1}
+.sp-badge .sp-ic{width:34px;height:34px;display:inline-block}
+.sp-badge .sp-ic svg{width:100%;height:100%}
+.streak-pop.sp-save .sp-badge{background:linear-gradient(135deg,#5aa9e6,#2f7fc1);box-shadow:0 6px 16px rgba(47,127,193,.3)}
+.sp-art{width:170px}
+.sp-burst{position:absolute;inset:0;pointer-events:none}
+.sp-burst i{position:absolute;font-style:normal;color:var(--amber);font-size:22px;opacity:0;animation:spStar 1.6s ease-out .1s 2}
+.sp-burst i:nth-child(1){left:12%;top:18%}.sp-burst i:nth-child(2){left:82%;top:14%;animation-delay:.3s}
+.sp-burst i:nth-child(3){left:8%;top:52%;animation-delay:.5s}.sp-burst i:nth-child(4){left:86%;top:48%;animation-delay:.2s}
+.sp-burst i:nth-child(5){left:50%;top:6%;animation-delay:.4s}
+@keyframes spStar{0%{opacity:0;transform:scale(.4) translateY(10px)}40%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(.8) translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.sp-burst i{animation:none}}
+.streak-pop .levelup-card p{line-height:1.7}
+.stuck-help{flex:1 1 100%;display:flex;gap:12px;align-items:flex-start;background:#eef8f3;border:2.5px solid #8fd1ac;
+  border-radius:22px;padding:12px 14px;margin-bottom:4px}
+.stuck-help .sh-pet{flex:0 0 64px;width:64px}
+.stuck-help .sh-pet svg,.stuck-help .sh-pet img{width:100%;height:auto;display:block}
+.stuck-help .sh-body{flex:1;min-width:0}
+.stuck-help b{display:block;color:var(--green);font-size:16px;line-height:1.5}
+.stuck-help p{display:flex;gap:6px;align-items:flex-start;margin:6px 0 8px;font-weight:800;color:#2d4a3e;line-height:1.6;font-size:16px}
+.stuck-help .sh-done{display:block;color:var(--green2);font-size:14.5px;margin:4px 0 0}
+.stuck-help .hint-btn{margin:0}
+.opt.opt-cut{opacity:.35;text-decoration:line-through;filter:grayscale(1)}
+.weekly-card h4{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.weekly-card .wk-range{margin-left:auto;font-size:14px;color:var(--muted);font-weight:800}
+.wk-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.wk-stats div{background:var(--mint);border-radius:16px;padding:10px 6px;text-align:center}
+.wk-stats b{display:block;font-size:20px;color:var(--green);line-height:1.2}
+.wk-stats span{font-size:13px;color:var(--muted);font-weight:800}
+.wk-line{margin:4px 0;font-weight:800;color:#3d5a4f;line-height:1.6}
+.wk-muted{color:var(--muted);font-size:14px}
+.wk-subjs{margin:8px 0}
+.ws-subj{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;margin:5px 0;font-weight:800;font-size:14.5px}
+.ws-track{height:10px;border-radius:999px;background:#e3efec;overflow:hidden}
+.ws-track i{display:block;height:100%;border-radius:999px;background:var(--green2)}
+.ws-track i.low{background:#e8a33d}
+.ws-val{color:var(--muted);font-size:13.5px}
+.wk-points{margin:8px 0;padding-left:20px;line-height:1.75;font-weight:700}
+.wk-actions{flex-wrap:wrap}
+.wk-line-btn{background:#06c755!important;border-color:#06c755!important;color:#fff!important;text-decoration:none}
+@media(max-width:560px){.wk-stats{grid-template-columns:repeat(2,1fr)}.wk-actions .btn{flex:1 1 100%;justify-content:center}
+  .stuck-help .sh-pet{flex-basis:52px;width:52px}}

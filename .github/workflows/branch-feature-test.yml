@@ -1,0 +1,30 @@
+name: 分支功能測試（暫時）
+on:
+  push:
+    branches: ['claude/features-20261220']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 安裝
+        run: |
+          npm install --no-save --no-package-lock --silent playwright@1
+          npx playwright install --with-deps chromium > /dev/null
+      - name: 健檢
+        run: node tools/check.mjs
+      - name: 操作測試
+        if: ${{ !cancelled() }}
+        run: node tools/smoke.mjs
+      - name: 功能測試
+        if: ${{ !cancelled() }}
+        run: node tools/feature-test.mjs
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: shots
+          path: shots/

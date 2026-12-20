@@ -7,7 +7,7 @@
     ["typeFeedback","typeNext"],["weakFeedback","weakNext"],["trialFb","trialNext"]];
   var DELAY=1100;
   function modalOpen(){
-    return ["levelup","rewardModal","eyeRest","letterModal","letterNote"].some(function(id){
+    return ["levelup","rewardModal","eyeRest","letterModal","letterNote","streakPop"].some(function(id){
       var m=document.getElementById(id);
       return m&&!m.hidden&&!m.classList.contains("hidden")&&m.getClientRects().length>0;
     });

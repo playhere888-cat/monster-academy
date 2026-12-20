@@ -2,7 +2,30 @@
 /* ═══════════ 優化清單：進度／錯題本／家長報告／新題型／連續天數／講解卡／護眼 ═══════════
    進度保存在本次開啟的頁面中；家長專區可複製「進度碼」保存，
    下次開啟或換裝置時貼回來即可還原年級、怪獸、星星、闖關、錯題與報告。 */
-var LS={stats:{},wrong:[],review:[],history:[],sessions:[],days:{},learned:0,goalClaimed:"",cogDay:""};
+var LS={stats:{},wrong:[],review:[],history:[],sessions:[],days:{},learned:0,goalClaimed:"",cogDay:"",
+  shield:{n:1,used:{},earned:"",ms:"",note:""}};
+/* 連續天數保護卡（2026-12-20）：n＝手上張數（最多 2），used＝被保護卡補上的日子，earned／ms＝當天已發卡／已慶祝，
+   note＝「日期|張數」待通知孩子保護卡用掉了。發卡與慶祝畫面在 57 號檔。 */
+function shieldState(){
+  if(!LS.shield||typeof LS.shield!=="object")LS.shield={n:1,used:{},earned:"",ms:"",note:""};
+  if(!LS.shield.used||typeof LS.shield.used!=="object")LS.shield.used={};
+  return LS.shield;
+}
+/* 昨天（最多連兩天）沒練、前面還有至少連 2 天的紀錄時，自動用保護卡補上；預覽不動 */
+function shieldCheck(){
+  if(window.__previewMode)return;
+  var s=shieldState();if(!(s.n>0))return;
+  var d=new Date(),gap=[];d.setDate(d.getDate()-1);
+  while(gap.length<=s.n){
+    var k=dayKeyOf(d);if(LS.days[k]||s.used[k])break;
+    gap.push(k);d.setDate(d.getDate()-1);
+  }
+  if(!gap.length||gap.length>s.n)return;
+  var before=dayKeyOf(d);d.setDate(d.getDate()-1);
+  if(!LS.days[before]||!(LS.days[dayKeyOf(d)]||s.used[dayKeyOf(d)]))return;
+  gap.forEach(function(k){s.used[k]=1});
+  s.n-=gap.length;s.note=dayKeyOf(new Date())+"|"+gap.length;
+}
 function dayKeyOf(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function normSubj(s){
   if(!s)return "綜合";
@@ -11,9 +34,11 @@ function normSubj(s){
   return s;
 }
 function streakDays(){
-  var n=0,d=new Date();
+  shieldCheck();
+  var n=0,d=new Date(),used=shieldState().used;
   if(!LS.days[dayKeyOf(d)])d.setDate(d.getDate()-1); /* 今天還沒練，從昨天往前數 */
-  while(LS.days[dayKeyOf(d)]){n++;d.setDate(d.getDate()-1)}
+  /* 保護卡補上的日子不加天數，但連續不中斷 */
+  for(;;){var k=dayKeyOf(d);if(LS.days[k])n++;else if(!used[k])break;d.setDate(d.getDate()-1)}
   return n;
 }
 function dueReviews(){var t=Date.now();return LS.review.filter(function(r){return r.due<=t})}
@@ -66,12 +91,14 @@ function renderLearnStrip(){
   var dots="",names=["日","一","二","三","四","五","六"];
   for(var i=6;i>=0;i--){
     var d=new Date();d.setDate(d.getDate()-i);
-    dots+='<i class="'+(LS.days[dayKeyOf(d)]?"done":"")+(i===0?" today":"")+'" title="'+dayKeyOf(d)+'">'+names[d.getDay()]+'</i>';
+    var dk=dayKeyOf(d),sh=!LS.days[dk]&&shieldState().used[dk];
+    dots+='<i class="'+(LS.days[dk]?"done":sh?"shield":"")+(i===0?" today":"")+'" title="'+dk+(sh?" 保護卡":"")+'">'+names[d.getDay()]+'</i>';
   }
-  var todayDone=!!LS.days[dayKeyOf(new Date())];
+  var todayDone=!!LS.days[dayKeyOf(new Date())],cards=shieldState().n||0;
   el.innerHTML=
     '<div class="learn-chip"><span class="lc-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-flame"/></svg></span>'+
       '<span><b>連續練習 '+streakDays()+' 天</b><span>'+(todayDone?"今天已打卡，太棒了！":"今天答一題就打卡")+'</span>'+
+      '<button type="button" class="shield-chip" title="保護卡：哪天忘了練習，連續天數也不會歸零">'+iconSVG("shield","chip-ic")+'保護卡 ×'+cards+'</button>'+
       '<span class="week-dots" aria-label="最近七天練習紀錄">'+dots+'</span></span></div>'+
     '<a class="learn-chip" href="#wrongbook"><span class="lc-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-notebook"/></svg></span>'+
       '<span><b>錯題本 '+LS.wrong.length+' 題</b><span>'+(dueReviews().length?"今天有 "+dueReviews().length+" 題間隔複習到期":LS.wrong.length?"點我重練，答對排入間隔複習":"目前沒有錯題，繼續保持")+(LS.learned?"・已學會 "+LS.learned+" 題":"")+'</span></span></a>'+
@@ -368,7 +395,7 @@ var data={v:1,
 profile:{grade:profile.grade,name:profile.name,petId:profile.pet?profile.pet.id:"",
 county:profile.county,school:profile.school,year:profile.year,versions:profile.versions},
 petState:petState,stageProgress:stageProgress,dailyDone:dailyDone,speedBest:speedBest,
-learn:{stats:LS.stats,wrong:LS.wrong,review:LS.review,history:LS.history,sessions:LS.sessions,days:LS.days,learned:LS.learned,goalClaimed:LS.goalClaimed,cogDay:LS.cogDay}};
+learn:{stats:LS.stats,wrong:LS.wrong,review:LS.review,history:LS.history,sessions:LS.sessions,days:LS.days,learned:LS.learned,goalClaimed:LS.goalClaimed,cogDay:LS.cogDay,shield:shieldState()}};
 var bytes=new TextEncoder().encode(JSON.stringify(data)),bin="";
 for(var i=0;i<bytes.length;i+=8192)
 bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
@@ -452,6 +479,10 @@ x=x||{};return{t:num(x.t),label:str(x.label,60),correct:num(x.correct),total:num
 });
 LS.days=recentDays(learn.days);LS.learned=num(learn.learned);
 LS.goalClaimed=str(learn.goalClaimed,12);LS.cogDay=str(learn.cogDay,12);
+/* 保護卡：舊存檔沒有就送 1 張；補上的日子只留最近 400 天 */
+var sh=learn.shield&&typeof learn.shield==="object"?learn.shield:null;
+LS.shield={n:sh?Math.min(2,num(sh.n)):1,used:{},earned:sh?str(sh.earned,12):"",ms:sh?str(sh.ms,20):"",note:sh?str(sh.note,16):""};
+if(sh&&sh.used&&typeof sh.used==="object")Object.keys(sh.used).filter(function(k){return /^\d{4}-\d{1,2}-\d{1,2}$/.test(k)}).slice(-400).forEach(function(k){LS.shield.used[k]=1});
 LS.review=(Array.isArray(learn.review)?learn.review:[]).slice(0,60).filter(function(w){
 return w&&typeof w.q==="string"&&Array.isArray(w.opts)&&w.opts.length>=2;
 }).map(function(w){
