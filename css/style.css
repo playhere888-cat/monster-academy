@@ -3237,3 +3237,10 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 body.grade-low #flashKinds .pill{font-size:17px;padding:10px 6px}
 #flashKinds .pill-ic{width:30px;height:30px;flex:none}
 @media(max-width:360px){#flashKinds .pill{font-size:15px}body.grade-low #flashKinds .pill{font-size:15.5px}}
+/* 頁尾「聯絡我們」留言彈窗（不經家長密碼） */
+.msg-pop-back{position:fixed;inset:0;z-index:9000;background:rgba(20,40,35,.45);display:flex;align-items:center;justify-content:center;padding:14px}
+.msg-pop{position:relative;width:100%;max-width:480px;max-height:90vh;overflow:auto;background:#fff;border-radius:22px;padding:18px 16px 16px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.msg-pop .progress-code{margin:0;border:0;padding:0;background:none;box-shadow:none}
+.msg-pop-title{margin:2px 44px 8px 0;color:var(--green);font-size:20px;font-weight:900}
+.msg-pop-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:transparent;color:#7d8c88;font-size:28px;line-height:1;border-radius:50%;cursor:pointer}
+.msg-pop-x:hover{background:#f2f4f3}

@@ -321,19 +321,28 @@ window.addEventListener("hashchange",function(){
   openParent("overview",false);
 });
 fromUrl();
-/* 頁尾「到家長專區留言索取訂閱碼」：開到說明頁並捲到留言框 */
+/* 頁尾「聯絡我們」：不進家長專區、不用密碼，直接開留言彈窗（把 #parentMsgBox 暫時搬進彈窗，關掉放回原處） */
 (function(){
  var a=$("sloganMsgLink");if(!a)return;
+ var ov=null,spot=null;
+ function close(){
+  var box=$("parentMsgBox");
+  if(box&&spot&&spot.parentNode){spot.parentNode.insertBefore(box,spot);spot.parentNode.removeChild(spot)}
+  spot=null;if(ov){ov.remove();ov=null}
+  document.removeEventListener("keydown",onKey);
+ }
+ function onKey(e){if(e.key==="Escape")close()}
  a.addEventListener("click",function(e){
   e.preventDefault();
-  openParent("msg",false);if(contactBox)contactBox.open=true;
-  setTimeout(function(){
-   var box=$("msgBody");
-   if(box&&box.offsetParent){
-    box.scrollIntoView({behavior:"smooth",block:"center"});
-    if(!box.value)box.value="嗨，怪獸學院！想跟你們要一組訂閱碼～";
-   }
-  },350);
+  var box=$("parentMsgBox");if(!box||ov)return;
+  spot=document.createComment("msg-spot");box.parentNode.insertBefore(spot,box);
+  ov=document.createElement("div");ov.className="msg-pop-back";
+  ov.innerHTML='<div class="msg-pop" role="dialog" aria-modal="true" aria-label="聯絡我們"><button type="button" class="msg-pop-x" aria-label="關閉">×</button><h3 class="msg-pop-title">聯絡我們：寫信給怪獸學院</h3></div>';
+  ov.querySelector(".msg-pop").appendChild(box);
+  ov.addEventListener("click",function(ev){if(ev.target===ov||ev.target.classList.contains("msg-pop-x"))close()});
+  document.body.appendChild(ov);document.addEventListener("keydown",onKey);
+  var t=$("msgBody");if(t){try{t.focus({preventScroll:true})}catch(x){}}
  });
+ window.closeMsgPop=close;
 })();
 })();
