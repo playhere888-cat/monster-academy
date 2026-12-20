@@ -51,3 +51,9 @@ node tools/smoke.mjs    # 操作測試，需先 npm install --no-save playwright
 - 家長專區精簡（`js/41-parent-tidy.js`）：學習／設定／說明的 `parent-sub-head` 連同底下內容收成 `details.pfold`（第一張打開，`HINT` 是標題旁說明），程式 `scrollIntoView`／`focus` 到收起卡片內會自動打開；新增家長區塊照樣用 `subHead`，會自動收。總覽隱藏重複的積分總覽、`.report-cols` 收成點開；作答明細（08 號檔 `renderAnswerLog`）一題一行、先列 10 題。23 號檔：家長專區內捲到孩子端區塊時先關家長專區。
 - 觸控描寫筆順（`js/30-stroke-data.js`＋30 號檔）：國字筆畫外形與中線取自 hanzi-writer-data（Arphic 授權，`licenses/ARPHICPL.TXT`），「花」的艹改台灣四畫；注音、數字、英文是自繪 SVG 路徑（0–100 字框）。字框上標筆順數字（深色圓，太近會自動挪開）與每畫中線＋箭頭（`drawArrows`，頭尾相接的圓停在 88% 畫箭頭），「看筆順」`#traceOrder` 一畫一畫畫出。新增描寫字要在資料檔補筆畫，沒資料的字退回字型淡字、不顯示筆順。
 - 待辦建議：512×512 主畫面圖示需要原圖；語音與麥克風需真機測試。
+
+## 共通規則（2026-12-20 補）
+
+@AGENTS.md
+
+技術細節以本檔為準、共通規則以 AGENTS.md 為準；衝突時先問使用者。
