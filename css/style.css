@@ -3101,3 +3101,6 @@ body.grade-low .shop-card .btn{font-size:17px;padding:10px 6px;white-space:nowra
 .qr-in p{margin:6px 0;line-height:1.6;font-weight:700;color:#33504a}
 .qr-note{font-size:14.5px;color:var(--muted)}
 .qr-in .btn{margin-top:12px;min-height:50px;padding:10px 30px}
+/* 提示框移到最底部，不擋住小怪獸面板等按鈕（2026-12-20） */
+.toast-wrap{bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+.toast{font-size:15px;padding:9px 18px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
