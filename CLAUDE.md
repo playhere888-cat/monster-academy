@@ -24,12 +24,14 @@
 ```
 node tools/check.mjs    # 健檢，數秒
 node tools/smoke.mjs    # 操作測試，需先 npm install --no-save playwright 並安裝 chromium
+node tools/sweep.mjs    # 全站掃描（約 10 分鐘）：程式錯誤、404、吃字／超出畫面、圖片圖示、按鍵沒反應或被蓋住、出題負數、學習單算式驗算
+node tools/sweep.mjs --live   # 同上，掃正式站（上線後回測；每天由排程任務「怪獸學院 每日全站回測」自動跑）
 ```
 
 - 兩項都過才推。推上 `main` 後，GitHub Pages（舊網址）與 Render（新網址 https://monster-academy.onrender.com ，靜態網站 `monster-academy`，自動部署 main）都會更新（Render 已連上 GitHub，2026-12-19 起自動部署；若部署沒跟上，用 Render 的 trigger_deploy 補一次）。
 - 搬家（`js/27-move-host.js`，2026-12-19）：舊網址 github.io 開頁直接跳出搬家視窗，把進度碼放在新網址 `#move=` 後面；新網址收到就寫入存檔並重新載入（已有不同進度時先問，舊的存到 `-backup`；收到的先存 `-moved`，寫入後設 `__loadFailed` 再重新載入，否則關頁存檔會把原本那份蓋回去——2026-12-19 修過這個進度遺失 bug）。自訂怪獸（13 號檔，`custom`，`planet:"custom"`）：只有第一次建檔（`!profile.pet`）能用進站畫面 `#designOpenGate` 開設計器，建檔後 `openDesigner` 擋下、按鈕隱藏，「我的怪獸們」不能領養自訂怪獸（養過的顯示在咕嚕星球分頁）；存檔要用 `decodeProgress` 讀才判斷得到，含自訂怪獸的存檔／進度碼由 `ensureCustomPet` 補回 PETS，設計跟著進度碼 `customPet`；03 號檔 `#gateStart` 只在沒怪獸或 `window.__allowPetChange`（29 號檔：還原進度中、或切換已領養的怪獸）時換 `profile.pet`；29 號檔還原期間（`restoring`）不擋換怪獸、不清名冊、`roster()` 不寫入。`js/31-progress-rescue.js`：開頭畫面貼進度碼還原、`-backup`／`-moved` 找回上一份進度。舊網址 2026/12/26 00:00（台北）起停用：`index.html` 最前面的內嵌腳本直接把 localStorage 存檔帶到新網址 `#move=`（不顯示舊頁面；GitHub Pages 不要關，否則沒搬的孩子會失去進度）。canonical、og、sitemap 已改新網址；hits.sh 計數鍵維持舊網址以延續訪客數。
 - 測試不可連外，避免被算進訪客數，也不可真的送出留言。
-- `.github/workflows/guard.yml` 會在每次推送後重跑檢查；被舊檔覆蓋時自動還原，對方內容留在 `overwritten/` 分支。
+- `.github/workflows/guard.yml` 會在每次推送後重跑檢查；被舊檔覆蓋時自動還原，對方內容留在 `overwritten/` 分支。判斷舊檔：index.html 小於 20 KB、大於 1.5 MB，或沒引用 `js/01-question-bank.js`／`css/style.css`（超過 900 KB 健檢會提醒）。`tools/restore.sh` 會連合併進來的主線一起找可還原版本，並補回被刪的 js/css/img（2026-12-20 實測過）。
 
 ## 目前狀態（2026-12-18）
 
@@ -58,6 +60,7 @@ node tools/smoke.mjs    # 操作測試，需先 npm install --no-save playwright
 - 雲端多裝置衝突（43 號檔，2026-12-20）：`ma-cloud-v1.cloudAt` 記上次同步時雲端的 `updatedAt`；上傳前 `GET /api/progress?meta=1` 比對，不同就 `markConflict`（暫停自動同步、`#cloudConflictBar` 提醒家長），手動上傳要確認；PUT 帶 `baseUpdatedAt`，後端不同回 409。登入／登出清掉 `cloudAt`。測試 `node cloud/test-sync.mjs`。
 - 進度碼補帶設定（`js/56-progress-prefs.js`）：`data.prefs={nick,zy}`（好同學暱稱 `ma-friend-nick`、注音 `ma-zhuyin`），舊進度碼沒有就不動；`ma-zhuyin` 已加入 36 號檔 EXTRA。
 - 組隊與魔王（後端 `cloud/worker.js`＋49 號檔，2026-12-20）：`/api/team/add` 只送邀請（`team_invites`），對方 `/api/team/respond` 同意才入隊（一週一隊，其他邀請自動婉拒；魔王倒了不能再拉人）；獎勵走 `/api/team/claim`（`boss_claims` 每人每週一次、要有出手），舊後端回「找不到這個功能」時退回本機記錄；好友碼 `friend_code_tries` 每小時 10 次、每天 30 次。測試 `node cloud/test-team.mjs`、`test-friends.mjs`。後端改了要部署 Worker（`cd cloud && npx wrangler deploy`）才生效。
+- 學習單（54 號檔，2026-12-20）：按鈕只留「產生新學習單」「答案與解析」（開關，`.is-on` 反色）「列印」，`#wsDownload` 保留但隱藏；答案與解析合成 `.ws-ae-box` 一框。數學解析由 `mathSteps` 從題目數字湊出算式，`specialSteps` 處理常見題型，結果一定要等於答案（`chk`）才顯示；寫法依 108 課綱：三年級以下兩步驟分步寫（`splitSteps`），四年級起才寫併式。新增出題器題型時跑 `node tools/sweep.mjs --only=home --no-click` 看「出題／算式」一項。
 - 待辦建議：512×512 主畫面圖示需要原圖；語音與麥克風需真機測試。
 
 ## 共通規則（2026-12-20 補）
