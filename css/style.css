@@ -3292,3 +3292,15 @@ body.grade-low #flashKinds .pill{font-size:17px;padding:10px 6px}
 /* 雲端多裝置衝突提醒（43 號檔） */
 .cloud-conflict-bar{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9000;display:flex;gap:10px;align-items:center;background:#fff7e0;border:2px solid #f0b429;border-radius:16px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:15px;line-height:1.5;color:#5a4300;max-width:640px;margin:0 auto}
 .cloud-conflict-bar .btn{flex:none;min-height:44px;white-space:nowrap}
+
+/* 窄螢幕（320px）速算年級按鈕：卡片內寬只剩約 228px，原本「年級」會被擠成兩行（2026-12-20） */
+@media (max-width:360px){
+  #speedGrades .pill{padding:10px 6px;white-space:nowrap;font-size:15px}
+}
+
+/* 學習單按鈕列：產生新學習單＋「答案與解析」開關＋列印（2026-12-20）；開關打開時反色 */
+#worksheet #wsPrint{border-radius:18px;min-height:58px;padding:10px 6px;font-size:16px;white-space:normal}
+#worksheet #wsAnswers.is-on{background:#1c5a50;border-color:#1c5a50;color:#fff}
+html.xmas #worksheet #wsAnswers.is-on{background:#1e5c4a;border-color:#1e5c4a}
+html.fest-on:not(.xmas) #worksheet #wsAnswers.is-on{background:var(--fest-a);border-color:var(--fest-a);color:#fff}
+@media(max-width:360px){#worksheet #wsPrint{font-size:14.5px;padding:10px 4px}}
