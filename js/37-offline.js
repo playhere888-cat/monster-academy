@@ -30,7 +30,7 @@ function check(){
   if(!CUR||shown||document.hidden||navigator.onLine===false)return;
   var now=Date.now();if(now-lastCheck<10*60*1000)return;lastCheck=now;
   fetch("index.html?check="+now,{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){
-    var v=(t.match(/js\/01-question-bank\.js\?v=([0-9a-z]+)/i)||[])[1];
+    var v=(t.match(/name="ma-version" content="([0-9a-z]+)"/i)||[])[1];
     if(v&&v!==CUR)showBar();
   }).catch(function(){});
 }

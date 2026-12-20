@@ -20,7 +20,9 @@ for (const f of new Set(refs)) if (!fs.existsSync(f)) bad.push(`缺少檔案：$
 // 2. 每個 JS 都要被載入、語法正確、順序由小到大
 const loaded = refs.filter(f => f.endsWith('.js'));
 for (const f of fs.readdirSync('js').filter(f => f.endsWith('.js'))) if (!loaded.includes('js/' + f)) bad.push(`js/${f} 沒有被 index.html 載入`);
-if (loaded.join() !== [...loaded].sort().join()) bad.push('JS 載入順序和檔名編號不一致');
+const order = loaded.filter(f => f !== 'js/01b-question-bank-extra.js');
+if (order.join() !== [...order].sort().join()) bad.push('JS 載入順序和檔名編號不一致');
+if (loaded[loaded.length-1] !== 'js/01b-question-bank-extra.js') bad.push('01b 題庫擴充檔必須最後載入（defer 順序）');
 let all = '';
 for (const f of loaded) if (fs.existsSync(f)) {
   const code = read(f); all += code + '\n';
@@ -28,8 +30,13 @@ for (const f of loaded) if (fs.existsSync(f)) {
 }
 
 // 3. 版本號要一致，否則使用者可能拿到新舊混用的檔案
-const vers = new Set([...html.matchAll(/(?:js|css)\/[^"?]+\?v=([^"]+)"/g)].map(m => m[1]));
-if (vers.size !== 1) bad.push(`?v= 版本號不一致：${[...vers].join('、') || '沒有版本號'}`);
+const bankVers = new Set([...html.matchAll(/js\/01b?-question-bank[^"?]*\?v=([^"]+)"/g)].map(m => m[1]));
+const appVers = new Set([...html.matchAll(/(?:js\/(?!01b?-question-bank)[^"?]+|css\/[^"?]+)\?v=([^"]+)"/g)].map(m => m[1]));
+const vers = appVers;
+if (bankVers.size !== 1) bad.push(`題庫 ?v= 版本號不一致：${[...bankVers].join('、') || '沒有版本號'}`);
+if (appVers.size !== 1) bad.push(`程式 ?v= 版本號不一致：${[...appVers].join('、') || '沒有版本號'}`);
+const metaVer = (html.match(/name="ma-version" content="([^"]+)"/) || [])[1];
+if (metaVer !== [...appVers][0]) bad.push('ma-version 與程式 ?v= 不一致');
 
 // 4. HTML 的 id 不重複；程式用 $("id") 找的元素要存在
 const ids = [...html.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
