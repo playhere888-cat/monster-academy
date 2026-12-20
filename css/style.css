@@ -3244,3 +3244,15 @@ body.grade-low #flashKinds .pill{font-size:17px;padding:10px 6px}
 .msg-pop-title{margin:2px 44px 8px 0;color:var(--green);font-size:20px;font-weight:900}
 .msg-pop-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:transparent;color:#7d8c88;font-size:28px;line-height:1;border-radius:50%;cursor:pointer}
 .msg-pop-x:hover{background:#f2f4f3}
+/* 注音（53 號檔）：台灣課本樣式，國字右邊直排注音（一個符號一格），聲調在最後一個符號右側、輕聲點在上方；直排的ㄧ一律畫成橫線（不同字型的ㄧ方向不一） */
+.zy{display:inline-flex;align-items:center;vertical-align:middle;line-height:1;text-indent:0;margin:0 .04em}
+.zy .zc{line-height:1}
+.zy .zpu,.zy .zpre{line-height:1;align-self:center}
+.zy .zp{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-size:max(.4em,9px);font-weight:700;line-height:1;color:#4a6a62;margin-left:.08em;min-height:2.5em}
+.zy .zs{position:relative;display:flex;flex-direction:column;align-items:center;padding-right:.55em}
+.zy .zb{display:block;width:1em;height:1em;line-height:1;text-align:center}
+.zy .zi{position:relative;color:transparent}
+.zy .zi::before{content:"";position:absolute;left:.18em;right:.18em;top:.45em;height:.1em;border-radius:.05em;background:#4a6a62}
+.zy .zl{display:block;line-height:.5;height:.5em;padding-right:.55em}
+.zy .zt{position:absolute;right:-.05em;line-height:1;margin-top:-.25em}
+.qtext:has(.zy){display:block;line-height:1.9}
