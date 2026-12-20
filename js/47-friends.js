@@ -145,13 +145,13 @@ function friendCard(f,rank,isMe){
   var b=badgeFor(rank,f.weekCorrect);
   return "<div style=\"background:"+(isMe?"#fff7e0":"#f2fbf4")+
     ";border:2px solid "+(isMe?"#f2c94c":"#bfe3c8")+
-    ";border-radius:16px;padding:12px;min-width:0\">"+
-    "<div style=\"font-size:19px;font-weight:800;color:#24513a\">"+
+    ";border-radius:14px;padding:10px;min-width:0\">"+
+    "<div style=\"font-size:17px;font-weight:800;color:#24513a\">"+
     (rank>=0?["🥇","🥈","🥉"][rank]||("第"+(rank+1)+"名")+" ":"")+esc(f.nickname)+
     (isMe?"（我）":"")+"</div>"+
-    "<div style=\"color:#4a7a5c;font-size:14px;line-height:1.7\">"+
+    "<div style=\"color:#4a7a5c;font-size:13px;line-height:1.6\">"+
     (f.petName?"怪獸 "+esc(f.petName)+"・":"")+"Lv."+(f.level||1)+
-    (f.grade?"・"+f.grade+" 年級":"")+"<br>本週 "+f.weekTotal+" 題・答對 "+f.weekCorrect+
+    (f.grade?"・"+f.grade+"年級":"")+"<br>本週 "+f.weekTotal+" 題・答對 "+f.weekCorrect+
     "<br>🔥 連續 "+f.streak+" 天"+(b?"<br><b>"+b+"</b>":"")+"</div>"+
     (isMe?"":"<div style=\"display:flex;gap:6px;margin-top:8px;flex-wrap:wrap\">"+
       "<button type=\"button\" class=\"btn ghost\" data-star=\""+esc(f.code)+"\" style=\"padding:6px 12px\">⭐ 送星星</button>"+
@@ -175,51 +175,53 @@ function render(){
       "要重新開啟，請家長到<b>家長專區 → 好同學好友模式</b>打開開關。</p>";return;
   }
   var html="";
-  html+="<div style=\"background:#eef8f0;border:1px solid #bfe3c8;border-radius:16px;padding:14px;text-align:center\">"+
-    "<div style=\"color:#4a7a5c;font-weight:700\">我的好友碼（給同學輸入）</div>"+
-    "<div style=\"font-size:34px;font-weight:900;letter-spacing:2px;color:#24513a\">"+esc(me?me.code:"產生中…")+"</div>"+
-    "<button type=\"button\" class=\"btn solid\" id=\"friendCopy\">複製好友碼</button></div>"+
-    "<div style=\"margin-top:12px\"><div style=\"color:#4a7a5c;font-weight:700\">🔗 好友分享連結（傳給同學，點開自動帶入邀請）</div>"+
-    "<div style=\"display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px\">"+
-    "<button type=\"button\" class=\"btn solid\" id=\"friendShareCopy\">複製分享連結</button>"+
-    "<button type=\"button\" class=\"btn solid\" id=\"friendShareNative\">分享給同學</button>"+
-    "<button type=\"button\" class=\"btn ghost\" id=\"friendShareLine\">LINE 分享</button></div>"+
-    "<span id=\"friendCopyMsg\" role=\"status\"></span></div></div>";
-  html+="<h4 style=\"color:#24513a;margin:16px 0 6px\">➕ 加好同學</h4>"+
-    "<div style=\"display:flex;gap:8px;flex-wrap:wrap\">"+
-    "<input id=\"friendCodeIn\" placeholder=\"輸入好友碼 MON-XXXX\" maxlength=\"8\" "+
-    "style=\"flex:1;min-width:170px;padding:12px;border:1px solid #bfe3c8;border-radius:12px;font-size:17px;text-transform:uppercase\">"+
-    "<button type=\"button\" class=\"btn solid\" id=\"friendAdd\">送出邀請</button></div>"+
-    "<p id=\"friendMsg\" role=\"status\" style=\"min-height:24px;color:#24513a\"></p>";
+  /* 排版（2026-12-20）：監督牆優先，好友碼與分享連結收最底 */
+  var all=(me?[Object.assign({},me,{__me:true})]:[]).concat(state.friends);
+  all.sort(function(a,b){return b.weekCorrect-a.weekCorrect||b.weekTotal-a.weekTotal});
+  html+="<h4 style=\"color:#24513a;margin:2px 0 4px\">👀 互相監督牆・本週挑戰排行</h4>"+
+    "<p style=\"color:#4a7a5c;margin:0 0 8px;font-size:14px\">比本週答對題數，週一重新開始。前三名有獎牌，答對 50 題本週之星、100 題本週王者！</p>"+
+    "<div style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px\">"+
+    all.map(function(f,i){return friendCard(f,i,!!f.__me)}).join("")+"</div>";
+  if(!state.friends.length)
+    html+="<p style=\"color:#4a7a5c;margin:8px 0 0\">還沒有好同學，到最下面把好友分享連結傳給同學，或輸入同學的好友碼送邀請。</p>";
   if(state.incoming.length){
-    html+="<h4 style=\"color:#24513a;margin:10px 0 6px\">📩 有人想加你</h4>";
+    html+="<h4 style=\"color:#24513a;margin:14px 0 4px\">📩 有人想加你</h4>";
     state.incoming.forEach(function(f){
-      html+="<div style=\"display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0\">"+
+      html+="<div style=\"display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0;background:#fff0f3;border:2px solid #f3b8c6;border-radius:14px;padding:8px 10px\">"+
         "<b>"+esc(f.nickname)+"</b><span style=\"color:#4a7a5c\">Lv."+f.level+"・"+esc(f.code)+"</span>"+
         "<button type=\"button\" class=\"btn solid\" data-accept=\""+esc(f.friendshipId)+"\">同意</button>"+
         "<button type=\"button\" class=\"btn ghost\" data-reject=\""+esc(f.friendshipId)+"\">不要</button></div>";
     });
   }
+  html+="<h4 style=\"color:#24513a;margin:14px 0 4px\">➕ 加好同學</h4>"+
+    "<div style=\"display:flex;gap:8px;flex-wrap:wrap\">"+
+    "<input id=\"friendCodeIn\" placeholder=\"輸入好友碼 MON-XXXX\" maxlength=\"8\" "+
+    "style=\"flex:1;min-width:160px;padding:11px;border:1px solid #bfe3c8;border-radius:12px;font-size:16px;text-transform:uppercase\">"+
+    "<button type=\"button\" class=\"btn solid\" id=\"friendAdd\">送出邀請</button></div>"+
+    "<p id=\"friendMsg\" role=\"status\" style=\"min-height:22px;margin:4px 0 0;color:#24513a\"></p>";
   if(state.outgoing.length){
-    html+="<p style=\"color:#4a7a5c\">邀請已送出，等同意："+
+    html+="<p style=\"color:#4a7a5c;margin:2px 0 0\">邀請已送出，等同意："+
       state.outgoing.map(function(f){return esc(f.nickname)}).join("、")+"</p>";
   }
-  /* 監督牆＋週排行 */
-  var all=(me?[Object.assign({},me,{__me:true})]:[]).concat(state.friends);
-  all.sort(function(a,b){return b.weekCorrect-a.weekCorrect||b.weekTotal-a.weekTotal});
-  html+="<h4 style=\"color:#24513a;margin:16px 0 6px\">👀 互相監督牆・本週挑戰排行</h4>"+
-    "<p style=\"color:#4a7a5c;margin:0 0 8px\">比本週答對題數，週一重新開始。前三名有獎牌，答對 50 題是本週之星、100 題是本週王者！</p>"+
-    "<div style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px\">"+
-    all.map(function(f,i){return friendCard(f,i,!!f.__me)}).join("")+"</div>";
-  if(!state.friends.length)
-    html+="<p style=\"color:#4a7a5c\">還沒有好同學，把你的好友碼給同學，或輸入同學的好友碼送邀請。</p>";
   if(state.gifts&&state.gifts.length){
-    html+="<h4 style=\"color:#24513a;margin:16px 0 6px\">⭐ 收到的星星</h4>"+
+    html+="<h4 style=\"color:#24513a;margin:14px 0 4px\">⭐ 收到的星星</h4>"+
       state.gifts.slice(0,8).map(function(g){
-        return "<div style=\"margin:4px 0\">⭐ <b>"+esc(g.from)+"</b>："+esc(STAR_MSGS[g.msg]||STAR_MSGS[0])+"</div>";
+        return "<div style=\"margin:3px 0\">⭐ <b>"+esc(g.from)+"</b>："+esc(STAR_MSGS[g.msg]||STAR_MSGS[0])+"</div>";
       }).join("");
   }
-  html+="<p style=\"color:#4a7a5c;margin-top:14px\">👹 組隊打錯題魔王搬到<b>大冒險 → 世界地圖</b>的最終關了，去地圖找魔王吧！</p>";
+  html+="<p style=\"color:#4a7a5c;margin:12px 0 0;font-size:14px\">👹 組隊打錯題魔王在大冒險 → 世界地圖最終關。</p>";
+  /* 最底：我的好友碼＋好友分享連結 */
+  html+="<div style=\"margin-top:16px;border-top:2px dashed #bfe3c8;padding-top:14px\">"+
+    "<div style=\"background:#eef8f0;border:1px solid #bfe3c8;border-radius:16px;padding:12px;text-align:center\">"+
+    "<div style=\"color:#4a7a5c;font-weight:700;font-size:14px\">🔗 我的好友碼・分享給同學</div>"+
+    "<div style=\"font-size:30px;font-weight:900;letter-spacing:2px;color:#24513a;line-height:1.25\">"+esc(me?me.code:"產生中…")+"</div>"+
+    "<div style=\"color:#4a7a5c;font-size:13px;margin-bottom:8px\">傳分享連結給同學，點開自動帶入邀請；也可以只給好友碼讓同學輸入。</div>"+
+    "<div style=\"display:flex;gap:8px;flex-wrap:wrap;justify-content:center\">"+
+    "<button type=\"button\" class=\"btn solid\" id=\"friendShareCopy\">複製分享連結</button>"+
+    "<button type=\"button\" class=\"btn solid\" id=\"friendShareNative\">分享給同學</button>"+
+    "<button type=\"button\" class=\"btn ghost\" id=\"friendShareLine\">LINE 分享</button>"+
+    "<button type=\"button\" class=\"btn ghost\" id=\"friendCopy\">複製好友碼</button></div>"+
+    "<div id=\"friendCopyMsg\" role=\"status\" style=\"min-height:22px;margin-top:4px;color:#24513a\"></div></div></div>";
   box.innerHTML=html;
   bind();
   var pend=pendingFriend();
@@ -298,7 +300,7 @@ function pickStar(code){
     STAR_MSGS.map(function(m,i){
       return "<button type=\"button\" class=\"btn ghost\" data-starmsg=\""+i+"\">"+esc(m)+"</button>"}).join("")+
     "</div>";
-  box.insertBefore(d,box.children[2]||null);
+  box.insertBefore(d,box.firstChild);
   d.querySelectorAll("[data-starmsg]").forEach(function(b){
     b.onclick=function(){
       api("/api/friends/star",{method:"POST",
