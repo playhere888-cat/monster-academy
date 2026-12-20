@@ -23,3 +23,8 @@
 
 ## 與 CLAUDE.md 的關係
 - 本 repo 已有詳細技術說明 `CLAUDE.md`，技術細節以它為準；本檔補跨 AI 共通規則（免費為主、題庫授權、進度保護、驗證標準）。兩者衝突時先問使用者，不要自行覆蓋任一份。
+
+## 共通 skills（2026-12-20）
+- `skills/verify-before-claim/SKILL.md`：宣稱完成前附證據，分清備好／推送／上線。
+- `skills/systematic-debugging/SKILL.md`：先找根源附數字，不從查不到推論。
+- `skills/plan-first/SKILL.md`：多步驟先列計畫、驗證方式與紅線。
