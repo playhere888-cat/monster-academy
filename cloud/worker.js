@@ -798,21 +798,6 @@ async function handleDeleteAccount(request, env, origin) {
   await deleteUserData(env, auth.userId);
   return json(origin, 200, { ok: true, deleted: true });
 }
-// 一次性清理（站長 2026-12-20 要求刪除指定帳號）：只存 Email 的 SHA-256 雜湊，
-// 部署後首次請求觸發刪除；驗證完成後移除本段再推送。
-const ONE_TIME_DELETE_EMAIL_SHA256 = "2e9a17d62543cdcfa54b957baeefff6455719b3c4ebe97258e2ee70bffe3a136";
-let oneTimeCleanupDone = false;
-async function oneTimeCleanup(env) {
-  if (oneTimeCleanupDone) return;
-  oneTimeCleanupDone = true;
-  const { results } = await env.DB.prepare("SELECT id, email FROM users").all();
-  for (const u of results || []) {
-    const digest = await crypto.subtle.digest("SHA-256", encoder.encode(String(u.email).trim().toLowerCase()));
-    const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
-    if (hex === ONE_TIME_DELETE_EMAIL_SHA256) await deleteUserData(env, u.id);
-  }
-}
-
 let schemaReady=false;
 async function ensureSchema(env){
   if(schemaReady)return;
@@ -845,8 +830,7 @@ export default {
     }
 
     try {
-      await ensureSchema(env);
-      await oneTimeCleanup(env);
+      if (path.startsWith("/api/")) await ensureSchema(env);
       if (path === "/" && request.method === "GET") {
         return json(origin, 200, { ok: true, service: "monster-academy-cloud" });
       }
