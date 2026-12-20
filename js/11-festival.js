@@ -231,6 +231,21 @@ function applyFest(id,opts){
   if(meta)meta.setAttribute("content",f?f.a:"#1f6f5f");
   var badge=document.getElementById("festBadge");
   if(badge)badge.textContent=f?f.badge:"";
+  var heroBadge=document.getElementById("heroFestBadge");
+  if(heroBadge)heroBadge.textContent=f?f.badge:"";
+  /* 首頁標語跟著節慶換（沒有節慶時恢復原本標語） */
+  var SLOGAN={newyear:"新年新希望，天天進步",cny:"新春學習，步步高升",lantern:"提燈猜謎，越學越亮",
+    solemn228:"珍惜和平，用心學習",children:"開心長大，快樂學習",qingming:"踏青賞春，學習有趣",
+    mothers:"謝謝媽媽，用心學習",dragonboat:"划龍舟，學習向前衝",fathers:"謝謝爸爸，用心學習",
+    zhongyuan:"學會分享，懂得感恩",midautumn:"中秋賞月，學習好快樂",teachers:"謝謝老師，認真學習",
+    national:"認識台灣，快樂學習",halloween:"南瓜點燈，學習不怕難",dongzhi:"吃湯圓，學習好圓滿",
+    xmas:"聖誕快樂，學習好快樂",eve:"迎接新年，學習再升級"};
+  var slogan=document.querySelector(".hero .slogan");
+  if(slogan){
+    var star='<span class="slogan-star" aria-hidden="true">★</span>';
+    var txt=(festCurrent&&SLOGAN[festCurrent])||"快樂學習，學習好快樂";
+    if(slogan.dataset.txt!==txt){slogan.dataset.txt=txt;slogan.innerHTML=star+txt+star}
+  }
   var small=document.getElementById("heroSmall");
   if(small)small.textContent=f?f.greet:"嗨！一起來複習功課";
   ["entryImgPlanet","entryImgWorksheet"].forEach(function(imgId){
