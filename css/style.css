@@ -3318,7 +3318,7 @@ html.fest-on:not(.xmas) #worksheet #wsAnswers.is-on{background:var(--fest-a);bor
 }
 
 /* ═══ 連續天數保護卡、卡關提示、每週家長摘要（2026-12-20，57–59 號檔）═══ */
-.shield-chip{display:inline-flex;align-items:center;gap:4px;margin:4px 0 0;padding:3px 10px 3px 6px;border:2px solid #9fc9e6;
+.shield-chip{display:flex;width:fit-content;align-items:center;gap:4px;margin:6px 0 2px;padding:3px 10px 3px 6px;border:2px solid #9fc9e6;
   background:#eaf5fd;color:#1f5f8b;border-radius:999px;font-family:inherit;font-weight:900;font-size:13.5px;cursor:pointer;min-height:30px}
 .shield-chip .chip-ic{width:18px;height:18px;flex:0 0 18px}
 .week-dots i.shield{background:#9fc9e6;border-color:#6aa9d4;color:#fff}
@@ -3367,3 +3367,4 @@ html.fest-on:not(.xmas) #worksheet #wsAnswers.is-on{background:var(--fest-a);bor
 .wk-line-btn{background:#06c755!important;border-color:#06c755!important;color:#fff!important;text-decoration:none}
 @media(max-width:560px){.wk-stats{grid-template-columns:repeat(2,1fr)}.wk-actions .btn{flex:1 1 100%;justify-content:center}
   .stuck-help .sh-pet{flex-basis:52px;width:52px}}
+@media(max-width:380px){.streak-pop .levelup-card{padding:24px 18px}.streak-pop .levelup-card h3{font-size:24px}.streak-pop .levelup-card p{font-size:14.5px;margin-bottom:16px}.sp-art{width:140px}}
