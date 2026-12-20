@@ -25,6 +25,7 @@ for (const [w, h] of [[390, 844], [1280, 800]]) {
   p.on('response', r => { if (r.status() >= 400 && !r.url().endsWith('favicon.ico')) ok('檔案都能載入', false, r.url().replace(url, '')); });
   await p.addLocatorHandler(p.locator('#levelupOk'), () => p.click('#levelupOk'));
   await p.addLocatorHandler(p.locator('#a2hsPanel:not(.hidden)'), () => p.evaluate(() => document.getElementById('a2hsOk').click())); // 新使用者會跳一次加入主畫面說明
+  await p.addLocatorHandler(p.locator('#cloudGuideSkip'), () => p.evaluate(() => document.getElementById('cloudGuideSkip').click())); // 首次建檔會跳雲端備份引導，測試先略過
   try {
     await p.goto(url); await p.waitForFunction(() => window.__entryReady);
     await p.click('#previewStart'); await p.waitForTimeout(3500);
@@ -44,7 +45,7 @@ for (const [w, h] of [[390, 844], [1280, 800]]) {
       if (i === 0) ok('答對時不顯示下一題按鈕', !(await p.isVisible('#qNext')));
       for (let t = 0; t < 40; t++) {
         if (await p.evaluate(b => quizIdx !== b || !document.getElementById('quizResult').classList.contains('hidden'), before)) break;
-        for (const id of ['levelupOk', 'rewardModalOk', 'a2hsOk']) await p.evaluate(id => { const e = document.getElementById(id); if (e && e.getClientRects().length) e.click(); }, id);
+        for (const id of ['levelupOk', 'rewardModalOk', 'a2hsOk', 'cloudGuideSkip']) await p.evaluate(id => { const e = document.getElementById(id); if (e && e.getClientRects().length) e.click(); }, id);
         await p.waitForTimeout(200);
       }
     }
