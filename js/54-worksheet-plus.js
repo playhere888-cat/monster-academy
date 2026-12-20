@@ -47,7 +47,7 @@ function idiomNote(){
 }
 function renderIdiom(){
   var html="<h3>"+iconSVG("subj-chinese","ws-ic")+esc(idiomTitle())+"</h3>"
-    +'<div class="ws-meta">姓名：＿＿＿＿＿＿　日期：＿＿月＿＿日　得分：＿＿＿＿</div>'
+    +'<div class="ws-meta"><span class="nb">姓名：＿＿＿＿＿＿</span>　<span class="nb">日期：＿＿月＿＿日</span>　<span class="nb">得分：＿＿＿＿</span></div>'
     +'<div class="ws-meta" style="margin-top:-10px">'+esc(idiomNote())+"</div>";
   if(!wsItems.length)html+='<p class="ws-unit-note">這個年級目前還沒有成語可以出卷，換個年級試試。</p>';
   html+='<div class="ws-unit-items ws-idiom-items">'+wsItems.map(function(it,i){
@@ -166,8 +166,8 @@ function syncPanel(){
         return chip(t[1],state.diff===t[0],'data-wp-diff="'+t[0]+'"')}).join("")+"</div>";
   }
   h+='<div class="sel-row"><span class="lab">解析</span>'
-    +chip(state.explain?"顯示解析：開":"顯示解析：關",state.explain,'data-wp-explain="1"')
-    +'<button type="button" class="pill ws-print-btn" data-wp-print="1">列印這張卷</button></div>';
+    +chip(state.explain?"解析：開":"解析：關",state.explain,'data-wp-explain="1"')
+    +'<button type="button" class="pill ws-print-btn" data-wp-print="1">列印</button></div>';
   panel.innerHTML=h;
 }
 panel.addEventListener("click",function(e){
@@ -186,7 +186,7 @@ syncPanel();
 var st=document.createElement("style");
 st.textContent=
 ".ws-plus{background:#f4faf7;border:2px solid var(--line);border-radius:20px;padding:12px 12px 2px;margin:0 0 14px}"
-+"#worksheet .ws-plus .pill{min-height:46px;padding:8px 14px;font-size:15.5px;border-radius:14px}"
++"#worksheet .ws-plus .pill{min-height:46px;padding:8px 14px;font-size:15.5px;border-radius:14px;white-space:nowrap}"
 +"#worksheet .ws-plus .sel-row{margin-bottom:12px}"
 +".ws-idiom-mean{font-size:14.5px;font-weight:700;color:#7c5310;margin-top:2px}"
 +".ws-explain-box{background:#fffaf0;border:2px solid #f0dfba;border-radius:16px;padding:12px 16px;margin-top:12px;text-align:left}"

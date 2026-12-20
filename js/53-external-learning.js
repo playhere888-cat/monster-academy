@@ -70,8 +70,13 @@ function zyBox(ch,rd){
   pp.setAttribute("aria-hidden","true");
   box.appendChild(c);box.appendChild(pp);return box;
 }
+/* 只有 1、2 年級加注音（2026-12-20 使用者要求）：練習／任務看 quizGrade，闖關看 chGrade */
+function zyGradeOk(root){
+  var id=root&&root.id||"",g=/^ch/.test(id)?(typeof chGrade!=="undefined"?chGrade:3):(typeof quizGrade!=="undefined"?quizGrade:3);
+  return +g<=2;
+}
 function zyApply(root){
-  if(!root||!zyOn||zyBusy||!zyLoad())return;
+  if(!root||!zyOn||zyBusy||!zyGradeOk(root)||!zyLoad())return;
   if(zySkip(root))return;
   zyBusy=true;
   try{
@@ -80,7 +85,7 @@ function zyApply(root){
   nodes.forEach(function(n){
     if(!n.parentNode)return;
     /* 已包過注音的字（.zy 內）絕不再包，避免 MutationObserver 反覆重包當機（2026-12-20 修）；按鈕、版本標示不加 */
-    if(n.parentNode.closest&&n.parentNode.closest(".zy,button.speak-btn,.ver-tag,.k"))return;
+    if(n.parentNode.closest&&n.parentNode.closest(".zy,button.speak-btn,.ver-tag,.k,.recall-tip"))return;
     var s=n.nodeValue;
     if(!/[\u3400-\u9fff]/.test(s))return;
     var frag=document.createDocumentFragment(),buf="",i=0,hit=false,rds=zyReadings(s);
@@ -113,8 +118,12 @@ function zyAll(){ZY_IDS.forEach(function(id){zyApply($(id))})}
 var quizSetup=$("quizSetup");
 if(quizSetup){
   var row=el("div","sel-row");
-  row.innerHTML='<span class="lab">注音</span><button type="button" class="btn ghost" id="zyToggle" aria-pressed="'+zyOn+'">'+(zyOn?"注音：開":"注音：關")+'</button><span class="type-note">一、二年級建議打開，題目會標注音</span>';
+  row.innerHTML='<span class="lab">注音</span><button type="button" class="btn ghost" id="zyToggle" aria-pressed="'+zyOn+'">'+(zyOn?"注音：開":"注音：關")+'</button><span class="type-note">打開後題目會標注音</span>';
   quizSetup.appendChild(row);
+  /* 注音開關只在 1、2 年級顯示 */
+  var zyRowSync=function(){var g=typeof currentGrade!=="undefined"?currentGrade:(typeof quizGrade!=="undefined"?quizGrade:3);row.style.display=+g<=2?"":"none"};
+  zyRowSync();
+  if(typeof syncAllGrades==="function"){var _zySag=syncAllGrades;syncAllGrades=function(){var r=_zySag.apply(this,arguments);try{zyRowSync()}catch(e){}return r}}
   $("zyToggle").addEventListener("click",function(){
     zyOn=!zyOn;try{localStorage.setItem("ma-zhuyin",zyOn?"1":"0")}catch(e){}
     this.textContent=zyOn?"注音：開":"注音：關";this.setAttribute("aria-pressed",zyOn);

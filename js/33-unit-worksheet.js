@@ -335,7 +335,7 @@ var _render=renderWorksheet;
 renderWorksheet=function(){
   if(wsKind!=="unit")return _render.apply(this,arguments);
   var html="<h3>"+iconSVG("target","ws-ic")+esc(worksheetTitle())+"</h3>"
-    +'<div class="ws-meta">姓名：＿＿＿＿＿＿　日期：＿＿月＿＿日　得分：＿＿＿＿</div>'
+    +'<div class="ws-meta"><span class="nb">姓名：＿＿＿＿＿＿</span>　<span class="nb">日期：＿＿月＿＿日</span>　<span class="nb">得分：＿＿＿＿</span></div>'
     +'<div class="ws-meta" style="margin-top:-10px">'+esc(worksheetNote())+"</div>";
   if(!wsItems.length)html+='<p class="ws-unit-note">這個單元目前還出不了題，換一個單元或加選其他單元試試。</p>';
   html+='<div class="ws-unit-items">'+wsItems.map(itemHTML).join("")+"</div>";

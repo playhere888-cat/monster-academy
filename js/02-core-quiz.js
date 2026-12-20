@@ -611,12 +611,16 @@ function showFlash(){
   var mySeq=++flashSeq;
   setTimeout(function(){
     if(mySeq!==flashSeq)return;
-    $("flashFront").textContent=card[0];
-    $("flashFrontSub").textContent=flashKind==="chinese"
-      ?(flashGrade===1?card[1]+"　拼拼看，這是什麼字？":"想一想：注音和詞語是什麼？")
-      :(flashGrade===1?"唸唸看，中文意思是什麼？":"想一想：中文意思是什麼？");
-    $("flashBack").textContent=card[2];
-    $("flashBackSub").textContent=card[1]+" · "+card[3];
+    /* 先問後答（2026-12-20）：國語、英文正面是意思（題目），翻過來是詞語／單字（答案）；成語卡本來就是正面出題 */
+    if(flashKind==="idiom"){
+      $("flashFront").textContent=card[0];$("flashFrontSub").textContent="";
+      $("flashBack").textContent=card[2];$("flashBackSub").textContent="";
+    }else{
+      $("flashFront").textContent=card[2];
+      $("flashFrontSub").textContent=flashKind==="chinese"?"想一想：這是哪個詞語？":"想一想：英文怎麼說？";
+      $("flashBack").textContent=card[0];
+      $("flashBackSub").textContent=[card[1],card[3]].filter(Boolean).join(" · ");
+    }
   },wasFlipped?200:0);
   var known=Object.keys(flashKnown).length;
   $("flashCount").textContent=flashGrade+" 年級字卡 · 第 "+(flashPos+1)+" / "+flashOrder.length+" 張 · 已記住 "+known+" 張"+
@@ -704,7 +708,7 @@ var wsGrade=3,wsKind="math",wsItems=[],wsShowAns=false;
 function setWsGrade(g){
   wsGrade=g;
   buildPills($("wsGrades"),GRADE_ITEMS,g,syncAllGrades);
-  buildPills($("wsKinds"),[{v:"math",t:"數學計算",ic:"subj-math"},{v:"chinese",t:"國語生字描寫",ic:"brush"},{v:"english",t:"英文單字",ic:"subj-english"},{v:"idiom",t:"成語練習",ic:"subj-chinese"}],wsKind,
+  buildPills($("wsKinds"),[{v:"math",t:"數學計算",ic:"subj-math"},{v:"idiom",t:"成語練習",ic:"subj-chinese"}] /* 國語生字、英文單字學習單已移除（2026-12-20 使用者要求） */,wsKind,
     function(k){wsKind=k;setWsGrade(wsGrade);genWorksheet()},true);
 }
 /* 學習單應用題情境池：每個情境模板在一張學習單最多出現一次 */
@@ -1071,7 +1075,7 @@ function wsEnLine(word,print,trace){
 function renderWorksheet(){
   var wsIc=wsKind==="math"?"subj-math":wsKind==="chinese"?"brush":wsKind==="idiom"?"subj-chinese":"subj-english";
   var html="<h3>"+iconSVG(wsIc,"ws-ic")+worksheetTitle()+"</h3>"+
-    '<div class="ws-meta">姓名：＿＿＿＿＿＿　日期：＿＿月＿＿日　得分：＿＿＿＿</div>'+
+    '<div class="ws-meta"><span class="nb">姓名：＿＿＿＿＿＿</span>　<span class="nb">日期：＿＿月＿＿日</span>　<span class="nb">得分：＿＿＿＿</span></div>'+
     '<div class="ws-meta" style="margin-top:-10px">'+esc(worksheetNote())+"（"+wsGrade+" 年級難度）</div>";
   if(wsKind==="math"||wsKind==="idiom"){
     html+='<div class="ws-grid"'+(wsKind==="idiom"?' style="grid-template-columns:1fr"':"")+'>'+wsItems.map(function(it,i){

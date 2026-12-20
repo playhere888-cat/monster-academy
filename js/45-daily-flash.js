@@ -108,7 +108,7 @@ window.showFlash=function(){
   if(!cur.length){cur=todaysCards(flashGrade,flashKind)}
   _origShow();
   var card=cur[flashOrder[flashPos]];
-  if(!(card&&card.big)){$("flashFront").style.fontSize="";$("flashFront").style.lineHeight=""}
+  if(!(card&&card.big)){$("flashFront").style.fontSize="";$("flashFront").style.lineHeight="";$("flashBack").style.fontSize="";$("flashBack").style.lineHeight=""}
   if(card&&card.big){
     /* 題庫詞語沒有注音／例句：正面提示與背面補充改寫 */
     setTimeout(function(){
@@ -116,13 +116,17 @@ window.showFlash=function(){
         $("flashFrontSub").textContent=card.fill?"想一想：空格裡要填哪個成語？":"想一想：這是哪個成語的意思？";
         $("flashBackSub").textContent=card.mean+"。例句："+card.sent.replace("____",card.word);
       }else{
-        $("flashFrontSub").textContent=flashKind==="chinese"?"想一想：這個詞語是什麼意思？":"想一想：中文意思是什麼？";
-        $("flashBackSub").textContent=card[0];
+        /* 先問後答：正面是意思，背面是詞語／單字（02 號檔已對調） */
+        $("flashFrontSub").textContent=flashKind==="chinese"?"想一想：這是哪個詞語？":"想一想：英文怎麼說？";
+        $("flashBackSub").textContent="";
       }
-      /* 長詞（成語、片語）字體縮小，避免擠出卡片 */
-      var f=$("flashFront"),n=card[0].length,en=flashKind==="english";
-      f.style.fontSize=card.idiom?(n>14?"24px":n>8?"30px":"38px"):(en?(n>16?"30px":n>10?"38px":""):(n>6?"30px":n>4?"40px":""));
+      /* 正面文字長（意思、例句）時字體縮小，避免擠出卡片 */
+      var f=$("flashFront"),n=(card.idiom?card[0]:card[2]).length;
+      f.style.fontSize=card.idiom?(n>14?"24px":n>8?"30px":"38px"):(n>14?"26px":n>9?"30px":n>6?"36px":"");
       f.style.lineHeight=f.style.fontSize?"1.25":"";
+      var bk=$("flashBack"),bn=card[0].length,en=flashKind==="english";
+      bk.style.fontSize=card.idiom?"":(en?(bn>16?"30px":bn>10?"38px":""):(bn>6?"30px":bn>4?"40px":""));
+      bk.style.lineHeight=bk.style.fontSize?"1.25":"";
     },230);
   }
   var known=Object.keys(flashKnown).length,deck=taughtDeck(flashGrade,flashKind);
