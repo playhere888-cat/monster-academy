@@ -957,6 +957,33 @@ function worldScrollTop(){
   var box=$("worldBox");
   if(box&&box.getBoundingClientRect().top<0)box.scrollIntoView({behavior:"smooth",block:"start"});
 }
+/* 下一個未完成且已開放的地點（從目前地點往後找，繞回開頭）；全完成回 "" */
+function worldNextPlace(fromS,g){
+  var list=worldSubs(g),i=list.indexOf(fromS);
+  for(var k=1;k<=list.length;k++){
+    var s=list[(i+k)%list.length];
+    if(s!==fromS&&worldUnlocked(s,g)&&worldSegDone(s,g)<3)return s;
+  }
+  return "";
+}
+/* 「到下一階段」：帶去下一個未完成地點；全部完成就回地圖挑戰錯題魔王 */
+function goWorldNext(fromS){
+  var g=plusGrade(),next=worldNextPlace(fromS,g);
+  if(next){worldView={screen:"place",place:next};renderWorldPlace(next);worldScrollTop();return}
+  worldView={screen:"map",place:""};renderWorld();
+  setTimeout(function(){
+    var card=document.getElementById("bossMapCard");
+    if(card)card.scrollIntoView({behavior:"smooth",block:"center"});
+    else worldScrollTop();
+  },80);
+}
+function worldNextBtnHTML(fromS,g){
+  var next=worldNextPlace(fromS,g);
+  if(!next)return '<button class="btn solid wd-go-btn" type="button" id="wdNextStage">👹 到下一階段：挑戰錯題魔王</button>';
+  var M=WORLD_META[next],d=worldSegDone(next,g);
+  return '<button class="btn solid wd-go-btn" type="button" id="wdNextStage">▶ 到下一階段：'
+    +esc(M.place)+"・第 "+(d+1)+" 段</button>";
+}
 function worldPetHTML(mood){
   var pet=plusPet();
   return '<span class="wd-pet">'+petStageHTML(pet.id,mood||"idle",currentPetLevel())+"</span>";
@@ -1045,9 +1072,11 @@ function renderWorldPlace(s){
         +esc(sg[1])+(k===2?"最後一題是守護者大題。":"")+"・"+(k===2?"★ 碎片 ×2 ＋徽章":"★ 碎片 ×1")+"</span></span></div>";
     }).join("")+"</div>"
     +'<p class="wd-rule">每段 '+n+" 題"+(h?"，有 "+h+" 顆愛心，答錯扣一顆，用完就換一批題目重來":"，答錯不扣分，看懂解析再繼續")+"。</p>"
-    +'<button class="btn solid wd-go-btn" type="button" id="wdGo">'
+    +(d>=3?worldNextBtnHTML(s,g):"")
+    +'<button class="btn '+(d>=3?"ghost":"solid")+' wd-go-btn" type="button" id="wdGo"'+(d>=3?' style="margin-top:10px"':"")+'>'
     +esc(d>=3?"再玩一次第 3 段":"出發：第 "+(d+1)+" 段・"+M.segs[d][0])+"</button>";
   $("wdBack").onclick=function(){worldView={screen:"map",place:""};renderWorld();worldScrollTop()};
+  if(d>=3)$("wdNextStage").onclick=function(){goWorldNext(s)};
   $("wdGo").onclick=function(){startWorldSeg(s,Math.min(d,2))};
 }
 function worldDraw(g,s,n,k){
@@ -1157,11 +1186,16 @@ function winWorld(){
     +(gain?'<span class="wd-gain">★ 星星碎片 +'+gain+"</span>":'<span class="wd-gain">重玩不再給碎片，但一樣很棒！</span>')
     +(badge?'<div class="wd-badge-wrap"><span class="wd-badge" style="background:'+M.color+'">'+esc(M.ch)+"</span><b>得到「"+esc(M.place)+"徽章」</b></div>":"")
     +'<div class="qactions" style="justify-content:center">'
-    +'<button class="btn solid" type="button" id="wdNext">'+(r.k<2&&first?"繼續第 "+(r.k+2)+" 段":"回地圖看飛船")+"</button>"
+    +(worldSegDone(r.s,r.g)>=3
+      ?'<button class="btn solid" type="button" id="wdNext">'+(worldNextPlace(r.s,r.g)
+          ?"▶ 到下一階段："+esc(WORLD_META[worldNextPlace(r.s,r.g)].place)
+          :"👹 到下一階段：挑戰錯題魔王")+"</button>"
+      :'<button class="btn solid" type="button" id="wdNext">'+(r.k<2&&first?"繼續第 "+(r.k+2)+" 段":"回地圖看飛船")+"</button>")
     +'<button class="btn ghost" type="button" id="wdBackPlace">回'+esc(M.place)+"</button></div></div>";
-  var s=r.s,k=r.k;
+  var s=r.s,k=r.k,placeDone=worldSegDone(s,r.g)>=3;
   $("wdNext").onclick=function(){
-    if(k<2&&first)startWorldSeg(s,k+1);
+    if(placeDone)goWorldNext(s);
+    else if(k<2&&first)startWorldSeg(s,k+1);
     else{worldView={screen:"map",place:""};renderWorld();worldScrollTop()}
   };
   $("wdBackPlace").onclick=function(){worldView={screen:"place",place:s};renderWorld();worldScrollTop()};
