@@ -3156,3 +3156,10 @@ html.fest-on:not(.xmas) .btn.solid-o{background:color-mix(in srgb,var(--fest-b) 
 /* 衣櫥底部按鈕：固定字級不換行（「去星星商店逛逛」不再斷成兩行） */
 .wr-acts .btn{font-size:16px;white-space:nowrap;padding-left:10px;padding-right:10px;justify-content:center}
 @media (max-width:360px){.wr-acts .btn{font-size:15px}}
+/* 描寫：英文大小寫切換放在「描寫：A」同一行右邊 */
+#traceNow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#traceNow .trace-case{display:inline-flex;gap:6px;margin-left:auto}
+#traceNow .trace-case .pill{padding:6px 12px;font-size:15px;min-height:36px;white-space:nowrap}
+/* 跟讀麥克風：平常綠色、錄音中紅色（原本兩種都是橘紅，分不出來） */
+html .mic-btn{background:#2e8b74;color:#fff}
+html .mic-btn.listening{background:#d8373a;border-color:#7a1416;box-shadow:0 0 0 6px rgba(216,55,58,.25)}

@@ -664,7 +664,15 @@ function currentSpeakItem(){
   speakIdx=((speakIdx%items.length)+items.length)%items.length;
   return items[speakIdx];
 }
+/* iPhone 從主畫面圖示開（App 模式）時語音辨識常卡死，改玩聽音選字 */
+function speakStandaloneIOS(){
+  var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var standalone=window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+  return ios&&standalone;
+}
+var speakBroken=false; /* 這次開頁辨識卡住過就不再用 */
 function speakSupported(){
+  if(speakBroken||speakStandaloneIOS())return false;
   return !!(window.SpeechRecognition||window.webkitSpeechRecognition);
 }
 function renderSpeak(){
@@ -686,7 +694,14 @@ function renderSpeak(){
   var supported=speakSupported();
   $("speakMicZone").classList.toggle("hidden",!supported);
   $("speakFallback").classList.toggle("hidden",supported);
-  if(!supported)renderSpeakOpts();
+  if(!supported){
+    renderSpeakOpts();
+    var why=$("speakWhy");
+    if(!why){why=document.createElement("p");why.id="speakWhy";why.className="type-note";$("speakFallback").insertBefore(why,$("speakFallback").firstChild)}
+    why.textContent=speakStandaloneIOS()?"從主畫面圖示開啟時，iPhone 不支援麥克風辨識，先玩「聽音選字」；想用麥克風跟讀，請改用 Safari 開怪獸學院。"
+      :speakBroken?"麥克風辨識剛剛沒有回應，先改玩「聽音選字」；重新整理頁面後可以再試麥克風。":"";
+    why.hidden=!why.textContent;
+  }
 }
 function setSpeakStars(n){
   $("speakStars").innerHTML=[1,2,3].map(function(i){
@@ -765,18 +780,44 @@ function recordSpeak(stars,item,source,heardText){
   $("speakGradeLine").textContent=$("speakGradeLine").textContent
     .replace(/口說累計.*$/,"口說累計 "+LS.speak.total+" 次、"+LS.speak.stars+" 顆星");
 }
+var speakGuard=0;
+function speakReset(msg){
+  clearTimeout(speakGuard);speakGuard=0;
+  speakListening=false;
+  $("speakMic").classList.remove("listening");
+  $("speakMicHint").textContent="按下麥克風，大聲唸出上面的英文";
+  if(msg)$("speakFeedback").textContent=msg;
+}
 function startRecognition(){
-  if(speakListening){if(recognition)recognition.stop();return}
+  if(speakListening){
+    try{recognition&&recognition.abort()}catch(e){}
+    speakReset("跟讀取消了，想唸的時候再按麥克風。");return;
+  }
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){renderSpeak();return}
+  if(!SR||!speakSupported()){renderSpeak();return}
+  /* 示範語音還在播時先停掉，iPhone 同時播放和錄音會卡住 */
+  try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
   var item=currentSpeakItem();
   recognition=new SR();
   recognition.lang="en-US";
-  recognition.interimResults=true;
+  var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  recognition.interimResults=!ios;
   recognition.maxAlternatives=3;
   recognition.continuous=false;
   var finalHeard=[];
+  var started=false,me=recognition;
+  /* 逾時保護：6 秒沒開始、或開始後 12 秒沒結束，就取消並恢復按鈕 */
+  clearTimeout(speakGuard);
+  speakGuard=setTimeout(function(){
+    if(recognition!==me)return;
+    try{me.abort()}catch(e){}
+    if(!started){speakBroken=true;speakReset();renderSpeak();$("speakFeedback").textContent="麥克風沒有回應，先改玩聽音選字。"}
+    else speakReset("沒有聽清楚，靠近一點再按一次麥克風唸唸看。");
+  },6000);
   recognition.onstart=function(){
+    started=true;
+    clearTimeout(speakGuard);
+    speakGuard=setTimeout(function(){if(recognition!==me)return;try{me.abort()}catch(e){}speakReset("沒有聽清楚，靠近一點再按一次麥克風唸唸看。")},12000);
     speakListening=true;
     $("speakMic").classList.add("listening");
     $("speakMicHint").textContent="正在聽你唸…唸完停一下就好";
@@ -803,16 +844,15 @@ function startRecognition(){
     $("speakFeedback").textContent=msg;
   };
   recognition.onend=function(){
-    speakListening=false;
-    $("speakMic").classList.remove("listening");
-    $("speakMicHint").textContent="按下麥克風，大聲唸出上面的英文";
+    if(recognition!==me)return;
+    speakReset();
     if(finalHeard.length){
       $("speakHeard").textContent="聽到你唸："+finalHeard[0];
       recordSpeak(scoreSpeak(item.text,finalHeard),item,"recognition",finalHeard[0]);
     }
   };
   try{recognition.start()}catch(err){
-    $("speakFeedback").textContent="麥克風啟動失敗，請家長確認瀏覽器麥克風權限後再試。";
+    speakReset("麥克風啟動失敗，請家長確認瀏覽器麥克風權限後再試。");
   }
 }
 /* 不支援辨識時的替代玩法：聽音選字 */

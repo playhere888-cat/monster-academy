@@ -8,11 +8,13 @@ var TRACE={
   "注音":{age:"適合 4–7 歲",items:["ㄅ","ㄆ","ㄇ","ㄈ","ㄉ","ㄊ","ㄋ","ㄌ","ㄍ","ㄎ","ㄏ","ㄐ","ㄑ","ㄒ","ㄓ","ㄔ","ㄕ","ㄖ","ㄗ","ㄘ","ㄙ","ㄚ","ㄛ","ㄜ","ㄝ","ㄞ","ㄟ","ㄠ","ㄡ","ㄢ","ㄣ","ㄤ","ㄥ","ㄦ","ㄧ","ㄨ","ㄩ"]},
   "國字":{age:"適合 6–9 歲",items:["日","月","山","水","火","木","人","口","手","心","天","地","花","鳥","魚","馬","車","門","雨","雲"]},
   "數字":{age:"適合 4–7 歲",items:["0","1","2","3","4","5","6","7","8","9","10"]},
-  "英文":{age:"適合 6–10 歲",items:["A","B","C","D","E","F","G","H","a","b","c","d","e","f","g","h"]}
+  "英文":{age:"適合 6–10 歲",items:"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")}
 };
+var LOWER="abcdefghijklmnopqrstuvwxyz".split(""),tCase="upper";
+function tItems(){return (tKind==="英文"&&tCase==="lower")?LOWER:TRACE[tKind].items}
 var tKind="注音",tIdx=0,tDone=0,drawing=false,last=null,hasInk=false;
 var cv=$("traceCanvas");
-function traceItem(){return TRACE[tKind].items[tIdx]}
+function traceItem(){return tItems()[tIdx]}
 /* ── 筆順：國字用 hanzi-writer 資料（30-stroke-data.js），其他用自繪路徑 ── */
 var SHZ=window.__STROKE_HZ||{},SPATH=window.__STROKE_PATH||{};
 var animId=0,animating=false,measurer=null;
@@ -100,6 +102,8 @@ function drawArrows(ctx,list){
   ctx.strokeStyle="#2b3a3a";ctx.fillStyle="#2b3a3a";ctx.lineWidth=lw;ctx.lineCap="round";ctx.lineJoin="round";ctx.setLineDash([]);
   list.forEach(function(st){
     strokePx(st).forEach(function(pts){
+      var tot=0;for(var z=1;z<pts.length;z++)tot+=Math.hypot(pts[z][0]-pts[z-1][0],pts[z][1]-pts[z-1][1]);
+      if(tot<ah*1.4){ctx.beginPath();ctx.arc(pts[0][0],pts[0][1],lw*1.6,0,Math.PI*2);ctx.fill();return}
       /* 頭尾相接（0、8、b 的圓）：線停在約 88%，箭頭才看得到 */
       if(pts.length>8&&Math.hypot(pts[0][0]-pts[pts.length-1][0],pts[0][1]-pts[pts.length-1][1])<ah*1.6)pts=pts.slice(0,Math.round(pts.length*0.88));
       /* 箭頭方向：從終點往回找約一個箭頭長的點 */
@@ -221,15 +225,22 @@ function traceUI(){
     return '<button type="button" class="pill'+(k===tKind?" on":"")+'" data-trace-kind="'+k+'">'+k+'</button>';
   }).join("");
   var sl=strokesOf(traceItem());
-  $("traceNow").textContent="描寫："+traceItem()+(sl?"・共 "+sl.length+" 畫":"")+"（"+TRACE[tKind].age+"）";
-  $("traceCount").textContent="第 "+(tIdx+1)+" / "+TRACE[tKind].items.length+" 個・已完成 "+tDone+" 個 ⭐";
+  var cs=tKind==="英文"?'<span class="trace-case" role="group" aria-label="大小寫">'
+    +'<button type="button" class="pill'+(tCase==="upper"?" on":"")+'" data-trace-case="upper">大寫 A</button>'
+    +'<button type="button" class="pill'+(tCase==="lower"?" on":"")+'" data-trace-case="lower">小寫 a</button></span>':"";
+  $("traceNow").innerHTML='<span>描寫：'+traceItem()+(sl?"・共 "+sl.length+" 畫":"")+"（"+TRACE[tKind].age+"）</span>"+cs;
+  $("traceCount").textContent="第 "+(tIdx+1)+" / "+tItems().length+" 個・已完成 "+tDone+" 個 ⭐";
 }
 function traceGo(d){
-  var n=TRACE[tKind].items.length;
+  var n=tItems().length;
   tIdx=(tIdx+d+n)%n;drawGuide();traceUI();
 }
 if(cv){
   var kinds=$("traceKinds");
+  $("traceNow").addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest("[data-trace-case]");if(!b)return;
+    if(tCase!==b.dataset.traceCase){tCase=b.dataset.traceCase;tIdx=0;drawGuide();traceUI()}
+  });
   kinds.addEventListener("click",function(e){
     var b=e.target.closest&&e.target.closest("[data-trace-kind]");if(!b)return;
     tKind=b.dataset.traceKind;tIdx=0;drawGuide();traceUI();
