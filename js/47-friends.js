@@ -48,12 +48,14 @@ function copyText(t,done,fail){
   }
 }
 var PENDING_KEY="ma-pending-friend";
+var pendingFromUrl=false;
 function capturePendingFriend(){
   try{
     var q=new URLSearchParams(location.search);
     var code=(q.get("friend")||"").trim().toUpperCase();
     if(/^MON-[A-Z0-9]{4}$/.test(code)){
       localStorage.setItem(PENDING_KEY,code);
+      pendingFromUrl=true;
       q.delete("friend");
       var qs=q.toString();
       history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash);
@@ -102,11 +104,12 @@ function nickname(){
 }
 function syncProfile(enabled){
   var w=weekScores();
+  var today=(myStats()[dayKey(new Date())]||{t:0,c:0});
   var body={nickname:nickname(),
     petName:(typeof profile!=="undefined"&&profile.pet)?profile.pet.name:"",
     grade:(typeof profile!=="undefined"&&profile.grade)||0,
     level:(typeof currentPetLevel==="function")?currentPetLevel():1,
-    weekTotal:w.total,weekCorrect:w.correct,
+    weekTotal:w.total,weekCorrect:w.correct,todayTotal:today.t||0,todayCorrect:today.c||0,
     streak:(typeof streakDays==="function")?streakDays():0};
   if(enabled!==undefined)body.enabled=enabled;
   return api("/api/friends/profile",{method:"POST",body:body});
@@ -282,7 +285,10 @@ function bind(){
     msg("送出邀請中…");
     api("/api/friends/request",{method:"POST",body:{code:code}})
       .then(function(d){clearPendingFriend();msg("已邀請 "+(d.nickname||"好同學")+"，等對方同意就會出現在監督牆。");refresh()})
-      .catch(function(e){msg(e.message)});
+      .catch(function(e){
+        /* 已是好友/已送出/找不到碼：清掉 pending，不要每次都帶入死碼 */
+        if(/已經是好同學|邀請已送出|找不到這個好友碼|自己的好友碼/.test(e.message))clearPendingFriend();
+        msg(e.message)});
   };
   document.querySelectorAll("[data-accept]").forEach(function(b){
     b.onclick=function(){api("/api/friends/respond",{method:"POST",
@@ -356,6 +362,9 @@ function addEntry(){
 /* 家長控制：家長專區雲端區下方 */
 function renderParentFriends(){
   var host=el("cloudParentBox");if(!host)return;
+  /* 家長正在打暱稱/切開關時，每分鐘檢查不要整段重繪吃掉輸入 */
+  var ae=document.activeElement;
+  if(ae&&(ae.id==="parentFriendNick"||ae.id==="parentFriendToggle"))return;
   var box=el("parentFriendBox");
   if(!box){box=document.createElement("div");box.id="parentFriendBox";host.appendChild(box)}
   if(!cloud().token){
@@ -407,7 +416,8 @@ var pendingCaptured=false;
 function init(){addEntry();renderParentFriends();checkInvites();
   if(pendingCaptured)return;pendingCaptured=true;
   var pend=capturePendingFriend();
-  if(!pend||window.__previewMode)return;
+  /* 只有這次點分享連結進來才自動跳視窗；舊 pending 只在好同學頁帶入，不每次開站打擾 */
+  if(!pend||!pendingFromUrl||window.__previewMode)return;
   setTimeout(function(){
     if(cloud().token){openFriends()}
     else if(typeof toast==="function")

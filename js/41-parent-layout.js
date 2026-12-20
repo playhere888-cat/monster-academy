@@ -7,7 +7,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 var css=document.createElement("style");css.textContent=[
 ".parent-summary{display:none;margin:12px 0 14px;background:#ffffff;border:1.5px solid #e2ece7;border-radius:24px;padding:16px;box-shadow:0 4px 16px rgba(31,111,95,.07)}",
 "body.parent-page .parent-summary{display:block}",
-"body.parent-is-locked:not(.parent-demo) .parent-summary,body.parent-is-locked:not(.parent-demo) .parent-grid{display:none!important}",
+"body.parent-is-locked .parent-summary,body.parent-is-locked:not(.parent-demo) .parent-grid{display:none!important}",
 ".ps-row{display:flex;gap:14px;align-items:center}",
 ".ps-pet{flex:0 0 84px;width:84px;height:84px;background:#fff;border-radius:20px;display:grid;place-items:center;overflow:hidden}",
 ".ps-pet svg{width:78px;height:auto}",
@@ -87,6 +87,12 @@ tabs.addEventListener("click",function(e){
 
 function renderSummary(){
  var name="小朋友",grade="",petName="小怪獸",lv="—",stars=0,today=0,streak=0,wrong=0,art="";
+ /* 示範模式只顯示範例數字，絕不洩漏真實孩子資料 */
+ if(document.body.classList.contains("parent-demo")){
+   sum.innerHTML='<div class="ps-row"><div class="ps-main"><b>示範小朋友・小怪獸 Lv.5</b><span>3 年級　今天已練習 12 題，做得很好！（示範資料）</span></div></div>'+
+   '<div class="ps-nums"><div><b>12</b><span>今日題數</span></div><div><b>5 天</b><span>連續練習</span></div><div><b>★ 86</b><span>星星</span></div><div><b>3 題</b><span>錯題待重練</span></div></div>';
+   return;
+ }
  try{
   if(typeof profile!=="undefined"&&profile){name=profile.name||name;grade=profile.grade?profile.grade+" 年級":"";
    if(profile.pet){petName=profile.pet.name;if(window.petArtHTML)art=window.petArtHTML(profile.pet.id,"happy",typeof levelInfo==="function"?levelInfo(petState.xp).level:1)}}

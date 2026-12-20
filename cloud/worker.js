@@ -533,9 +533,14 @@ async function handleFriendProfile(request, env, origin) {
   const existing = await getFriendProfile(env, auth.userId);
   if (existing) {
     const enabled = body.enabled === undefined ? existing.enabled : body.enabled ? 1 : 0;
+    /* 同一週/同一天成績只進不退：第二台裝置沒玩過也不能把本週成績洗成 0 */
+    const keepWeekTotal = existing.week_key === weekKey ? Math.max(existing.week_total || 0, weekTotal) : weekTotal;
+    const keepWeekCorrect = existing.week_key === weekKey ? Math.max(existing.week_correct || 0, weekCorrect) : weekCorrect;
+    const keepDayTotal = existing.day_key === dayKey ? Math.max(existing.day_total || 0, dayTotal) : dayTotal;
+    const keepDayCorrect = existing.day_key === dayKey ? Math.max(existing.day_correct || 0, dayCorrect) : dayCorrect;
     await env.DB.prepare(
       "UPDATE friend_profiles SET nickname=?, pet_name=?, grade=?, level=?, week_key=?, week_total=?, week_correct=?, streak=?, enabled=?, day_key=?, day_total=?, day_correct=?, updated_at=? WHERE user_id=?",
-    ).bind(nickname, petName, grade, level, weekKey, weekTotal, weekCorrect, streak, enabled, dayKey, dayTotal, dayCorrect, now, auth.userId).run();
+    ).bind(nickname, petName, grade, level, weekKey, keepWeekTotal, keepWeekCorrect, streak, enabled, dayKey, keepDayTotal, keepDayCorrect, now, auth.userId).run();
     return json(origin, 200, { me: publicProfile(await getFriendProfile(env, auth.userId), weekKey) });
   }
   const enabled = body.enabled === false ? 0 : 1;
@@ -623,6 +628,15 @@ async function handleFriendRequest(request, env, origin) {
     "SELECT COUNT(*) AS n FROM friendships WHERE (a_id=? OR b_id=?) AND status='accepted'",
   ).bind(auth.userId, auth.userId).first();
   if (count && count.n >= MAX_FRIENDS) return fail(origin, 409, "好同學最多 " + MAX_FRIENDS + " 位");
+  /* 邀請轟炸防護：自己送出待同意上限、對方待處理上限 */
+  const outPending = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM friendships WHERE requested_by=? AND status='pending'",
+  ).bind(auth.userId).first();
+  if (outPending && outPending.n >= MAX_FRIENDS) return fail(origin, 429, "送出的邀請太多了，先等同學回覆");
+  const inPending = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM friendships WHERE (a_id=? OR b_id=?) AND requested_by<>? AND status='pending'",
+  ).bind(target.user_id, target.user_id, target.user_id).first();
+  if (inPending && inPending.n >= MAX_FRIENDS) return fail(origin, 429, "對方待處理的邀請太多了，晚點再邀");
   await env.DB.prepare(
     "INSERT INTO friendships (id, a_id, b_id, status, requested_by, created_at) VALUES (?,?,?,'pending',?,?)",
   ).bind(crypto.randomUUID(), a, b, auth.userId, Date.now()).run();
@@ -639,6 +653,12 @@ async function handleFriendRespond(request, env, origin) {
   if (!rel || (rel.a_id !== auth.userId && rel.b_id !== auth.userId)) return fail(origin, 404, "找不到這個邀請");
   if (body.accept) {
     if (rel.requested_by === auth.userId) return fail(origin, 400, "要等對方同意喔");
+    const me = await getFriendProfile(env, auth.userId);
+    if (!me || me.enabled === 0) return fail(origin, 403, "家長已關閉好同學模式");
+    const count = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM friendships WHERE (a_id=? OR b_id=?) AND status='accepted'",
+    ).bind(auth.userId, auth.userId).first();
+    if (count && count.n >= MAX_FRIENDS) return fail(origin, 409, "好同學最多 " + MAX_FRIENDS + " 位");
     await env.DB.prepare("UPDATE friendships SET status='accepted' WHERE id=?").bind(rel.id).run();
   } else {
     await env.DB.prepare("DELETE FROM friendships WHERE id=?").bind(rel.id).run();
@@ -665,6 +685,8 @@ async function handleFriendStar(request, env, origin) {
   if (error) return fail(origin, 400, error);
   const code = String(body.code || "").trim().toUpperCase();
   const msg = clampInt(body.msg, 0, STAR_MESSAGES - 1);
+  const meStar = await getFriendProfile(env, auth.userId);
+  if (!meStar || meStar.enabled === 0) return fail(origin, 403, "家長已關閉好同學模式");
   const target = await env.DB.prepare("SELECT * FROM friend_profiles WHERE code=?").bind(code).first();
   if (!target) return fail(origin, 404, "找不到這位好同學");
   const [a, b] = [auth.userId, target.user_id].sort();
@@ -712,6 +734,8 @@ async function handleTeamAdd(request, env, origin) {
   const { body, error } = await readJsonBody(request, MAX_AUTH_BODY);
   if (error) return fail(origin, 400, error);
   const weekKey = taipeiWeekKey(Date.now());
+  const meAdd = await getFriendProfile(env, auth.userId);
+  if (!meAdd || meAdd.enabled === 0) return fail(origin, 403, "家長已關閉好同學模式");
   const team = await env.DB.prepare(
     "SELECT t.* FROM teams t JOIN team_members m ON m.team_id=t.id WHERE m.user_id=? AND t.week_key=?",
   ).bind(auth.userId, weekKey).first();
@@ -744,6 +768,10 @@ async function handleTeamHit(request, env, origin) {
     "SELECT t.* FROM teams t JOIN team_members m ON m.team_id=t.id WHERE m.user_id=? AND t.week_key=?",
   ).bind(auth.userId, weekKey).first();
   if (!team) return fail(origin, 404, "你本週還沒有隊伍");
+  const meHit = await getFriendProfile(env, auth.userId);
+  if (!meHit || meHit.enabled === 0) return fail(origin, 403, "家長已關閉好同學模式");
+  const memberCnt = await env.DB.prepare("SELECT COUNT(*) AS n FROM team_members WHERE team_id=?").bind(team.id).first();
+  if (!memberCnt || memberCnt.n < 2) return fail(origin, 409, "隊伍要 2 人以上才能打魔王，先邀一位好同學");
   if (team.boss_hp <= 0) return json(origin, 200, { ok: true, bossHp: 0, defeated: true, damage: 0 });
   const day = taipeiDayKey(Date.now());
   const today = await env.DB.prepare(

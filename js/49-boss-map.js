@@ -67,8 +67,11 @@ function render(){
     "打贏全隊領限定徽章＋20 顆星星。</p>";
   if(!unlocked){
     box.innerHTML=head+"<p style=\"font-weight:800;color:#7a2e2e;margin:10px 0 0\">🔒 收集 "+
-      NEED_FRAG+" 塊星星碎片解鎖（目前 "+frag+" / "+NEED_FRAG+"），先去地點格子冒險吧！</p>";
-    return;
+      NEED_FRAG+" 塊星星碎片解鎖（目前 "+frag+" / "+NEED_FRAG+"），先去地點格子冒險吧！</p>"+
+      (state&&state.team?"<p style=\"color:#7a2e2e\">你本週已在「"+esc(state.team.name)+"」隊伍裡。</p>"+
+        "<button type=\"button\" class=\"btn ghost\" id=\"bossLeave\">離開隊伍</button>"+
+        "<p id=\"bossMsg\" role=\"status\" style=\"min-height:24px;color:#7a2e2e\"></p>":"");
+    bind();return;
   }
   if(!cloud().token){
     box.innerHTML=head+"<p style=\"line-height:1.8;margin:10px 0 0\">組隊打魔王需要家長雲端帳號（免費）。"+
@@ -102,7 +105,7 @@ function render(){
     if(t.members.length<2)
       html+="<p style=\"color:#7a2e2e\">再邀 1 位好同學進隊伍，湊滿 2 人就能開打。</p>";
     html+="<div style=\"display:flex;gap:8px;flex-wrap:wrap;margin-top:10px\">"+
-      (t.defeated?"":"<button type=\"button\" class=\"btn solid\" id=\"bossFight\">⚔️ 打魔王（10 題錯題）</button>")+
+      (t.defeated||t.members.length<2?"":"<button type=\"button\" class=\"btn solid\" id=\"bossFight\">⚔️ 打魔王（10 題錯題）</button>")+
       "<button type=\"button\" class=\"btn ghost\" id=\"bossLeave\">離開隊伍</button></div>"+
       "<p id=\"bossMsg\" role=\"status\" style=\"min-height:24px;color:#7a2e2e\"></p>"+
       "<div id=\"bossQuiz\"></div>";
@@ -208,7 +211,7 @@ function mount(){
     "padding:16px;margin-top:16px";
   box.appendChild(card);
   render();
-  if(cloud().token&&fragments()>=NEED_FRAG)refresh();
+  if(cloud().token)refresh(); /* 未解鎖也要知道自己是否已被拉進隊伍，才能離隊 */
 }
 if(typeof renderWorld==="function"&&!window.__bossMapHook){
   window.__bossMapHook=true;

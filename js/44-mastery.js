@@ -7,6 +7,15 @@
    狀態存 LS.mastery，跟著進度碼/雲端同步（encode/restore 包裝），舊存檔無此欄位視為未學。 */
 (function(){
 if(!LS.mastery||typeof LS.mastery!=="object")LS.mastery={};
+/* 自救：21-autosave 開頁還原時本檔尚未載入，精熟紀錄要自己從存檔讀回，
+   不然每次重新整理等級歸零、還被自動存檔把空值寫回雲端（2026-12-20 偵錯） */
+try{
+  if(!Object.keys(LS.mastery).length&&typeof decodeProgress==="function"){
+    var _saved=localStorage.getItem("monster-academy-progress-v1");
+    var _d=_saved?decodeProgress(_saved):null;
+    if(_d&&_d.mastery&&typeof _d.mastery==="object")LS.mastery=_d.mastery;
+  }
+}catch(e){}
 var LV=["未學","學習中","熟練","精通"];
 var DUE_DAYS=[3,3,7,21];
 function key(g,s){return g+"|"+s}

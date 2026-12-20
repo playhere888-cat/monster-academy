@@ -24,6 +24,31 @@ document.getElementById("delAccountCancel").onclick=function(){conf.classList.ad
 inp.addEventListener("input",function(){go.disabled=inp.value.trim()!=="刪除"});
 go.onclick=function(){
   if(inp.value.trim()!=="刪除")return;
+  /* 有登入雲端：先問要不要連雲端帳號一起刪（好友碼/監督牆/雲端進度），不然家長以為刪了其實還在 */
+  var cloud=null;
+  try{cloud=JSON.parse(localStorage.getItem("ma-cloud-v1")||"null")}catch(e){}
+  if(cloud&&cloud.token&&cloud.api){
+    if(window.confirm("這台裝置有登入家長雲端帳號。要連雲端帳號一起刪除嗎？（雲端進度、好友碼、好同學資料都會刪掉）\n按「確定」一起刪；按「取消」只刪這台裝置。")){
+      var pw=window.prompt("請輸入家長雲端帳號密碼，確認刪除雲端帳號：");
+      if(!pw)return;
+      go.disabled=true;go.textContent="刪除雲端帳號中…";
+      fetch(cloud.api.replace(/\/+$/,"")+"/api/delete-account",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Authorization":"Bearer "+cloud.token},
+        body:JSON.stringify({password:pw})
+      }).then(function(r){return r.json().catch(function(){return{}}).then(function(d){
+        if(!r.ok)throw new Error(d.error||"雲端刪除失敗");
+        wipeLocal();
+      })}).catch(function(e){
+        go.disabled=false;go.textContent="刪除並重新開始";
+        alert("雲端帳號沒有刪除成功："+e.message+"\n這台裝置的資料也還沒刪，請確認密碼後再試。");
+      });
+      return;
+    }
+  }
+  wipeLocal();
+};
+function wipeLocal(){
   window.__loadFailed=true; /* 停止所有自動存檔，避免關頁時又存回去 */
   try{var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&ours(k))ks.push(k)}ks.forEach(function(k){localStorage.removeItem(k)})}catch(e){}
   try{sessionStorage.clear()}catch(e){}

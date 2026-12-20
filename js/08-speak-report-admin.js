@@ -1013,7 +1013,7 @@ function sanitizeAdminData(data){
       given:str(a.given,200),correct:str(a.correct,200),ex:str(a.ex,300),
       right:!!a.right,grade:Math.min(6,Math.max(1,num(a.grade)||3))}});
   var restoredHash=str(data&&data.parentCodeHash,40);
-  if(restoredHash)LS.parentCodeHash=restoredHash;
+  if(restoredHash&&!LS.parentCodeHash)LS.parentCodeHash=restoredHash; /* 本機已有密碼不被進度碼覆蓋 */
   storeParentHash();
   parentUnlocked=false;
   editingRuleId=null;deleteArmId=null;cancelEditRule();
@@ -1025,7 +1025,7 @@ encodeProgress=function(){
   var data=decodeProgress(_adminEncodeProgress());
   syncMonthlyContests();trimMonthly();
   data.monthly=LS.monthly;data.rewards=LS.rewards;data.badges=LS.badges;
-  data.speak=LS.speak;data.parentCodeHash=LS.parentCodeHash;
+  data.speak=LS.speak;data.parentCodeHash=""; /* 家長密碼雜湊不進進度碼，避免外流被枚舉 */
   data.answerLog=LS.answerLog;
   return encodeRawProgress(data);
 };
@@ -1109,14 +1109,28 @@ $("parentSetupSave").onclick=function(){
   renderAdminLock();
   toast("家長密碼已設定，歡迎進家長專區");
 };
+var unlockFails=0,unlockLockUntil=0;
+try{unlockLockUntil=Number(localStorage.getItem("ma-parent-lock-until")||0)||0}catch(e){}
 $("adminUnlock").onclick=function(){
+  if(Date.now()<unlockLockUntil){
+    $("adminLockMsg").textContent="家長密碼試太多次了，請等 "+Math.ceil((unlockLockUntil-Date.now())/1000)+" 秒再試。";
+    return;
+  }
   var code=$("adminCodeInput").value.trim();
   if(parentCodeMatches(code)){
+    unlockFails=0;
     parentUnlocked=true;$("adminCodeInput").value="";
     $("adminLockMsg").textContent="";
     renderAdminLock();toast("家長專區已解鎖");
   }else{
-    $("adminLockMsg").textContent="家長密碼不正確，再試一次。忘記密碼可以點「忘記密碼？」，用進度碼或重置找回，不會刪除學習進度。";
+    unlockFails++;
+    if(unlockFails>=5){
+      unlockFails=0;unlockLockUntil=Date.now()+60000;
+      try{localStorage.setItem("ma-parent-lock-until",String(unlockLockUntil))}catch(e){}
+      $("adminLockMsg").textContent="家長密碼連續錯誤 5 次，先休息 60 秒再試。";
+    }else{
+      $("adminLockMsg").textContent="家長密碼不正確，再試一次。忘記密碼可以點「忘記密碼？」，用進度碼或重置找回，不會刪除學習進度。";
+    }
   }
 };
 $("adminCodeInput").addEventListener("keydown",function(e){
@@ -1130,6 +1144,13 @@ $("parentForgotByCode").onclick=function(){
   try{data=decodeProgress($("parentForgotCode").value)}catch(e){}
   if(!data||!data.profile){
     $("adminLockMsg").textContent="進度碼不正確，請確認有完整貼上之前保存的進度碼。";
+    return;
+  }
+  /* 進度碼必須是這位小朋友本人的（名字＋年級相符），自己捏的碼不能重置家長密碼 */
+  if(typeof profile!=="undefined"&&profile.name&&
+     (String(data.profile.name||"")!==String(profile.name)||
+      Number(data.profile.grade||0)!==Number(profile.grade||0))){
+    $("adminLockMsg").textContent="這組進度碼不是這位小朋友的，不能用來重置家長密碼。請貼之前為這位小朋友保存的進度碼，或用下方成人驗證重置。";
     return;
   }
   clearParentPassword();

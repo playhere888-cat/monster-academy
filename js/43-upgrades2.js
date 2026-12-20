@@ -465,7 +465,11 @@ function showCloudGuide(){
             return null;
           }
           return uploadNow().then(function(){finish("登入完成，進度已備份")});
-        }).catch(function(){return uploadNow().then(function(){finish("登入完成，進度已備份")})});
+        }).catch(function(e){
+          /* 讀不到雲端進度（網路錯誤等）絕不直接上傳覆蓋，先停下來讓家長重試 */
+          status("登入成功，但讀不到雲端進度（"+e.message+"），沒有上傳覆蓋。請確認網路後到家長專區雲端同步處理。");
+          return null;
+        });
       })
       .catch(function(e){status("登入失敗："+e.message)});
   };

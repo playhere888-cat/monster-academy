@@ -8,7 +8,7 @@
    入口：小怪獸面板「換小朋友」、家長專區「設定 → 孩子檔案」（可刪除）、開頭畫面（沒有存檔時）。 */
 (function(){
 var KEY="monster-academy-progress-v1",STORE="ma-kids-v1";
-var EXTRA=["ma-custom-pet","ma-stage-seen","ma-flash-v1","ma-seen-q","ma-adapt","ma-recent-q","ma-recent-right-q","ma-letter-from","ma-last-backup","ma-mission","monster-academy-progress-v1-backup","monster-academy-progress-v1-backup2","monster-academy-progress-v1-snapshot"];
+var EXTRA=["ma-custom-pet","ma-stage-seen","ma-flash-v1","ma-adapt","ma-recent-q","ma-recent-right-q","ma-letter-from","ma-last-backup","ma-mission","ma-friend-nick","ma-friend-stats-v1","ma-pending-friend","monster-academy-progress-v1-backup","monster-academy-progress-v1-backup2","monster-academy-progress-v1-snapshot"];
 var MAX_KIDS=8;
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function load(){
@@ -33,6 +33,11 @@ function snapshot(){
 function clearMine(){[KEY].concat(EXTRA).forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})}
 function writeKid(k){clearMine();Object.keys(k.data).forEach(function(key){localStorage.setItem(key,k.data[key])})}
 function reload(){window.__loadFailed=true;location.replace(location.pathname)}
+/* 換孩子先關自動同步：雲端是單槽，沒確認前自動上傳會把另一位的雲端進度蓋掉 */
+function pauseAutoSync(){
+  try{var s=JSON.parse(get("ma-cloud-v1")||"{}");
+    if(s&&s.auto){s.auto=false;delete s.lastCode;localStorage.setItem("ma-cloud-v1",JSON.stringify(s))}}catch(e){}
+}
 function fail(msg){if(typeof toast==="function")toast(msg);else alert(msg)}
 
 function switchTo(id){
@@ -46,14 +51,14 @@ function switchTo(id){
     window.__loadFailed=false;fail("切換失敗，裝置空間可能不足。");return;
   }
   try{s.kids=s.kids.filter(function(k){return k.id!==id});put(s)}catch(e){}
-  reload();
+  pauseAutoSync();reload();
 }
 function addNew(){
   var s=load();
   if(s.kids.length>=MAX_KIDS){fail("這台裝置最多存 "+(MAX_KIDS+1)+" 位小朋友。");return}
   var cur=snapshot();
   if(cur){try{s.kids.push(cur);put(s)}catch(e){fail("裝置空間不足，沒辦法新增。");return}}
-  window.__loadFailed=true;clearMine();reload();
+  window.__loadFailed=true;clearMine();pauseAutoSync();reload();
 }
 function removeKid(id){
   var s=load(),t=s.kids.filter(function(k){return k.id===id})[0];if(!t)return;
