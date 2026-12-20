@@ -3104,3 +3104,7 @@ body.grade-low .shop-card .btn{font-size:17px;padding:10px 6px;white-space:nowra
 /* 提示框移到最底部，不擋住小怪獸面板等按鈕（2026-12-20） */
 .toast-wrap{bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
 .toast{font-size:15px;padding:9px 18px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+/* iPhone：輸入欄字小於 16px 時，點下去 Safari 會自動放大畫面且不縮回（2026-12-20 雲端登入後首頁被放大）。
+   所有輸入欄至少 16px；瀏覽器預設 13.3px 的也一起蓋過 */
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px}
+#progressCode,#parentForgotCode,#cloudApi,#cloudEmail,#cloudPass,textarea[aria-label="貼上進度碼"]{font-size:16px!important}

@@ -142,6 +142,13 @@ function foldAnsFilters(){
   }
   f.addEventListener("change",now);now();
 }
+
+/* 保險：之後新增的輸入欄若字小於 16px，手指一碰就先調成 16px，避免 iPhone 自動放大畫面 */
+document.addEventListener("touchstart",function(e){
+  var t=e.target;if(!t||!t.matches||!t.matches("input,select,textarea"))return;
+  if(/^(checkbox|radio|range|button|submit)$/.test(t.type||""))return;
+  if(parseFloat(getComputedStyle(t).fontSize)<16)t.style.fontSize="16px";
+},{capture:true,passive:true});
 function run(){
   try{foldAnsFilters()}catch(e){}
   document.querySelectorAll("#parents .fold-off").forEach(function(el){el.classList.remove("fold-off")});
