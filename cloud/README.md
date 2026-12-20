@@ -171,3 +171,13 @@ curl -X POST https://monster-academy-cloud.<你的子網域>.workers.dev/api/reg
    信箱收到「怪獸學院：重設家長帳號密碼」→ 點連結設定新密碼 →
    用新密碼登入下載進度。沒收到先看垃圾信匣；
    Brevo 後台 Transactional → Logs 可看寄送紀錄。
+
+## 好同學好友模式（2026-12-20）
+
+雲端帳號自動生成好友碼 `MON-XXXX`；輸入好友碼送邀請、對方同意才加入。
+只分享暱稱/怪獸等級/本週題數/連續天數，不公開真名、Email、錯題；
+無自由聊天，送星星只能選罐頭鼓勵語（每天每位好友一次）。
+週挑戰排行比本週答對題數（台北時間週一起算）；組隊 2–4 人打錯題魔王
+（120 血、每人每天最多 30 傷害）。家長可在家長專區關閉或移除好友。
+資料表由 Worker 自動建立（friend_profiles/friendships/star_gifts/teams/
+team_members/team_hits），不用手動建。本機測試：`node cloud/test-friends.mjs`。
