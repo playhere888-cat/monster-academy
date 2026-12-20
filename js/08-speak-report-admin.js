@@ -672,7 +672,8 @@ function speakStandaloneIOS(){
 }
 var speakBroken=false; /* 這次開頁辨識卡住過就不再用 */
 function speakSupported(){
-  if(speakBroken||speakStandaloneIOS())return false;
+  /* 主畫面圖示開啟時預設改玩聽音選字；孩子按「還是試試麥克風」就讓他試（6 秒沒回應會自動退回） */
+  if(speakBroken||(speakStandaloneIOS()&&!window.__speakForce))return false;
   return !!(window.SpeechRecognition||window.webkitSpeechRecognition);
 }
 function renderSpeak(){
@@ -696,11 +697,13 @@ function renderSpeak(){
   $("speakFallback").classList.toggle("hidden",supported);
   if(!supported){
     renderSpeakOpts();
-    var why=$("speakWhy");
-    if(!why){why=document.createElement("p");why.id="speakWhy";why.className="type-note";$("speakFallback").insertBefore(why,$("speakFallback").firstChild)}
-    why.textContent=speakStandaloneIOS()?"從主畫面圖示開啟時，iPhone 不支援麥克風辨識，先玩「聽音選字」；想用麥克風跟讀，請改用 Safari 開怪獸學院。"
-      :speakBroken?"麥克風辨識剛剛沒有回應，先改玩「聽音選字」；重新整理頁面後可以再試麥克風。":"";
-    why.hidden=!why.textContent;
+    /* 不支援的原因直接寫進下方橘色提示框，不另加一段（另加的會疊到上一個／下一個按鈕） */
+    var note=document.querySelector("#speakFallback .speak-note");
+    if(note){
+      if(!note.dataset.def)note.dataset.def=note.innerHTML;
+      note.innerHTML=speakStandaloneIOS()?"<b>從主畫面圖示開啟時，iPhone 麥克風辨識不穩</b>，先玩下面的「聽音選字」，一樣拿星星。用 Safari 開就能跟讀，也可以按下面試試看。<br><button type=\"button\" class=\"btn small\" id=\"speakTryMic\" style=\"margin-top:10px\">🎤 還是試試麥克風</button>"
+        :speakBroken?"<b>麥克風辨識剛剛沒有回應</b>，先玩下面的「聽音選字」；重新整理頁面後可以再試麥克風。":note.dataset.def;
+    }
   }
 }
 function setSpeakStars(n){
@@ -1179,3 +1182,9 @@ $("gateStart").addEventListener("click",function(){
 syncRuleFormKind();
 renderSpeak();renderGoals();renderPetBadges();renderAdminLock();
 checkRewards(true);
+
+/* 「還是試試麥克風」：只在這次開頁有效，不存檔 */
+document.addEventListener("click",function(e){
+  if(!e.target.closest||!e.target.closest("#speakTryMic"))return;
+  window.__speakForce=true;speakBroken=false;renderSpeak();
+});

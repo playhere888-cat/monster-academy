@@ -3189,3 +3189,17 @@ html .mic-btn.listening{background:#d8373a;border-color:#7a1416;box-shadow:0 0 0
 /* 複習重點頁：不論目前年級，都顯示年級卡片的重點清單與說明（低、中年級簡化不套用這裡） */
 body.grade-low #grades .gcard ul{display:block}
 body.grade-low #grades .more-info,body.grade-mid #grades .more-info{display:block}
+/* 跟讀替代玩法：聽音選字三個答案一排；自評「我唸得」獨立一行，三顆星按鈕一排 */
+#speakOpts{grid-template-columns:repeat(3,1fr);gap:8px}
+#speakOpts .speak-opt,#speakOpts button{min-width:0;padding-left:6px;padding-right:6px}
+#speakSelfStars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:stretch}
+#speakSelfStars>span{grid-column:1/-1;text-align:center}
+#speakSelfStars .btn{padding:10px 4px;font-size:15px;line-height:1.3;white-space:normal;flex-direction:column;gap:2px;min-width:0}
+#speakSelfStars .btn .st{display:block;color:#f0b84a;letter-spacing:1px}
+#speakTryMic{display:inline-flex;margin:12px auto 0}
+/* 跟讀按鈕：聽示範／慢速示範、上一個／下一個 兩兩一排 */
+.qactions:has(#speakListen){display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qactions:has(#speakListen) .btn{width:100%;min-width:0;padding-left:8px;padding-right:8px;justify-content:center}
+#speakSelfStars .btn{font-size:16px!important;padding:10px 2px;border-radius:18px}
+#speakSelfStars .btn .st{font-size:20px;line-height:1}
+#speakSelfStars>span{font-size:17px}
