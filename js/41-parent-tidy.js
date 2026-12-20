@@ -84,6 +84,16 @@ var css=document.createElement("style");
 css.textContent=[
 "body.parent-page:not(.parent-demo) .parent-cat-head{display:none}",
 ".ptidy-hide{display:none!important}",
+".ans-filter-fold{margin:0 0 10px}",
+".ans-filter-fold>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1.5px solid #d6dee3;border-radius:999px;padding:7px 14px;font-weight:800;color:#4a6670;background:#fff;font-size:14px}",
+".ans-filter-fold>summary::-webkit-details-marker{display:none}",
+".ans-filter-fold>summary::before{content:'';width:14px;height:10px;background:linear-gradient(#4a6670,#4a6670) 0 0/14px 2px no-repeat,linear-gradient(#4a6670,#4a6670) 2px 4px/10px 2px no-repeat,linear-gradient(#4a6670,#4a6670) 4px 8px/6px 2px no-repeat}",
+".ans-filter-fold>summary b{color:#1f6f5f}",
+".ans-filter-fold[open]>summary{margin-bottom:10px}",
+/* 公開測試期間方案卡縮小成一行 */
+"body.public-test .sub-plan{padding:12px 14px!important}",
+"body.public-test .sub-plan #subPlanTitle{font-size:15px!important;margin:0!important}",
+"body.public-test .sub-plan #subStatus,body.public-test .sub-plan #subPlanLead{display:none!important}",
 ".pfold{background:#fff;border:1px solid #e3e8ec;border-radius:18px;margin:0 0 12px;box-shadow:0 2px 8px rgba(30,50,70,.05);overflow:hidden}",
 ".pfold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:15px 44px 15px 18px;position:relative;min-height:56px}",
 ".pfold>summary::-webkit-details-marker{display:none}",
@@ -117,7 +127,23 @@ css.textContent=[
 ].join("\n");
 document.head.appendChild(css);
 
+
+/* 作答明細的「科目／對錯」選單收成一個「篩選」，標題顯示目前條件 */
+function foldAnsFilters(){
+  var f=document.querySelector(".ans-filters");
+  if(!f||f.parentNode.classList.contains("ans-filter-fold"))return;
+  var d=document.createElement("details");d.className="ans-filter-fold";
+  d.innerHTML='<summary>篩選：<b class="aff-now"></b></summary>';
+  f.parentNode.insertBefore(d,f);d.appendChild(f);
+  function now(){
+    var a=document.getElementById("ansFilterSubj"),b=document.getElementById("ansFilterRight");
+    var t=(a&&a.selectedIndex>=0?a.options[a.selectedIndex].text:"全部科目")+"・"+(b&&b.selectedIndex>=0?b.options[b.selectedIndex].text:"全部");
+    d.querySelector(".aff-now").textContent=t;
+  }
+  f.addEventListener("change",now);now();
+}
 function run(){
+  try{foldAnsFilters()}catch(e){}
   document.querySelectorAll("#parents .fold-off").forEach(function(el){el.classList.remove("fold-off")});
   ["detail","eye","msg"].forEach(function(k){try{foldCat(k)}catch(e){}});
   try{tidyOverview()}catch(e){}
