@@ -269,7 +269,10 @@ function renderCloud(){
   function auth(path,label){
     var st=readForm(),pass=el("cloudPass").value;
     if(!st.api){status("請先填入站長部署的雲端網址。");return}
-    if(!st.email||pass.length<8){status("請填 Email 與至少 8 碼密碼。");return}
+    /* 說清楚哪裡不對：缺 Email、Email 格式、密碼還差幾碼 */
+    if(!st.email){status("請先填家長 Email。");return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.email)){status("Email 格式好像不對，請再檢查一次。");return}
+    if(pass.length<8){status("密碼要至少 8 碼，現在只有 "+pass.length+" 碼，還差 "+(8-pass.length)+" 碼。");return}
     status(label+"中…");
     cloudApi(path,{method:"POST",body:{email:st.email,password:pass}})
       .then(function(d){

@@ -1,7 +1,8 @@
 "use strict";
-/* ═══ 字卡每日 8 張 ═══
-   每個年級的國語、英文字卡從「原本 8 張＋題庫詞語（BANK_PLUS／V2–V4）」合併成大卡堆，
-   每天依日期固定抽 8 張，前幾天已記住的先跳過；記住的紀錄存在 ma-flash-v1，
+/* ═══ 字卡每日 8 張（依學期進度）═══
+   每個年級的國語、英文字卡＝原本 8 張（算 9 月）＋ 44a 號檔 FLASH_TERM 的學期字卡（每張標月份），
+   只出「到這個月為止」教過的：這個月的新卡優先，再來是前幾個月還沒記住的，最後是已記住的複習；
+   7、8 月暑假全年級複習。每天依日期固定抽 8 張；記住的紀錄存在 ma-flash-v1，
    也跟著進度碼（data.flash）搬家。覆寫 02 號檔的 flashDeck／resetFlash／showFlash。 */
 (function(){
 if(typeof FLASH==="undefined"||!document.getElementById("flashCard"))return;
@@ -32,22 +33,27 @@ function save(){
 }
 load();
 
-/* 大卡堆：卡片格式同 FLASH：[正面, 注音／音標, 背面, 補充]；題庫詞語 big=true */
+/* 大卡堆：卡片格式同 FLASH：[正面, 注音／音標, 背面, 補充]；學期字卡 big=true，mon=月份 */
+var SEQ=[9,10,11,12,1,2,3,4,5,6];
+function nowIdx(){var m=new Date().getMonth()+1,i=SEQ.indexOf(m);return i<0?SEQ.length:i} /* 暑假＝全部 */
+function nowMon(){return new Date().getMonth()+1}
 var deckCache={};
 function bigDeck(g,kind){
   var k=g+kind;if(deckCache[k])return deckCache[k];
   var list=[],seen={};
-  (FLASH[g]&&FLASH[g][kind]||[]).forEach(function(c){var id=kind==="chinese"?c[2]:c[0];if(seen[id])return;seen[id]=1;list.push(c)});
-  ["BANK_PLUS","BANK_V2","BANK_V3","BANK_V4"].forEach(function(n){
-    var src=window[n+(kind==="english"?"_EN":"_ZH")];if(!src||!src[g])return;
-    String(src[g]).split(";").forEach(function(x){
-      var p=x.split("|"),w=(p[0]||"").trim(),m=(p[1]||"").trim();
-      if(!w||!m||seen[w]||(kind==="chinese"&&w.length>6))return;
-      seen[w]=1;var c=[w,"",m,""];c.big=true;list.push(c);
+  (FLASH[g]&&FLASH[g][kind]||[]).forEach(function(c){var id=kind==="chinese"?c[2]:c[0];if(seen[id])return;seen[id]=1;c.mon=9;list.push(c)});
+  var src=window.FLASH_TERM&&FLASH_TERM[kind==="english"?"en":"zh"],byMon=src&&src[g]||{};
+  SEQ.forEach(function(m){
+    String(byMon[m]||"").split(";").forEach(function(x){
+      var p=x.split("|"),w=(p[0]||"").trim(),mean=(p[1]||"").trim();
+      if(!w||!mean||seen[w])return;
+      seen[w]=1;var c=[w,"",mean,""];c.big=true;c.mon=m;list.push(c);
     });
   });
   return deckCache[k]=list;
 }
+/* 到這個月為止教過的卡 */
+function taughtDeck(g,kind){var n=nowIdx();return bigDeck(g,kind).filter(function(c){return SEQ.indexOf(c.mon)<=n})}
 function cardId(c,kind){return kind==="chinese"?(c.big?c[0]:c[2]):c[0]}
 function memKey(g,kind,c){return g+"|"+kind+"|"+cardId(c,kind)}
 function seeded(arr,seedStr){
@@ -58,12 +64,14 @@ function seeded(arr,seedStr){
 }
 var batch={}; /* 「再多來 8 張」：同一天第幾組 */
 function todaysCards(g,kind){
-  var today=dayKey(),deck=bigDeck(g,kind);
+  var today=dayKey(),deck=taughtDeck(g,kind),m=nowMon();
   var order=seeded(deck,today+"|"+g+"|"+kind);
-  /* 今天以前記住的排到後面當複習；今天記住的留在今天這組 */
-  var fresh=order.filter(function(c){var v=mem.known[memKey(g,kind,c)];return !v||v===today});
-  var old=order.filter(function(c){var v=mem.known[memKey(g,kind,c)];return v&&v!==today});
-  var all=fresh.concat(old),b=batch[g+kind]||0;
+  function isFresh(c){var v=mem.known[memKey(g,kind,c)];return !v||v===today} /* 今天記住的留在今天這組 */
+  /* 這個月的新卡 → 前幾個月還沒記住的 → 已記住的複習 */
+  var cur=order.filter(function(c){return c.mon===m&&isFresh(c)});
+  var back=order.filter(function(c){return c.mon!==m&&isFresh(c)});
+  var old=order.filter(function(c){return !isFresh(c)});
+  var all=cur.concat(back,old),b=batch[g+kind]||0;
   var start=(b*PER)%Math.max(1,all.length);
   var pick=all.slice(start,start+PER);
   if(pick.length<PER)pick=pick.concat(all.slice(0,PER-pick.length));
@@ -85,19 +93,25 @@ window.showFlash=function(){
   if(!cur.length){cur=todaysCards(flashGrade,flashKind)}
   _origShow();
   var card=cur[flashOrder[flashPos]];
+  if(!(card&&card.big)){$("flashFront").style.fontSize="";$("flashFront").style.lineHeight=""}
   if(card&&card.big){
     /* 題庫詞語沒有注音／例句：正面提示與背面補充改寫 */
     setTimeout(function(){
       $("flashFrontSub").textContent=flashKind==="chinese"?"想一想：這個詞語是什麼意思？":"想一想：中文意思是什麼？";
       $("flashBackSub").textContent=card[0];
+      /* 長詞（成語、片語）字體縮小，避免擠出卡片 */
+      var f=$("flashFront"),n=card[0].length,en=flashKind==="english";
+      f.style.fontSize=en?(n>16?"30px":n>10?"38px":""):(n>6?"30px":n>4?"40px":"");
+      f.style.lineHeight=f.style.fontSize?"1.25":"";
     },230);
   }
-  var known=Object.keys(flashKnown).length,deck=bigDeck(flashGrade,flashKind);
+  var known=Object.keys(flashKnown).length,deck=taughtDeck(flashGrade,flashKind);
   var total=deck.filter(function(c){return mem.known[memKey(flashGrade,flashKind,c)]}).length;
-  var done=known>=flashOrder.length;
-  $("flashCount").innerHTML=flashGrade+" 年級今日字卡・第 "+(flashPos+1)+" / "+flashOrder.length+" 張・已記住 "+known+" 張"
+  var done=known>=flashOrder.length,mon=nowMon(),summer=nowIdx()>=SEQ.length;
+  var unit=flashKind==="chinese"?" 個詞語":" 個單字";
+  $("flashCount").innerHTML=flashGrade+" 年級・"+(summer?"暑假複習":mon+" 月進度")+"字卡・第 "+(flashPos+1)+" / "+flashOrder.length+" 張・已記住 "+known+" 張"
     +(done?"<br><b>今天的 "+flashOrder.length+" 張都記住了，太棒了！明天會換新卡。</b>":"")
-    +'<span class="flash-total">這個年級已認識 '+total+" / "+deck.length+" 個"+(flashKind==="chinese"?"詞語":"單字")+"</span>"
+    +'<span class="flash-total">'+(summer?"這學年":"到 "+mon+" 月為止")+"要認識 "+deck.length+unit+"，已認識 "+total+" 個</span>"
     +(done?'<button type="button" class="btn ghost flash-more" id="flashMore">再多來 '+PER+" 張</button>":"");
   var more=$("flashMore");
   if(more)more.onclick=function(){batch[flashGrade+flashKind]=(batch[flashGrade+flashKind]||0)+1;window.resetFlash(false)};
