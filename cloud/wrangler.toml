@@ -2,7 +2,9 @@
 # database_id 為使用者建立的 D1 資料庫（非密鑰）。
 # 不要把任何真密鑰寫進這個檔案；secret 用 `npx wrangler secret put` 設定。
 
-name = "monster-academy-cloud"
+# 正式 Worker 名稱是 monster-academy（網址 monster-academy.playhere888.workers.dev），不要改回 monster-academy-cloud，
+# 否則部署會另建一個新 Worker，正式站不會更新。
+name = "monster-academy"
 main = "worker.js"
 compatibility_date = "2025-01-01"
 workers_dev = true

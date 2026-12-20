@@ -41,7 +41,7 @@
 前端串接範例：
 
 ```js
-var API = "https://monster-academy-cloud.<你的子網域>.workers.dev";
+var API = "https://monster-academy.<你的子網域>.workers.dev";
 function api(path, opts) {
   opts = opts || {};
   var headers = { "Content-Type": "application/json" };
@@ -85,17 +85,17 @@ npx wrangler secret put SESSION_PEPPER
 
 # 5. 部署 Worker
 npx wrangler deploy
-#    輸出會給網址：https://monster-academy-cloud.<你的子網域>.workers.dev
+#    輸出會給網址：https://monster-academy.<你的子網域>.workers.dev
 ```
 
 部署後驗證：
 
 ```bash
 # 健康檢查
-curl https://monster-academy-cloud.<你的子網域>.workers.dev/
+curl https://monster-academy.<你的子網域>.workers.dev/
 
 # 註冊測試帳號，應該回 { token, email }
-curl -X POST https://monster-academy-cloud.<你的子網域>.workers.dev/api/register \
+curl -X POST https://monster-academy.<你的子網域>.workers.dev/api/register \
   -H "Content-Type: application/json" \
   -d '{"email":"test@example.com","password":"test1234"}'
 ```
@@ -140,7 +140,7 @@ curl -X POST https://monster-academy-cloud.<你的子網域>.workers.dev/api/reg
 3. 把 `npx wrangler d1 create` 輸出的 `database_id` 填進 `wrangler.toml`
    （助手可代填，值本身不是密鑰）。
 4. 設定 `SESSION_PEPPER` secret：自己產生隨機值貼入，不要貼到聊天室。
-5. 部署完成後把 Worker 網址（`https://monster-academy-cloud.*.workers.dev`）
+5. 部署完成後把 Worker 網址（`https://monster-academy.*.workers.dev`）
    交給前端串接，並用測試帳號實際註冊→上傳→換瀏覽器登入下載驗證一次。
 6. 決定上線文案：家長專區加雲端同步說明與隱私告知（見上方「已知限制」）。
 
