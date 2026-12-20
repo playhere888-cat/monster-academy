@@ -40,7 +40,7 @@ function strokesOf(ch){
     var subs=d.split(/(?=M)/).map(function(x){return x.trim()}).filter(Boolean);
     var parts=subs.map(function(x){return {p:new Path2D(x),len:pathLen(x)}});
     var n=d.match(/-?[\d.]+/g);
-    return {hz:false,parts:parts,whole:new Path2D(d),len:parts.reduce(function(t,x){return t+x.len},0),start:[+n[0],+n[1]]};
+    return {hz:false,parts:parts,subs:subs,d:d,whole:new Path2D(d),len:parts.reduce(function(t,x){return t+x.len},0),start:[+n[0],+n[1]]};
   });
   if(list)cache[ch]=list;
   return list;
@@ -80,7 +80,51 @@ function drawStroke(ctx,st,t,color){
   }
   ctx.restore();
 }
+/* 每一畫中線的像素座標（可能有好幾段） */
+function strokePx(st){
+  var g=geo();
+  if(st.hz){var s=g.k*100/1024;return [st.m.map(function(p){return [g.off+p[0]*s,g.off+(900-p[1])*s]})]}
+  return st.parts.map(function(pt,i){
+    var d=st.parts.length>1?st.subs[i]:st.d,out=[];
+    try{
+      pathLen(d);var L=measurer.getTotalLength(),n=Math.max(6,Math.ceil(L/2));
+      for(var j=0;j<=n;j++){var q=measurer.getPointAtLength(L*j/n);out.push([g.off+q.x*g.k,g.off+q.y*g.k])}
+    }catch(e){}
+    return out;
+  }).filter(function(a){return a.length>1});
+}
+/* 細線＋箭頭：照著箭頭方向寫 */
+function drawArrows(ctx,list){
+  var W=cv.width,lw=Math.max(2,W*0.0065),ah=W*0.03;
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);
+  ctx.strokeStyle="#2b3a3a";ctx.fillStyle="#2b3a3a";ctx.lineWidth=lw;ctx.lineCap="round";ctx.lineJoin="round";ctx.setLineDash([]);
+  list.forEach(function(st){
+    strokePx(st).forEach(function(pts){
+      /* 頭尾相接（0、8、b 的圓）：線停在約 88%，箭頭才看得到 */
+      if(pts.length>8&&Math.hypot(pts[0][0]-pts[pts.length-1][0],pts[0][1]-pts[pts.length-1][1])<ah*1.6)pts=pts.slice(0,Math.round(pts.length*0.88));
+      /* 箭頭方向：從終點往回找約一個箭頭長的點 */
+      var e=pts[pts.length-1],k=pts.length-2,acc=0;
+      while(k>0&&acc<ah*0.9){acc+=Math.hypot(pts[k+1][0]-pts[k][0],pts[k+1][1]-pts[k][1]);k--}
+      var b=pts[Math.max(0,k)],ang=Math.atan2(e[1]-b[1],e[0]-b[0]);
+      var tip=[e[0],e[1]],base=[e[0]-Math.cos(ang)*ah*0.8,e[1]-Math.sin(ang)*ah*0.8];
+      ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+      for(var i=1;i<pts.length;i++){
+        var q=pts[i];
+        if(i===pts.length-1)q=base;
+        ctx.lineTo(q[0],q[1]);
+      }
+      ctx.stroke();
+      ctx.beginPath();ctx.moveTo(tip[0],tip[1]);
+      ctx.lineTo(tip[0]-Math.cos(ang-0.45)*ah,tip[1]-Math.sin(ang-0.45)*ah);
+      ctx.lineTo(base[0]+Math.cos(ang)*ah*0.15,base[1]+Math.sin(ang)*ah*0.15);
+      ctx.lineTo(tip[0]-Math.cos(ang+0.45)*ah,tip[1]-Math.sin(ang+0.45)*ah);
+      ctx.closePath();ctx.fill();
+    });
+  });
+  ctx.restore();
+}
 function drawNumbers(ctx,list){
+  drawArrows(ctx,list);
   var W=cv.width,r=Math.round(W*0.026);
   ctx.save();ctx.setTransform(1,0,0,1,0,0);
   var placed=[],D=r*2.15;
@@ -95,10 +139,10 @@ function drawNumbers(ctx,list){
       if(placed.every(function(o){return Math.hypot(o[0]-q[0],o[1]-q[1])>=D})){p=q;break}
     }
     placed.push(p);
-    if(p!==p0){ctx.strokeStyle="rgba(224,112,46,.55)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();
-      ctx.beginPath();ctx.arc(p0[0],p0[1],3,0,Math.PI*2);ctx.fillStyle="rgba(224,112,46,.8)";ctx.fill()}
+    if(p!==p0){ctx.strokeStyle="rgba(31,43,43,.5)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();
+      ctx.beginPath();ctx.arc(p0[0],p0[1],3,0,Math.PI*2);ctx.fillStyle="rgba(31,43,43,.75)";ctx.fill()}
     ctx.beginPath();ctx.arc(p[0],p[1],r,0,Math.PI*2);
-    ctx.fillStyle="rgba(224,112,46,.88)";ctx.fill();
+    ctx.fillStyle="#1f2b2b";ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();
     ctx.fillStyle="#fff";ctx.font="900 "+Math.round(r*1.15)+"px system-ui,sans-serif";
     ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(i+1),p[0],p[1]+1);
   });
