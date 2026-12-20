@@ -3214,3 +3214,14 @@ body.grade-low #grades .more-info,body.grade-mid #grades .more-info{display:bloc
 .pet-pill{position:relative}
 .pet-pill .invite-badge{position:absolute;top:-7px;right:-7px;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:#e11d48;color:#fff;font-size:15px;font-weight:900;line-height:26px;text-align:center;box-shadow:0 2px 8px rgba(225,29,72,.45);z-index:2}
 @keyframes ppInvitePulse{0%,100%{box-shadow:0 0 0 0 rgba(225,29,72,.0)}50%{box-shadow:0 0 0 6px rgba(225,29,72,.22)}}
+
+/* 2026-12-20 全站優化：彈窗捲動/按壓回饋/觸控目標/浮層層級 */
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn:active,.opt:active,.pill:active{transform:scale(.97)}
+.entry-modal,.reward-modal,.levelup{overflow-y:auto;overscroll-behavior:contain}
+.entry-card,.reward-card,.levelup-card{max-height:calc(100dvh - 36px);overflow-y:auto;margin:auto}
+.mp-close,.update-x,.wr-x{min-width:44px;min-height:44px}
+#traceNow .pill,#traceKinds .pill,.kid-btns .btn,.parent-tab{min-height:44px}
+.eye-rest{z-index:10050!important}
+.toast{z-index:10060!important;bottom:110px!important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}

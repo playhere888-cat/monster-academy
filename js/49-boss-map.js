@@ -137,7 +137,11 @@ function bind(){
 function bossQuestions(){
   var b=bossInfo(),qs=[],seen={};
   function push(q){if(q&&q.q&&!seen[q.q]&&q.opts&&q.opts.length>=2){
-    seen[q.q]=1;qs.push({q:q.q,opts:q.opts,ans:q.ans,ex:q.ex||""})}}
+    seen[q.q]=1;
+    var pairs=q.opts.map(function(o,i){return{o:o,right:i===q.ans}});
+    for(var i=pairs.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=pairs[i];pairs[i]=pairs[j];pairs[j]=t}
+    qs.push({q:q.q,opts:pairs.map(function(x){return x.o}),
+      ans:pairs.map(function(x){return x.right}).indexOf(true),ex:q.ex||""})}}
   if(typeof LS!=="undefined"&&LS.wrong){
     LS.wrong.filter(function(w){return w.subj===b.subj}).forEach(push);
     LS.wrong.forEach(push);

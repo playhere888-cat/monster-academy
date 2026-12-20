@@ -288,7 +288,7 @@ function mathQuestionUnique(g,diff,seen,rng){
 function finalizeBankQ(q,g,rng){
   var pairs=q.opts.map(function(o,i){return{o:o,right:i===q.ans}});
   var right=pairs[q.ans];
-  var wrong=pairs.filter(function(x){return !x.right}).slice(0,diffOf(g).opts-1);
+  var wrong=shuffle(pairs.filter(function(x){return !x.right})).slice(0,diffOf(g).opts-1);
   var all=shuffle(wrong.concat([right]));
   return{q:q.q,ex:q.ex,hint:q.hint,subj:q.subj,diff:q.diff||2,
     opts:all.map(function(x){return x.o}),

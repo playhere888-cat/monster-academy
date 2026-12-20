@@ -33,7 +33,10 @@ function unitOfMathText(t){
   return "數與計算";
 }
 function contestChoice(qtext,opts,ansIdx,ex,subj,unit,passage){
-  return{kind:"choice",q:qtext,opts:opts,ans:ansIdx,answerText:String(opts[ansIdx]),
+  var pairs=opts.map(function(o,i){return{o:o,right:i===ansIdx}});
+  pairs=shuffle(pairs);
+  return{kind:"choice",q:qtext,opts:pairs.map(function(x){return x.o}),
+    ans:pairs.map(function(x){return x.right}).indexOf(true),answerText:String(opts[ansIdx]),
     ex:ex,subj:subj||"數學",unit:unit||"數與計算",passage:passage||""};
 }
 function contestFill(qtext,answerText,ex,subj,unit,calc){

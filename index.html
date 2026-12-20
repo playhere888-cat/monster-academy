@@ -363,7 +363,7 @@ window.__gatePick=function(kind,val,btn){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261220s23"></head>
+<link rel="stylesheet" href="css/style.css?v=20261220s24"></head>
 <body class="gate-open">
 <svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
 <!-- 全站功能圖示：蠟筆手繪粗描邊，每個標題都有自己的圖示本體 -->
@@ -1380,7 +1380,7 @@ window.__gatePick=function(kind,val,btn){
 </div>
 <div class="progress-code" id="parentMsgBox">
 <h4 style="color:var(--green);font-size:19px;margin:0 0 6px">怪獸信箱：寫信給怪獸學院</h4>
-<p class="visit-note">索取訂閱碼、回報題目有誤、功能建議或使用心得都歡迎留言：填好名字和內容，按「送出留言」就直接送到站長。請不要填孩子的全名、學校班級等個人資料。</p>
+<p class="visit-note">索取試閱碼、回報題目有誤、功能建議或使用心得都歡迎留言：填好名字和內容，按「送出留言」就直接送到站長。請不要填孩子的全名、學校班級等個人資料。</p>
 <div class="admin-grid">
 <div class="admin-field" style="grid-column:1/-1"><label for="msgName">姓名或暱稱</label>
 <input id="msgName" type="text" maxlength="20" placeholder="例如：小明媽媽"></div>
@@ -1398,7 +1398,7 @@ window.__gatePick=function(kind,val,btn){
 </div>
 <div class="progress-code" id="cloudParentBox">
 <h4 style="color:var(--green);font-size:19px;margin:0 0 6px">雲端家長後台（串接預留）</h4>
-<p class="visit-note">目前家長後台是同台裝置版：孩子在哪台裝置練習，就用那台看報告。之後串接雲端後，孩子裝置用「串接代碼」把紀錄傳到雲端，家長在任何裝置輸入同一組代碼就能即時看試題對錯與積分。現在先產生並保存代碼，<b>尚未連線、不會上傳</b>。</p>
+<p class="visit-note">目前家長後台是同台裝置版：孩子在哪台裝置練習，就用那台看報告。之後串接雲端後，孩子裝置用「串接代碼」把紀錄傳到雲端，家長在任何裝置輸入同一組代碼就能即時看試題對錯與積分。雲端跨裝置同步已在下方開放免費註冊使用；此串接代碼為預留功能，尚未連線。</p>
 <div class="admin-grid">
 <div class="admin-field"><label for="cloudParentCode">串接代碼</label>
 <input id="cloudParentCode" type="text" maxlength="24" placeholder="例如：MA-AB12CD34" autocomplete="off"></div>
@@ -1600,6 +1600,7 @@ window.__gatePick=function(kind,val,btn){
     <details class="parent-box" id="updateLog" open><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>更新優化項目（最近更新）</summary>
       <p style="margin:4px 0 0;color:var(--muted);font-weight:700">怪獸學院持續更新中，這裡列最近的更新與優化，讓家長知道孩子玩到的內容有什麼變化。</p>
       <ul class="update-list">
+        <li><span class="update-date">2026/12/20</span><div><b>全站優化：答案洗牌、隱私與操作修正</b><p>錯題魔王與競賽自然題答案順序打亂、低年級干擾項隨機抽、好同學暱稱預設不再用孩子名字、雲端同步免費不鎖定、彈窗可捲動、按鈕按壓回饋與觸控目標加大、護眼鎖層級最高；免責與 FAQ 同步雲端與好同學現況，題數統一 30,004 題。</p></div></li>
         <li><span class="update-date">2026/12/20</span><div><b>好同學頁重新排版</b><p>好同學頁改成互相監督牆與本週挑戰排行優先顯示，好友邀請、加好同學和收到的星星在中間，我的好友碼與好友分享連結移到最下面，整體更緊湊整齊。</p></div></li>
         <li><span class="update-date">2026/12/20</span><div><b>好友分享連結＋首頁好站分享</b><p>好同學頁新增好友分享連結：複製連結、分享給同學或 LINE 分享，連結裡帶著好友碼，同學點開就會自動帶入邀請（家長註冊登入後按「送出邀請」就好，不用自己打碼；還沒登入也會先記住好友碼）。首頁最下方新增「好站分享」，可以複製連結、系統分享或 LINE 分享給其他家長。</p></div></li>
         <li><span class="update-date">2026/12/20</span><div><b>大冒險完成地點後可直接到下一階段</b><p>世界地圖任一地點三段全完成後，地點頁和完成畫面會出現「到下一階段」按鈕，點了直接帶到下一個未完成的地點與階段，不用回地圖找；全部地點都完成時，按鈕改成帶去挑戰錯題魔王。</p></div></li>
@@ -1607,30 +1608,30 @@ window.__gatePick=function(kind,val,btn){
         <li><span class="update-date">2026/12/20</span><div><b>錯題魔王搬到世界地圖最終關</b><p>組隊打錯題魔王從好同學頁移到大冒險的世界地圖，魔王住在飛船旁邊：收集 6 塊星星碎片解鎖，和好同學組隊（2–4 人），隊員怪獸站在魔王旁邊，答對自己的錯題就扣魔王血。魔王每週換屬性（國語、數學、英文、自然、社會輪流），血量逐週變強，打贏全隊領限定徽章「魔王剋星」＋20 顆星星。好同學頁保留互相監督牆、週挑戰排行與送星星。</p></div></li>
         <li><span class="update-date">2026/12/20</span><div><b>好同學移入小怪獸面板</b><p>左下角的浮動「好同學」按鈕移除，改放到右下小怪獸面板裡，和餵點心、星星商店等功能方塊一起整齊排列；點小怪獸頭像打開面板就能進好同學，不再遮住首頁標題。</p></div></li>
         <li><span class="update-date">2026/12/20</span><div><b>好同學好友模式上線</b><p>家長雲端帳號自動產生好友碼（MON-XXXX），輸入好友碼送邀請、對方同意才加入。互相監督牆看本週題數、連續天數與怪獸等級，週挑戰排行有獎牌徽章；可送星星與罐頭鼓勵語（無自由聊天），還能 2–4 人組隊打錯題魔王。只顯示暱稱、不公開真名與錯題，家長可在家長專區關閉或移除好友。入口在小怪獸面板「👥 好同學」方塊。</p></div></li>
-        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v76–v78：30,005 題</b><p>持續新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋春季校園家庭、閱讀推論圖表判讀、實驗觀察、環保永續、媒體識讀與公民邏輯；逐題去重驗證，往 50,000 題目標慢慢累積。</p></div></li>
-        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v73–v75：28,997 題</b><p>持續新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），逐題去重驗證，往 50,000 題目標慢慢累積。</p></div></li>
-        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v70–v72：27,989 題</b><p>持續新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋冬季寒假過年與家庭社區情境、閱讀推論圖表地圖判讀、實驗觀察資料推理、環保永續、媒體識讀、公民參與與邏輯跨領域應用；逐題去重驗證，往 50,000 題目標慢慢累積。</p></div></li>        <li><span class="update-date">2026/12/20</span><div><b>字卡跟著學期進度</b><p>字卡改成依學期進度排：每個年級每個月國語 25 個詞、英文 15 個單字（全學年國語 250、英文 150），配合當月季節、節日和常見學習主題。每天 8 張以「這個月」的新卡為主，再補前幾個月還沒記住的，最後是複習；還沒教到的月份不會出現，暑假全年級複習。雲端註冊時密碼不足 8 碼會說明還差幾碼。</p></div></li>
+        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v76–v78：30,004 題</b><p>新增 1,007 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋春季校園家庭、閱讀推論圖表判讀、實驗觀察、環保永續、媒體識讀與公民邏輯；逐題去重驗證，往 50,000 題目標累積（目前暫停補題，先校對品質）。</p></div></li>
+        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v73–v75：28,997 題</b><p>持續新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），逐題去重驗證，往 50,000 題目標累積（目前暫停補題，先校對品質）。</p></div></li>
+        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v70–v72：27,989 題</b><p>持續新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋冬季寒假過年與家庭社區情境、閱讀推論圖表地圖判讀、實驗觀察資料推理、環保永續、媒體識讀、公民參與與邏輯跨領域應用；逐題去重驗證，往 50,000 題目標累積（目前暫停補題，先校對品質）。</p></div></li>        <li><span class="update-date">2026/12/20</span><div><b>字卡跟著學期進度</b><p>字卡改成依學期進度排：每個年級每個月國語 25 個詞、英文 15 個單字（全學年國語 250、英文 150），配合當月季節、節日和常見學習主題。每天 8 張以「這個月」的新卡為主，再補前幾個月還沒記住的，最後是複習；還沒教到的月份不會出現，暑假全年級複習。雲端註冊時密碼不足 8 碼會說明還差幾碼。</p></div></li>
         <li><span class="update-date">2026/12/20</span><div><b>口說跟讀版面整理、主畫面也能試麥克風；今日任務重開會再提醒</b><p>首頁小怪獸的「今日任務」泡泡按 × 只關這一次，整個關掉再打開會再出現。從主畫面圖示開啟時的說明併進橘色提示框，不再疊到「上一個／下一個」；新增「還是試試麥克風」按鈕，沒回應會自動回到聽音選字。聽示範／慢速示範、上一個／下一個兩兩一排，聽音選字三個答案一排，自評星星按鈕一排。</p></div></li>
         <li><span class="update-date">2026/12/20</span><div><b>字卡每日 8 張；複習重點不再空白</b><p>字卡改成每天 8 張新卡：每個年級從課本字卡加題庫詞語（約 50 個）中每天換一組，記住的不再出現，8 張都記住後可以按「再多來 8 張」，記住幾個詞跟著進度碼。修正選 1–4 年級時「複習重點」年級卡片的重點和說明被藏起來、看起來空白的問題。</p></div></li>
         <li><span class="update-date">2026/12/20</span><div><b>題型樂園不再重複出題</b><p>聽力挑戰的詞語從每年級 16 個擴大到約 100 個（國語詞語＋英文單字），聽力、排序、填空、交錯都會記住最近出過的題目並避開，連續 30 題不重複；四個題型按鈕改成一排，字體縮小不再擠成好幾行。</p></div></li>        <li><span class="update-date">2026/12/20</span><div><b>闖關每天重新、題目每天換新；選項不再有圈圈</b><p>挑戰頁「每日」移到最上面並預設打開；闖關每天 0 點重新開始，題目會避開前一天和當天出過的，每天都是新的一組（歷史最佳星星保留，成就和家長獎勵不會歸零）。答案選項取消前面的 A／B／C／D 圈圈，不再疊在答案上；描寫的種類按鈕改成一排，大小寫切換和標題同一行。</p></div></li>
         <li><span class="update-date">2026/12/20</span><div><b>知識點精熟試煉上線</b><p>練習挑戰新增「精熟試煉」：每科 10 題挑戰未學→學習中→熟練→精通四級，答對 8 題以上升級；學習中 3 天、熟練 7 天、精通 21 天後提醒複測守住等級。家長月報會顯示已精通知識點數，進度跟著進度碼與雲端同步，孩子免費。</p></div></li>
-        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v67–v69：26,981 題</b><p>持續新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋夏季校園家庭、閱讀推論圖表判讀、實驗觀察、台灣地理社區、環保永續、媒體識讀與公民邏輯；逐題去重驗證，往 50,000 題目標慢慢累積。</p></div></li>
-        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v64–v66：25,973 題</b><p>持續新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋春季校園家庭、閱讀推論圖表判讀、實驗觀察、環保永續、媒體識讀與公民邏輯；逐題去重驗證，往 50,000 題目標慢慢累積。</p></div></li>
-        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v61–v63：24,965 題</b><p>持續新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋夏季暑假與校園家庭情境、台灣地理社區、自然觀察實驗、媒體識讀、環保永續、邏輯規律與跨領域推理；與舊題重複的題幹已改寫替換，逐題驗證，往 50,000 題目標慢慢累積。</p></div></li>
-        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v58–v60：23,957 題</b><p>持續新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋春季開學與校園家庭情境、閱讀推論、圖表判讀、實驗觀察、媒體識讀、環境永續與跨領域推理；與舊題重複的 9 題題幹已改寫替換，逐題驗證，往 50,000 題目標慢慢累積。</p></div></li>
-        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v55–v57：22,952 題</b><p>持續新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋冬季寒假與校園家庭情境、台灣地理社區、自然觀察實驗、圖表判讀、環保永續、媒體識讀與跨領域推理；與舊題及三批之間重複題幹先改寫替換，逐題驗證，往 50,000 題目標慢慢累積。</p></div></li>
-        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v52–v54：21,944 題</b><p>持續新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋冬季節慶與校園家庭情境、台灣地理社區、自然觀察實驗、環保永續、媒體識讀、故事閱讀理解與跨領域推理；與舊題及三批之間重複題幹先改寫替換，逐題驗證，往 50,000 題目標慢慢累積。</p></div></li>
+        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v67–v69：26,981 題</b><p>持續新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋夏季校園家庭、閱讀推論圖表判讀、實驗觀察、台灣地理社區、環保永續、媒體識讀與公民邏輯；逐題去重驗證，往 50,000 題目標累積（目前暫停補題，先校對品質）。</p></div></li>
+        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v64–v66：25,973 題</b><p>持續新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋春季校園家庭、閱讀推論圖表判讀、實驗觀察、環保永續、媒體識讀與公民邏輯；逐題去重驗證，往 50,000 題目標累積（目前暫停補題，先校對品質）。</p></div></li>
+        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v61–v63：24,965 題</b><p>持續新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋夏季暑假與校園家庭情境、台灣地理社區、自然觀察實驗、媒體識讀、環保永續、邏輯規律與跨領域推理；與舊題重複的題幹已改寫替換，逐題驗證，往 50,000 題目標累積（目前暫停補題，先校對品質）。</p></div></li>
+        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v58–v60：23,957 題</b><p>持續新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋春季開學與校園家庭情境、閱讀推論、圖表判讀、實驗觀察、媒體識讀、環境永續與跨領域推理；與舊題重複的 9 題題幹已改寫替換，逐題驗證，往 50,000 題目標累積（目前暫停補題，先校對品質）。</p></div></li>
+        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v55–v57：22,952 題</b><p>持續新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋冬季寒假與校園家庭情境、台灣地理社區、自然觀察實驗、圖表判讀、環保永續、媒體識讀與跨領域推理；與舊題及三批之間重複題幹先改寫替換，逐題驗證，往 50,000 題目標累積（目前暫停補題，先校對品質）。</p></div></li>
+        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v52–v54：21,944 題</b><p>持續新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋冬季節慶與校園家庭情境、台灣地理社區、自然觀察實驗、環保永續、媒體識讀、故事閱讀理解與跨領域推理；與舊題及三批之間重複題幹先改寫替換，逐題驗證，往 50,000 題目標累積（目前暫停補題，先校對品質）。</p></div></li>
         <li><span class="update-date">2026/12/20</span><div><b>觸控描寫加上筆劃順序</b><p>描寫區每個字都標上筆順數字，按「看筆順」會一畫一畫慢慢畫給孩子看，再照著 1、2、3 描寫；每一畫都畫上細線和箭頭，像課本一樣看得出往哪個方向寫；注音 37 個、國字 20 個、數字與英文字母全部都有，並顯示總筆畫數（「花」依台灣寫法共 8 畫）。按鈕改成兩欄排列，手機上不再拉很長。</p></div></li>
-        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v49–v51：20,936 題</b><p>持續新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋校園家庭情境、閱讀推論、圖表判讀、實驗觀察、媒體識讀、環境永續與跨領域應用；與舊題及三批之間重複題幹先改寫替換，逐題驗證，往 50,000 題目標慢慢累積。</p></div></li>
-        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v46–v48：19,928 題</b><p>持續不停再新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋日常生活情境素養、閱讀推論、圖表資料判讀、實驗觀察、媒體識讀、邏輯規律與跨領域應用；與舊題及三批之間重複題幹先改寫替換，答案逐題驗證，往 50,000 題目標慢慢累積。</p></div></li>
+        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v49–v51：20,936 題</b><p>持續新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋校園家庭情境、閱讀推論、圖表判讀、實驗觀察、媒體識讀、環境永續與跨領域應用；與舊題及三批之間重複題幹先改寫替換，逐題驗證，往 50,000 題目標累積（目前暫停補題，先校對品質）。</p></div></li>
+        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v46–v48：19,928 題</b><p>持續不停再新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋日常生活情境素養、閱讀推論、圖表資料判讀、實驗觀察、媒體識讀、邏輯規律與跨領域應用；與舊題及三批之間重複題幹先改寫替換，答案逐題驗證，往 50,000 題目標累積（目前暫停補題，先校對品質）。</p></div></li>
         <li><span class="update-date">2026/12/20</span><div><b>首頁標語跟著節慶換</b><p>首頁的「快樂學習，學習好快樂」和節慶小徽章會依當下節慶自動更換（例如和平紀念日顯示「珍惜和平，用心學習」），節慶結束就換回原本標語；小螢幕上標語不再斷成兩行。也修好父親節等節慶頁尾深色底配深色字、看不清楚的問題。</p></div></li>
         <li><span class="update-date">2026/12/20</span><div><b>今日任務改成小怪獸提醒你</b><p>首頁的「開始今天的任務」改成小怪獸下方的對話泡泡，像牠在跟你說話；按「開始任務」直接開始，按 × 今天就不再出現。</p></div></li>
         <li><span class="update-date">2026/12/20</span><div><b>節慶版面全面檢查：標語跟著換、字不再被吃掉</b><p>首頁的「快樂學習，學習好快樂」和節慶小徽章會依當下節慶自動更換（例如和平紀念日顯示「珍惜和平，用心學習」），節慶結束換回原本標語，小螢幕上標語不再斷成兩行；17 個節慶逐一檢查文字對比，修好父親節等節慶頁尾深色底配深色字，以及淺金色按鈕上的白字看不清楚的問題。</p></div></li>
-        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v43–v45：18,920 題</b><p>持續不停再新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋國語注音量詞成語修辭與閱讀推論、英文情境對話句型時態比較級、數學生活情境計算、自然社會生活素養、圖表判讀、實驗觀察、媒體識讀、跨領域應用、邏輯規律、環境永續、公民參與、季節節慶與校園家庭情境；跨批與舊題重複題幹先改寫替換，答案逐題驗證，往 50,000 題目標慢慢累積。</p></div></li>
-        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v40–v42：17,912 題</b><p>持續不停再新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋國語注音量詞成語修辭與閱讀推論、英文詞彙拼字對話文法與閱讀、數學情境計算與分數小數比例速率圓形、自然植物動物磁鐵電路月相溶液與生態能源、社會家鄉地圖台灣地理歷史公民與世界地理、生活安全健康社區與節慶；與舊題及三批之間重複或高度相近的題目先剔除替換，答案逐題驗證，往 50,000 題目標慢慢累積。</p></div></li>
-        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v37–v39：16,904 題</b><p>持續不停再新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋國語注音字形量詞標點與閱讀推論修辭成語、英文對話文法閱讀與時態比較級、數學情境多步驟計算與分數小數比例速率、自然實驗觀察生態能源、社會公民史地與台灣地理歷史、生活安全健康環境；與舊題及三批之間重複或高度相近的題目先剔除替換，答案逐題驗證，往 50,000 題目標慢慢累積。</p></div></li>
-        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v34–v36：15,896 題</b><p>持續不停再新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋閱讀推論與修辭、圖表資料判讀、實驗設計與變因、媒體識讀、季節節慶與校園家庭情境、環境永續、邏輯規律推理；與舊題及三批之間重複或近似的題目先剔除替換，答案逐題驗證，往 50,000 題目標慢慢累積。</p></div></li>
-        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v31–v33：14,888 題</b><p>連續三批再新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋日常生活情境素養、閱讀推論與實驗觀察、圖表資料判讀、跨領域應用與推理挑戰；與舊題及三批之間重複的題目先剔除替換，答案逐題驗證，往 50,000 題目標慢慢累積。</p></div></li>
+        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v43–v45：18,920 題</b><p>持續不停再新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋國語注音量詞成語修辭與閱讀推論、英文情境對話句型時態比較級、數學生活情境計算、自然社會生活素養、圖表判讀、實驗觀察、媒體識讀、跨領域應用、邏輯規律、環境永續、公民參與、季節節慶與校園家庭情境；跨批與舊題重複題幹先改寫替換，答案逐題驗證，往 50,000 題目標累積（目前暫停補題，先校對品質）。</p></div></li>
+        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v40–v42：17,912 題</b><p>持續不停再新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋國語注音量詞成語修辭與閱讀推論、英文詞彙拼字對話文法與閱讀、數學情境計算與分數小數比例速率圓形、自然植物動物磁鐵電路月相溶液與生態能源、社會家鄉地圖台灣地理歷史公民與世界地理、生活安全健康社區與節慶；與舊題及三批之間重複或高度相近的題目先剔除替換，答案逐題驗證，往 50,000 題目標累積（目前暫停補題，先校對品質）。</p></div></li>
+        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v37–v39：16,904 題</b><p>持續不停再新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋國語注音字形量詞標點與閱讀推論修辭成語、英文對話文法閱讀與時態比較級、數學情境多步驟計算與分數小數比例速率、自然實驗觀察生態能源、社會公民史地與台灣地理歷史、生活安全健康環境；與舊題及三批之間重複或高度相近的題目先剔除替換，答案逐題驗證，往 50,000 題目標累積（目前暫停補題，先校對品質）。</p></div></li>
+        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v34–v36：15,896 題</b><p>持續不停再新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋閱讀推論與修辭、圖表資料判讀、實驗設計與變因、媒體識讀、季節節慶與校園家庭情境、環境永續、邏輯規律推理；與舊題及三批之間重複或近似的題目先剔除替換，答案逐題驗證，往 50,000 題目標累積（目前暫停補題，先校對品質）。</p></div></li>
+        <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v31–v33：14,888 題</b><p>連續三批再新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋日常生活情境素養、閱讀推論與實驗觀察、圖表資料判讀、跨領域應用與推理挑戰；與舊題及三批之間重複的題目先剔除替換，答案逐題驗證，往 50,000 題目標累積（目前暫停補題，先校對品質）。</p></div></li>
         <li><span class="update-date">2026/12/20</span><div><b>題庫擴充 v28–v30：13,880 題</b><p>連續三批再新增 1,008 題原創四選一題，每批每年級每科各 12 題（共易 252／中 420／難 336），涵蓋國語閱讀推論與修辭、英文對話文法閱讀、數學情境計算、自然實驗觀察、社會公民史地、生活安全健康；與舊題及三批之間重複或高度相近的題目先剔除替換，答案逐題驗證。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>題庫擴充 v27：12,872 題</b><p>再新增 336 題原創四選一題，每年級每科各 12 題（易 84／中 140／難 112），涵蓋國語詞語閱讀、英文對話文法、數學情境計算、自然實驗觀察、社會公民史地、生活安全健康；與舊題完全重複的 37 題先剔除替換，答案逐題驗證。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>題庫擴充 v26：12,536 題</b><p>再新增 336 題原創四選一題，每年級每科各 12 題，難題與素養情境為主（國語閱讀推論、英文對話文法、數學情境計算、自然實驗觀察、社會公民史地、生活安全健康）；與舊題重複或太相近的先剔除替換，答案逐題驗證。</p></div></li>
@@ -1689,7 +1690,7 @@ window.__gatePick=function(kind,val,btn){
         <li><span class="update-date">2026/12/19</span><div><b>新增「怪獸衣櫥」，商店可以先試穿</b><p>小怪獸面板的「設計我的怪獸」換成「怪獸衣櫥」：一個小房間，架子上擺著星星商店買過的東西，點一下穿上、再點一下卸下。星星商店只列還沒買的商品，每件都能先按「試穿」看怪獸穿起來的樣子，喜歡再買。小怪獸選定後不能更換，滿級後到「我的怪獸們」領養新怪獸。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>練習、挑戰、資源頁上方改成方塊選單</b><p>頁面上方的小標籤改成方塊：每項有圖示、名稱和一句說明（例如「速算・心算比快」「錯題本・答錯的再練一次」），一眼就知道要點哪裡；選中的方塊會變成紅框。方塊下方原本重複的大標題拿掉，版面更精簡。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>拿掉「收起」按鈕</b><p>競賽模擬、考前衝刺、今日學習路徑打開後，不再顯示「收起」按鈕；節慶行事曆的按鈕改成「只看最近 3 個月」。</p></div></li>
-        <li><span class="update-date">2026/12/19</span><div><b>家長專區卡片標題精簡</b><p>使用指南各卡片拿掉「（點開）」字樣；頁尾提示改成「想要訂閱碼？來家長專區「聯絡我們」跟怪獸說一聲吧！」，點「聯絡我們」直接開到留言卡片。</p></div></li>
+        <li><span class="update-date">2026/12/19</span><div><b>家長專區卡片標題精簡</b><p>使用指南各卡片拿掉「（點開）」字樣；頁尾提示改成「想要試閱碼？來家長專區「聯絡我們」跟怪獸說一聲吧！」，點「聯絡我們」直接開到留言卡片。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>家長專區「說明」加上「聯絡我們」卡片</b><p>留言給怪獸學院改成和使用指南一樣的點開式卡片「聯絡我們：寫信給怪獸學院」，排在使用指南最後；索取訂閱碼、回報題目、功能建議都可以在這裡留言。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>訂閱碼改到家長專區留言索取</b><p>頁面最下方的提示改成「到家長專區留言給怪獸學院索取訂閱碼」，點「家長專區留言」會直接開到家長專區的「說明」頁留言區。</p></div></li>
         <li><span class="update-date">2026/12/19</span><div><b>家長獎勵新增 5 種達成條件</b><p>獎勵規則除了答對題數、連續天數、闖關星星、競賽分數、錯題學會數，現在也可以設：指定科目答對題數（例如數學答對 30 題）、本月答對題數、正確率（從設定起至少答 20 題才開始算）、世界地圖碎片數、世界地圖徽章數。另外新增 3 個範本：數學答對 30 題送 10 顆星星、正確率 90% 挑一個點心、世界地圖 2 枚徽章送 50 枚金幣。</p></div></li>
@@ -1779,13 +1780,13 @@ window.__gatePick=function(kind,val,btn){
           </ol>
           年級、名字、小怪獸、星星、錯題、連續天數和競賽紀錄都會回來。建議平常就先產生一份存好，換機或清除瀏覽資料都不怕。進度碼不要分享給陌生人，拿到的人就能還原這份進度。</div></details>
       <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>進度存在哪裡？會不會不見？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
-        <p class="faq-a">進度存在<b>這台裝置的瀏覽器</b>裡，不用註冊、也不會上傳到雲端。同一台裝置用同一個瀏覽器打開，會接著上次的進度玩。但換手機、換瀏覽器，或清除瀏覽資料，進度不會自動跟過去——所以建議定期在家長專區產生「進度碼」備份，貼回來就能還原。</p></details>
+        <p class="faq-a">進度預設存在<b>這台裝置的瀏覽器</b>裡，不用註冊就能玩；家長也可以免費註冊雲端帳號，把進度備份上雲、換裝置登入還原。同一台裝置用同一個瀏覽器打開，會接著上次的進度玩。但換手機、換瀏覽器，或清除瀏覽資料，進度不會自動跟過去——所以建議定期在家長專區產生「進度碼」備份，貼回來就能還原。</p></details>
       <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>兩個小孩共用一台手機或平板，怎麼辦？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
         <p class="faq-a">每個孩子各存一份自己的進度碼：換人玩之前，先在家長專區產生目前孩子的進度碼存好（例如貼到記事本，標上名字），再把另一個孩子的進度碼貼回來還原。注意還原會蓋掉目前畫面上的進度，所以順序是「<b>先存目前的，再還原下一個的</b>」。</p></details>
       <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>分享給朋友，朋友會看到我家的進度嗎？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
         <p class="faq-a">不會。分享的只是網站連結，進度存在各自的裝置上，每個孩子玩自己的、存自己的，互不干擾。唯一要注意的是進度碼——那等於進度的鑰匙，不要傳給陌生人。</p></details>
       <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>沒有網路可以玩嗎？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
-        <p class="faq-a">打開怪獸學院需要網路。頁面載入完成後，短暫斷網通常還能繼續答題，但重新整理或重新開啟就需要連上網路，建議在有 Wi-Fi 的地方玩。</p></details>
+        <p class="faq-a">第一次打開需要網路載入；之後有離線快取，沒網路也能繼續練習。雲端同步、好同學和留言需要網路，連上後會自動更新。</p></details>
 
       <h3 class="faq-group">使用方式</h3>
       <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>需要註冊嗎？要收費嗎？有廣告嗎？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
@@ -1800,7 +1801,7 @@ window.__gatePick=function(kind,val,btn){
       <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>年級選錯了，怎麼改？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
         <p class="faq-a">回到首頁或年級專區，點正確的年級重新選擇就好，題目難度會跟著換過去，星星和小怪獸都保留，不用重新開始。想讓孩子挑戰高一年級或退回低年級複習，也可以隨時這樣切換。</p></details>
       <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>「我的名字」要填真名嗎？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
-        <p class="faq-a">不用，也建議不要。填小名或暱稱就好（例如小星星、阿哲），不要填真實姓名，也不要填學校、班級、座號或聯絡方式。名字只會出現在這台裝置的畫面上，不會上傳。</p></details>
+        <p class="faq-a">不用，也建議不要。填小名或暱稱就好（例如小星星、阿哲），不要填真實姓名，也不要填學校、班級、座號或聯絡方式。名字預設只出現在這台裝置；家長註冊雲端備份時，進度（含名字）會存到雲端。好同學監督牆只顯示家長設定的暱稱，預設不使用孩子名字。</p></details>
 
       <h3 class="faq-group">課程與考試</h3>
       <details class="faq-item"><summary><span class="faq-q" aria-hidden="true">Q</span>題目跟學校的版本（康軒／南一／翰林）對得上嗎？<span class="faq-arrow" aria-hidden="true">▾</span></summary>
@@ -1831,7 +1832,7 @@ window.__gatePick=function(kind,val,btn){
     <details class="parent-box"><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-shield"/></svg></span>免責聲明重點</summary>
       <div class="faq-a" style="padding:4px 2px 2px">
         <p style="margin:0 0 8px">怪獸學院是<b>免費複習工具</b>，依 108 課綱通用概念出題，題目不取自任何出版社課本；數學可依康軒／南一／翰林的單元順序控制範圍，實際進度與考試範圍以學校課本和公告為準，也不保證成績提升。</p>
-        <p style="margin:0 0 8px">題庫 10,000 題以原創整理為主、部分依開放授權（CC BY／MIT／Apache）標示出處，不用出版社題庫；競賽模擬（卓越盃型）、競賽模擬（超越盃型）、競賽模擬（OMC型）是<b>非官方原創模擬</b>，名稱僅作練習類型說明，與主辦單位無關，不保證與正式考試相同。考前衝刺日期是常見時程估計，請以學校公告為準、可手動修改。</p>
+        <p style="margin:0 0 8px">題庫 30,004 題以原創整理為主、部分依開放授權（CC BY／MIT／Apache）標示出處，不用出版社題庫；競賽模擬（卓越盃型）、競賽模擬（超越盃型）、競賽模擬（OMC型）是<b>非官方原創模擬</b>，名稱僅作練習類型說明，與主辦單位無關，不保證與正式考試相同。考前衝刺日期是常見時程估計，請以學校公告為準、可手動修改。</p>
         <p style="margin:0 0 8px">進度存在<b>這台裝置的瀏覽器</b>，換裝置用進度碼搬，清除瀏覽資料可能遺失，請定期備份進度碼。我們不收集真名等個人資料，名字請用暱稱。</p>
         <p style="margin:0 0 8px">英文口說跟讀需要家長陪同允許麥克風；怪獸學院不保存錄音，語音辨識由瀏覽器服務提供（例如 Chrome 會把聲音送到 Google 辨識），介意可改玩聽音選字。獎勵由家長自行兌現，家長密碼只以雜湊存在裝置、不存明文，請妥善保存。</p>
         <p style="margin:0 0 8px">預覽體驗不保存進度；教怪獸、星星商店、成就證書與大富翁棋盤世界地圖是站內遊戲獎勵，星星與配件沒有現金價值，等級上限 Lv.30 是遊戲進度，證書是鼓勵性質、不是官方證明。學習單可免費列印供親子與課堂使用、請註明出處、不得商業販售。訪客統計只計次數不收集個人資料；留言會送到站長信箱，請勿填孩子全名、學校班級。</p>
@@ -1872,7 +1873,7 @@ window.__gatePick=function(kind,val,btn){
 
 <footer>
   <div class="wrap foot-notes">
-    <p class="slogan-note" id="sloganNote"><span class="nb">想要訂閱碼？</span><span class="nb">來家長專區<a href="?parent=msg" id="sloganMsgLink">「聯絡我們」</a>跟怪獸說一聲吧！</span></p>
+    <p class="slogan-note" id="sloganNote"><span class="nb">想要試閱碼？</span><span class="nb">來家長專區<a href="?parent=msg" id="sloganMsgLink">「聯絡我們」</a>跟怪獸說一聲吧！</span></p>
     <p class="slogan-note test" id="publicTestNote" hidden>公開測試中：12/31 前家長進階功能全部開放</p>
   </div>
   <div class="wrap cols">
@@ -1908,10 +1909,10 @@ window.__gatePick=function(kind,val,btn){
             <li><b>家長進階版公開測試中，尚未開放訂閱與收款。</b>2026/12/31 前月報詳細分析、弱點專練排程等進階功能全開免費體驗、不用試閱碼；公開測試結束後，輸入站長提供的有效試閱碼可免費試閱 7 天。家長專區的積分總覽、今日學習、基本明細、護眼設定與獎勵機制維持免費；月報詳細分析、弱點專練排程、多孩子檔案、雲端保存與競賽進階題組平常以模糊預覽＋鎖頭呈現。輸入站長提供的有效試閱碼，可免費解鎖上述鎖定區試閱 7 天，先體驗再決定是否訂閱；每組試閱碼在同一份進度只能啟用一次，試閱狀態（啟用與到期時間）存在這台裝置並包含在進度碼中，到期自動鎖回。目前未公布任何價格，不構成收費承諾；試閱、輸入錯誤的試閱碼都不會扣款、開通訂閱或上傳資料。正式開放前，價格、功能範圍、付款與退訂方式會另行公告。</li>
             <li><b>依 108 課綱通用概念出題，數學可依版本進度。</b>課程架構參考台灣十二年國民基本教育 108 課綱的通用核心概念整理，題目內容不取自任何出版社課本。數學的「依進度出題」只參考康軒、南一、翰林的單元名稱與順序（整理自彰化縣各國小公開的 115 學年度課程計畫），依日期推算的進度可能與學校實際進度不同，可手動調整。怪獸學院與各出版社及學校沒有隸屬或合作關係，文中版本與商標名稱僅用於分類說明。</li>
             <li><b>學校版本與進度以學校公告為準。</b>教科書版本查詢來源為康軒各校版本查詢，資料僅供參考，怪獸學院無法自動帶入結果，請自行查證後逐科確認；實際使用版本與教學進度以學校公告為準。</li>
-            <li><b>題庫 10,000 題為原創整理，開放題庫依授權使用。</b>目前題庫共 10,000 題，版面與玩法結構參考 playlearn.tw 的遊戲與學習單概念，題目以怪獸學院原創整理為主，未複製該站題庫；部分題目參考或改編自開放授權題庫（如 CC BY、MIT、Apache 等授權），依各授權條款標示出處，<b>不使用任何出版社題庫</b>。題庫持續擴充與校對中，如發現題目或答案有誤，歡迎在家長專區留言回報，我們會儘快修正。</li>
+            <li><b>題庫 30,004 題為原創整理，開放題庫依授權使用。</b>目前題庫共 30,004 題，版面與玩法結構參考 playlearn.tw 的遊戲與學習單概念，題目以怪獸學院原創整理為主，未複製該站題庫；部分題目參考或改編自開放授權題庫（如 CC BY、MIT、Apache 等授權），依各授權條款標示出處，<b>不使用任何出版社題庫</b>。題庫持續擴充與校對中，如發現題目或答案有誤，歡迎在家長專區留言回報，我們會儘快修正。</li>
             <li><b>競賽模擬專區是非官方原創模擬。</b>「競賽模擬（卓越盃型）」「競賽模擬（超越盃型）」「競賽模擬（OMC型）」依各競賽公開的題型與配分方式設計，題目為原創，未複製歷屆試題；競賽名稱僅作練習類型說明，與各主辦單位沒有隸屬或合作關係，不保證與正式考試內容、難度或結果相同。報名與考試日期以各競賽官網公告為準。</li>
             <li><b>考前衝刺日期是常見時程估計。</b>期中、期末日期依台灣國小常見時程推估（期中約 11 月／4 月、期末約 1 月／6 月），每校不同，請以學校公告為準，並可在衝刺專區手動改成自己學校的日期。</li>
-            <li><b>進度存在這台裝置的瀏覽器。</b>學習進度保存在裝置瀏覽器中，不上傳雲端；換裝置、換瀏覽器或清除瀏覽資料，進度可能遺失。請定期在家長專區產生「進度碼」自行備份，貼回來即可還原，也請勿把進度碼分享給陌生人。</li>
+            <li><b>進度存在這台裝置的瀏覽器。</b>學習進度預設保存在裝置瀏覽器中；家長註冊雲端帳號並上傳後，進度會存到雲端供換裝置還原，好同學功能會上傳暱稱、本週題數與連續天數供好友監督牆顯示（不公開真名、Email 與錯題內容）。未註冊時換裝置、換瀏覽器或清除瀏覽資料，進度可能遺失。請定期在家長專區產生「進度碼」自行備份，貼回來即可還原，也請勿把進度碼分享給陌生人。</li>
             <li><b>不收集真名等個人資料。</b>怪獸學院不需要註冊，也不收集真實姓名、學校、班級、座號或聯絡方式；「我的名字」請用小名或暱稱，不要填寫個人資料。</li>
             <li><b>建議家長陪同，注意螢幕時間。</b>建議家長陪孩子一起使用、一起看錯題與報告；每天約 15 分鐘、短而規律即可，並注意保持適當距離與光線。家長可在家長後台設定護眼時間（預設玩 20 分鐘、休息 5 分鐘，也可以關閉），時間到畫面會鎖住提醒休息，倒數結束自動解鎖；請讓孩子看遠方、眨眨眼睛、站起來活動身體後再繼續，如有眼睛不適請立即休息並諮詢專業醫師。</li>
             <li><b>預覽體驗模式不保存進度。</b>進站可先選「預覽體驗」不用填資料試玩（怪獸姊姊陪玩、可切換年級看難度），預覽期間的答題、星星與裝扮<b>不會保存</b>，離開或重新整理即消失；要保留進度請選「正式開始」填年級、名字、選怪獸後再玩。</li>
@@ -1981,61 +1982,61 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </div>
 
-<script src="js/01-question-bank.js?v=20261220s23"></script>
-<script defer src="js/01b-question-bank-extra.js?v=20261220s23"></script>
+<script src="js/01-question-bank.js?v=20261220s24"></script>
+<script defer src="js/01b-question-bank-extra.js?v=20261220s24"></script>
 
-<script src="js/02-core-quiz.js?v=20261220s23"></script>
-<script src="js/03-pets.js?v=20261220s23"></script>
-<script src="js/04-challenge.js?v=20261220s23"></script>
-<script src="js/05-progress.js?v=20261220s23"></script>
+<script src="js/02-core-quiz.js?v=20261220s24"></script>
+<script src="js/03-pets.js?v=20261220s24"></script>
+<script src="js/04-challenge.js?v=20261220s24"></script>
+<script src="js/05-progress.js?v=20261220s24"></script>
 
-<script src="js/06-training.js?v=20261220s23"></script>
+<script src="js/06-training.js?v=20261220s24"></script>
 
-<script src="js/07-contest.js?v=20261220s23"></script>
+<script src="js/07-contest.js?v=20261220s24"></script>
 
-<script src="js/08-speak-report-admin.js?v=20261220s23"></script>
+<script src="js/08-speak-report-admin.js?v=20261220s24"></script>
 
-<script src="js/09-add-to-home.js?v=20261220s23"></script>
+<script src="js/09-add-to-home.js?v=20261220s24"></script>
 
-<script src="js/10-eye-care.js?v=20261220s23"></script>
+<script src="js/10-eye-care.js?v=20261220s24"></script>
 
-<script src="js/11-festival.js?v=20261220s23"></script>
+<script src="js/11-festival.js?v=20261220s24"></script>
 
-<script src="js/12-stats-message.js?v=20261220s23"></script>
+<script src="js/12-stats-message.js?v=20261220s24"></script>
 
 
-<script src="js/13-pet-designer.js?v=20261220s23"></script>
+<script src="js/13-pet-designer.js?v=20261220s24"></script>
 
-<script src="js/14-adventure.js?v=20261220s23"></script>
+<script src="js/14-adventure.js?v=20261220s24"></script>
 
-<script src="js/15-trial.js?v=20261220s23"></script>
-<script src="js/16-question-dedup.js?v=20261220s23"></script>
-<script src="js/17-preview.js?v=20261220s23"></script>
-<script src="js/18-parent-page.js?v=20261220s23"></script>
-<script src="js/19-festival-entry.js?v=20261220s23"></script>
-<script src="js/20-parent-plan.js?v=20261220s23"></script>
-<script src="js/21-autosave.js?v=20261220s23"></script>
-<script src="js/22-textbook-progress.js?v=20261220s23"></script>
-<script src="js/23-page-tabs.js?v=20261220s23"></script>
-<script src="js/24-layout-fit.js?v=20261220s23"></script>
-<script src="js/25-letters.js?v=20261220s23"></script>
-<script src="js/26-auto-next.js?v=20261220s23"></script>
-<script src="js/27-move-host.js?v=20261220s23"></script>
-<script src="js/28-wardrobe.js?v=20261220s23"></script>
-<script src="js/29-pet-roster.js?v=20261220s23"></script>
-<script src="js/30-stroke-data.js?v=20261220s23"></script>
-<script src="js/30-touch-classroom.js?v=20261220s23"></script>
-<script src="js/31-progress-rescue.js?v=20261220s23"></script>
-<script src="js/32-delete-account.js?v=20261220s23"></script>
-<script src="js/33-unit-worksheet.js?v=20261220s23"></script>
-<script src="js/34-version-tag.js?v=20261220s23"></script>
-<script src="js/35-similar-question.js?v=20261220s23"></script>
-<script src="js/36-kids.js?v=20261220s23"></script>
-<script src="js/37-offline.js?v=20261220s23"></script>
-<script src="js/38-backup-remind.js?v=20261220s23"></script>
-<script src="js/39-today-mission.js?v=20261220s23"></script>
-<script src="js/40-free-upgrades.js?v=20261220s23"></script>
-<script src="js/41-parent-layout.js?v=20261220s23"></script>
-<script src="js/41-parent-tidy.js?v=20261220s23"></script><script src="js/42-unit-tags.js?v=20261220s23"></script><script src="js/43-upgrades2.js?v=20261220s23"></script><script src="js/44-mastery.js?v=20261220s23"></script>
-<script src="js/44a-flash-term.js?v=20261220s23"></script>
-<script src="js/45-daily-flash.js?v=20261220s23"></script><script src="js/47-friends.js?v=20261220s23"></script><script src="js/48-announcement.js?v=20261220s23"></script><script src="js/49-boss-map.js?v=20261220s23"></script><script src="js/50-share.js?v=20261220s23"></script></body></html>
+<script src="js/15-trial.js?v=20261220s24"></script>
+<script src="js/16-question-dedup.js?v=20261220s24"></script>
+<script src="js/17-preview.js?v=20261220s24"></script>
+<script src="js/18-parent-page.js?v=20261220s24"></script>
+<script src="js/19-festival-entry.js?v=20261220s24"></script>
+<script src="js/20-parent-plan.js?v=20261220s24"></script>
+<script src="js/21-autosave.js?v=20261220s24"></script>
+<script src="js/22-textbook-progress.js?v=20261220s24"></script>
+<script src="js/23-page-tabs.js?v=20261220s24"></script>
+<script src="js/24-layout-fit.js?v=20261220s24"></script>
+<script src="js/25-letters.js?v=20261220s24"></script>
+<script src="js/26-auto-next.js?v=20261220s24"></script>
+<script src="js/27-move-host.js?v=20261220s24"></script>
+<script src="js/28-wardrobe.js?v=20261220s24"></script>
+<script src="js/29-pet-roster.js?v=20261220s24"></script>
+<script src="js/30-stroke-data.js?v=20261220s24"></script>
+<script src="js/30-touch-classroom.js?v=20261220s24"></script>
+<script src="js/31-progress-rescue.js?v=20261220s24"></script>
+<script src="js/32-delete-account.js?v=20261220s24"></script>
+<script src="js/33-unit-worksheet.js?v=20261220s24"></script>
+<script src="js/34-version-tag.js?v=20261220s24"></script>
+<script src="js/35-similar-question.js?v=20261220s24"></script>
+<script src="js/36-kids.js?v=20261220s24"></script>
+<script src="js/37-offline.js?v=20261220s24"></script>
+<script src="js/38-backup-remind.js?v=20261220s24"></script>
+<script src="js/39-today-mission.js?v=20261220s24"></script>
+<script src="js/40-free-upgrades.js?v=20261220s24"></script>
+<script src="js/41-parent-layout.js?v=20261220s24"></script>
+<script src="js/41-parent-tidy.js?v=20261220s24"></script><script src="js/42-unit-tags.js?v=20261220s24"></script><script src="js/43-upgrades2.js?v=20261220s24"></script><script src="js/44-mastery.js?v=20261220s24"></script>
+<script src="js/44a-flash-term.js?v=20261220s24"></script>
+<script src="js/45-daily-flash.js?v=20261220s24"></script><script src="js/47-friends.js?v=20261220s24"></script><script src="js/48-announcement.js?v=20261220s24"></script><script src="js/49-boss-map.js?v=20261220s24"></script><script src="js/50-share.js?v=20261220s24"></script></body></html>

@@ -215,10 +215,14 @@ function cloudApi(path,opts){
   opts=opts||{};
   var headers={"Content-Type":"application/json"};
   if(s.token)headers.Authorization="Bearer "+s.token;
+  var ctl=window.AbortController?new AbortController():null;
+  var timer=ctl?setTimeout(function(){ctl.abort()},15000):null;
   return fetch(s.api.replace(/\/+$/,"")+path,{
-    method:opts.method||"GET",headers:headers,
+    method:opts.method||"GET",headers:headers,signal:ctl?ctl.signal:undefined,
     body:opts.body?JSON.stringify(opts.body):undefined
-  }).then(function(r){
+  }).then(function(r){if(timer)clearTimeout(timer);return r},
+    function(e){if(timer)clearTimeout(timer);
+      throw new Error(e&&e.name==="AbortError"?"網路太慢，請再試一次":(e.message||"網路錯誤"))}).then(function(r){
     return r.json().catch(function(){return{}}).then(function(d){
       if(!r.ok)throw new Error(d.error||("雲端回應錯誤（"+r.status+"）"));
       return d;
