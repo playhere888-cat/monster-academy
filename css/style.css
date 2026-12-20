@@ -3304,3 +3304,15 @@ body.grade-low #flashKinds .pill{font-size:17px;padding:10px 6px}
 html.xmas #worksheet #wsAnswers.is-on{background:#1e5c4a;border-color:#1e5c4a}
 html.fest-on:not(.xmas) #worksheet #wsAnswers.is-on{background:var(--fest-a);border-color:var(--fest-a);color:#fff}
 @media(max-width:360px){#worksheet #wsPrint{font-size:14.5px;padding:10px 4px}}
+
+/* 窄螢幕（≤360px）擠字修正（2026-12-20，全站掃描找到）：
+   學習單種類「依單元出卷」掉一個字；行事曆中間文字欄只剩約 60px，「目前主題」被拆成兩行 */
+@media (max-width:360px){
+  #worksheet #wsKinds .pill{padding-left:2px;padding-right:2px;letter-spacing:-.03em;white-space:nowrap;font-size:14px}
+  .cal-row{flex-wrap:wrap}
+  .cal-main{flex:1 1 calc(100% - 70px)}
+  .cal-count{flex:1 1 100%;min-width:0;display:flex;align-items:baseline;justify-content:flex-end;gap:8px;
+    border-top:1.5px dashed var(--line);padding-top:6px}
+  .cal-count b{display:inline}
+  .cal-tag{white-space:nowrap}
+}

@@ -24,6 +24,8 @@
 ```
 node tools/check.mjs    # 健檢，數秒
 node tools/smoke.mjs    # 操作測試，需先 npm install --no-save playwright 並安裝 chromium
+node tools/sweep.mjs    # 全站掃描（約 10 分鐘）：程式錯誤、404、吃字／超出畫面、圖片圖示、按鍵沒反應或被蓋住、出題負數、學習單算式驗算
+node tools/sweep.mjs --live   # 同上，掃正式站（上線後回測；每天由排程任務「怪獸學院 每日全站回測」自動跑）
 ```
 
 - 兩項都過才推。推上 `main` 後，GitHub Pages（舊網址）與 Render（新網址 https://monster-academy.onrender.com ，靜態網站 `monster-academy`，自動部署 main）都會更新（Render 已連上 GitHub，2026-12-19 起自動部署；若部署沒跟上，用 Render 的 trigger_deploy 補一次）。
@@ -58,6 +60,7 @@ node tools/smoke.mjs    # 操作測試，需先 npm install --no-save playwright
 - 雲端多裝置衝突（43 號檔，2026-12-20）：`ma-cloud-v1.cloudAt` 記上次同步時雲端的 `updatedAt`；上傳前 `GET /api/progress?meta=1` 比對，不同就 `markConflict`（暫停自動同步、`#cloudConflictBar` 提醒家長），手動上傳要確認；PUT 帶 `baseUpdatedAt`，後端不同回 409。登入／登出清掉 `cloudAt`。測試 `node cloud/test-sync.mjs`。
 - 進度碼補帶設定（`js/56-progress-prefs.js`）：`data.prefs={nick,zy}`（好同學暱稱 `ma-friend-nick`、注音 `ma-zhuyin`），舊進度碼沒有就不動；`ma-zhuyin` 已加入 36 號檔 EXTRA。
 - 組隊與魔王（後端 `cloud/worker.js`＋49 號檔，2026-12-20）：`/api/team/add` 只送邀請（`team_invites`），對方 `/api/team/respond` 同意才入隊（一週一隊，其他邀請自動婉拒；魔王倒了不能再拉人）；獎勵走 `/api/team/claim`（`boss_claims` 每人每週一次、要有出手），舊後端回「找不到這個功能」時退回本機記錄；好友碼 `friend_code_tries` 每小時 10 次、每天 30 次。測試 `node cloud/test-team.mjs`、`test-friends.mjs`。後端改了要部署 Worker（`cd cloud && npx wrangler deploy`）才生效。
+- 學習單（54 號檔，2026-12-20）：按鈕只留「產生新學習單」「答案與解析」（開關，`.is-on` 反色）「列印」，`#wsDownload` 保留但隱藏；答案與解析合成 `.ws-ae-box` 一框。數學解析由 `mathSteps` 從題目數字湊出算式，`specialSteps` 處理常見題型，結果一定要等於答案（`chk`）才顯示；寫法依 108 課綱：三年級以下兩步驟分步寫（`splitSteps`），四年級起才寫併式。新增出題器題型時跑 `node tools/sweep.mjs --only=home --no-click` 看「出題／算式」一項。
 - 待辦建議：512×512 主畫面圖示需要原圖；語音與麥克風需真機測試。
 
 ## 共通規則（2026-12-20 補）
