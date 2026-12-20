@@ -22,7 +22,7 @@ for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
   const p = await ctx.newPage(); p.setDefaultTimeout(8000);
   p.on('pageerror', e => ok(`沒有程式錯誤（${w}）`, false, e.message));
   const shot = async name => p.screenshot({ path: `shots/${w}-${name}.jpg`, type: 'jpeg', quality: 55 });
-  const closeAll = async () => { for (const id of ['levelupOk', 'rewardModalOk', 'a2hsOk', 'cloudGuideSkip']) await p.evaluate(id => { const e = document.getElementById(id); if (e && e.getClientRects().length) e.click(); }, id); };
+  const closeAll = async () => { for (const id of ['levelupOk', 'rewardModalOk', 'a2hsOk', 'cloudGuideSkip', 'entryClose']) await p.evaluate(id => { const e = document.getElementById(id); if (e && e.getClientRects().length) e.click(); }, id); };
   await p.addLocatorHandler(p.locator('#a2hsPanel:not(.hidden)'), () => p.evaluate(() => document.getElementById('a2hsOk').click()));
   await p.addLocatorHandler(p.locator('#cloudGuideSkip'), () => p.evaluate(() => document.getElementById('cloudGuideSkip').click()));
   try {
@@ -37,13 +37,13 @@ for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
     // 斷一天：前 5 天有練、昨天沒練 → 自動用卡、連續不歸零、跳通知
     await p.evaluate(() => { LS.days = {}; for (let i = 2; i <= 6; i++) { const d = new Date(); d.setDate(d.getDate() - i); LS.days[dayKeyOf(d)] = 3; } LS.shield = { n: 1, used: {}, earned: '', ms: '', note: '' }; renderLearnStrip(); });
     ok(`斷一天用保護卡，連續天數保住（${w}）`, await p.evaluate(() => streakDays() === 5 && LS.shield.n === 0), await p.evaluate(() => streakDays() + '天/' + LS.shield.n + '張'));
-    await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await p.waitForTimeout(2000);
+    await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); for (let t = 0; t < 15 && !(await p.isVisible('#streakPop')); t++) { await closeAll(); await p.waitForTimeout(400); }
     ok(`跳出保護卡通知（${w}）`, await p.isVisible('#streakPop') && /保護卡/.test(await p.innerText('#streakPop')));
     await shot('1-shield-saved');
     await p.click('#streakPopOk'); await p.waitForTimeout(300);
     ok(`通知只跳一次（${w}）`, await p.evaluate(() => LS.shield.note === '') && !(await p.isVisible('#streakPop')));
     await p.evaluate(() => { const d = new Date(); d.setDate(d.getDate() - 1); });
-    await shot('2-learnstrip');
+    await p.click('.nav-in a[href="#top"]'); await p.waitForTimeout(400); await p.locator('#learnStrip').scrollIntoViewIfNeeded(); await p.locator('#learnStrip').screenshot({ path: `shots/${w}-2-learnstrip.jpg`, type: 'jpeg', quality: 55 });
     // 進度碼帶著保護卡狀態
     ok(`進度碼帶保護卡（${w}）`, await p.evaluate(() => { const d = decodeProgress(encodeProgress()); return d.learn.shield && Object.keys(d.learn.shield.used).length === 1; }));
     // 連續 7 天：前 6 天有練，今天第一題 → 慶祝＋保護卡

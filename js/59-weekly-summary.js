@@ -54,7 +54,7 @@ function demoData(){
 function goalText(w){
   if(!w.total)return "每天練 5 題就好，先把習慣養起來";
   if(w.days<4)return "每週練 4 天以上，每天 10 題";
-  if(w.weak)return "多練一點"+w.weak.s+"，先把錯題本裡的"+w.weak.s+"題重練一次";
+  if(w.weak)return "多練一點"+w.weak.s+(w.wrong?"，也把錯題本的 "+w.wrong+" 題重練一次":"");
   if(w.wrong)return "把錯題本的 "+w.wrong+" 題重練一次";
   return "維持每天練習，挑戰連續 "+(Math.ceil((w.streak+1)/7)*7)+" 天";
 }

@@ -25,9 +25,13 @@ var queue=[],showing=false;
 function busy(){
   if(document.body.classList.contains("parent-page"))return true;
   var gate=$("gate");if(gate&&!gate.classList.contains("hidden")&&gate.getClientRects().length)return true;
-  return ["levelup","rewardModal","eyeRest","letterModal","letterNote"].some(function(id){
+  if(["levelup","rewardModal","eyeRest","letterModal","letterNote","a2hsPanel","cloudGuideSkip"].some(function(id){
     var m=$(id);return m&&!m.hidden&&!m.classList.contains("hidden")&&m.getClientRects().length>0;
-  });
+  }))return true;
+  /* 其他彈窗（進站、試閱、設計怪獸…）開著也先等 */
+  var ds=document.querySelectorAll('[role="dialog"]');
+  for(var i=0;i<ds.length;i++)if(ds[i]!==pop&&!ds[i].classList.contains("hidden")&&!ds[i].hidden&&ds[i].getClientRects().length)return true;
+  return false;
 }
 function petArt(mood){
   try{
