@@ -805,7 +805,7 @@ function startRecognition(){
   recognition.lang="en-US";
   var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   recognition.interimResults=!ios;
-  recognition.maxAlternatives=3;
+  recognition.maxAlternatives=5; /* 候選多一點，評分挑最像的（55 號檔容錯）*/
   recognition.continuous=false;
   var finalHeard=[];
   var started=false,me=recognition;

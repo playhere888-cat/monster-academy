@@ -3256,3 +3256,14 @@ body.grade-low #flashKinds .pill{font-size:17px;padding:10px 6px}
 .zy .zl{display:block;line-height:.5;height:.5em;padding-right:.55em}
 .zy .zt{position:absolute;right:-.05em;line-height:1;margin-top:-.25em}
 .qtext:has(.zy){display:block;line-height:1.9}
+/* 語音優化（55 號檔）：設定列與逐字高亮 */
+.voice-bar{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;align-items:center;margin:10px auto 2px;max-width:640px}
+.voice-label{font-weight:900;color:var(--green)}
+.voice-rates{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
+.voice-rate{border:0;background:transparent;padding:8px 16px;font:inherit;font-weight:900;color:var(--muted);cursor:pointer;min-height:40px}
+.voice-rate.on{background:var(--green);color:#fff}
+.voice-stop{border:2px solid var(--line);background:var(--paper);color:var(--green);border-radius:999px;padding:8px 14px;font:inherit;font-weight:900;cursor:pointer;min-height:40px}
+.voice-sel-wrap{font-weight:800;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.voice-sel-wrap select{max-width:180px;padding:8px;border:2px solid var(--line);border-radius:12px;background:var(--paper);font:inherit;font-weight:700;color:var(--green)}
+.speak-word .vw{border-radius:8px;padding:0 2px;transition:background .15s,color .15s}
+.speak-word .vw.on{background:#ffe9a8;color:var(--orange-d)}
