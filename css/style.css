@@ -3126,6 +3126,8 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{f
 .mp-close:hover{background:#f2f4f3}
 @media(prefers-reduced-motion:reduce){.mission-pop.pop-in{animation:none}}
 .mascot .mission-pop p{max-width:none;margin-left:0;margin-right:0}
+/* 低年級簡化會藏 .mascot p，但任務對話框的說話與題數要顯示 */
+body.grade-low .mascot .mission-pop p{display:block}
 .mascot .mission-pop .mp-say{font-size:17px;margin:0 30px 4px 0;color:#2c4a43}
 .mascot .mission-pop .mp-what{font-size:14.5px;margin:0 0 10px;color:#6b7c78}
 @media(max-width:360px){.mascot .mission-pop .mp-say{font-size:15.5px}}
