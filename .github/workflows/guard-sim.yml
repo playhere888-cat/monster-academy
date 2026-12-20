@@ -1,0 +1,39 @@
+# 暫時的防護測試：只在 test/guard-sim 分支執行，測完連分支一起刪
+name: 防護測試（暫時）
+on:
+  push:
+    branches: ['test/guard-sim']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: test/guard-sim
+          fetch-depth: 101
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 健檢
+        id: check
+        run: |
+          set +e
+          node tools/check.mjs
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: 被舊檔覆蓋，自動還原
+        id: restore
+        if: steps.check.outputs.code == '2'
+        env:
+          RESTORE_TARGET: test/guard-sim
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tools/restore.sh
+      - name: 重新發布網站（權限測試）
+        if: steps.restore.outcome == 'success'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
