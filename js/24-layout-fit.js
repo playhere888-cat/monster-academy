@@ -37,13 +37,19 @@ function overflowing(el){
 }
 function fitOne(el){
   if(!el.offsetParent&&getComputedStyle(el).position!=="fixed")return;
+  /* 按鈕有 transition（含字體大小）：重算時先關掉，否則每次重算都會看到放大再縮小 */
+  var prevTr=el.style.transition;
+  el.style.transition="none";
   el.style.fontSize="";
-  if(!overflowing(el))return;
-  var base=parseFloat(getComputedStyle(el).fontSize)||16,fs=base,min=base*MIN_RATIO;
-  while(fs>min&&overflowing(el)){
-    fs=Math.max(min,fs-0.5);
-    el.style.fontSize=fs+"px";
+  if(overflowing(el)){
+    var base=parseFloat(getComputedStyle(el).fontSize)||16,fs=base,min=base*MIN_RATIO;
+    while(fs>min&&overflowing(el)){
+      fs=Math.max(min,fs-0.5);
+      el.style.fontSize=fs+"px";
+    }
   }
+  void el.offsetWidth; /* 先套用新字級，再恢復 transition */
+  el.style.transition=prevTr;
 }
 var pending=0;
 function fitAll(){
@@ -67,7 +73,11 @@ document.addEventListener("click",function(){setTimeout(scheduleFit,60)},true);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(scheduleFit);
 if(window.MutationObserver){
   var main=document.querySelector("main")||document.body;
-  new MutationObserver(scheduleFit).observe(main,{childList:true,subtree:true});
+  /* 護眼計時等每秒更新的小字不觸發重算 */
+  var QUIET="#eyeStatus,.eye-status,[data-ticker]";
+  new MutationObserver(function(list){
+    for(var i=0;i<list.length;i++){var t=list[i].target;t=t.nodeType===1?t:t.parentElement;if(!t||!t.closest(QUIET)){scheduleFit();return}}
+  }).observe(main,{childList:true,subtree:true});
   var nav=document.querySelector("nav");
   if(nav)new MutationObserver(scheduleFit).observe(nav,{childList:true,subtree:true});
 }

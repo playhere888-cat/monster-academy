@@ -3153,3 +3153,6 @@ html.fest-on:not(.xmas) .btn.solid-o{background:color-mix(in srgb,var(--fest-b) 
 #trace .qactions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin-left:auto;margin-right:auto}
 #trace .qactions .btn{width:100%;justify-content:center;padding-left:8px;padding-right:8px;white-space:nowrap;margin:0}
 #traceOrder.on{background:#e0702e;border-color:#e0702e}
+/* 衣櫥底部按鈕：固定字級不換行（「去星星商店逛逛」不再斷成兩行） */
+.wr-acts .btn{font-size:16px;white-space:nowrap;padding-left:10px;padding-right:10px;justify-content:center}
+@media (max-width:360px){.wr-acts .btn{font-size:15px}}
