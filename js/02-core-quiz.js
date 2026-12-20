@@ -600,7 +600,7 @@ function resetFlash(shuffleIt){
 function setFlashGrade(g){
   flashGrade=g;
   buildPills($("flashGrades"),GRADE_ITEMS,g,syncAllGrades);
-  buildPills($("flashKinds"),[{v:"chinese",t:"國語生字",ic:"subj-chinese"},{v:"english",t:"英文單字",ic:"subj-english"}],flashKind,function(k){flashKind=k;setFlashGrade(flashGrade)},true);
+  buildPills($("flashKinds"),[{v:"chinese",t:"國語生字",ic:"subj-chinese"},{v:"english",t:"英文單字",ic:"subj-english"},{v:"idiom",t:"成語練習",ic:"subj-chinese"}],flashKind,function(k){flashKind=k;setFlashGrade(flashGrade)},true);
   resetFlash(false);
 }
 function showFlash(){
@@ -701,7 +701,7 @@ var wsGrade=3,wsKind="math",wsItems=[],wsShowAns=false;
 function setWsGrade(g){
   wsGrade=g;
   buildPills($("wsGrades"),GRADE_ITEMS,g,syncAllGrades);
-  buildPills($("wsKinds"),[{v:"math",t:"數學計算",ic:"subj-math"},{v:"chinese",t:"國語生字描寫",ic:"brush"},{v:"english",t:"英文單字",ic:"subj-english"}],wsKind,
+  buildPills($("wsKinds"),[{v:"math",t:"數學計算",ic:"subj-math"},{v:"chinese",t:"國語生字描寫",ic:"brush"},{v:"english",t:"英文單字",ic:"subj-english"},{v:"idiom",t:"成語練習",ic:"subj-chinese"}],wsKind,
     function(k){wsKind=k;setWsGrade(wsGrade);genWorksheet()},true);
 }
 /* 學習單應用題情境池：每個情境模板在一張學習單最多出現一次 */

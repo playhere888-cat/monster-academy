@@ -41,6 +41,21 @@ var deckCache={};
 function bigDeck(g,kind){
   var k=g+kind;if(deckCache[k])return deckCache[k];
   var list=[],seen={};
+  if(kind==="idiom"){
+    var byMon2=window.IDIOM_TERM&&IDIOM_TERM[g]||{},n=0;
+    SEQ.forEach(function(m){
+      String(byMon2[m]||"").split(";").forEach(function(x){
+        var p=x.split("|"),w=(p[0]||"").trim(),mean=(p[1]||"").trim(),sent=(p[2]||"").trim();
+        if(!w||!mean||!sent||seen[w])return;
+        seen[w]=1;n++;
+        /* 兩種練法輪替：例句填空／看意思猜成語 */
+        var fill=n%2===1;
+        var c=[fill?sent:mean,"",w,mean];
+        c.big=true;c.idiom=true;c.word=w;c.mean=mean;c.sent=sent;c.fill=fill;c.mon=m;list.push(c);
+      });
+    });
+    return deckCache[k]=list;
+  }
   (FLASH[g]&&FLASH[g][kind]||[]).forEach(function(c){var id=kind==="chinese"?c[2]:c[0];if(seen[id])return;seen[id]=1;c.mon=9;list.push(c)});
   var src=window.FLASH_TERM&&FLASH_TERM[kind==="english"?"en":"zh"],byMon=src&&src[g]||{};
   SEQ.forEach(function(m){
@@ -54,7 +69,7 @@ function bigDeck(g,kind){
 }
 /* 到這個月為止教過的卡 */
 function taughtDeck(g,kind){var n=nowIdx();return bigDeck(g,kind).filter(function(c){return SEQ.indexOf(c.mon)<=n})}
-function cardId(c,kind){return kind==="chinese"?(c.big?c[0]:c[2]):c[0]}
+function cardId(c,kind){return kind==="idiom"?c.word:(kind==="chinese"?(c.big?c[0]:c[2]):c[0])}
 function memKey(g,kind,c){return g+"|"+kind+"|"+cardId(c,kind)}
 function seeded(arr,seedStr){
   var h=2166136261;for(var i=0;i<seedStr.length;i++){h^=seedStr.charCodeAt(i);h=Math.imul(h,16777619)}
@@ -97,18 +112,23 @@ window.showFlash=function(){
   if(card&&card.big){
     /* 題庫詞語沒有注音／例句：正面提示與背面補充改寫 */
     setTimeout(function(){
-      $("flashFrontSub").textContent=flashKind==="chinese"?"想一想：這個詞語是什麼意思？":"想一想：中文意思是什麼？";
-      $("flashBackSub").textContent=card[0];
+      if(card.idiom){
+        $("flashFrontSub").textContent=card.fill?"想一想：空格裡要填哪個成語？":"想一想：這是哪個成語的意思？";
+        $("flashBackSub").textContent=card.mean+"。例句："+card.sent.replace("____",card.word);
+      }else{
+        $("flashFrontSub").textContent=flashKind==="chinese"?"想一想：這個詞語是什麼意思？":"想一想：中文意思是什麼？";
+        $("flashBackSub").textContent=card[0];
+      }
       /* 長詞（成語、片語）字體縮小，避免擠出卡片 */
       var f=$("flashFront"),n=card[0].length,en=flashKind==="english";
-      f.style.fontSize=en?(n>16?"30px":n>10?"38px":""):(n>6?"30px":n>4?"40px":"");
+      f.style.fontSize=card.idiom?(n>14?"24px":n>8?"30px":"38px"):(en?(n>16?"30px":n>10?"38px":""):(n>6?"30px":n>4?"40px":""));
       f.style.lineHeight=f.style.fontSize?"1.25":"";
     },230);
   }
   var known=Object.keys(flashKnown).length,deck=taughtDeck(flashGrade,flashKind);
   var total=deck.filter(function(c){return mem.known[memKey(flashGrade,flashKind,c)]}).length;
   var done=known>=flashOrder.length,mon=nowMon(),summer=nowIdx()>=SEQ.length;
-  var unit=flashKind==="chinese"?" 個詞語":" 個單字";
+  var unit=flashKind==="idiom"?" 個成語":(flashKind==="chinese"?" 個詞語":" 個單字");
   $("flashCount").innerHTML=flashGrade+" 年級・"+(summer?"暑假複習":mon+" 月進度")+"字卡・第 "+(flashPos+1)+" / "+flashOrder.length+" 張・已記住 "+known+" 張"
     +(done?"<br><b>今天的 "+flashOrder.length+" 張都記住了，太棒了！明天會換新卡。</b>":"")
     +'<span class="flash-total">'+(summer?"這學年":"到 "+mon+" 月為止")+"要認識 "+deck.length+unit+"，已認識 "+total+" 個</span>"
@@ -127,7 +147,7 @@ document.addEventListener("click",function(e){
 var sp=$("flashSpeak");
 if(sp)sp.onclick=function(){
   var card=cur[flashOrder[flashPos]];if(!card)return;
-  var text=flashKind==="english"?card[0]:(card.big?card[0]:card[2]);
+  var text=card.idiom?card.word:(flashKind==="english"?card[0]:(card.big?card[0]:card[2]));
   if(!speakText(text,flashKind==="english"?"en-US":"zh-TW"))toast("這台裝置沒有語音功能");
 };
 /* 進度碼帶著走 */
