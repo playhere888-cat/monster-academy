@@ -123,6 +123,9 @@ function render(){
     +'<button type="button" class="mp-go'+(done?" done":"")+'" data-mission="1">'+iconSVG(done?"retry":"play","")+(done?"再來一輪":"開始今天的任務")+'</button>';
 }
 window.renderTodayMission=render;
+/* 切年級或回首頁時，任務對話重新出現（× 只關這一次停留） */
+window.addEventListener("ma-page",function(e){if(e.detail&&e.detail.page==="home"){closedThisOpen="";render()}});
+if(typeof syncAllGrades==="function"){var _sag=syncAllGrades;syncAllGrades=function(g){var prev=currentGrade;var r=_sag.apply(this,arguments);if(g!==prev){closedThisOpen="";try{render()}catch(e){}}return r}}
 render();
 var gs=document.getElementById("gateStart");if(gs)gs.addEventListener("click",function(){setTimeout(render,80)});
 if(typeof renderLearnStrip==="function"){var _rl=renderLearnStrip;renderLearnStrip=function(){var r=_rl.apply(this,arguments);try{render()}catch(e){}return r}}
