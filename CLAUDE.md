@@ -13,7 +13,7 @@
 - **版號與更新紀錄不要手改（2026-12-20 起）**：`node tools/build.mjs` 依檔案內容算雜湊，寫進所有 `?v=` 與 `<meta name="ma-version">`（題庫組 `b…` 只看 01/01b，程式組 `a…` 看其他 JS、CSS 與 index.html），並把程式檔引用依檔名排好（01b 最後）。內容一樣版號就一樣，兩個對話不會因為各自換版號而衝突。所有外部 JS 用 defer，每個 `<script>` 各占一行。
 - 更新紀錄：在 `changelog/` 新增一個檔案，檔名 `YYYYMMDD-HHMM-英文短名.html`，內容一行 `<li><span class="update-date">YYYY/MM/DD</span><div><b>標題</b><p>說明</p></div></li>`；build 會組進 index.html 的自動區塊（`<!-- 自動更新紀錄 -->` 之間，不要手改）。2026-12-20 以前的紀錄留在區塊下方。
 - 合併一律用 `node tools/merge.mjs`（先 commit）：會 fetch＋合併 origin/main，只在版號、程式檔引用、更新紀錄衝突時自動取兩邊聯集並重新組版；其他衝突會列出來請人處理。
-- 推送流程：改檔 → 新增 changelog → `node tools/build.mjs` → check → smoke → commit → `node tools/merge.mjs` → 有合併就再跑一次 check → push。GitHub 防護流程（guard.yml）推送後也會檢查，忘了組版會自動補一次提交。
+- 推送流程（2026-12-20 起改用分支）：從最新 main 開分支 → 改檔 → 新增 changelog → `node tools/build.mjs` → check → smoke → commit → 推分支、開合併請求 → GitHub 檢查（guard.yml）全過顯示綠勾 → 合併。不要兩個對話同時直接推 main：12/20 的檢查失敗都發生在兩次推送只差幾秒時。急件或使用者要求才直接推 main，推前一樣跑 `node tools/merge.mjs`。
 - 主要使用者用 iPhone 直向瀏覽：先看 390px，再看 320、768、1280。
 - 進度存在 `localStorage` 的 `monster-academy-progress-v1`。新增狀態要同時接上 `encodeProgress` 與 `restoreProgress`，舊存檔必須還能還原。
 - 預覽模式（`window.__previewMode`）不可存檔；`window.__loadFailed` 時也不可存檔。
@@ -26,15 +26,16 @@ node tools/check.mjs    # 健檢，數秒
 node tools/smoke.mjs    # 操作測試，需先 npm install --no-save playwright 並安裝 chromium
 ```
 
-- 兩項都過才推。推上 `main` 後，GitHub Pages（舊網址）與 Render（新網址 https://monster-academy.onrender.com ，靜態網站 `monster-academy`，自動部署 main）都會更新（Render 已連上 GitHub，2026-12-19 起自動部署；若部署沒跟上，用 Render 的 trigger_deploy 補一次）。
+- 兩項都過才推。上線時機（2026-12-20 起）：GitHub Pages 改由 guard.yml 在檢查全過後發布（Pages 來源設為 GitHub Actions），檢查沒過就不發布；Render（新網址 https://monster-academy.onrender.com ，靜態網站 `monster-academy`）的自動部署設成「CI 檢查通過後」才部署，若部署沒跟上，用 Render 的 trigger_deploy 補一次。機器人自己推的提交（自動組版、自動還原）不會再觸發檢查。
 - 搬家（`js/27-move-host.js`，2026-12-19）：舊網址 github.io 開頁直接跳出搬家視窗，把進度碼放在新網址 `#move=` 後面；新網址收到就寫入存檔並重新載入（已有不同進度時先問，舊的存到 `-backup`；收到的先存 `-moved`，寫入後設 `__loadFailed` 再重新載入，否則關頁存檔會把原本那份蓋回去——2026-12-19 修過這個進度遺失 bug）。自訂怪獸（13 號檔，`custom`，`planet:"custom"`）：只有第一次建檔（`!profile.pet`）能用進站畫面 `#designOpenGate` 開設計器，建檔後 `openDesigner` 擋下、按鈕隱藏，「我的怪獸們」不能領養自訂怪獸（養過的顯示在咕嚕星球分頁）；存檔要用 `decodeProgress` 讀才判斷得到，含自訂怪獸的存檔／進度碼由 `ensureCustomPet` 補回 PETS，設計跟著進度碼 `customPet`；03 號檔 `#gateStart` 只在沒怪獸或 `window.__allowPetChange`（29 號檔：還原進度中、或切換已領養的怪獸）時換 `profile.pet`；29 號檔還原期間（`restoring`）不擋換怪獸、不清名冊、`roster()` 不寫入。`js/31-progress-rescue.js`：開頭畫面貼進度碼還原、`-backup`／`-moved` 找回上一份進度。舊網址 2026/12/26 00:00（台北）起停用：`index.html` 最前面的內嵌腳本直接把 localStorage 存檔帶到新網址 `#move=`（不顯示舊頁面；GitHub Pages 不要關，否則沒搬的孩子會失去進度）。canonical、og、sitemap 已改新網址；hits.sh 計數鍵維持舊網址以延續訪客數。
 - 測試不可連外，避免被算進訪客數，也不可真的送出留言。
-- `.github/workflows/guard.yml` 會在每次推送後重跑檢查；被舊檔覆蓋時自動還原，對方內容留在 `overwritten/` 分支。
+- `.github/workflows/guard.yml` 在推上 main 與合併請求時都會跑：健檢、組版檢查（合併請求上沒組版算沒過，main 上自動補組）、手機與電腦操作測試；main 被舊檔覆蓋時自動還原，對方內容留在 `overwritten/` 分支。檢查沒過只會有一則「網站檢查沒過」issue（之後沒過只更新內容），下一次通過自動關閉。
 
 ## 目前狀態（2026-12-18）
 
 - 分頁模式（`js/23-page-tabs.js`）：`main` 的區塊依 `PAGE_OF` 歸到分頁，沒列的歸首頁；點選單、頁內連結或程式呼叫 `scrollIntoView`／`focus` 時自動切到目標所在分頁。新增區塊要決定放哪一頁。主選單固定 6 項（首頁、練習、挑戰、大冒險、資源、家長專區），「更多」按鈕已隱藏；練習、挑戰、資源頁上方用 `SUBS` 方塊選單（每項 [id, 名稱, 圖示, 一句說明]，手機每列 2 個、單數時最後一個佔滿，桌機一列）一次顯示一個區塊；方塊已寫名稱與說明，所以這些區塊自己的 `.sec-head` 大標題用 CSS 隱藏（保留錯題本 `#wrongCountLine` 與年級專區 `.more-info`）。競賽模擬、考前衝刺、首頁的今日學習路徑點了才展開；行事曆先列 3 個月。
 - 獎勵機制免費，不列入訂閱（2026-12-19）。家長進階版只有鎖定預覽與 7 天試閱碼，未開放收款。公開測試：`js/20-parent-plan.js` 的 `PUBLIC_TEST_END`（2027/1/1 00:00）前鎖定區全開，到期自動恢復；頁尾最上方有「想要訂閱碼？來家長專區「聯絡我們」跟怪獸說一聲吧！」（`#sloganMsgLink` 開到家長專區「說明」的留言框）與公開測試提示（`#publicTestNote` 到期自動隱藏）。鎖定與試閱碼都在前端，正式收費前需要後端驗證。
+- 題庫分年級載入（2026-12-20）：`js/01b-question-bank-extra.js` 仍是題庫擴充的原始檔（照舊在檔尾加 `BANK_Vn_FACT`＋`mergeBankRound({},{},BANK_Vn_FACT,{})`，只能放 FACT 格式），但不再被 index.html 載入；`node tools/build.mjs`（`tools/bank-split.mjs`）把它拆成 `js/bank/g1.js`～`g6.js`（各自依內容算版號）並產生 `js/01c-question-bank-loader.js`（由 `tools/bank-loader.template.js` 套入全部題數，請勿手改）。index.html 程式清單後的內嵌區塊（`題庫分年級載入` 註解之間，build 產生）依存檔年級把該年級 defer 載入（和以前 01b 一樣在 DOMContentLoaded 前併入）；其他年級在程式第一次讀 `BANK[年級]` 時背景載入，併入後發 `ma-bank-ready`（`detail.grade`）。`__bankTotal`、家長專區題數總覽用 build 預先算好的全部題數（`window.__bankStats`）。手機第一次開頁的題庫下載從約 1.8 MB 降到 0.2–0.35 MB（壓縮後）。
 - 題庫 13,880 題（v30，2026-12-20；v10–v30 在 `js/01b-question-bank-extra.js` 以 defer 延遲載入不擋首屏，併入後呼叫 renderBankMatrix 並發 `ma-bank-ready`；新增題庫輪次加在 01b 檔尾，`tools/check.mjs` 要求它被 index.html 引用；v15–v17 共新增 5,000 題，v18–v22 各新增 193、211、221、231、224 題手寫題，新題先用字詞相似度比對舊題，剔除同概念或只換數字的）。每週一、週四 00:00（台北）由排程任務自動擴充與偵錯。
 - 擴充方式：在 `js/01-question-bank.js` 最後一輪之後新增 `BANK_Vn_ZH／EN／FACT／MATH`，呼叫 `mergeBankRound(...)` 併入；以題目文字去重，數學列要避開舊題（含程式生成題）。FACT 的鍵是「年級|科目」，國語、英文也能放手寫四選一題。新增一則 `changelog/` 並跑 `node tools/build.mjs`（版號自動算）。
 - 題型要多樣（使用者反映過「題目太單一」）：`plusPairs` 會輪換詞→意思／意思→詞（國語）、英中互譯／拼字／缺字母（英文）；`plusMath` 依 `MATH_VARIANTS` 輪換算式與情境。國語、英文每輪手寫題至少一半要是非「詞語意思」的題型；`spreadSimilar`（16 號檔）讓同一輪同句型不相鄰。

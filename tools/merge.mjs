@@ -22,15 +22,18 @@ if (m.ok) {
   const b = trySh('node tools/build.mjs --check');
   if (!b.ok) {
     sh('node tools/build.mjs');
-    sh('git add index.html');
-    sh('git commit -q -m "合併後重新組版（版號、更新紀錄）"');
+    sh('git add index.html js/bank js/01c-question-bank-loader.js');
+    sh('git commit -q -m "合併後重新組版（版號、更新紀錄、題庫分年級檔）"');
     console.log('已重新組版並提交。');
   }
   process.exit(0);
 }
 
 const conflicted = sh('git diff --name-only --diff-filter=U').split('\n').filter(Boolean);
-const others = conflicted.filter(x => x !== 'index.html');
+// build 產生的題庫分年級檔：先取我方，等一下 build 會依合併後的 01b 重新產生
+const generated = x => /^js\/bank\/g\d\.js$/.test(x) || x === 'js/01c-question-bank-loader.js';
+for (const x of conflicted.filter(generated)) sh(`git checkout --ours -- ${x}`);
+const others = conflicted.filter(x => x !== 'index.html' && !generated(x));
 // 只有版號／引用／更新紀錄的行可以自動處理
 const safe = line => {
   const t = line.trim();
@@ -50,19 +53,18 @@ if (conflicted.includes('index.html')) {
     if (A.map(key).join('\n') === B.map(key).join('\n')) return A.map(l => l + '\n').join('');
     if (![...A, ...B].every(safe)) { left++; return all; }
     const seen = new Set(), res = [];
-    // 程式檔照檔名排序（01b 題庫擴充檔固定最後）；更新紀錄與其他行保持先我方再對方
+    // 程式檔照檔名排序；更新紀錄與其他行保持先我方再對方
     for (const l of [...A, ...B]) { const k = key(l); if (!seen.has(k)) { seen.add(k); res.push(l); } }
     const isScript = l => /^\s*<script defer src="js\//.test(l);
     if (res.every(isScript)) res.sort((x, y) => {
       const fx = x.match(/js\/([^"?]+)/)[1], fy = y.match(/js\/([^"?]+)/)[1];
-      if (fx.startsWith('01b-')) return 1; if (fy.startsWith('01b-')) return -1;
       return fx < fy ? -1 : fx > fy ? 1 : 0;
     });
     return res.map(l => l + '\n').join('');
   });
   fs.writeFileSync('index.html', out);
-  if (!left) { sh('node tools/build.mjs'); sh('git add index.html'); }
 }
+if (!left && !others.length) { sh('node tools/build.mjs'); sh('git add index.html js/bank js/01c-question-bank-loader.js'); }
 if (left || others.length) {
   console.log('還有要人處理的衝突：' + [...(left ? [`index.html（${left} 處內容衝突）`] : []), ...others].join('、'));
   console.log('處理完後：node tools/build.mjs → git add → git commit。');

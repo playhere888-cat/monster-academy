@@ -1,18 +1,24 @@
 name: 網站防護與偵錯
 
+# 推上 main：健檢 → 被舊檔覆蓋就還原 → 忘了組版就補組 → 手機與電腦操作測試 → 全過才發布 GitHub Pages
+# 合併請求（分支 → main）：同樣跑健檢、組版檢查、操作測試，全過才顯示綠勾，再合併
+# 通知：檢查沒過只開一則「網站檢查沒過」issue，之後沒過只更新內容（不再另開），下一次通過自動關掉
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
 concurrency:
-  group: guard
-  cancel-in-progress: false
+  group: guard-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: write
-  pages: write
   issues: write
+  pages: write
+  id-token: write
 
 jobs:
   guard:
@@ -20,12 +26,15 @@ jobs:
     timeout-minutes: 15
     env:
       GH_TOKEN: ${{ github.token }}
+      IS_MAIN: ${{ github.event_name != 'pull_request' }}
+      PLAYWRIGHT: ${{ github.workspace }}/../pw/node_modules/playwright
     steps:
-      - uses: actions/checkout@v4
+      # 推上 main 時檢查「這一次推送的版本」，結果標在這個提交上（Render 依這個綠勾決定要不要部署）
+      - uses: actions/checkout@v7
         with:
-          ref: main
+          ref: ${{ github.event_name != 'pull_request' && github.sha || '' }}
           fetch-depth: 101
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -38,30 +47,46 @@ jobs:
 
       - name: 被舊檔覆蓋，自動還原
         id: restore
-        if: steps.check.outputs.code == '2'
+        if: steps.check.outputs.code == '2' && env.IS_MAIN == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           tools/restore.sh
 
-      # 忘了跑 tools/build.mjs（版號、更新紀錄沒組好）時，自動補一次提交
-      - name: 自動組版
+      # 忘了跑 tools/build.mjs（版號、更新紀錄、題庫分年級檔沒組好）：main 上自動補一次提交；合併請求上直接算沒過
+      - name: 組版檢查
+        id: build
         if: steps.check.outputs.code != '2'
         run: |
-          if ! node tools/build.mjs --check; then
-            node tools/build.mjs
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add index.html
-            git commit -m "自動組版：版號與更新紀錄"
-            git push origin HEAD:main || echo "推送失敗（可能剛好有新提交），下一次推送會再組版"
-            node tools/check.mjs | tee /tmp/report.txt
+          if node tools/build.mjs --check; then exit 0; fi
+          if [ "$IS_MAIN" != "true" ]; then
+            echo "組版沒更新：請在分支上跑 node tools/build.mjs 再提交" | tee /tmp/report.txt
+            exit 1
           fi
+          node tools/build.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html js/bank js/01c-question-bank-loader.js
+          git commit -m "自動組版：版號、更新紀錄與題庫分年級檔"
+          git push origin HEAD:main || echo "推送失敗（可能剛好有新提交），下一次推送會再組版"
+          node tools/check.mjs | tee /tmp/report.txt
 
-      # 機器人推送不會自動觸發 Pages，要主動請它重新發布
-      - name: 重新發布網站
-        if: steps.restore.outcome == 'success'
-        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: 操作測試
+        id: smoke
+        if: steps.check.outputs.code != '1'
+        run: |
+          set -o pipefail
+          mkdir -p ../pw
+          npm install --prefix ../pw --no-save --no-package-lock --silent playwright@1
+          (cd ../pw && npx playwright install --with-deps chromium > /dev/null)
+          node tools/smoke.mjs | tee /tmp/report.txt
+
+      # 全部通過才把這個版本發布到 GitHub Pages（舊網址）；被覆蓋還原的那次不發布，線上維持上一個好版本
+      - name: 準備發布檔案
+        if: env.IS_MAIN == 'true' && steps.check.outputs.code == '0' && steps.build.outcome == 'success' && steps.smoke.outcome == 'success'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
 
       - name: 通知已還原
         if: steps.restore.outcome == 'success'
@@ -70,18 +95,39 @@ jobs:
 
           對方這次的內容留在分支 \`${{ steps.restore.outputs.branch }}\`。如果裡面有新功能，需要另外合併才會上線。"
 
-      - name: 操作測試
-        id: smoke
-        if: steps.check.outputs.code != '1'
+      # 只在 main 上處理 issue：同一時間只留一則「網站檢查沒過」，沒過就更新它，通過就關掉
+      - name: 更新檢查狀態通知
+        if: ${{ !cancelled() && env.IS_MAIN == 'true' }}
+        env:
+          RESTORED: ${{ steps.restore.outcome == 'success' }}
+          FAILED: ${{ steps.check.outputs.code == '1' || steps.restore.outcome == 'failure' || steps.build.outcome == 'failure' || steps.smoke.outcome == 'failure' }}
         run: |
-          set -o pipefail
-          npm install --no-save --no-package-lock --silent playwright@1
-          npx playwright install --with-deps chromium > /dev/null
-          node tools/smoke.mjs | tee /tmp/report.txt
+          TITLE="網站檢查沒過"
+          open=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "in:title $TITLE" --json number,title --jq "[.[] | select(.title == \"$TITLE\") | .number] | join(\" \")")
+          if [ "$FAILED" = "true" ]; then
+            { echo "最新版本沒有通過檢查，線上網站可能有問題（$(date -u +'%Y-%m-%d %H:%M') UTC，提交 ${GITHUB_SHA:0:7}）："; echo; echo '```'; tail -c 3000 /tmp/report.txt; echo '```'; echo; echo "執行紀錄：$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; echo; echo "下一次檢查通過時，這則會自動關閉。"; } > /tmp/body.md
+            first=${open%% *}
+            if [ -n "$first" ]; then gh issue edit "$first" -R "$GITHUB_REPOSITORY" --body-file /tmp/body.md
+            else gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --body-file /tmp/body.md; fi
+            exit 1
+          fi
+          # 被舊檔覆蓋的那個提交不算通過：還原另有 issue 通知，這裡只讓這次執行顯示失敗，Render 才不會部署它
+          if [ "$RESTORED" = "true" ]; then exit 1; fi
+          for n in $open; do gh issue close "$n" -R "$GITHUB_REPOSITORY" --reason completed; done
 
-      - name: 通知有錯誤
-        if: ${{ !cancelled() && (steps.check.outputs.code == '1' || steps.smoke.outcome == 'failure' || steps.restore.outcome == 'failure') }}
+      - name: 合併請求檢查沒過
+        if: ${{ !cancelled() && env.IS_MAIN != 'true' && (steps.check.outputs.code != '0' || steps.build.outcome == 'failure' || steps.smoke.outcome == 'failure') }}
         run: |
-          { echo "最新版本沒有通過檢查，線上網站可能有問題："; echo; echo '```'; tail -c 3000 /tmp/report.txt; echo '```'; echo; echo "執行紀錄：$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } > /tmp/body.md
-          gh issue create -R "$GITHUB_REPOSITORY" --title "網站檢查沒過" --body-file /tmp/body.md
+          tail -c 3000 /tmp/report.txt
           exit 1
+
+  deploy:
+    needs: guard
+    if: github.event_name != 'pull_request' && needs.guard.result == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
