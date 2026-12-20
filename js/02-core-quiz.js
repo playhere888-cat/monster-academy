@@ -982,8 +982,33 @@ function genWorksheet(){
       wsItems.push({q:m2.q.replace(/= \?$/,"= ____"),a:m2.ansText||fmt(m2.ans)});
     }
     wsItems=shuffle(wsItems);
+  }else if(wsKind==="idiom"){
+    /* 成語學習單：用 44b 號檔 500 個成語，依年級＋學期進度只出到本月教過的，
+       本月新成語約占一半；例句填空與看意思猜成語交替。 */
+    var SEQ=[9,10,11,12,1,2,3,4,5,6],nowM=new Date().getMonth()+1,nowI=SEQ.indexOf(nowM);
+    if(nowI<0)nowI=SEQ.length; /* 7、8 月暑假＝全學年複習 */
+    var byMon=(window.IDIOM_TERM&&IDIOM_TERM[wsGrade])||{},pool=[],seenW={};
+    SEQ.forEach(function(m,mi){
+      if(mi>nowI)return;
+      String(byMon[m]||"").split(";").forEach(function(x){
+        var pt=x.split("|"),w=(pt[0]||"").trim(),mean=(pt[1]||"").trim(),sent=(pt[2]||"").trim();
+        if(!w||!mean||!sent||seenW[w])return;seenW[w]=1;
+        pool.push({front:w,sub:mean,back:w,extra:mean,sent:sent,mon:m});
+      });
+    });
+    var target2=Math.min(diffOf(wsGrade).ws,pool.length);
+    var curP=shuffle(pool.filter(function(it){return it.mon===nowM}));
+    var backP=shuffle(pool.filter(function(it){return it.mon!==nowM}));
+    var takeCur=Math.min(curP.length,Math.ceil(target2/2));
+    wsItems=shuffle(curP.slice(0,takeCur).concat(backP.slice(0,target2-takeCur)));
+    if(wsItems.length<target2)wsItems=wsItems.concat(curP.slice(takeCur,takeCur+(target2-wsItems.length)));
+    wsItems.forEach(function(it,i){
+      it.fill=i%2===0;
+      it.q=it.fill?it.sent:("「"+it.extra+"」是哪個成語？____");
+      it.a=it.front;
+    });
   }else{
-    wsItems=FLASH[wsGrade][wsKind].map(function(c){
+    wsItems=((FLASH[wsGrade]||{})[wsKind]||[]).map(function(c){
       return{front:c[0],sub:c[1],back:c[2],extra:c[3]};
     });
   }
@@ -996,9 +1021,10 @@ function genWorksheet(){
   renderWorksheet();
 }
 function worksheetTitle(){
-  return wsGrade+" 年級 · "+(wsKind==="math"?"數學計算學習單":wsKind==="chinese"?"國語生字描寫學習單":"英文單字學習單");
+  return wsGrade+" 年級 · "+(wsKind==="math"?"數學計算學習單":wsKind==="chinese"?"國語生字描寫學習單":wsKind==="idiom"?"成語練習學習單":"英文單字學習單");
 }
 function worksheetNote(){
+  if(wsKind==="idiom"){var m=new Date().getMonth()+1;return (m===7||m===8)?"暑假複習全學年成語：例句填空、看意思猜成語。":"依學期進度出題：到 "+m+" 月為止教過的成語，例句填空、看意思猜成語。"}
   if(wsKind!=="math")return wsGrade<=2?"大聲唸出來，再描寫一次。":"先自己想意思，再描寫並造句。";
   return wsGrade===1?"可以畫圈圈、用手指數一數，慢慢算。":
     wsGrade===2?"記得進位和借位，算完檢查一次。":
@@ -1028,12 +1054,12 @@ function wsEnLine(word,print,trace){
     +'<path d="M2 58H'+(w-2)+'" stroke="#dde7e3" stroke-width="1.2"/>'+t+"</svg>";
 }
 function renderWorksheet(){
-  var wsIc=wsKind==="math"?"subj-math":wsKind==="chinese"?"brush":"subj-english";
+  var wsIc=wsKind==="math"?"subj-math":wsKind==="chinese"?"brush":wsKind==="idiom"?"subj-chinese":"subj-english";
   var html="<h3>"+iconSVG(wsIc,"ws-ic")+worksheetTitle()+"</h3>"+
     '<div class="ws-meta">姓名：＿＿＿＿＿＿　日期：＿＿月＿＿日　得分：＿＿＿＿</div>'+
     '<div class="ws-meta" style="margin-top:-10px">'+esc(worksheetNote())+"（"+wsGrade+" 年級難度）</div>";
-  if(wsKind==="math"){
-    html+='<div class="ws-grid">'+wsItems.map(function(it,i){
+  if(wsKind==="math"||wsKind==="idiom"){
+    html+='<div class="ws-grid"'+(wsKind==="idiom"?' style="grid-template-columns:1fr"':"")+'>'+wsItems.map(function(it,i){
       var qh=esc(it.q);
       /* 顯示答案時直接填進空格（紅字），不用捲到最下面找 */
       if(wsShowAns){var an='<span class="ws-ans">'+esc(it.a)+"</span>";qh=/_{3,}/.test(qh)?qh.replace(/_{3,}([。，？！、）]?)/,function(m,pu){return '<span class="ws-ans-keep">'+an+pu+"</span>"}):qh+" "+an}
@@ -1053,6 +1079,7 @@ function renderWorksheet(){
     html+='<div class="ws-answer-box"><h4>答案</h4><p>'+
       wsItems.map(function(it,i){
         return wsKind==="math"?(i+1)+". "+esc(it.a)
+          :wsKind==="idiom"?(i+1)+". "+esc(it.front)+"（"+esc(it.extra)+"）"
           :esc(it.front)+"："+esc(it.back)+(it.extra?"（"+esc(it.extra)+"）":"");
       }).join("　")+"</p></div>";
   }
@@ -1065,13 +1092,18 @@ $("wsGen").onclick=genWorksheet;
 $("wsAnswers").onclick=function(){
   wsShowAns=!wsShowAns;renderWorksheet();
   /* 生字、單字沒有空格可填答案：打開時捲到下方答案區 */
-  if(wsShowAns&&wsKind!=="math"&&wsKind!=="unit"){var box=document.querySelector("#wsPreview .ws-answer-box");if(box)box.scrollIntoView({behavior:"smooth",block:"center"})}
+  if(wsShowAns&&wsKind!=="math"&&wsKind!=="idiom"&&wsKind!=="unit"){var box=document.querySelector("#wsPreview .ws-answer-box");if(box)box.scrollIntoView({behavior:"smooth",block:"center"})}
 };
 $("wsDownload").addEventListener("click",function(){
   var body;
   if(wsKind==="math"){
     body=wsItems.map(function(it,i){return "<p>"+(i+1)+". "+esc(it.q)+"</p>"}).join("")+
       "<hr><h3>答案</h3><p>"+wsItems.map(function(it,i){return (i+1)+". "+esc(it.a)}).join("　")+"</p>";
+  }else if(wsKind==="idiom"){
+    body=wsItems.map(function(it,i){return "<p>"+(i+1)+". "+esc(it.q)+"</p>"}).join("")+
+      "<hr><h3>答案</h3>"+wsItems.map(function(it,i){
+        return "<p>"+(i+1)+". <b>"+esc(it.front)+"</b>："+esc(it.extra)+"。例句："+esc(it.sent.replace("____",it.front))+"</p>";
+      }).join("");
   }else{
     body=wsItems.map(function(it){
       if(wsKind==="chinese"){var r=(WS_RADICAL[it.front]||"").split("|");
