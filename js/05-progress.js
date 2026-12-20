@@ -496,29 +496,41 @@ function setTypeMode(mode){
   });
   newTypeQuestion();
 }
+/* 聽力詞彙庫：字卡＋題庫詞語（每年級國語、英文各約 50 個以上） */
+var listenPoolCache={};
+function listenPool(g,en){
+  var k=g+(en?"en":"zh");if(listenPoolCache[k])return listenPoolCache[k];
+  var list=[],seen={};
+  function add(w,m,phon,ex){w=String(w||"").trim();m=String(m||"").trim();if(!w||!m||seen[w])return;seen[w]=1;list.push({w:w,m:m,phon:phon||"",ex:ex||""})}
+  (FLASH[g]&&FLASH[g][en?"english":"chinese"]||[]).forEach(function(c){add(en?c[0]:c[2],en?c[2]:c[0],c[1],c[3])});
+  ["BANK_PLUS","BANK_V2","BANK_V3","BANK_V4"].forEach(function(n){
+    var src=window[n+(en?"_EN":"_ZH")];if(!src||!src[g])return;
+    String(src[g]).split(";").forEach(function(x){var p=x.split("|");if(en)add(p[0],p[1]);else if(p[0].length<=6)add(p[0],p[1])});
+  });
+  return listenPoolCache[k]=list;
+}
 function makeListenQ(){
   var g=currentGrade,useEnglish=Math.random()<0.55;
-  var cards=FLASH[g][useEnglish?"english":"chinese"];
-  var idx=ri(0,cards.length-1),card=cards[idx];
-  var others=shuffle(cards.filter(function(_,i){return i!==idx})).slice(0,diffOf(g).opts-1);
+  var pool=listenPool(g,useEnglish);
+  var idx=ri(0,pool.length-1),card=pool[idx];
+  var others=shuffle(pool.filter(function(_,i){return i!==idx})).slice(0,diffOf(g).opts-1);
   if(useEnglish){
-    var speak=(card[3]||card[0]).replace(/[\u4e00-\u9fff].*$/,"").trim()||card[0];
-    if(g<=2)speak=card[0];
-    var opts=shuffle([{o:card[2],right:true}].concat(others.map(function(c){return{o:c[2],right:false}})));
+    var speak=card.w;
+    var opts=shuffle([{o:card.m,right:true}].concat(others.map(function(c){return{o:c.m,right:false}})));
     return{kind:"listen",speak:speak,lang:"en-US",
       prompt:"聽一聽，選出你聽到的英文是什麼意思",
       q:"聽力："+speak+" 是什麼意思？",
       opts:opts.map(function(x){return x.o}),
       ans:opts.map(function(x){return x.right}).indexOf(true),
-      ex:card[0]+" "+card[1]+" 是「"+card[2]+"」，例如 "+card[3]+"。",subj:"英文"};
+      ex:card.w+(card.phon?" "+card.phon:"")+" 是「"+card.m+"」"+(card.ex?"，例如 "+card.ex:"")+"。",subj:"英文"};
   }
-  var opts2=shuffle([{o:card[2],right:true}].concat(others.map(function(c){return{o:c[2],right:false}})));
-  return{kind:"listen",speak:card[2],lang:"zh-TW",
+  var opts2=shuffle([{o:card.w,right:true}].concat(others.map(function(c){return{o:c.w,right:false}})));
+  return{kind:"listen",speak:card.w,lang:"zh-TW",
     prompt:"聽一聽，選出你聽到的詞語",
-    q:"聽力：你聽到的是哪一個詞語？（"+card[1]+"）",
+    q:"聽力：你聽到的是哪一個詞語？"+(card.phon?"（"+card.phon+"）":""),
     opts:opts2.map(function(x){return x.o}),
     ans:opts2.map(function(x){return x.right}).indexOf(true),
-    ex:"你聽到的是「"+card[2]+"」，「"+card[0]+"」唸 "+card[1]+"。",subj:"國語"};
+    ex:"你聽到的是「"+card.w+"」"+(card.phon?"，唸 "+card.phon:"")+"，意思是："+card.m+"。",subj:"國語"};
 }
 function makeOrderQ(){
   var g=currentGrade,useSentence=Math.random()<0.5;
@@ -582,15 +594,25 @@ function makeChoiceQ(){
   q.prompt="交錯練習・"+subjLabel(q.subj,currentGrade)+"：先想好答案再選";
   return q;
 }
+/* 最近出過的題目（含聽到的詞），新題先避開，避免一直重複 */
+var typeRecent={};
+function typeQKey(q){return (q.speak||"")+"|"+q.q}
+function typeMake(kind){
+  var make=kind==="listen"?makeListenQ:kind==="order"?makeOrderQ:kind==="fill"?makeFillQ:makeChoiceQ;
+  var bag=typeRecent[kind+"|"+currentGrade]||(typeRecent[kind+"|"+currentGrade]=[]);
+  var q=null,tries=0;
+  do{q=make();tries++}while(bag.indexOf(typeQKey(q))>=0&&tries<20);
+  if(tries>=20&&bag.indexOf(typeQKey(q))>=0)bag.length=0; /* 都出過了：重新輪一輪 */
+  bag.push(typeQKey(q));if(bag.length>60)bag.shift();
+  return q;
+}
 function newTypeQuestion(){
   typeAnswered=false;orderPicked=[];
   if(typeMode==="mixed"){
     var kinds=["listen","order","fill","choice"];
-    var kind=kinds[mixedIdx++%kinds.length];
-    typeQ=kind==="listen"?makeListenQ():kind==="order"?makeOrderQ()
-      :kind==="fill"?makeFillQ():makeChoiceQ();
+    typeQ=typeMake(kinds[mixedIdx++%kinds.length]);
   }else{
-    typeQ=typeMode==="listen"?makeListenQ():typeMode==="order"?makeOrderQ():makeFillQ();
+    typeQ=typeMake(typeMode==="listen"?"listen":typeMode==="order"?"order":"fill");
   }
   renderTypeQuestion();
 }

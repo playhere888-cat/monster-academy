@@ -3175,3 +3175,11 @@ html .mic-btn.listening{background:#d8373a;border-color:#7a1416;box-shadow:0 0 0
 /* 選項不再顯示 A／B／C／D 圈圈（窄螢幕會疊在答案上吃字） */
 .opt .k{display:none!important}
 .opt{justify-content:center;text-align:center}
+/* 題型樂園分頁：一排四個，圖示在上、字縮小；手機不顯示小說明（避免擠成好幾行） */
+#typeTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#typeTabs .type-tab{padding:10px 4px;border-radius:16px;min-height:0;font-size:15px;line-height:1.3;text-align:center}
+#typeTabs .type-tab>span{display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap}
+#typeTabs .type-tab .btn-ic{margin:0}
+#typeTabs .type-tab small{display:none}
+@media (max-width:360px){#typeTabs .type-tab{font-size:13.5px;padding:8px 2px}}
+@media (min-width:760px){#typeTabs .type-tab{font-size:17px;padding:12px 8px}#typeTabs .type-tab small{display:block;white-space:normal}}
