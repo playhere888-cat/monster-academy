@@ -88,15 +88,18 @@ $("qQuit").addEventListener("click",function(){active=false});
 
 /* 首頁卡片 */
 /* 2026-12-20：改成首頁小怪獸講話的對話泡泡（在小怪獸正下方，尾巴指向牠），× 關掉後當天不再出現 */
+/* 2026-12-20 改：× 只關這次開頁，整個關掉再打開會再出現（記在記憶體，不存 localStorage） */
 var sec=document.createElement("section");sec.className="mission-pop";sec.id="todayMission";sec.setAttribute("aria-label","今日任務");
 var pet=document.getElementById("foxImg");
 if(pet&&pet.parentNode)pet.parentNode.insertBefore(sec,pet.nextSibling);
 else{var anchor=document.querySelector("main .entries")||document.getElementById("training");if(anchor)anchor.parentNode.insertBefore(sec,anchor)}
 var HIDE_KEY="ma-mission-hide";
-function hiddenToday(){try{return localStorage.getItem(HIDE_KEY)===dayKeyOf(new Date())}catch(e){return false}}
+var closedThisOpen="";  /* 記關掉當天日期，隔天就算沒重開也會再出現 */
+try{localStorage.removeItem(HIDE_KEY)}catch(e){}
+function hiddenToday(){return closedThisOpen===dayKeyOf(new Date())}
 sec.addEventListener("click",function(e){
   if(e.target.closest("[data-mission-close]")){
-    try{localStorage.setItem(HIDE_KEY,dayKeyOf(new Date()))}catch(err){}
+    closedThisOpen=dayKeyOf(new Date());
     sec.classList.add("bye");setTimeout(render,260);return;
   }
   if(e.target.closest("[data-mission]"))start();
@@ -114,7 +117,7 @@ function render(){
   parts.push("其他科");
   var done=doneToday();
   var petName=(profile.pet&&profile.pet.name)||"小怪獸";
-  sec.innerHTML='<button type="button" class="mp-close" data-mission-close="1" aria-label="今天先不要">×</button>'
+  sec.innerHTML='<button type="button" class="mp-close" data-mission-close="1" aria-label="先關掉">×</button>'
     +'<p class="mp-say"><b>'+esc(petName)+'：</b>'+(done?"今天的任務完成了，好棒！想再陪我練一輪嗎？":"今天的任務準備好了，我們一起完成吧！")+'</p>'
     +'<p class="mp-what">'+(done?"再來一輪 "+n+" 題":n+" 題・"+esc(parts.join("、")))+'</p>'
     +'<button type="button" class="mp-go'+(done?" done":"")+'" data-mission="1">'+iconSVG(done?"retry":"play","")+(done?"再來一輪":"開始任務")+'</button>';
