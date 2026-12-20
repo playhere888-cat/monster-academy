@@ -7,7 +7,9 @@ const bad = [], read = f => fs.readFileSync(f, 'utf8');
 const html = fs.existsSync('index.html') ? read('index.html') : '';
 
 const size = Buffer.byteLength(html);
-const overwritten = size < 20_000 || size > 600_000 || !html.includes('js/01-question-bank.js') || !html.includes('css/style.css');
+// 舊單檔 1.6–3.7 MB 且不引用 js/、css/；拆檔版每天會長（12/18 約 230 KB、12/20 約 320 KB），
+// 上限放寬到 1.5 MB，避免正常內容變多時被誤判成舊檔而被「還原」掉
+const overwritten = size < 20_000 || size > 1_500_000 || !html.includes('js/01-question-bank.js') || !html.includes('css/style.css');
 if (overwritten) {
   console.log(`index.html 不是拆檔版（${Math.round(size / 1024)} KB），研判被舊檔覆蓋`);
   process.exit(2);
@@ -53,3 +55,4 @@ if (css.split('{').length !== css.split('}').length) bad.push('css/style.css 大
 
 if (bad.length) { console.log('健檢沒過：\n- ' + bad.join('\n- ')); process.exit(1); }
 console.log(`健檢通過：${loaded.length} 個 JS、${ids.length} 個元素、版本 ${[...vers][0]}`);
+if (size > 900_000) console.log(`提醒：index.html 已 ${Math.round(size / 1024)} KB，超過 1.5 MB 會被當成舊檔還原，請把內容搬到 js/ 或 changelog/`);
