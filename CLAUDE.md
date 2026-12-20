@@ -51,6 +51,7 @@ node tools/smoke.mjs    # 操作測試，需先 npm install --no-save playwright
 - 家長專區精簡（`js/41-parent-tidy.js`）：學習／設定／說明的 `parent-sub-head` 連同底下內容收成 `details.pfold`（第一張打開，`HINT` 是標題旁說明），程式 `scrollIntoView`／`focus` 到收起卡片內會自動打開；新增家長區塊照樣用 `subHead`，會自動收。總覽隱藏重複的積分總覽、`.report-cols` 收成點開；作答明細（08 號檔 `renderAnswerLog`）一題一行、先列 10 題。23 號檔：家長專區內捲到孩子端區塊時先關家長專區。
 - 觸控描寫筆順（`js/30-stroke-data.js`＋30 號檔）：國字筆畫外形與中線取自 hanzi-writer-data（Arphic 授權，`licenses/ARPHICPL.TXT`），「花」的艹改台灣四畫；注音、數字、英文是自繪 SVG 路徑（0–100 字框）。字框上標筆順數字（深色圓，太近會自動挪開）與每畫中線＋箭頭（`drawArrows`，頭尾相接的圓停在 88% 畫箭頭），「看筆順」`#traceOrder` 一畫一畫畫出。新增描寫字要在資料檔補筆畫，沒資料的字退回字型淡字、不顯示筆順。
 - 字卡每日 8 張（`js/45-daily-flash.js`，2026-12-20）：依學期進度，牌組＝FLASH 原 8 張（算 9 月）＋`js/44a-flash-term.js` 的 `FLASH_TERM.zh/en[年級][月]`（9–6 月，國語每月 25、英文每月 15，原創，跨年級不重複），只出到本月為止的卡，順序：本月未記住→前幾月未記住→已記住複習，7–8 月全學年；依日期種子洗牌；記住紀錄存 `ma-flash-v1`（已加入 36 號檔 `EXTRA`），也跟著進度碼 `data.flash`。依年級簡化（`body.grade-low/mid`）會藏 `.gcard ul`、`.more-info`，但複習重點頁 `#grades` 例外一律顯示。
+- 出題邏輯（`js/46-fresh-pick.js`，2026-12-20）：概念鍵（數字答案用 `mathKindOf` 題型，其他用正確答案文字），同輪同概念只出一題；看過的題目與概念記在 `ma-seen-q`（EXTRA 已加），越久沒看越優先；包裝 `preferFresh`、`buildQuiz`、`drawQuestions`、`mathQuestionUnique`；錯題複習（LS.wrong）不換。數學題型擴充（`js/46a-math-more.js`）：每年級 12 種推進 `MATH_MORE`，規則 unshift 到 `MATH_CODE_RULES` 最前面，所以規則要用不會吃到舊題型的中文關鍵字（小數題都加「小數加法：」等開頭）。
 - 待辦建議：512×512 主畫面圖示需要原圖；語音與麥克風需真機測試。
 
 ## 共通規則（2026-12-20 補）
