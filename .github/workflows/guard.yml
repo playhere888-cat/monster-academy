@@ -44,6 +44,20 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           tools/restore.sh
 
+      # 忘了跑 tools/build.mjs（版號、更新紀錄沒組好）時，自動補一次提交
+      - name: 自動組版
+        if: steps.check.outputs.code != '2'
+        run: |
+          if ! node tools/build.mjs --check; then
+            node tools/build.mjs
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html
+            git commit -m "自動組版：版號與更新紀錄"
+            git push origin HEAD:main || echo "推送失敗（可能剛好有新提交），下一次推送會再組版"
+            node tools/check.mjs | tee /tmp/report.txt
+          fi
+
       # 機器人推送不會自動觸發 Pages，要主動請它重新發布
       - name: 重新發布網站
         if: steps.restore.outcome == 'success'
