@@ -3283,3 +3283,9 @@ body.grade-low #flashKinds .pill{font-size:17px;padding:10px 6px}
   .ws-unit-items>div{padding:4px 0!important}
 }
 .ws-meta .nb{display:inline-block;white-space:nowrap}
+/* 生活、自然、社會目前單元（22b 號檔）：一科一行，點開才出現調整選單 */
+.su-progress .su-line{margin:4px 0}
+.su-progress details.su-line>summary{cursor:pointer;list-style:none;padding:4px 0}
+.su-progress details.su-line>summary::-webkit-details-marker{display:none}
+.su-progress details.su-line>summary::after{content:" ▾";color:var(--muted);font-size:13px}
+.su-progress details.su-line[open]>summary::after{content:" ▴"}
