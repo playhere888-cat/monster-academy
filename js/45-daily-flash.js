@@ -1,0 +1,137 @@
+"use strict";
+/* ═══ 字卡每日 8 張 ═══
+   每個年級的國語、英文字卡從「原本 8 張＋題庫詞語（BANK_PLUS／V2–V4）」合併成大卡堆，
+   每天依日期固定抽 8 張，前幾天已記住的先跳過；記住的紀錄存在 ma-flash-v1，
+   也跟著進度碼（data.flash）搬家。覆寫 02 號檔的 flashDeck／resetFlash／showFlash。 */
+(function(){
+if(typeof FLASH==="undefined"||!document.getElementById("flashCard"))return;
+function $(id){return document.getElementById(id)}
+var KEY="ma-flash-v1",PER=8,MAXK=3000;
+var mem={known:{}};
+function dayKey(d){d=d||new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function clean(m){
+  var out={known:{}};
+  if(m&&m.known&&typeof m.known==="object"){
+    Object.keys(m.known).slice(-MAXK).forEach(function(k){
+      var v=m.known[k];if(typeof k==="string"&&k.length<80&&typeof v==="string"&&v.length<=10)out.known[k]=v;
+    });
+  }
+  return out;
+}
+function load(){
+  try{var raw=localStorage.getItem(KEY);if(raw){mem=clean(JSON.parse(raw));return}}catch(e){}
+  /* 新裝置（搬家、進度碼還原後重新載入）：從主存檔取回 */
+  try{
+    var main=localStorage.getItem("monster-academy-progress-v1");
+    if(main&&typeof decodeProgress==="function"){var d=decodeProgress(main);if(d&&d.flash)mem=clean(d.flash)}
+  }catch(e){}
+}
+function save(){
+  if(window.__previewMode||window.__loadFailed)return;
+  try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}
+}
+load();
+
+/* 大卡堆：卡片格式同 FLASH：[正面, 注音／音標, 背面, 補充]；題庫詞語 big=true */
+var deckCache={};
+function bigDeck(g,kind){
+  var k=g+kind;if(deckCache[k])return deckCache[k];
+  var list=[],seen={};
+  (FLASH[g]&&FLASH[g][kind]||[]).forEach(function(c){var id=kind==="chinese"?c[2]:c[0];if(seen[id])return;seen[id]=1;list.push(c)});
+  ["BANK_PLUS","BANK_V2","BANK_V3","BANK_V4"].forEach(function(n){
+    var src=window[n+(kind==="english"?"_EN":"_ZH")];if(!src||!src[g])return;
+    String(src[g]).split(";").forEach(function(x){
+      var p=x.split("|"),w=(p[0]||"").trim(),m=(p[1]||"").trim();
+      if(!w||!m||seen[w]||(kind==="chinese"&&w.length>6))return;
+      seen[w]=1;var c=[w,"",m,""];c.big=true;list.push(c);
+    });
+  });
+  return deckCache[k]=list;
+}
+function cardId(c,kind){return kind==="chinese"?(c.big?c[0]:c[2]):c[0]}
+function memKey(g,kind,c){return g+"|"+kind+"|"+cardId(c,kind)}
+function seeded(arr,seedStr){
+  var h=2166136261;for(var i=0;i<seedStr.length;i++){h^=seedStr.charCodeAt(i);h=Math.imul(h,16777619)}
+  var rng=typeof mulberry32==="function"?mulberry32(h>>>0):Math.random,a=arr.slice();
+  for(var j=a.length-1;j>0;j--){var r=Math.floor(rng()*(j+1)),t=a[j];a[j]=a[r];a[r]=t}
+  return a;
+}
+var batch={}; /* 「再多來 8 張」：同一天第幾組 */
+function todaysCards(g,kind){
+  var today=dayKey(),deck=bigDeck(g,kind);
+  var order=seeded(deck,today+"|"+g+"|"+kind);
+  /* 今天以前記住的排到後面當複習；今天記住的留在今天這組 */
+  var fresh=order.filter(function(c){var v=mem.known[memKey(g,kind,c)];return !v||v===today});
+  var old=order.filter(function(c){var v=mem.known[memKey(g,kind,c)];return v&&v!==today});
+  var all=fresh.concat(old),b=batch[g+kind]||0;
+  var start=(b*PER)%Math.max(1,all.length);
+  var pick=all.slice(start,start+PER);
+  if(pick.length<PER)pick=pick.concat(all.slice(0,PER-pick.length));
+  return pick;
+}
+var cur=[];
+window.flashDeck=function(){return cur};
+var _origShow=window.showFlash;
+window.resetFlash=function(shuffleIt){
+  cur=todaysCards(flashGrade,flashKind);
+  var n=cur.length,idx=Array.from({length:n},function(_,i){return i});
+  flashOrder=shuffleIt?shuffle(idx):idx;
+  flashPos=0;flashKnown={};
+  var today=dayKey();
+  cur.forEach(function(c,i){if(mem.known[memKey(flashGrade,flashKind,c)]===today)flashKnown[i]=1});
+  window.showFlash();
+};
+window.showFlash=function(){
+  if(!cur.length){cur=todaysCards(flashGrade,flashKind)}
+  _origShow();
+  var card=cur[flashOrder[flashPos]];
+  if(card&&card.big){
+    /* 題庫詞語沒有注音／例句：正面提示與背面補充改寫 */
+    setTimeout(function(){
+      $("flashFrontSub").textContent=flashKind==="chinese"?"想一想：這個詞語是什麼意思？":"想一想：中文意思是什麼？";
+      $("flashBackSub").textContent=card[0];
+    },230);
+  }
+  var known=Object.keys(flashKnown).length,deck=bigDeck(flashGrade,flashKind);
+  var total=deck.filter(function(c){return mem.known[memKey(flashGrade,flashKind,c)]}).length;
+  var done=known>=flashOrder.length;
+  $("flashCount").innerHTML=flashGrade+" 年級今日字卡・第 "+(flashPos+1)+" / "+flashOrder.length+" 張・已記住 "+known+" 張"
+    +(done?"<br><b>今天的 "+flashOrder.length+" 張都記住了，太棒了！明天會換新卡。</b>":"")
+    +'<span class="flash-total">這個年級已認識 '+total+" / "+deck.length+" 個"+(flashKind==="chinese"?"詞語":"單字")+"</span>"
+    +(done?'<button type="button" class="btn ghost flash-more" id="flashMore">再多來 '+PER+" 張</button>":"");
+  var more=$("flashMore");
+  if(more)more.onclick=function(){batch[flashGrade+flashKind]=(batch[flashGrade+flashKind]||0)+1;window.resetFlash(false)};
+};
+/* 按「我記住了」：在 02 號檔移到下一張之前先記下這張（document 捕獲階段先執行） */
+document.addEventListener("click",function(e){
+  if(!e.target.closest||!e.target.closest("#flashKnow"))return;
+  var card=cur[flashOrder[flashPos]];if(!card)return;
+  var k=memKey(flashGrade,flashKind,card);
+  if(!mem.known[k]){mem.known[k]=dayKey();save()}
+},true);
+/* 唸給我聽：題庫國語詞要唸正面的詞 */
+var sp=$("flashSpeak");
+if(sp)sp.onclick=function(){
+  var card=cur[flashOrder[flashPos]];if(!card)return;
+  var text=flashKind==="english"?card[0]:(card.big?card[0]:card[2]);
+  if(!speakText(text,flashKind==="english"?"en-US":"zh-TW"))toast("這台裝置沒有語音功能");
+};
+/* 進度碼帶著走 */
+if(typeof encodeProgress==="function"&&typeof decodeProgress==="function"&&typeof encodeRawProgress==="function"){
+  var _enc=encodeProgress;
+  encodeProgress=function(){var d=decodeProgress(_enc());d.flash=mem;return encodeRawProgress(d)};
+  var _res=restoreProgress;
+  restoreProgress=function(code){
+    var d=null;try{d=decodeProgress(code)}catch(e){}
+    _res(code);
+    if(d&&d.flash){mem=clean(d.flash);save();if(window.resetFlash)window.resetFlash(false)}
+  };
+}
+/* 跨日：頁面開著過了午夜，下次切到字卡時換新 */
+var lastDay=dayKey();
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden)return;
+  if(dayKey()!==lastDay){lastDay=dayKey();batch={};window.resetFlash(false)}
+});
+window.resetFlash(false);
+})();

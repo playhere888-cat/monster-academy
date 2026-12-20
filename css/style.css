@@ -3183,3 +3183,9 @@ html .mic-btn.listening{background:#d8373a;border-color:#7a1416;box-shadow:0 0 0
 #typeTabs .type-tab small{display:none}
 @media (max-width:360px){#typeTabs .type-tab{font-size:13.5px;padding:8px 2px}}
 @media (min-width:760px){#typeTabs .type-tab{font-size:17px;padding:12px 8px}#typeTabs .type-tab small{display:block;white-space:normal}}
+/* 字卡每日 8 張：累計與再多來 8 張 */
+#flashCount .flash-total{display:block;margin-top:4px;font-size:14px;color:var(--muted);font-weight:800}
+#flashCount .flash-more{display:flex;margin:10px auto 0;font-size:16px}
+/* 複習重點頁：不論目前年級，都顯示年級卡片的重點清單與說明（低、中年級簡化不套用這裡） */
+body.grade-low #grades .gcard ul{display:block}
+body.grade-low #grades .more-info,body.grade-mid #grades .more-info{display:block}
