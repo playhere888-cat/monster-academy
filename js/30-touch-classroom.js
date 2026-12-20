@@ -228,8 +228,8 @@ function traceUI(){
   var cs=tKind==="英文"?'<span class="trace-case" role="group" aria-label="大小寫">'
     +'<button type="button" class="pill'+(tCase==="upper"?" on":"")+'" data-trace-case="upper">大寫 A</button>'
     +'<button type="button" class="pill'+(tCase==="lower"?" on":"")+'" data-trace-case="lower">小寫 a</button></span>':"";
-  $("traceNow").innerHTML='<span>描寫：'+traceItem()+(sl?"・共 "+sl.length+" 畫":"")+"（"+TRACE[tKind].age+"）</span>"+cs;
-  $("traceCount").textContent="第 "+(tIdx+1)+" / "+tItems().length+" 個・已完成 "+tDone+" 個 ⭐";
+  $("traceNow").innerHTML='<span class="trace-title">描寫：'+traceItem()+(sl?"・共 "+sl.length+" 畫":"")+"</span>"+cs;
+  $("traceCount").textContent=TRACE[tKind].age+"・第 "+(tIdx+1)+" / "+tItems().length+" 個・已完成 "+tDone+" 個 ⭐";
 }
 function traceGo(d){
   var n=tItems().length;

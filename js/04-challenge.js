@@ -1,6 +1,6 @@
 "use strict";
 /* ═══════════ 挑戰模式：闖關＋計時＋每日 ═══════════ */
-var chMode="stage",chGrade=3,chSubject="綜合";
+var chMode="daily",chGrade=3,chSubject="綜合";
 var stageProgress={},usedPool={},dailyDone={};
 var ch={qs:[],idx:0,score:0,correct:0,combo:0,bestCombo:0,answered:false,timer:null,left:60,stage:0,pool:[],poolPos:0,answeredCount:0,runId:0};
 
@@ -48,8 +48,9 @@ if(!usedPool[key])usedPool[key]={};
 if(subject==="數學"){
 /* 固定情境題與程式生成題各約一半混合，固定題避免短期重複 */
 var seenS={},fixedN=Math.ceil(count/2);
+var avoidM=window.__stageAvoid||function(){return false};
 var fixedPool=preferFresh(shuffle(poolFor(g,"數學")))
-.filter(function(q){return !usedPool[key][q.q]});
+.filter(function(q){return !usedPool[key][q.q]&&!avoidM(q.q)});
 var kindsS={};
 fixedPool.forEach(function(q){
 if(qs.length>=fixedN||kindsS[mathKindOf(q.q)])return;
@@ -57,8 +58,10 @@ kindsS[mathKindOf(q.q)]=1;usedPool[key][q.q]=1;seenS[q.q]=1;qs.push(finalizeQ(q,
 while(qs.length<count)qs.push(mathQuestionUnique(g,diff,seenS));
 return shuffle(qs);
 }
+var avoid=window.__stageAvoid||function(){return false};
 var pool=poolFor(g,subject);
-var fresh=pool.filter(function(q){return !usedPool[key][q.q]&&!recentQHas(q.q)});
+var fresh=pool.filter(function(q){return !usedPool[key][q.q]&&!recentQHas(q.q)&&!avoid(q.q)});
+if(fresh.length<count)fresh=pool.filter(function(q){return !usedPool[key][q.q]&&!avoid(q.q)});
 if(fresh.length<count)fresh=pool.filter(function(q){return !usedPool[key][q.q]});
 if(fresh.length<count){usedPool[key]={};fresh=preferFresh(pool)}
   var picked=shuffle(fresh).slice(0,count);
@@ -76,9 +79,30 @@ if(fresh.length<count){usedPool[key]={};fresh=preferFresh(pool)}
 
 /* ── 設定畫面 ── */
 function stageKey(){return chGrade+"-"+chSubject}
+/* 闖關每天重新開始：今天的解鎖／星星／分數每日歸零；歷史最佳星星留在 best（成就、獎勵規則用） */
 function stageState(){
-  if(!stageProgress[stageKey()])stageProgress[stageKey()]={unlocked:1,stars:{},scores:{}};
-  return stageProgress[stageKey()];
+  var k=stageKey(),today=todayKey(),st=stageProgress[k];
+  if(!st)st=stageProgress[k]={unlocked:1,stars:{},scores:{},best:{},day:today};
+  if(!st.best||typeof st.best!=="object")st.best={};
+  if(st.day!==today){
+    Object.keys(st.stars||{}).forEach(function(n){if((st.stars[n]||0)>(st.best[n]||0))st.best[n]=st.stars[n]});
+    st.unlocked=1;st.stars={};st.scores={};st.day=today;
+  }
+  return st;
+}
+/* 闖關題目每天換新：記住今天和前一天出過的題，抽題時先避開 */
+var STAGE_SEEN_KEY="ma-stage-seen";
+function stageSeen(key){
+  var all={};try{all=JSON.parse(localStorage.getItem(STAGE_SEEN_KEY)||"{}")||{}}catch(e){}
+  var rec=all[key]||{day:todayKey(),today:[],before:[]};
+  if(rec.day!==todayKey()){rec={day:todayKey(),today:[],before:(rec.today||[]).slice(-200)}}
+  return {has:function(q){return rec.today.indexOf(q)>=0||rec.before.indexOf(q)>=0},
+    add:function(list){
+      list.forEach(function(q){if(rec.today.indexOf(q)<0)rec.today.push(q)});
+      rec.today=rec.today.slice(-300);all[key]=rec;
+      if(window.__previewMode||window.__loadFailed)return;
+      try{localStorage.setItem(STAGE_SEEN_KEY,JSON.stringify(all))}catch(e){}
+    }};
 }
 function renderChallengeSetup(){
   document.querySelectorAll("#modeTabs .mode-tab").forEach(function(t){
@@ -102,7 +126,7 @@ function renderStageMap(){
   var st=stageState(),names=["暖身關","小試身手","穩扎穩打","進階挑戰","高手關","魔王關"];
   var totalStars=Object.keys(st.stars).reduce(function(a,k){return a+st.stars[k]},0);
   var html='<p style="font-weight:700;color:var(--muted);margin:16px 0 0">'+iconSVG("map-flag","hud-ic")+chGrade+" 年級難度 · "+subjLabel(chSubject,chGrade)+
-    "闖關地圖（每關 "+diffOf(chGrade).stage+" 題，越後面越進階）：已收集 "+totalStars+" / 18 顆星。答對率達四成就能解鎖下一關。</p><div class=\"stage-map\">";
+    "闖關地圖（每關 "+diffOf(chGrade).stage+" 題，越後面越進階）：今天已收集 "+totalStars+" / 18 顆星。答對率達四成就能解鎖下一關；每天重新開始，題目也每天換新。</p><div class=\"stage-map\">";
   for(var i=1;i<=6;i++){
     var locked=i>st.unlocked,stars=st.stars[i]||0,score=st.scores[i];
     var starHtml="";
@@ -153,7 +177,10 @@ function beginPlay(meta){
 }
 function startStage(n){
   ch.stage=n;
-  ch.qs=drawQuestions(chGrade,chSubject,diffOf(chGrade).stage,n);
+  var seen=stageSeen(chGrade+"-"+chSubject);
+  window.__stageAvoid=seen.has;
+  try{ch.qs=drawQuestions(chGrade,chSubject,diffOf(chGrade).stage,n)}finally{window.__stageAvoid=null}
+  seen.add(ch.qs.map(function(q){return q.q}));
   beginPlay(chGrade+" 年級難度 · "+subjLabel(chSubject,chGrade)+" · 第 "+n+" 關");
 }
 function startDaily(){

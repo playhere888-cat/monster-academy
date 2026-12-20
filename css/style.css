@@ -3163,3 +3163,15 @@ html.fest-on:not(.xmas) .btn.solid-o{background:color-mix(in srgb,var(--fest-b) 
 /* 跟讀麥克風：平常綠色、錄音中紅色（原本兩種都是橘紅，分不出來） */
 html .mic-btn{background:#2e8b74;color:#fff}
 html .mic-btn.listening{background:#d8373a;border-color:#7a1416;box-shadow:0 0 0 6px rgba(216,55,58,.25)}
+/* 描寫：種類一排四個、標題與大小寫同一行 */
+#traceKinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#traceKinds .lab{grid-column:1/-1;width:auto}
+#traceKinds .pill{padding:8px 4px;font-size:16px;min-height:42px;justify-content:center;white-space:nowrap}
+#traceNow{flex-wrap:nowrap;font-size:17px}
+#traceNow .trace-title{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#traceNow .trace-case{flex:none;gap:4px}
+#traceNow .trace-case .pill{padding:4px 10px;font-size:14px;min-height:32px}
+@media (max-width:360px){#traceKinds .pill{font-size:15px}#traceNow{font-size:15px}#traceNow .trace-case .pill{padding:4px 8px;font-size:13px}}
+/* 選項不再顯示 A／B／C／D 圈圈（窄螢幕會疊在答案上吃字） */
+.opt .k{display:none!important}
+.opt{justify-content:center;text-align:center}

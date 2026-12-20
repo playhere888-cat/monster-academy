@@ -293,8 +293,11 @@ return{subs:subs,total:total,correct:correct,weak:weak};
 function stageStarsTotal(){
 var n=0;
 Object.keys(stageProgress).forEach(function(k){
-var st=stageProgress[k];
-Object.keys(st.stars||{}).forEach(function(s){n+=st.stars[s]});
+var st=stageProgress[k],m={};
+/* 歷史最佳（每日重新後仍保留）與今天的取較大 */
+Object.keys(st.best||{}).forEach(function(s){m[s]=st.best[s]});
+Object.keys(st.stars||{}).forEach(function(s){if((st.stars[s]||0)>(m[s]||0))m[s]=st.stars[s]});
+Object.keys(m).forEach(function(s){n+=m[s]});
 });
 return n;
 }
@@ -413,7 +416,7 @@ if(data.stageProgress&&typeof data.stageProgress==="object"){
 Object.keys(data.stageProgress).slice(0,60).forEach(function(k){
 var st=data.stageProgress[k]||{};
 stageProgress[str(k,30)]={unlocked:Math.min(6,Math.max(1,num(st.unlocked)||1)),
-stars:numMap(st.stars),scores:numMap(st.scores)};
+stars:numMap(st.stars),scores:numMap(st.scores),best:numMap(st.best),day:typeof st.day==="string"?str(st.day,12):""};
 });
 }
 dailyDone={};

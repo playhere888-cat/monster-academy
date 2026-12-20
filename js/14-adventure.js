@@ -927,7 +927,7 @@ function worldGradeState(g){
     var done={};
     worldSubs(g).forEach(function(s){
       var st=stageProgress[g+"-"+s],passed=0;
-      if(st&&st.stars)Object.keys(st.stars).forEach(function(k){if(st.stars[k]>0)passed++});
+      if(st){var mm={};[st.best||{},st.stars||{}].forEach(function(o){Object.keys(o).forEach(function(k){if(o[k]>0)mm[k]=1})});passed=Object.keys(mm).length}
       if(passed)done[s]=Math.min(3,passed);
     });
     p.world[g]={done:done};
