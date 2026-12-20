@@ -120,7 +120,7 @@ function render(){
   sec.innerHTML='<button type="button" class="mp-close" data-mission-close="1" aria-label="先關掉">×</button>'
     +'<p class="mp-say"><b>'+esc(petName)+'：</b>'+(done?"今天的任務完成了，好棒！想再陪我練一輪嗎？":"今天的任務準備好了，我們一起完成吧！")+'</p>'
     +'<p class="mp-what">'+(done?"再來一輪 "+n+" 題":n+" 題・"+esc(parts.join("、")))+'</p>'
-    +'<button type="button" class="mp-go'+(done?" done":"")+'" data-mission="1">'+iconSVG(done?"retry":"play","")+(done?"再來一輪":"開始今天的任務")+'</button>';
+    +'<button type="button" class="mp-go'+(done?" done":"")+'" data-mission="1">'+iconSVG(done?"retry":"play","")+(done?"再來一輪":"開始任務")+'</button>';
 }
 window.renderTodayMission=render;
 /* 切年級或回首頁時，任務對話重新出現（× 只關這一次停留） */

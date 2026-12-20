@@ -3224,7 +3224,7 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .btn:active,.opt:active,.pill:active{transform:scale(.97)}
 .entry-modal,.reward-modal,.levelup{overflow-y:auto;overscroll-behavior:contain}
 .entry-card,.reward-card,.levelup-card{max-height:calc(100dvh - 36px);overflow-y:auto;margin:auto}
-.mp-close,.update-x,.wr-x{min-width:44px;min-height:44px}
+.update-x,.wr-x{min-width:44px;min-height:44px} /* 任務泡泡 × 維持原本 34px（使用者認可的樣子） */
 #traceNow .pill,#traceKinds .pill,.kid-btns .btn,.parent-tab{min-height:44px}
 .eye-rest{z-index:10050!important}
 .toast{z-index:10060!important;bottom:110px!important}
