@@ -644,6 +644,20 @@ var BANK_V3_MATH={
 /* ═══════════ 題庫擴充 v4：2026-12-18 每年級每科再加 10 題（共 280 題）═══════════
 格式同 v3；之後每輪新增 BANK_Vn_* 四組資料，呼叫 mergeBankRound 併入即可。
 FACT 的鍵是「年級|科目」，任何科目都能放四選一題（題目|正解|錯1|錯2|錯3|解析|難度）。 */
+/* 去重用的題目索引跟著同一個陣列沿用，不再每輪、每科重建（70 多輪擴充在手機上會卡住約 1 秒）；
+   陣列換掉或長度、最後一題對不上（別處改過）就重建，結果和每輪重建相同 */
+var bankSeenCache=typeof WeakMap==="function"?new WeakMap():null;
+function bankSeenOf(arr){
+  var c=bankSeenCache&&bankSeenCache.get(arr),last=arr.length?arr[arr.length-1][0]:null;
+  if(c&&c.len===arr.length&&c.last===last)return c.seen;
+  var seen={};arr.forEach(function(q){seen[q[0]]=1});
+  if(bankSeenCache)bankSeenCache.set(arr,{seen:seen,len:arr.length,last:last});
+  return seen;
+}
+function bankSeenSync(arr){
+  var c=bankSeenCache&&bankSeenCache.get(arr);
+  if(c){c.len=arr.length;c.last=arr.length?arr[arr.length-1][0]:null}
+}
 function mergeBankRound(ZH,EN,FACT,MATH){
   var added=0;
   for(var g=1;g<=6;g++){
@@ -658,12 +672,13 @@ function mergeBankRound(ZH,EN,FACT,MATH){
     groups.forEach(function(gr){
       var subj=gr[0];
       if(!BANK[g][subj])BANK[g][subj]=[];
-      var seen={};BANK[g][subj].forEach(function(q){seen[q[0]]=1});
+      var seen=bankSeenOf(BANK[g][subj]);
       gr[1].forEach(function(q){
         if(seen[q[0]])return;seen[q[0]]=1;
         BANK[g][subj].push(q);added++;
         if(window.__bankTotal!==undefined){window.__bankTotal++;window.__bankByDiff[q[4]]++;}
       });
+      bankSeenSync(BANK[g][subj]);
     });
   }
   return added;

@@ -79,6 +79,15 @@ jobs:
           npx playwright install --with-deps chromium > /dev/null
           node tools/smoke.mjs | tee /tmp/report.txt
 
+      # 這次都通過：關掉之前留下的「網站檢查沒過」通知，留著的就一定是現在還有的問題
+      - name: 關掉已修好的錯誤通知
+        if: ${{ !cancelled() && steps.check.outputs.code != '1' && steps.smoke.outcome == 'success' }}
+        run: |
+          for n in $(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq '.[] | select(.pull_request == null and .title == "網站檢查沒過") | .number'); do
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$n/comments" -f body="之後的版本 ${GITHUB_SHA::7} 已通過健檢與操作測試，自動關閉。" > /dev/null || true
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$n" -f state=closed -f state_reason=completed > /dev/null || true
+          done
+
       - name: 通知有錯誤
         if: ${{ !cancelled() && (steps.check.outputs.code == '1' || steps.smoke.outcome == 'failure' || steps.restore.outcome == 'failure') }}
         run: |

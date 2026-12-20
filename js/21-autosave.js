@@ -47,6 +47,8 @@
       if(Date.now()-snapAt>60000){snapAt=Date.now();localStorage.setItem(KEY+"-snapshot",code)}
     }catch(e){}
   }
+  /* 22、22b、37 號檔改設定或按「更新」時會呼叫 saveProgressNow 立刻存檔（之前沒有定義，只能等 3 秒的定時存檔） */
+  window.saveProgressNow=save;
   setInterval(save,3000);
   window.addEventListener("pagehide",save);
   window.addEventListener("beforeunload",save);
