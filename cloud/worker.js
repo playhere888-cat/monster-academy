@@ -460,6 +460,12 @@ const STAR_MESSAGES = 6; // 罐頭鼓勵語數量，前端對照顯示
 const MAX_FRIENDS = 30;
 const TEAM_MAX = 4;
 const BOSS_HP = 120;
+// 魔王每週變強：120 起、每週 +20 血、8 週循環（與前端 js/49-boss-map.js 同步）
+function bossHpForWeek(weekKey) {
+  const [y, m, d] = weekKey.split("-").map(Number);
+  const weekIdx = Math.floor(Date.UTC(y, m - 1, d) / (7 * 86400000));
+  return BOSS_HP + (((weekIdx % 8) + 8) % 8) * 20;
+}
 
 function taipeiWeekKey(now) {
   const d = new Date(now + 8 * 3600 * 1000); // 台北時間
@@ -692,7 +698,7 @@ async function handleTeamCreate(request, env, origin) {
   const name = cleanText(body.name, 16) || (me.nickname + "的隊伍");
   await env.DB.batch([
     env.DB.prepare("INSERT INTO teams (id, name, owner_id, boss_hp, boss_max, week_key, created_at) VALUES (?,?,?,?,?,?,?)")
-      .bind(teamId, name, auth.userId, BOSS_HP, BOSS_HP, weekKey, Date.now()),
+      .bind(teamId, name, auth.userId, bossHpForWeek(weekKey), bossHpForWeek(weekKey), weekKey, Date.now()),
     env.DB.prepare("INSERT INTO team_members (team_id, user_id, contributed, joined_at) VALUES (?,?,0,?)")
       .bind(teamId, auth.userId, Date.now()),
   ]);

@@ -91,9 +91,6 @@ function friendCard(f,rank,isMe){
     "<br>🔥 連續 "+f.streak+" 天"+(b?"<br><b>"+b+"</b>":"")+"</div>"+
     (isMe?"":"<div style=\"display:flex;gap:6px;margin-top:8px;flex-wrap:wrap\">"+
       "<button type=\"button\" class=\"btn ghost\" data-star=\""+esc(f.code)+"\" style=\"padding:6px 12px\">⭐ 送星星</button>"+
-      (state&&state.team&&state.team.members.length<4&&
-        !state.team.members.some(function(m){return m.code===f.code})
-        ?"<button type=\"button\" class=\"btn ghost\" data-teamadd=\""+esc(f.code)+"\" style=\"padding:6px 12px\">🛡️ 邀進隊伍</button>":"")+
       "</div>")+"</div>";
 }
 function render(){
@@ -152,29 +149,7 @@ function render(){
         return "<div style=\"margin:4px 0\">⭐ <b>"+esc(g.from)+"</b>："+esc(STAR_MSGS[g.msg]||STAR_MSGS[0])+"</div>";
       }).join("");
   }
-  /* 組隊闖關 */
-  html+="<h4 style=\"color:#24513a;margin:18px 0 6px\">🛡️ 組隊闖關・錯題魔王</h4>";
-  if(!state.team){
-    html+="<p style=\"line-height:1.8;color:#4a7a5c\">和 1–3 位好同學組隊（共 2–4 人），"+
-      "一起打本週錯題魔王（120 血）。答對錯題就造成傷害，每人每天最多打 30 血。</p>"+
-      "<button type=\"button\" class=\"btn solid\" id=\"teamCreate\">建立我的隊伍</button>";
-  }else{
-    var t=state.team,pct=Math.max(0,Math.round(t.bossHp/t.bossMax*100));
-    html+="<div style=\"background:#fdf2f2;border:1px solid #f3c2c2;border-radius:16px;padding:14px\">"+
-      "<div style=\"font-size:20px;font-weight:800;color:#7a2e2e\">👹 錯題魔王 "+esc(t.name)+"</div>"+
-      "<div style=\"background:#f3d9d9;border-radius:999px;height:20px;margin:10px 0;overflow:hidden\">"+
-      "<div style=\"background:#e05252;height:100%;width:"+pct+"%\"></div></div>"+
-      "<div style=\"font-weight:700;color:#7a2e2e\">"+(t.defeated?"🎉 魔王被打敗了！全隊都是英雄！":
-        "魔王還剩 "+t.bossHp+" / "+t.bossMax+" 血")+"</div>"+
-      "<div style=\"margin-top:8px;line-height:1.9\">隊員："+
-      t.members.map(function(m){return esc(m.nickname)+(m.isMe?"（我）":"")+" 打了 "+m.contributed+" 血"}).join("・")+
-      "</div>"+
-      (t.members.length<2?"<p style=\"color:#7a2e2e\">再邀 1 位好同學進隊伍（上方好友卡按「邀進隊伍」），湊滿 2 人就能開打。</p>":"")+
-      "<div style=\"display:flex;gap:8px;flex-wrap:wrap;margin-top:10px\">"+
-      (t.defeated?"":"<button type=\"button\" class=\"btn solid\" id=\"teamFight\">⚔️ 打魔王（10 題錯題）</button>")+
-      "<button type=\"button\" class=\"btn ghost\" id=\"teamLeave\">離開隊伍</button></div>"+
-      "<div id=\"teamQuiz\"></div></div>";
-  }
+  html+="<p style=\"color:#4a7a5c;margin-top:14px\">👹 組隊打錯題魔王搬到<b>大冒險 → 世界地圖</b>的最終關了，去地圖找魔王吧！</p>";
   box.innerHTML=html;
   bind();
 }
@@ -214,18 +189,6 @@ function bind(){
       .catch(function(e){msg(e.message)})};});
   document.querySelectorAll("[data-star]").forEach(function(b){
     b.onclick=function(){pickStar(b.getAttribute("data-star"))};});
-  document.querySelectorAll("[data-teamadd]").forEach(function(b){
-    b.onclick=function(){api("/api/team/add",{method:"POST",
-      body:{code:b.getAttribute("data-teamadd")}}).then(function(){msg("已邀進隊伍！");refresh()})
-      .catch(function(e){msg(e.message)})};});
-  var tc=el("teamCreate");
-  if(tc)tc.onclick=function(){api("/api/team/create",{method:"POST",body:{}})
-    .then(refresh).catch(function(e){msg(e.message)})};
-  var tl=el("teamLeave");
-  if(tl)tl.onclick=function(){if(window.confirm("確定離開本週隊伍嗎？"))
-    api("/api/team/leave",{method:"POST",body:{}}).then(refresh).catch(function(e){msg(e.message)})};
-  var tf=el("teamFight");
-  if(tf)tf.onclick=startBossQuiz;
 }
 function pickStar(code){
   var box=el("friendBody");if(!box)return;
@@ -246,63 +209,6 @@ function pickStar(code){
         .catch(function(e){d.innerHTML="<b>"+esc(e.message)+"</b>"});
     };});
   d.scrollIntoView({behavior:"smooth",block:"center"});
-}
-/* 打魔王：優先自己的錯題，不夠用題庫補滿 10 題 */
-function bossQuestions(){
-  var qs=[];
-  if(typeof LS!=="undefined"&&LS.wrong)
-    LS.wrong.slice(0,10).forEach(function(w){
-      if(w.opts&&w.opts.length>=2)qs.push({q:w.q,opts:w.opts,ans:w.ans,ex:w.ex||""})});
-  if(qs.length<10&&typeof BANK!=="undefined"){
-    var g=(typeof profile!=="undefined"&&profile.grade)||3;
-    var subs=(typeof subjectsOf==="function")?subjectsOf(g):["國語"];
-    var pool=[];
-    subs.forEach(function(s){(BANK[g]&&BANK[g][s]||[]).forEach(function(q){
-      pool.push({q:q[0],opts:q[1],ans:q[2],ex:q[3]||""})})});
-    pool.sort(function(){return Math.random()-.5});
-    for(var i=0;i<pool.length&&qs.length<10;i++)
-      if(!qs.some(function(x){return x.q===pool[i].q}))qs.push(pool[i]);
-  }
-  return qs.slice(0,10);
-}
-function startBossQuiz(){
-  var host=el("teamQuiz");if(!host)return;
-  var qs=bossQuestions();
-  if(!qs.length){host.innerHTML="<p>目前沒有題目可以打，先去練習幾題再回來。</p>";return}
-  var idx=0,correct=0;
-  function show(){
-    if(idx>=qs.length){
-      host.innerHTML="<p style=\"font-weight:800\">⚔️ 打完了！答對 "+correct+" / "+qs.length+" 題，送出傷害中…</p>";
-      api("/api/team/hit",{method:"POST",body:{correct:correct}})
-        .then(function(d){
-          host.innerHTML="<p style=\"font-weight:800\">造成 "+d.damage+" 點傷害！"+
-            (d.defeated?"🎉 魔王被打敗了！":"魔王還剩 "+d.bossHp+" 血。")+"</p>";
-          setTimeout(refresh,1200);
-        }).catch(function(e){host.innerHTML="<p>"+esc(e.message)+"</p>"});
-      return;
-    }
-    var q=qs[idx];
-    host.innerHTML="<div style=\"margin-top:12px;background:#fff;border-radius:14px;padding:14px\">"+
-      "<div style=\"color:#7a2e2e;font-weight:700\">第 "+(idx+1)+" / "+qs.length+" 題・已答對 "+correct+"</div>"+
-      "<div style=\"font-size:19px;font-weight:700;margin:8px 0;line-height:1.6\">"+esc(q.q)+"</div>"+
-      q.opts.map(function(o,i){
-        return "<button type=\"button\" class=\"btn ghost\" data-bossans=\""+i+
-          "\" style=\"display:block;width:100%;text-align:left;margin:6px 0;padding:12px\">"+
-          esc(o)+"</button>"}).join("")+
-      "<p id=\"bossFb\" role=\"status\" style=\"min-height:24px;font-weight:700\"></p></div>";
-    host.querySelectorAll("[data-bossans]").forEach(function(b){
-      b.onclick=function(){
-        var pick=Number(b.getAttribute("data-bossans")),right=pick===q.ans;
-        if(right)correct++;
-        if(typeof recordAnswer==="function")
-          try{recordAnswer({q:q.q,opts:q.opts,ans:q.ans,ex:q.ex,subj:"錯題魔王"},right,"組隊闖關")}catch(e){}
-        host.querySelectorAll("[data-bossans]").forEach(function(x){x.disabled=true});
-        el("bossFb").textContent=right?"答對了！魔王扣血 ⚔️":
-          "答錯了，正確答案是「"+q.opts[q.ans]+"」"+(q.ex?"。"+q.ex:"");
-        setTimeout(function(){idx++;show()},right?700:1800);
-      };});
-  }
-  show();
 }
 /* 入口：怪獸面板功能方塊（2026-12-20 移入面板、移除左下浮動按鈕） */
 function openFriends(){
@@ -331,7 +237,7 @@ function addEntry(){
   b.id="ppFriends";b.type="button";b.className="btn ghost";
   b.setAttribute("aria-label","開啟好同學好友模式");
   b.innerHTML="<span class=\"btn-ic\" aria-hidden=\"true\">👥</span>"+
-    "<span>好同學<br><small>互相監督・週挑戰・組隊</small></span>";
+    "<span>好同學<br><small>互相監督・週挑戰・送星星</small></span>";
   b.onclick=function(){panel.classList.add("hidden");openFriends()};
   var grid=panel.querySelector(".pp-actions");
   if(grid)grid.appendChild(b);

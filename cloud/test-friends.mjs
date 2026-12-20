@@ -63,10 +63,13 @@ const team = await call('POST', '/api/team/create', a.data.token, {});
 ok(team.status === 200, '建立隊伍');
 const add = await call('POST', '/api/team/add', a.data.token, { code: pb.data.me.code });
 ok(add.status === 200, '邀好友進隊伍');
+const before = await call('GET', '/api/friends', a.data.token);
+const bossMax = before.data.team.bossMax;
+ok(bossMax >= 120 && bossMax <= 260, '魔王血量依週變強（' + bossMax + '）');
 const hit = await call('POST', '/api/team/hit', a.data.token, { correct: 10 });
-ok(hit.data.damage === 10 && hit.data.bossHp === 110, '打魔王扣血 120→110');
+ok(hit.data.damage === 10 && hit.data.bossHp === bossMax - 10, '打魔王扣血 -10');
 const hit2 = await call('POST', '/api/team/hit', b.data.token, { correct: 20 });
-ok(hit2.data.bossHp === 90, '隊友接著打 110→90');
+ok(hit2.data.bossHp === bossMax - 30, '隊友接著打再扣 20');
 const listA2 = await call('GET', '/api/friends', a.data.token);
 ok(listA2.data.team.members.length === 2, '隊伍 2 人');
 
