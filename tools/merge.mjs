@@ -35,7 +35,7 @@ const others = conflicted.filter(x => x !== 'index.html');
 const safe = line => {
   const t = line.trim();
   return t === '' ||
-    /^<script defer src="js\/[^"?]+\?v=[0-9a-z]*"><\/script>$/.test(t) ||
+    /^<script defer src="js\/[^"?]+\?v=[0-9a-z]*"><\/script>(<\/body><\/html>)?$/.test(t) ||
     /^<li><span class="update-date">.*<\/li>$/.test(t) ||
     /name="ma-version" content="/.test(t) ||
     /^<link [^>]*href="css\/[^"?]+\?v=[0-9a-z]*"[^>]*>$/.test(t);
