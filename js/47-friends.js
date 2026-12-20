@@ -22,6 +22,45 @@ function api(path,opts){
     return r.json().catch(function(){return{}}).then(function(d){
       if(!r.ok)throw new Error(d.error||("雲端回應錯誤（"+r.status+"）"));return d})});
 }
+/* 好友分享連結：連結帶好友碼，點開自動帶入邀請（2026-12-20） */
+var SITE_URL="https://monster-academy.onrender.com/";
+function friendShareLink(code){return SITE_URL+"?friend="+encodeURIComponent(code||"")}
+function friendShareText(code){
+  return "來怪獸學院跟我當好同學！點連結就會自動帶入我的好友碼 "+code+
+    "，家長註冊登入後按「送出邀請」，我們就能互相監督練習、組隊打錯題魔王："+
+    friendShareLink(code);
+}
+function copyText(t,done,fail){
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(t).then(done,fail||done);
+  else{
+    var ta=document.createElement("textarea");ta.value=t;
+    ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done()}catch(e){(fail||done)()}
+    ta.remove();
+  }
+}
+var PENDING_KEY="ma-pending-friend";
+function capturePendingFriend(){
+  try{
+    var q=new URLSearchParams(location.search);
+    var code=(q.get("friend")||"").trim().toUpperCase();
+    if(/^MON-[A-Z0-9]{4}$/.test(code)){
+      localStorage.setItem(PENDING_KEY,code);
+      q.delete("friend");
+      var qs=q.toString();
+      history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash);
+      return code;
+    }
+  }catch(e){}
+  return pendingFriend();
+}
+function pendingFriend(){
+  try{var c=localStorage.getItem(PENDING_KEY)||"";
+    return /^MON-[A-Z0-9]{4}$/.test(c)?c:""}catch(e){return""}
+}
+function clearPendingFriend(){try{localStorage.removeItem(PENDING_KEY)}catch(e){}}
 /* 本週成績：自己記每日答對/總數（舊進度用 LS.days＋history 種子） */
 var STAT_KEY="ma-friend-stats-v1";
 function myStats(){try{return JSON.parse(localStorage.getItem(STAT_KEY)||"{}")}catch(e){return{}}}
@@ -124,6 +163,7 @@ function render(){
     box.innerHTML="<p style=\"line-height:1.8\">好同學模式需要家長雲端帳號（免費）。"+
       "請家長到<b>家長專區 → 雲端跨裝置同步</b>註冊或登入，就會自動產生好友碼，"+
       "同學輸入好友碼、你按同意，就能互相監督練習。</p>"+
+      (pendingFriend()?"<p style=\"line-height:1.8;background:#fff7e0;border:2px solid #f2c94c;border-radius:14px;padding:12px\">📩 <b>收到好同學邀請！</b>好友碼 <b>"+esc(pendingFriend())+"</b> 已幫你記住，家長註冊或登入雲端後，再打開好同學按「送出邀請」就好，不用自己打碼。</p>":"")+
       "<p style=\"line-height:1.8;color:#4a7a5c\">只會分享暱稱、怪獸等級、本週題數和連續天數，"+
       "不會公開真名、Email 或錯題內容；沒有自由聊天，只能送星星和罐頭鼓勵語。</p>";
     return;
@@ -138,8 +178,13 @@ function render(){
   html+="<div style=\"background:#eef8f0;border:1px solid #bfe3c8;border-radius:16px;padding:14px;text-align:center\">"+
     "<div style=\"color:#4a7a5c;font-weight:700\">我的好友碼（給同學輸入）</div>"+
     "<div style=\"font-size:34px;font-weight:900;letter-spacing:2px;color:#24513a\">"+esc(me?me.code:"產生中…")+"</div>"+
-    "<button type=\"button\" class=\"btn solid\" id=\"friendCopy\">複製好友碼</button> "+
-    "<span id=\"friendCopyMsg\" role=\"status\"></span></div>";
+    "<button type=\"button\" class=\"btn solid\" id=\"friendCopy\">複製好友碼</button></div>"+
+    "<div style=\"margin-top:12px\"><div style=\"color:#4a7a5c;font-weight:700\">🔗 好友分享連結（傳給同學，點開自動帶入邀請）</div>"+
+    "<div style=\"display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px\">"+
+    "<button type=\"button\" class=\"btn solid\" id=\"friendShareCopy\">複製分享連結</button>"+
+    "<button type=\"button\" class=\"btn solid\" id=\"friendShareNative\">分享給同學</button>"+
+    "<button type=\"button\" class=\"btn ghost\" id=\"friendShareLine\">LINE 分享</button></div>"+
+    "<span id=\"friendCopyMsg\" role=\"status\"></span></div></div>";
   html+="<h4 style=\"color:#24513a;margin:16px 0 6px\">➕ 加好同學</h4>"+
     "<div style=\"display:flex;gap:8px;flex-wrap:wrap\">"+
     "<input id=\"friendCodeIn\" placeholder=\"輸入好友碼 MON-XXXX\" maxlength=\"8\" "+
@@ -177,6 +222,13 @@ function render(){
   html+="<p style=\"color:#4a7a5c;margin-top:14px\">👹 組隊打錯題魔王搬到<b>大冒險 → 世界地圖</b>的最終關了，去地圖找魔王吧！</p>";
   box.innerHTML=html;
   bind();
+  var pend=pendingFriend();
+  if(pend&&me&&pend!==me.code){
+    var inp=el("friendCodeIn");if(inp)inp.value=pend;
+    msg("📩 已自動帶入好友碼 "+pend+"，按「送出邀請」就好！");
+  }else if(pend&&me&&pend===me.code){
+    clearPendingFriend();msg("這是你自己的好友分享連結，傳給同學吧！");
+  }
 }
 function msg(t){var m=el("friendMsg");if(m)m.textContent=t;else if(window.toast)toast(t)}
 function refresh(){
@@ -195,13 +247,34 @@ function bind(){
       navigator.clipboard.writeText(code).then(done,function(){el("friendCopyMsg").textContent=code});
     else el("friendCopyMsg").textContent=code;
   };
+  function shareMsg(t){var m=el("friendCopyMsg");if(m)m.textContent=t}
+  var sc=el("friendShareCopy");
+  if(sc)sc.onclick=function(){
+    var code=state&&state.me?state.me.code:"";
+    copyText(friendShareText(code),function(){shareMsg("分享連結複製好了，傳給同學吧！")});
+  };
+  var sn=el("friendShareNative");
+  if(sn)sn.onclick=function(){
+    var code=state&&state.me?state.me.code:"";
+    if(navigator.share){
+      navigator.share({title:"來怪獸學院跟我當好同學",
+        text:friendShareText(code),url:friendShareLink(code)}).catch(function(){});
+    }else copyText(friendShareText(code),
+      function(){shareMsg("這台裝置沒有系統分享，連結已複製，貼給同學吧！")});
+  };
+  var sl=el("friendShareLine");
+  if(sl)sl.onclick=function(){
+    var code=state&&state.me?state.me.code:"";
+    window.open("https://line.me/R/msg/text/?"+
+      encodeURIComponent(friendShareText(code)),"_blank","noopener");
+  };
   var add=el("friendAdd");
   if(add)add.onclick=function(){
     var code=(el("friendCodeIn").value||"").trim().toUpperCase();
     if(code&&code.indexOf("MON-")!==0)code="MON-"+code.replace(/^MON-?/,"");
     msg("送出邀請中…");
     api("/api/friends/request",{method:"POST",body:{code:code}})
-      .then(function(d){msg("已邀請 "+(d.nickname||"好同學")+"，等對方同意就會出現在監督牆。");refresh()})
+      .then(function(d){clearPendingFriend();msg("已邀請 "+(d.nickname||"好同學")+"，等對方同意就會出現在監督牆。");refresh()})
       .catch(function(e){msg(e.message)});
   };
   document.querySelectorAll("[data-accept]").forEach(function(b){
@@ -323,7 +396,17 @@ function checkInvites(){
   if(!cloud().token||window.__previewMode)return;
   api("/api/friends").then(function(d){state=d;renderParentFriends();updateInviteBadge()}).catch(function(){});
 }
-function init(){addEntry();renderParentFriends();checkInvites();}
+var pendingCaptured=false;
+function init(){addEntry();renderParentFriends();checkInvites();
+  if(pendingCaptured)return;pendingCaptured=true;
+  var pend=capturePendingFriend();
+  if(!pend||window.__previewMode)return;
+  setTimeout(function(){
+    if(cloud().token){openFriends()}
+    else if(typeof toast==="function")
+      toast("📩 收到好同學邀請！好友碼 "+pend+" 已記住，家長註冊登入雲端後到好同學按送出邀請");
+  },900);
+}
 setInterval(checkInvites,60000);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
 else init();

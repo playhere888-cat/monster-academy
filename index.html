@@ -363,7 +363,7 @@ window.__gatePick=function(kind,val,btn){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261220s21"></head>
+<link rel="stylesheet" href="css/style.css?v=20261220s22"></head>
 <body class="gate-open">
 <svg class="icon-sprite" aria-hidden="true" focusable="false"><defs>
 <!-- 全站功能圖示：蠟筆手繪粗描邊，每個標題都有自己的圖示本體 -->
@@ -1600,6 +1600,7 @@ window.__gatePick=function(kind,val,btn){
     <details class="parent-box" id="updateLog" open><summary><span class="foot-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-calendar-star"/></svg></span>更新優化項目（最近更新）</summary>
       <p style="margin:4px 0 0;color:var(--muted);font-weight:700">怪獸學院持續更新中，這裡列最近的更新與優化，讓家長知道孩子玩到的內容有什麼變化。</p>
       <ul class="update-list">
+        <li><span class="update-date">2026/12/20</span><div><b>好友分享連結＋首頁好站分享</b><p>好同學頁新增好友分享連結：複製連結、分享給同學或 LINE 分享，連結裡帶著好友碼，同學點開就會自動帶入邀請（家長註冊登入後按「送出邀請」就好，不用自己打碼；還沒登入也會先記住好友碼）。首頁最下方新增「好站分享」，可以複製連結、系統分享或 LINE 分享給其他家長。</p></div></li>
         <li><span class="update-date">2026/12/20</span><div><b>大冒險完成地點後可直接到下一階段</b><p>世界地圖任一地點三段全完成後，地點頁和完成畫面會出現「到下一階段」按鈕，點了直接帶到下一個未完成的地點與階段，不用回地圖找；全部地點都完成時，按鈕改成帶去挑戰錯題魔王。</p></div></li>
         <li><span class="update-date">2026/12/20</span><div><b>好友邀請有提示了</b><p>有人送好友邀請時，小怪獸面板的「好同學」方塊會變成粉紅色、右上角出現紅點數字，提醒你點進去同意；同意或拒絕處理完，方塊就恢復原本的綠色。進站時會自動檢查有沒有新邀請。</p></div></li>
         <li><span class="update-date">2026/12/20</span><div><b>錯題魔王搬到世界地圖最終關</b><p>組隊打錯題魔王從好同學頁移到大冒險的世界地圖，魔王住在飛船旁邊：收集 6 塊星星碎片解鎖，和好同學組隊（2–4 人），隊員怪獸站在魔王旁邊，答對自己的錯題就扣魔王血。魔王每週換屬性（國語、數學、英文、自然、社會輪流），血量逐週變強，打贏全隊領限定徽章「魔王剋星」＋20 顆星星。好同學頁保留互相監督牆、週挑戰排行與送星星。</p></div></li>
@@ -1850,6 +1851,22 @@ window.__gatePick=function(kind,val,btn){
     </div>
   </section>
 
+  <!-- 好站分享（首頁最下方） -->
+  <section class="sec" id="shareHome" aria-label="好站分享">
+    <div class="panel" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px">
+      <div style="flex:1 1 260px;min-width:0">
+        <h3 style="color:var(--green);font-size:22px;margin-bottom:6px">💌 好站分享，揪朋友一起玩</h3>
+        <p style="margin:0;color:var(--muted);font-weight:700">覺得怪獸學院不錯？把連結傳給其他家長，小孩還能加好同學、互相監督、組隊打魔王。免費、不用註冊就能玩。</p>
+        <p id="shareMsg" role="status" style="margin:8px 0 0;color:var(--green);font-weight:800;min-height:24px"></p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn solid" id="shareCopy" type="button">複製連結</button>
+        <button class="btn solid" id="shareNative" type="button">分享給朋友</button>
+        <button class="btn ghost" id="shareLine" type="button">LINE 分享</button>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -1963,61 +1980,61 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </div>
 
-<script src="js/01-question-bank.js?v=20261220s21"></script>
-<script defer src="js/01b-question-bank-extra.js?v=20261220s21"></script>
+<script src="js/01-question-bank.js?v=20261220s22"></script>
+<script defer src="js/01b-question-bank-extra.js?v=20261220s22"></script>
 
-<script src="js/02-core-quiz.js?v=20261220s21"></script>
-<script src="js/03-pets.js?v=20261220s21"></script>
-<script src="js/04-challenge.js?v=20261220s21"></script>
-<script src="js/05-progress.js?v=20261220s21"></script>
+<script src="js/02-core-quiz.js?v=20261220s22"></script>
+<script src="js/03-pets.js?v=20261220s22"></script>
+<script src="js/04-challenge.js?v=20261220s22"></script>
+<script src="js/05-progress.js?v=20261220s22"></script>
 
-<script src="js/06-training.js?v=20261220s21"></script>
+<script src="js/06-training.js?v=20261220s22"></script>
 
-<script src="js/07-contest.js?v=20261220s21"></script>
+<script src="js/07-contest.js?v=20261220s22"></script>
 
-<script src="js/08-speak-report-admin.js?v=20261220s21"></script>
+<script src="js/08-speak-report-admin.js?v=20261220s22"></script>
 
-<script src="js/09-add-to-home.js?v=20261220s21"></script>
+<script src="js/09-add-to-home.js?v=20261220s22"></script>
 
-<script src="js/10-eye-care.js?v=20261220s21"></script>
+<script src="js/10-eye-care.js?v=20261220s22"></script>
 
-<script src="js/11-festival.js?v=20261220s21"></script>
+<script src="js/11-festival.js?v=20261220s22"></script>
 
-<script src="js/12-stats-message.js?v=20261220s21"></script>
+<script src="js/12-stats-message.js?v=20261220s22"></script>
 
 
-<script src="js/13-pet-designer.js?v=20261220s21"></script>
+<script src="js/13-pet-designer.js?v=20261220s22"></script>
 
-<script src="js/14-adventure.js?v=20261220s21"></script>
+<script src="js/14-adventure.js?v=20261220s22"></script>
 
-<script src="js/15-trial.js?v=20261220s21"></script>
-<script src="js/16-question-dedup.js?v=20261220s21"></script>
-<script src="js/17-preview.js?v=20261220s21"></script>
-<script src="js/18-parent-page.js?v=20261220s21"></script>
-<script src="js/19-festival-entry.js?v=20261220s21"></script>
-<script src="js/20-parent-plan.js?v=20261220s21"></script>
-<script src="js/21-autosave.js?v=20261220s21"></script>
-<script src="js/22-textbook-progress.js?v=20261220s21"></script>
-<script src="js/23-page-tabs.js?v=20261220s21"></script>
-<script src="js/24-layout-fit.js?v=20261220s21"></script>
-<script src="js/25-letters.js?v=20261220s21"></script>
-<script src="js/26-auto-next.js?v=20261220s21"></script>
-<script src="js/27-move-host.js?v=20261220s21"></script>
-<script src="js/28-wardrobe.js?v=20261220s21"></script>
-<script src="js/29-pet-roster.js?v=20261220s21"></script>
-<script src="js/30-stroke-data.js?v=20261220s21"></script>
-<script src="js/30-touch-classroom.js?v=20261220s21"></script>
-<script src="js/31-progress-rescue.js?v=20261220s21"></script>
-<script src="js/32-delete-account.js?v=20261220s21"></script>
-<script src="js/33-unit-worksheet.js?v=20261220s21"></script>
-<script src="js/34-version-tag.js?v=20261220s21"></script>
-<script src="js/35-similar-question.js?v=20261220s21"></script>
-<script src="js/36-kids.js?v=20261220s21"></script>
-<script src="js/37-offline.js?v=20261220s21"></script>
-<script src="js/38-backup-remind.js?v=20261220s21"></script>
-<script src="js/39-today-mission.js?v=20261220s21"></script>
-<script src="js/40-free-upgrades.js?v=20261220s21"></script>
-<script src="js/41-parent-layout.js?v=20261220s21"></script>
-<script src="js/41-parent-tidy.js?v=20261220s21"></script><script src="js/42-unit-tags.js?v=20261220s21"></script><script src="js/43-upgrades2.js?v=20261220s21"></script><script src="js/44-mastery.js?v=20261220s21"></script>
-<script src="js/44a-flash-term.js?v=20261220s21"></script>
-<script src="js/45-daily-flash.js?v=20261220s21"></script><script src="js/47-friends.js?v=20261220s21"></script><script src="js/48-announcement.js?v=20261220s21"></script><script src="js/49-boss-map.js?v=20261220s21"></script></body></html>
+<script src="js/15-trial.js?v=20261220s22"></script>
+<script src="js/16-question-dedup.js?v=20261220s22"></script>
+<script src="js/17-preview.js?v=20261220s22"></script>
+<script src="js/18-parent-page.js?v=20261220s22"></script>
+<script src="js/19-festival-entry.js?v=20261220s22"></script>
+<script src="js/20-parent-plan.js?v=20261220s22"></script>
+<script src="js/21-autosave.js?v=20261220s22"></script>
+<script src="js/22-textbook-progress.js?v=20261220s22"></script>
+<script src="js/23-page-tabs.js?v=20261220s22"></script>
+<script src="js/24-layout-fit.js?v=20261220s22"></script>
+<script src="js/25-letters.js?v=20261220s22"></script>
+<script src="js/26-auto-next.js?v=20261220s22"></script>
+<script src="js/27-move-host.js?v=20261220s22"></script>
+<script src="js/28-wardrobe.js?v=20261220s22"></script>
+<script src="js/29-pet-roster.js?v=20261220s22"></script>
+<script src="js/30-stroke-data.js?v=20261220s22"></script>
+<script src="js/30-touch-classroom.js?v=20261220s22"></script>
+<script src="js/31-progress-rescue.js?v=20261220s22"></script>
+<script src="js/32-delete-account.js?v=20261220s22"></script>
+<script src="js/33-unit-worksheet.js?v=20261220s22"></script>
+<script src="js/34-version-tag.js?v=20261220s22"></script>
+<script src="js/35-similar-question.js?v=20261220s22"></script>
+<script src="js/36-kids.js?v=20261220s22"></script>
+<script src="js/37-offline.js?v=20261220s22"></script>
+<script src="js/38-backup-remind.js?v=20261220s22"></script>
+<script src="js/39-today-mission.js?v=20261220s22"></script>
+<script src="js/40-free-upgrades.js?v=20261220s22"></script>
+<script src="js/41-parent-layout.js?v=20261220s22"></script>
+<script src="js/41-parent-tidy.js?v=20261220s22"></script><script src="js/42-unit-tags.js?v=20261220s22"></script><script src="js/43-upgrades2.js?v=20261220s22"></script><script src="js/44-mastery.js?v=20261220s22"></script>
+<script src="js/44a-flash-term.js?v=20261220s22"></script>
+<script src="js/45-daily-flash.js?v=20261220s22"></script><script src="js/47-friends.js?v=20261220s22"></script><script src="js/48-announcement.js?v=20261220s22"></script><script src="js/49-boss-map.js?v=20261220s22"></script><script src="js/50-share.js?v=20261220s22"></script></body></html>
