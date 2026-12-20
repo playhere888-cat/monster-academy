@@ -224,11 +224,49 @@ function cloudApi(path,opts){
     function(e){if(timer)clearTimeout(timer);
       throw new Error(e&&e.name==="AbortError"?"網路太慢，請再試一次":(e.message||"網路錯誤"))}).then(function(r){
     return r.json().catch(function(){return{}}).then(function(d){
-      if(!r.ok)throw new Error(d.error||("雲端回應錯誤（"+r.status+"）"));
+      if(!r.ok){var err=new Error(d.error||("雲端回應錯誤（"+r.status+"）"));err.status=r.status;err.data=d;throw err}
       return d;
     });
   });
 }
+/* ── 多裝置衝突檢查（2026-12-20）──
+   cloudAt＝這台最後一次上傳／下載時雲端那份的 updatedAt。雲端的時間跟它不同，代表別台裝置傳過新的進度：
+   自動同步暫停、提醒家長，手動上傳要先確認，不再後上傳的默默蓋掉先上傳的。 */
+function cloudTime(iso){try{return new Date(iso).toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}}
+function cloudMeta(){
+  /* ?meta=1 新版後端只回時間；舊版後端忽略參數、回整份，一樣讀得到 updatedAt */
+  return cloudApi("/api/progress?meta=1").then(function(d){return{updatedAt:d.updatedAt||null}},
+    function(e){if(e.status===404)return{updatedAt:null};throw e});
+}
+function cloudConflictOf(st,m){
+  if(!m||!m.updatedAt)return false;               /* 雲端還沒有進度 */
+  if(st.cloudAt)return m.updatedAt!==st.cloudAt;
+  /* 舊版沒記 cloudAt：雲端時間不晚於這台上次同步（容許 2 分鐘誤差）就當作是這台傳的 */
+  var t=Date.parse(m.updatedAt);
+  return !(st.lastSync&&t<=st.lastSync+120000);
+}
+function hideConflictBar(){var b=el("cloudConflictBar");if(b)b.remove()}
+function markConflict(at){
+  var st=cloudState();st.conflict=at||st.conflict||"?";cloudSaveState(st);
+  var line=el("cloudSyncStatus");
+  if(line)line.textContent="雲端有其他裝置在 "+cloudTime(st.conflict)+" 上傳的較新進度，已暫停自動同步。保留另一台的進度請按「下載進度」；要用這台的進度，請按「上傳進度」確認覆蓋。";
+  if(el("cloudConflictBar")||document.body.classList.contains("parent-page"))return;
+  var bar=document.createElement("div");bar.id="cloudConflictBar";bar.className="cloud-conflict-bar";bar.setAttribute("role","alert");
+  bar.innerHTML="<span>☁️ 雲端有另一台裝置的較新進度，已暫停自動同步。請家長到「家長專區 › 設定」選擇保留哪一份。</span><button type=\"button\" class=\"btn solid\">知道了</button>";
+  bar.querySelector("button").onclick=hideConflictBar;
+  document.body.appendChild(bar);
+}
+/* 開頁檢查一次：登入且開自動同步的裝置，雲端被別台更新過就先提醒，不等到上傳才發現 */
+function cloudStartCheck(){
+  var st=cloudState();
+  if(!st.token||!st.auto||!st.api||window.__previewMode||window.__loadFailed)return;
+  cloudMeta().then(function(m){
+    var s2=cloudState();
+    if(cloudConflictOf(s2,m))markConflict(m.updatedAt);
+    else if(s2.conflict){delete s2.conflict;cloudSaveState(s2)}
+  }).catch(function(){});
+}
+setTimeout(cloudStartCheck,4000);
 function renderCloud(){
   var host=el("cloudParentBox");
   if(!host||el("cloudSyncBox"))return;
@@ -264,6 +302,7 @@ function renderCloud(){
     "<p class=\"cloud-status\" id=\"cloudSyncStatus\" role=\"status\">"+
     (s.token?("已登入："+esc2(s.email||"")+(s.lastSync?"・上次同步 "+new Date(s.lastSync).toLocaleString("zh-TW"):"")):"尚未登入")+"</p>";
   host.appendChild(box);
+  if(s.token&&s.conflict)setTimeout(function(){markConflict(s.conflict)},0);
   function status(t){el("cloudSyncStatus").textContent=t}
   function readForm(){
     var st=cloudState();
@@ -281,6 +320,7 @@ function renderCloud(){
     cloudApi(path,{method:"POST",body:{email:st.email,password:pass}})
       .then(function(d){
         var s2=cloudState();s2.token=d.token;s2.email=d.email||st.email;
+        delete s2.cloudAt;delete s2.lastSync;delete s2.lastCode;delete s2.conflict;
         cloudSaveState(s2);el("cloudPass").value="";
         status(label==="註冊"
           ?("註冊完成！已登入："+s2.email+"。請馬上按「上傳進度」備份一次，再打開下方「自動同步」。")
@@ -302,7 +342,7 @@ function renderCloud(){
   el("cloudLogout").onclick=function(){
     var st=cloudState();
     cloudApi("/api/logout",{method:"POST"}).catch(function(){});
-    delete st.token;cloudSaveState(st);status("已登出，裝置上的進度不受影響。");
+    delete st.token;delete st.cloudAt;delete st.conflict;cloudSaveState(st);hideConflictBar();status("已登出，裝置上的進度不受影響。");
   };
   el("cloudUpload").onclick=function(){upload(true)};
   el("cloudDownload").onclick=function(){
@@ -312,7 +352,7 @@ function renderCloud(){
       if(!window.confirm("下載會用雲端進度取代這台裝置目前的進度（舊的會留備份槽），確定嗎？"))return;
       try{
         if(typeof restoreProgress==="function")restoreProgress(d.code);
-        var st=cloudState();st.lastSync=Date.now();cloudSaveState(st);
+        var st=cloudState();st.lastSync=Date.now();st.cloudAt=d.updatedAt||st.cloudAt;delete st.conflict;delete st.lastCode;cloudSaveState(st);
         status("下載完成，重新整理後就是雲端進度。");
         setTimeout(function(){location.reload()},800);
       }catch(e){status("雲端進度格式不正確，沒有覆蓋目前進度。")}
@@ -325,16 +365,29 @@ function renderCloud(){
     readForm();
     var st=cloudState();
     if(!st.token){if(manual)status("請先登入家長帳號。");return}
-    if(window.__previewMode){if(manual)status("預覽模式不上傳進度。");return}
+    if(window.__previewMode||window.__loadFailed){if(manual)status("預覽模式不上傳進度。");return}
+    if(!manual&&st.conflict)return; /* 有衝突時暫停自動同步，等家長選擇 */
     var code;
     try{code=encodeProgress()}catch(e){if(manual)status("目前還沒有可上傳的進度。");return}
     if(!manual&&st.lastCode===code)return;
     if(manual)status("上傳中…");
-    cloudApi("/api/progress",{method:"PUT",body:{code:code}})
-      .then(function(){
-        var s2=cloudState();s2.lastSync=Date.now();s2.lastCode=code;cloudSaveState(s2);
+    /* 先看雲端那份是不是這台上次同步的；別台裝置傳過新的就不直接覆蓋 */
+    cloudMeta().then(function(m){
+      if(cloudConflictOf(cloudState(),m)){
+        if(!manual){markConflict(m.updatedAt);return null}
+        if(!window.confirm("雲端有一份 "+cloudTime(m.updatedAt)+" 從其他裝置上傳的進度，比這台上次同步還新。\n\n按「確定」：用這台的進度覆蓋雲端（另一台那份會被取代）。\n按「取消」：先不上傳，想保留另一台的進度請改按「下載進度」。")){
+          status("沒有上傳。想用另一台的進度，請按「下載進度」。");return null;
+        }
+      }
+      return cloudApi("/api/progress",{method:"PUT",body:{code:code,baseUpdatedAt:m.updatedAt||null}}).then(function(d){
+        var s2=cloudState();s2.lastSync=Date.now();s2.lastCode=code;s2.cloudAt=d.updatedAt||s2.cloudAt;delete s2.conflict;cloudSaveState(s2);
+        hideConflictBar();
         if(manual)status("上傳完成，換裝置登入下載就回來。");
-      }).catch(function(e){if(manual)status("上傳失敗："+e.message)});
+      });
+    }).catch(function(e){
+      if(e.status===409){markConflict(e.data&&e.data.updatedAt);if(manual)status("剛好有其他裝置上傳了新進度，這次沒有覆蓋。請再按一次「上傳進度」或改按「下載進度」。");return}
+      if(manual)status("上傳失敗："+e.message);
+    });
   }
   window.__cloudUpload=upload;
   setInterval(function(){
@@ -429,12 +482,13 @@ function showCloudGuide(){
     el("cloudGuideOk").onclick=function(){box.remove()};
   }
   function saveLogin(d,email){
-    var st=cloudState();st.token=d.token;st.email=d.email||email;st.auto=true;cloudSaveState(st);
+    var st=cloudState();st.token=d.token;st.email=d.email||email;st.auto=true;
+    delete st.cloudAt;delete st.lastSync;delete st.lastCode;delete st.conflict;cloudSaveState(st);
   }
   function uploadNow(){
     var code=encodeProgress();
-    return cloudApi("/api/progress",{method:"PUT",body:{code:code}}).then(function(){
-      var st=cloudState();st.lastSync=Date.now();st.lastCode=code;cloudSaveState(st);
+    return cloudApi("/api/progress",{method:"PUT",body:{code:code}}).then(function(d){
+      var st=cloudState();st.lastSync=Date.now();st.lastCode=code;st.cloudAt=d.updatedAt||st.cloudAt;delete st.conflict;cloudSaveState(st);
     });
   }
   function creds(){
@@ -460,6 +514,7 @@ function showCloudGuide(){
         return cloudApi("/api/progress").then(function(p){
           if(p&&p.code&&window.confirm("雲端已有進度，要下載取代這台裝置剛建立的進度嗎？（按取消則改上傳這台的進度）")){
             restoreProgress(p.code);cloudGuideDone();
+            var s3=cloudState();s3.cloudAt=p.updatedAt||null;s3.lastSync=Date.now();delete s3.conflict;cloudSaveState(s3);
             status("下載完成，重新整理後就是雲端進度。");
             setTimeout(function(){location.reload()},800);
             return null;

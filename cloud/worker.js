@@ -290,6 +290,12 @@ async function handleLogin(request, env, origin) {
 async function handleGetProgress(request, env, origin) {
   const auth = await authenticate(request, env);
   if (!auth) return fail(origin, 401, "登入已過期，請重新登入");
+  // ?meta=1：只回更新時間，前端上傳前比對有沒有其他裝置傳過新的（不必下載整份）
+  if (new URL(request.url).searchParams.get("meta") === "1") {
+    const at = await progressUpdatedAt(env, auth.userId);
+    if (at === null) return fail(origin, 404, "雲端還沒有進度");
+    return json(origin, 200, { updatedAt: at });
+  }
   const { results } = await env.DB.prepare(
     "SELECT chunk, total_chunks, updated_at FROM progress WHERE user_id = ? ORDER BY chunk_index ASC",
   )
@@ -306,6 +312,11 @@ async function handleGetProgress(request, env, origin) {
   });
 }
 
+async function progressUpdatedAt(env, userId) {
+  const row = await env.DB.prepare("SELECT updated_at FROM progress WHERE user_id = ? LIMIT 1").bind(userId).first();
+  return row ? new Date(row.updated_at).toISOString() : null;
+}
+
 async function handlePutProgress(request, env, origin) {
   const auth = await authenticate(request, env);
   if (!auth) return fail(origin, 401, "登入已過期，請重新登入");
@@ -313,6 +324,14 @@ async function handlePutProgress(request, env, origin) {
   if (error) return fail(origin, 413, error);
   if (!validProgressCode(body.code)) {
     return fail(origin, 400, "進度格式不正確，沒有上傳");
+  }
+  // 多裝置衝突檢查：前端帶 baseUpdatedAt（上次看到的雲端時間，沒有進度時為 null），
+  // 跟現在雲端的不同就代表其他裝置傳過新的，不覆蓋。舊版前端不帶這個欄位，照舊直接覆蓋。
+  if (Object.prototype.hasOwnProperty.call(body, "baseUpdatedAt")) {
+    const cur = await progressUpdatedAt(env, auth.userId);
+    if (cur !== (body.baseUpdatedAt || null)) {
+      return json(origin, 409, { error: "其他裝置剛上傳了新進度，這次沒有覆蓋", conflict: true, updatedAt: cur });
+    }
   }
   const code = body.code;
   const chunks = [];
@@ -459,6 +478,8 @@ const FRIEND_CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // 去掉易混淆�
 const STAR_MESSAGES = 6; // 罐頭鼓勵語數量，前端對照顯示
 const MAX_FRIENDS = 30;
 const TEAM_MAX = 4;
+const FRIEND_TRIES_PER_HOUR = 10;  // 每個帳號每小時最多試 10 次好友碼（含打錯的），防止亂猜別人的碼
+const FRIEND_TRIES_PER_DAY = 30;
 const BOSS_HP = 120;
 // 魔王每週變強：120 起、每週 +20 血、8 週循環（與前端 js/49-boss-map.js 同步）
 function bossHpForWeek(weekKey) {
@@ -597,8 +618,20 @@ async function handleFriendList(request, env, origin) {
       })),
     };
   }
+  const { results: tinv } = await env.DB.prepare(
+    "SELECT i.id, t.name, p.nickname FROM team_invites i JOIN teams t ON t.id=i.team_id JOIN friend_profiles p ON p.user_id=i.from_id WHERE i.to_id=? AND i.week_key=? AND i.status='pending' ORDER BY i.created_at DESC LIMIT 10",
+  ).bind(auth.userId, weekKey).all();
+  const teamInvites = (tinv || []).map((x) => ({ id: x.id, teamName: x.name, from: x.nickname }));
+  if (team) {
+    const { results: tp } = await env.DB.prepare(
+      "SELECT p.nickname, p.code FROM team_invites i JOIN friend_profiles p ON p.user_id=i.to_id WHERE i.team_id=? AND i.status='pending'",
+    ).bind(team.id).all();
+    team.pending = (tp || []).map((x) => ({ nickname: x.nickname, code: x.code }));
+    const claimed = await env.DB.prepare("SELECT 1 AS x FROM boss_claims WHERE user_id=? AND week_key=?").bind(auth.userId, weekKey).first();
+    team.claimed = Boolean(claimed);
+  }
   return json(origin, 200, {
-    me: publicProfile(me, weekKey), friends, incoming, outgoing,
+    me: publicProfile(me, weekKey), friends, incoming, outgoing, teamInvites,
     gifts: (gifts || []).map((g) => ({ msg: g.msg_idx, from: g.nickname, code: g.code, at: g.created_at })),
     team, weekKey,
   });
@@ -612,6 +645,16 @@ async function handleFriendRequest(request, env, origin) {
   if (error) return fail(origin, 400, error);
   const code = String(body.code || "").trim().toUpperCase();
   if (!/^MON-[A-Z0-9]{4}$/.test(code)) return fail(origin, 400, "好友碼格式不對，要像 MON-8K2P 這樣");
+  const nowTry = Date.now();
+  const tries = await env.DB.prepare(
+    "SELECT SUM(CASE WHEN created_at>? THEN 1 ELSE 0 END) AS h, COUNT(*) AS d FROM friend_code_tries WHERE user_id=? AND created_at>?",
+  ).bind(nowTry - 3600000, auth.userId, nowTry - 86400000).first();
+  if (tries && (tries.h || 0) >= FRIEND_TRIES_PER_HOUR) return fail(origin, 429, "好友碼試太多次了，請 1 小時後再試");
+  if (tries && (tries.d || 0) >= FRIEND_TRIES_PER_DAY) return fail(origin, 429, "今天加好友試太多次了，明天再試");
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM friend_code_tries WHERE user_id=? AND created_at<?").bind(auth.userId, nowTry - 86400000),
+    env.DB.prepare("INSERT INTO friend_code_tries (id, user_id, created_at) VALUES (?,?,?)").bind(crypto.randomUUID(), auth.userId, nowTry),
+  ]);
   const me = await getFriendProfile(env, auth.userId);
   if (!me) return fail(origin, 400, "先開啟好同學模式產生自己的好友碼");
   if (me.enabled === 0) return fail(origin, 403, "家長已關閉好同學模式");
@@ -748,13 +791,80 @@ async function handleTeamAdd(request, env, origin) {
   if (!rel || rel.status !== "accepted") return fail(origin, 403, "只能邀請已同意的好同學");
   const cnt = await env.DB.prepare("SELECT COUNT(*) AS n FROM team_members WHERE team_id=?").bind(team.id).first();
   if (cnt && cnt.n >= TEAM_MAX) return fail(origin, 409, "隊伍最多 " + TEAM_MAX + " 人");
+  if (team.boss_hp <= 0) return fail(origin, 409, "本週魔王已經打敗了，下週再一起組隊");
   const inTeam = await env.DB.prepare(
     "SELECT t.id FROM teams t JOIN team_members m ON m.team_id=t.id WHERE m.user_id=? AND t.week_key=?",
   ).bind(target.user_id, weekKey).first();
   if (inTeam) return fail(origin, 409, "他本週已經在別的隊伍了");
-  await env.DB.prepare("INSERT INTO team_members (team_id, user_id, contributed, joined_at) VALUES (?,?,0,?)")
-    .bind(team.id, target.user_id, Date.now()).run();
-  return json(origin, 200, { ok: true });
+  // 不直接拉進隊伍：先送邀請，對方同意（/api/team/respond）才入隊
+  const pend = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM team_invites WHERE team_id=? AND status='pending'",
+  ).bind(team.id).first();
+  if (cnt && pend && cnt.n + pend.n >= TEAM_MAX) return fail(origin, 409, "隊伍加上等回覆的邀請已滿 " + TEAM_MAX + " 人");
+  const old = await env.DB.prepare("SELECT status FROM team_invites WHERE team_id=? AND to_id=?").bind(team.id, target.user_id).first();
+  if (old && old.status === "pending") return fail(origin, 409, "已經邀請了，等對方同意");
+  if (old && old.status === "declined") return fail(origin, 409, "對方這週先不加入，下週再邀吧");
+  await env.DB.prepare(
+    "INSERT INTO team_invites (id, team_id, from_id, to_id, week_key, status, created_at) VALUES (?,?,?,?,?,'pending',?)",
+  ).bind(crypto.randomUUID(), team.id, auth.userId, target.user_id, weekKey, Date.now()).run();
+  return json(origin, 200, { ok: true, invited: true, nickname: target.nickname });
+}
+async function handleTeamRespond(request, env, origin) {
+  const auth = await authenticate(request, env);
+  if (!auth) return fail(origin, 401, "登入已過期，請重新登入");
+  const { body, error } = await readJsonBody(request, MAX_AUTH_BODY);
+  if (error) return fail(origin, 400, error);
+  const weekKey = taipeiWeekKey(Date.now());
+  const inv = await env.DB.prepare("SELECT * FROM team_invites WHERE id=? AND to_id=?")
+    .bind(String(body.inviteId || ""), auth.userId).first();
+  if (!inv || inv.status !== "pending") return fail(origin, 404, "這個邀請已經不在了");
+  if (!body.accept) {
+    await env.DB.prepare("UPDATE team_invites SET status='declined' WHERE id=?").bind(inv.id).run();
+    return json(origin, 200, { ok: true, joined: false });
+  }
+  if (inv.week_key !== weekKey) {
+    await env.DB.prepare("UPDATE team_invites SET status='expired' WHERE id=?").bind(inv.id).run();
+    return fail(origin, 409, "邀請已經過期了（每週一換新隊伍）");
+  }
+  const me = await getFriendProfile(env, auth.userId);
+  if (!me || me.enabled === 0) return fail(origin, 403, "家長已關閉好同學模式");
+  const team = await env.DB.prepare("SELECT * FROM teams WHERE id=?").bind(inv.team_id).first();
+  if (!team || team.week_key !== weekKey) return fail(origin, 404, "這個隊伍已經不在了");
+  if (team.boss_hp <= 0) return fail(origin, 409, "這隊已經打敗魔王了，下週再一起組隊");
+  const [a, b] = [auth.userId, inv.from_id].sort();
+  const rel = await env.DB.prepare("SELECT status FROM friendships WHERE a_id=? AND b_id=?").bind(a, b).first();
+  if (!rel || rel.status !== "accepted") return fail(origin, 403, "你們已經不是好同學了");
+  const inTeam = await env.DB.prepare(
+    "SELECT t.id FROM teams t JOIN team_members m ON m.team_id=t.id WHERE m.user_id=? AND t.week_key=?",
+  ).bind(auth.userId, weekKey).first();
+  if (inTeam) return fail(origin, 409, "你本週已經有隊伍了，先離開原本的隊伍");
+  const cnt = await env.DB.prepare("SELECT COUNT(*) AS n FROM team_members WHERE team_id=?").bind(team.id).first();
+  if (cnt && cnt.n >= TEAM_MAX) return fail(origin, 409, "隊伍已經滿了");
+  await env.DB.batch([
+    env.DB.prepare("INSERT INTO team_members (team_id, user_id, contributed, joined_at) VALUES (?,?,0,?)")
+      .bind(team.id, auth.userId, Date.now()),
+    env.DB.prepare("UPDATE team_invites SET status='accepted' WHERE id=?").bind(inv.id),
+    // 一週只能在一隊：其他待回覆的邀請一併婉拒
+    env.DB.prepare("UPDATE team_invites SET status='declined' WHERE to_id=? AND week_key=? AND status='pending' AND id<>?")
+      .bind(auth.userId, weekKey, inv.id),
+  ]);
+  return json(origin, 200, { ok: true, joined: true, teamName: team.name });
+}
+async function handleTeamClaim(request, env, origin) {
+  const auth = await authenticate(request, env);
+  if (!auth) return fail(origin, 401, "登入已過期，請重新登入");
+  const weekKey = taipeiWeekKey(Date.now());
+  const team = await env.DB.prepare(
+    "SELECT t.*, m.contributed FROM teams t JOIN team_members m ON m.team_id=t.id WHERE m.user_id=? AND t.week_key=?",
+  ).bind(auth.userId, weekKey).first();
+  if (!team) return fail(origin, 404, "你本週還沒有隊伍");
+  if (team.boss_hp > 0) return json(origin, 200, { ok: true, granted: false, reason: "魔王還沒被打敗" });
+  if (!(team.contributed > 0)) return json(origin, 200, { ok: true, granted: false, reason: "這週沒有出手打魔王，下週一起打就能領獎勵" });
+  const done = await env.DB.prepare("SELECT 1 AS x FROM boss_claims WHERE user_id=? AND week_key=?").bind(auth.userId, weekKey).first();
+  if (done) return json(origin, 200, { ok: true, granted: false, reason: "本週獎勵已經領過了" });
+  await env.DB.prepare("INSERT OR IGNORE INTO boss_claims (user_id, week_key, team_id, created_at) VALUES (?,?,?,?)")
+    .bind(auth.userId, weekKey, team.id, Date.now()).run();
+  return json(origin, 200, { ok: true, granted: true });
 }
 
 // POST /api/team/hit { correct }：錯題闖關答對造成傷害（每人每天上限 30）
@@ -1340,7 +1450,13 @@ async function ensureSchema(env){
     env.DB.prepare("CREATE TABLE IF NOT EXISTS announcements (id TEXT PRIMARY KEY,title TEXT NOT NULL,body TEXT NOT NULL,enabled INTEGER NOT NULL DEFAULT 1,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS site_reports (id TEXT PRIMARY KEY,type TEXT NOT NULL,name TEXT NOT NULL DEFAULT '',message TEXT NOT NULL,version TEXT NOT NULL DEFAULT '',ip_hash TEXT NOT NULL DEFAULT '',created_at INTEGER NOT NULL,resolved_at INTEGER NOT NULL DEFAULT 0)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_reports_type_created ON site_reports(type,created_at)"),
-    env.DB.prepare("CREATE TABLE IF NOT EXISTS progress (user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,chunk_index INTEGER NOT NULL,total_chunks INTEGER NOT NULL,chunk TEXT NOT NULL,updated_at INTEGER NOT NULL,PRIMARY KEY (user_id, chunk_index))")
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS progress (user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,chunk_index INTEGER NOT NULL,total_chunks INTEGER NOT NULL,chunk TEXT NOT NULL,updated_at INTEGER NOT NULL,PRIMARY KEY (user_id, chunk_index))"),
+    // 2026-12-20：組隊邀請要對方同意、魔王獎勵每人每週一次、好友碼嘗試限流
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS team_invites (id TEXT PRIMARY KEY,team_id TEXT NOT NULL REFERENCES teams(id) ON DELETE CASCADE,from_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,to_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,week_key TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'pending',created_at INTEGER NOT NULL,UNIQUE(team_id,to_id))"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_team_invites_to ON team_invites(to_id,week_key,status)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS boss_claims (user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,week_key TEXT NOT NULL,team_id TEXT NOT NULL,created_at INTEGER NOT NULL,PRIMARY KEY(user_id,week_key))"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS friend_code_tries (id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,created_at INTEGER NOT NULL)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_friend_tries_user ON friend_code_tries(user_id,created_at)")
   ]);
   for (const col of ["day_key TEXT NOT NULL DEFAULT ''", "day_total INTEGER NOT NULL DEFAULT 0", "day_correct INTEGER NOT NULL DEFAULT 0"]) {
     try { await env.DB.prepare("ALTER TABLE friend_profiles ADD COLUMN " + col).run(); } catch (e) { /* 已存在 */ }
@@ -1395,6 +1511,8 @@ export default {
       if (path === "/api/team/create" && request.method === "POST") return await handleTeamCreate(request, env, origin);
       if (path === "/api/team/add" && request.method === "POST") return await handleTeamAdd(request, env, origin);
       if (path === "/api/team/hit" && request.method === "POST") return await handleTeamHit(request, env, origin);
+      if (path === "/api/team/respond" && request.method === "POST") return await handleTeamRespond(request, env, origin);
+      if (path === "/api/team/claim" && request.method === "POST") return await handleTeamClaim(request, env, origin);
       if (path === "/api/team/leave" && request.method === "POST") return await handleTeamLeave(request, env, origin);
       if (path === "/api/announcement" && request.method === "GET") return await handlePublicAnnouncement(request, env, origin);
       if (path === "/api/report" && request.method === "POST") return await handlePublicReport(request, env, origin);

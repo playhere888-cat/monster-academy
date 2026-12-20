@@ -55,6 +55,9 @@ node tools/smoke.mjs    # 操作測試，需先 npm install --no-save playwright
 - 觸控描寫筆順（`js/30-stroke-data.js`＋30 號檔）：國字筆畫外形與中線取自 hanzi-writer-data（Arphic 授權，`licenses/ARPHICPL.TXT`），「花」的艹改台灣四畫；注音、數字、英文是自繪 SVG 路徑（0–100 字框）。字框上標筆順數字（深色圓，太近會自動挪開）與每畫中線＋箭頭（`drawArrows`，頭尾相接的圓停在 88% 畫箭頭），「看筆順」`#traceOrder` 一畫一畫畫出。新增描寫字要在資料檔補筆畫，沒資料的字退回字型淡字、不顯示筆順。
 - 字卡每日 8 張（`js/45-daily-flash.js`，2026-12-20）：依學期進度，牌組＝FLASH 原 8 張（算 9 月）＋`js/44a-flash-term.js` 的 `FLASH_TERM.zh/en[年級][月]`（9–6 月，國語每月 25、英文每月 15，原創，跨年級不重複），只出到本月為止的卡，順序：本月未記住→前幾月未記住→已記住複習，7–8 月全學年；依日期種子洗牌；記住紀錄存 `ma-flash-v1`（已加入 36 號檔 `EXTRA`），也跟著進度碼 `data.flash`。依年級簡化（`body.grade-low/mid`）會藏 `.gcard ul`、`.more-info`，但複習重點頁 `#grades` 例外一律顯示。
 - 出題邏輯（`js/46-fresh-pick.js`，2026-12-20）：概念鍵（數字答案用 `mathKindOf` 題型，其他用正確答案文字），同輪同概念只出一題；看過的題目與概念記在 `ma-seen-q`（EXTRA 已加），越久沒看越優先；包裝 `preferFresh`、`buildQuiz`、`drawQuestions`、`mathQuestionUnique`；錯題複習（LS.wrong）不換。題組（`js/46b-concept-groups.js`，題目 FNV 雜湊分組，相似度 ≥0.6，2026-12-20 依 30,004 題計算）也算概念鍵：同輪不重複、跨輪小幅延後；題庫大量擴充後可重算。數學題型擴充（`js/46a-math-more.js`）：每年級 12 種推進 `MATH_MORE`，規則 unshift 到 `MATH_CODE_RULES` 最前面，所以規則要用不會吃到舊題型的中文關鍵字（小數題都加「小數加法：」等開頭）。
+- 雲端多裝置衝突（43 號檔，2026-12-20）：`ma-cloud-v1.cloudAt` 記上次同步時雲端的 `updatedAt`；上傳前 `GET /api/progress?meta=1` 比對，不同就 `markConflict`（暫停自動同步、`#cloudConflictBar` 提醒家長），手動上傳要確認；PUT 帶 `baseUpdatedAt`，後端不同回 409。登入／登出清掉 `cloudAt`。測試 `node cloud/test-sync.mjs`。
+- 進度碼補帶設定（`js/56-progress-prefs.js`）：`data.prefs={nick,zy}`（好同學暱稱 `ma-friend-nick`、注音 `ma-zhuyin`），舊進度碼沒有就不動；`ma-zhuyin` 已加入 36 號檔 EXTRA。
+- 組隊與魔王（後端 `cloud/worker.js`＋49 號檔，2026-12-20）：`/api/team/add` 只送邀請（`team_invites`），對方 `/api/team/respond` 同意才入隊（一週一隊，其他邀請自動婉拒；魔王倒了不能再拉人）；獎勵走 `/api/team/claim`（`boss_claims` 每人每週一次、要有出手），舊後端回「找不到這個功能」時退回本機記錄；好友碼 `friend_code_tries` 每小時 10 次、每天 30 次。測試 `node cloud/test-team.mjs`、`test-friends.mjs`。後端改了要部署 Worker（`cd cloud && npx wrangler deploy`）才生效。
 - 待辦建議：512×512 主畫面圖示需要原圖；語音與麥克風需真機測試。
 
 ## 共通規則（2026-12-20 補）

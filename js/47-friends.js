@@ -116,7 +116,9 @@ function syncProfile(enabled){
 }
 var state=null;
 function updateInviteBadge(){
-  var n=(state&&state.incoming)?state.incoming.length:0;
+  var fr=(state&&state.incoming)?state.incoming.length:0;
+  var tm=(state&&state.teamInvites)?state.teamInvites.length:0; /* 組隊邀請也算（2026-12-20） */
+  var n=fr+tm;
   var pill=el("petPill");
   if(pill){var pb=pill.querySelector(".invite-badge");
     if(n>0){if(!pb){pb=document.createElement("span");pb.className="invite-badge";
@@ -132,7 +134,7 @@ function updateInviteBadge(){
     b.setAttribute("aria-label","開啟好同學好友模式，有 "+n+" 個好友邀請待同意");
     if(!badge){badge=document.createElement("span");badge.className="invite-badge";badge.setAttribute("aria-hidden","true");b.appendChild(badge)}
     badge.textContent=n>9?"9+":String(n);
-    if(small)small.textContent="📩 有人想加你！點我同意";
+    if(small)small.textContent=fr?"📩 有人想加你！點我同意":"🛡️ 有人邀你組隊！到地圖魔王關同意";
   }else{
     b.classList.remove("has-invite");
     b.setAttribute("aria-label","開啟好同學好友模式");

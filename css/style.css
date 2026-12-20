@@ -3289,3 +3289,6 @@ body.grade-low #flashKinds .pill{font-size:17px;padding:10px 6px}
 .su-progress details.su-line>summary::-webkit-details-marker{display:none}
 .su-progress details.su-line>summary::after{content:" ▾";color:var(--muted);font-size:13px}
 .su-progress details.su-line[open]>summary::after{content:" ▴"}
+/* 雲端多裝置衝突提醒（43 號檔） */
+.cloud-conflict-bar{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9000;display:flex;gap:10px;align-items:center;background:#fff7e0;border:2px solid #f0b429;border-radius:16px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:15px;line-height:1.5;color:#5a4300;max-width:640px;margin:0 auto}
+.cloud-conflict-bar .btn{flex:none;min-height:44px;white-space:nowrap}

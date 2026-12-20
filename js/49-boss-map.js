@@ -18,7 +18,7 @@ function api(path,opts){
   return fetch(s.api.replace(/\/+$/,"")+path,{method:opts.method||"GET",headers:h,
     body:opts.body?JSON.stringify(opts.body):undefined}).then(function(r){
     return r.json().catch(function(){return{}}).then(function(d){
-      if(!r.ok)throw new Error(d.error||("雲端回應錯誤（"+r.status+"）"));return d})});
+      if(!r.ok){var e=new Error(d.error||("雲端回應錯誤（"+r.status+"）"));e.status=r.status;throw e}return d})});
 }
 /* 本週魔王屬性：週一換科目，血量等級同步後端（120 起、每週 +20、8 週循環） */
 var BOSS_SUBJS=["國語","數學","英文","自然","社會"];
@@ -37,14 +37,24 @@ function fragments(){
   try{return (typeof worldFragments==="function")?worldFragments():0}catch(e){return 0}
 }
 function rewardKey(){return "ma-boss-reward-"+bossInfo().week}
+/* 魔王獎勵（2026-12-20 改）：由後端記錄每人每週只能領一次、要有出手打魔王才算，
+   換裝置、清資料都不會重複領；舊版後端沒有 /api/team/claim 時退回本機記錄。 */
+var claiming=false;
+function giveReward(){
+  try{localStorage.setItem(rewardKey(),"1")}catch(e){}
+  if(typeof award==="function")award(50,30,20,"🏆 打敗本週錯題魔王・限定徽章「魔王剋星」");
+}
 function claimReward(){
-  try{
-    if(localStorage.getItem(rewardKey()))return false;
-    localStorage.setItem(rewardKey(),"1");
-  }catch(e){return false}
-  if(typeof award==="function")
-    award(50,30,20,"🏆 打敗本週錯題魔王・限定徽章「魔王剋星」");
-  return true;
+  try{if(localStorage.getItem(rewardKey()))return}catch(e){return}
+  if(claiming)return;claiming=true;
+  api("/api/team/claim",{method:"POST",body:{}}).then(function(d){
+    claiming=false;
+    if(d.granted){giveReward();msg("🏆 領到限定徽章「魔王剋星」＋20 顆星星！");setTimeout(refresh,600)}
+    else if(d.reason)msg(d.reason);
+  }).catch(function(e){
+    claiming=false;
+    if(e.status===404&&/找不到這個功能/.test(e.message))giveReward(); /* 舊版後端 */
+  });
 }
 function memberChips(t){
   return "<div style=\"display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0\">"+
@@ -58,6 +68,16 @@ function memberChips(t){
     "<div style=\"font-size:44px;line-height:1.1\">👹</div>"+
     "<div style=\"font-weight:800;color:#7a2e2e;font-size:14px\">魔王</div></div></div>";
 }
+function invitesHtml(){
+  var list=(state&&state.teamInvites)||[];if(!list.length)return "";
+  return "<div style=\"background:#fff4e5;border:2px solid #f0b429;border-radius:14px;padding:10px 12px;margin:10px 0\">"+
+    list.map(function(v){
+      return "<div style=\"margin:6px 0;line-height:1.6\"><b>"+esc(v.from)+"</b> 邀你加入「"+esc(v.teamName)+"」一起打魔王"+
+        "<div style=\"display:flex;gap:8px;margin-top:6px;flex-wrap:wrap\">"+
+        "<button type=\"button\" class=\"btn solid\" data-teamresp=\""+esc(v.id)+"\" data-acc=\"1\">好，加入</button>"+
+        "<button type=\"button\" class=\"btn ghost\" data-teamresp=\""+esc(v.id)+"\" data-acc=\"0\">這週先不要</button></div></div>";
+    }).join("")+"<p style=\"margin:4px 0 0;font-size:13px;color:#8a5a5a\">一週只能加入一隊。</p></div>";
+}
 function render(){
   var box=el("bossMapCard");if(!box)return;
   var b=bossInfo(),frag=fragments(),unlocked=frag>=NEED_FRAG;
@@ -67,7 +87,7 @@ function render(){
     "打贏全隊領限定徽章＋20 顆星星。</p>";
   if(!unlocked){
     box.innerHTML=head+"<p style=\"font-weight:800;color:#7a2e2e;margin:10px 0 0\">🔒 收集 "+
-      NEED_FRAG+" 塊星星碎片解鎖（目前 "+frag+" / "+NEED_FRAG+"），先去地點格子冒險吧！</p>"+
+      NEED_FRAG+" 塊星星碎片解鎖（目前 "+frag+" / "+NEED_FRAG+"），先去地點格子冒險吧！</p>"+invitesHtml()+
       (state&&state.team?"<p style=\"color:#7a2e2e\">你本週已在「"+esc(state.team.name)+"」隊伍裡。</p>"+
         "<button type=\"button\" class=\"btn ghost\" id=\"bossLeave\">離開隊伍</button>"+
         "<p id=\"bossMsg\" role=\"status\" style=\"min-height:24px;color:#7a2e2e\"></p>":"");
@@ -79,7 +99,7 @@ function render(){
     return;
   }
   if(!state){box.innerHTML=head+"<p style=\"margin:10px 0 0\">載入隊伍中…</p>";return}
-  var html=head;
+  var html=head+invitesHtml();
   if(!state.team){
     html+="<p style=\"line-height:1.8;color:#8a5a5a\">還沒有隊伍。建立隊伍後邀 1–3 位好同學（共 2–4 人）就能開打，"+
       "每人每天最多打 30 血。</p>"+
@@ -93,10 +113,16 @@ function render(){
       "<div style=\"font-weight:700;color:#7a2e2e\">"+(t.defeated?
         "🎉 魔王被打敗了！全隊都是英雄，下週魔王更強再來挑戰！":
         "魔王還剩 "+t.bossHp+" / "+t.bossMax+" 血")+"</div>";
-    if(t.defeated&&claimReward())
-      html+="<p style=\"font-weight:800;color:#24513a\">🏆 已領限定徽章「魔王剋星」＋20 顆星星！</p>";
-    var invitable=(state.friends||[]).filter(function(f){
-      return t.members.length<4&&!t.members.some(function(m){return m.code===f.code})});
+    var pending=t.pending||[];
+    if(t.defeated){
+      if(t.claimed)html+="<p style=\"font-weight:800;color:#24513a\">🏆 本週獎勵已領：限定徽章「魔王剋星」＋20 顆星星</p>";
+      else setTimeout(claimReward,0);
+    }
+    if(pending.length)
+      html+="<p style=\"color:#8a5a5a;margin:6px 0\">等待同意："+pending.map(function(x){return esc(x.nickname)}).join("、")+"</p>";
+    var invitable=t.defeated?[]:(state.friends||[]).filter(function(f){
+      return t.members.length+pending.length<4&&!t.members.some(function(m){return m.code===f.code})&&
+        !pending.some(function(x){return x.code===f.code})});
     if(invitable.length)
       html+="<div style=\"display:flex;gap:8px;flex-wrap:wrap;margin-top:10px\">"+
         invitable.map(function(f){
@@ -134,7 +160,14 @@ function bind(){
   document.querySelectorAll("[data-bossadd]").forEach(function(btn){
     btn.onclick=function(){api("/api/team/add",{method:"POST",
       body:{code:btn.getAttribute("data-bossadd")}})
-      .then(function(){refresh()}).catch(function(e){msg(e.message)})};});
+      .then(function(d){if(d&&d.invited)msg("已邀請 "+(d.nickname||"好同學")+"，等他按同意就會進隊伍。");refresh()})
+      .catch(function(e){msg(e.message)})};});
+  document.querySelectorAll("[data-teamresp]").forEach(function(btn){
+    btn.onclick=function(){
+      var acc=btn.getAttribute("data-acc")==="1";
+      api("/api/team/respond",{method:"POST",body:{inviteId:btn.getAttribute("data-teamresp"),accept:acc}})
+        .then(function(d){msg(d.joined?"已加入「"+(d.teamName||"隊伍")+"」，一起打魔王！":"已婉拒這次邀請。");refresh()})
+        .catch(function(e){msg(e.message);refresh()})};});
 }
 /* 打魔王：優先自己本週屬性科目的錯題，再補其他錯題，不夠用題庫補滿 10 題 */
 function bossQuestions(){

@@ -22,8 +22,8 @@
 |---|---|---|---|---|
 | POST | `/api/register` | `{ email, password }` | `201 { token, email }`（註冊完直接登入） | `400` Email 格式／密碼不到 8 字；`409` 已註冊 |
 | POST | `/api/login` | `{ email, password }` | `200 { token, email }` | `401` Email 或密碼不正確；`429` 失敗太多次鎖 15 分鐘 |
-| GET | `/api/progress` | （Bearer token） | `200 { code, updatedAt }` | `404` 雲端還沒有進度；`401` 登入過期 |
-| PUT | `/api/progress` | `{ code }` | `200 { updatedAt }` | `400` 進度格式不正確；`401` 登入過期 |
+| GET | `/api/progress` | （Bearer token）；加 `?meta=1` 只回時間 | `200 { code, updatedAt }`（meta：`{ updatedAt }`） | `404` 雲端還沒有進度；`401` 登入過期 |
+| PUT | `/api/progress` | `{ code, baseUpdatedAt? }` | `200 { updatedAt }` | `400` 進度格式不正確；`401` 登入過期；`409 { conflict, updatedAt }` 雲端時間跟 `baseUpdatedAt` 不同（其他裝置傳過新的） |
 | POST | `/api/logout` | （Bearer token） | `200 { ok: true }` | `401` 登入過期 |
 | POST | `/api/forgot-password` | `{ email }` | `200 { ok: true, mailConfigured }`（一律成功，不洩漏是否註冊） | `400` Email 格式 |
 | POST | `/api/reset-password` | `{ token, password }` | `200 { ok: true }`（所有裝置登出） | `400` 連結失效／密碼不到 8 字 |
@@ -33,8 +33,7 @@
 
 - `updatedAt` 是 ISO 8601 UTC 字串（例 `2026-12-19T12:00:00.000Z`），前端顯示時轉本地時間。
 - `code` 上限 500 萬字；後端會驗證是解得開的完整進度碼才存，壞資料不會蓋掉雲端好的那份。
-- 一個帳號存一份進度，後上傳的覆蓋先前的（last-write-wins）。
-  前端建議：下載前先比 `updatedAt`，雲端比較舊時提醒家長、不要默默蓋掉本機進度。
+- 一個帳號存一份進度。多裝置衝突檢查（2026-12-20）：前端記住上次同步時雲端的 `updatedAt`（`ma-cloud-v1` 的 `cloudAt`），上傳時帶 `baseUpdatedAt`；雲端已被其他裝置更新就回 `409`，前端暫停自動同步並請家長選「下載」或「確認覆蓋」。不帶 `baseUpdatedAt` 的舊版前端照舊後上傳覆蓋。測試：`node cloud/test-sync.mjs`。
 - session 有效 90 天；登出只失效目前這台裝置的 token。
 - CORS 只允許 `https://monster-academy.onrender.com` 與 `https://*.github.io`，
   其他網站呼叫不到（本機 `localhost` 開發也會被擋，測試請用 curl 或正式站）。
