@@ -105,8 +105,11 @@ function render(){
       '<a class="btn solid wk-line-btn" id="weeklyLine" target="_blank" rel="noopener" href="https://line.me/R/share?text='+encodeURIComponent(shareText(w))+'">'+iconSVG("arrow-right")+'分享到 LINE</a>'+
       '<button class="btn ghost" type="button" id="weeklyShare">'+iconSVG("copy")+(navigator.share?"其他分享方式":"複製文字")+'</button></div>'+
     '<p class="wk-line wk-muted wk-note" id="weeklyNote" aria-live="polite"></p>';
+  $("weeklyLine").onclick=function(){
+    try{this.href="https://line.me/R/share?text="+encodeURIComponent(shareText(demo?demoData():weekData()))}catch(e){}
+  };
   $("weeklyShare").onclick=function(){
-    var text=shareText(w),note=$("weeklyNote");
+    var text=shareText(demo?demoData():weekData()),note=$("weeklyNote");
     if(navigator.share){navigator.share({title:"怪獸學院本週學習摘要",text:text}).catch(function(){});return}
     copy(text,function(ok){note.textContent=ok?"已複製，可以貼到 LINE 或簡訊。":"複製不了，請長按下面的文字複製："+text});
   };
@@ -126,8 +129,19 @@ function place(){
   if(card.parentNode!==cat)cat.insertBefore(card,head?head.nextSibling:cat.firstChild);
 }
 place();render();
+/* 打開家長專區、切到總覽、回到畫面時重新整理數字；分享時再用最新資料組一次文字 */
+function refresh(){try{place();render()}catch(e){}}
 if(window.__openParentPage){var _open=window.__openParentPage;
-  window.__openParentPage=function(){var r=_open.apply(this,arguments);try{place();render()}catch(e){}return r}}
-document.addEventListener("visibilitychange",function(){if(!document.hidden&&document.body.classList.contains("parent-page"))render()});
+  window.__openParentPage=function(){var r=_open.apply(this,arguments);refresh();return r}}
+var wasOpen=false;
+new MutationObserver(function(){
+  var open=document.body.classList.contains("parent-page");
+  if(open&&!wasOpen)refresh();wasOpen=open;
+}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+document.addEventListener("click",function(e){
+  var t=e.target.closest?e.target.closest('[data-parent-cat="overview"],.pg-btn[data-cat="overview"]'):null;
+  if(t)setTimeout(refresh,0);
+},true);
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&document.body.classList.contains("parent-page"))refresh()});
 window.__weeklySummaryText=function(){return shareText(weekData())}; /* 測試用 */
 })();

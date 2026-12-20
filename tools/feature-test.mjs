@@ -21,7 +21,7 @@ for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
   await ctx.route(u => !u.href.startsWith(url), r => r.abort());
   const p = await ctx.newPage(); p.setDefaultTimeout(8000);
   p.on('pageerror', e => ok(`沒有程式錯誤（${w}）`, false, e.message));
-  const shot = async name => p.screenshot({ path: `shots/${w}-${name}.png` });
+  const shot = async name => p.screenshot({ path: `shots/${w}-${name}.jpg`, type: 'jpeg', quality: 55 });
   const closeAll = async () => { for (const id of ['levelupOk', 'rewardModalOk', 'a2hsOk', 'cloudGuideSkip']) await p.evaluate(id => { const e = document.getElementById(id); if (e && e.getClientRects().length) e.click(); }, id); };
   await p.addLocatorHandler(p.locator('#a2hsPanel:not(.hidden)'), () => p.evaluate(() => document.getElementById('a2hsOk').click()));
   await p.addLocatorHandler(p.locator('#cloudGuideSkip'), () => p.evaluate(() => document.getElementById('cloudGuideSkip').click()));
@@ -80,7 +80,7 @@ for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
     // 數學提示內容
     console.log('  數學提示樣本：', await p.evaluate(() => ['小明有 12 顆糖，平分給 3 人，每人幾顆？', '每盒 6 顆，4 盒共有幾顆？', '小華有 20 元，用掉 8 元，還剩多少元？', '長方形長 5 公分、寬 3 公分，周長是多少？'].map(q => window.__stuckHint.stepHint({ q, subj: '數學' }, 3)).join(' ｜ ')));
     // 本週摘要
-    await p.evaluate(() => { LS.days = {}; for (let i = 0; i < 5; i++) { const d = new Date(); d.setDate(d.getDate() - i); LS.days[dayKeyOf(d)] = 12; } });
+    await p.evaluate(() => { LS.days = {}; for (let i = 0; i < 5; i++) { const d = new Date(); d.setDate(d.getDate() - i); LS.days[dayKeyOf(d)] = 12; } for (let i = 1; i <= 9; i++) { const d = new Date(); d.setDate(d.getDate() - i); LS.days[dayKeyOf(d)] = LS.days[dayKeyOf(d)] || (i > 6 ? 8 : 0); if (!LS.days[dayKeyOf(d)]) delete LS.days[dayKeyOf(d)]; } const S = [['國語', 0.85, 20], ['數學', 0.92, 25], ['英文', 0.6, 15]]; LS.answerLog = []; S.forEach(([s, r, n]) => { for (let i = 0; i < n; i++) LS.answerLog.push({ t: Date.now() - i * 3600e3, subj: s, right: i < Math.round(n * r), q: 'x' }); }); LS.answerLog.sort((a, b) => b.t - a.t); });
     await p.click('.nav-in a[href="#parents"]'); await p.fill('#parentSetupCode', '2468'); await p.fill('#parentSetupCode2', '2468'); await p.click('#parentSetupSave');
     await p.waitForTimeout(500);
     await p.click('.pg-btn[data-cat="overview"]'); await p.waitForTimeout(300);
@@ -89,12 +89,13 @@ for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
     ok(`LINE 分享網址（${w}）`, href.startsWith('https://line.me/R/share?text=') && decodeURIComponent(href).includes('本週學習摘要'));
     console.log('  分享文字：\n' + decodeURIComponent(href.split('text=')[1]));
     await p.locator('#weeklySummary').scrollIntoViewIfNeeded();
-    await p.screenshot({ path: `shots/${w}-5-weekly.png`, fullPage: false });
-    await p.locator('#weeklySummary').screenshot({ path: `shots/${w}-6-weekly-card.png` });
+    await shot('5-weekly');
+    await p.locator('#weeklySummary').screenshot({ path: `shots/${w}-6-weekly-card.jpg`, type: 'jpeg', quality: 55 });
     ok(`家長頁沒有左右超出（${w}）`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   } catch (e) { ok(`流程中斷（寬 ${w}）`, false, e.message.split('\n').slice(0, 3).join(' ')); await shot('error'); }
   await ctx.close();
 }
 await browser.close(); server.close();
+for (const f of fs.readdirSync('shots')) { if (!/^(390|320)-/.test(f)) continue; const b = fs.readFileSync('shots/' + f).toString('base64'); for (let i = 0; i < b.length; i += 4000) console.log(`B64|${f}|${b.slice(i, i + 4000)}`); }
 if (bad.length) { console.log('\n功能測試沒過：\n- ' + [...new Set(bad)].join('\n- ')); process.exit(1); }
 console.log('功能測試全部通過');
