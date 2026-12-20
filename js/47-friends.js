@@ -68,6 +68,31 @@ function syncProfile(enabled){
   return api("/api/friends/profile",{method:"POST",body:body});
 }
 var state=null;
+function updateInviteBadge(){
+  var n=(state&&state.incoming)?state.incoming.length:0;
+  var pill=el("petPill");
+  if(pill){var pb=pill.querySelector(".invite-badge");
+    if(n>0){if(!pb){pb=document.createElement("span");pb.className="invite-badge";
+      pb.setAttribute("aria-hidden","true");pill.appendChild(pb)}
+      pb.textContent=n>9?"9+":String(n);
+      pill.setAttribute("aria-label","打開小怪獸面板，有 "+n+" 個好友邀請待同意");}
+    else{if(pb)pb.remove();pill.setAttribute("aria-label","打開小怪獸面板");}}
+  var b=el("ppFriends");if(!b)return;
+  var badge=b.querySelector(".invite-badge");
+  var small=b.querySelector("small");
+  if(n>0){
+    b.classList.add("has-invite");
+    b.setAttribute("aria-label","開啟好同學好友模式，有 "+n+" 個好友邀請待同意");
+    if(!badge){badge=document.createElement("span");badge.className="invite-badge";badge.setAttribute("aria-hidden","true");b.appendChild(badge)}
+    badge.textContent=n>9?"9+":String(n);
+    if(small)small.textContent="📩 有人想加你！點我同意";
+  }else{
+    b.classList.remove("has-invite");
+    b.setAttribute("aria-label","開啟好同學好友模式");
+    if(badge)badge.remove();
+    if(small)small.textContent="互相監督・週挑戰・送星星";
+  }
+}
 function badgeFor(rank,correct){
   if(correct>=100)return"👑 本週王者";
   if(rank===0&&correct>0)return"🥇 本週第一";
@@ -156,7 +181,7 @@ function render(){
 function msg(t){var m=el("friendMsg");if(m)m.textContent=t;else if(window.toast)toast(t)}
 function refresh(){
   return syncProfile().then(function(){return api("/api/friends")})
-    .then(function(d){state=d;render();renderParentFriends()})
+    .then(function(d){state=d;render();renderParentFriends();updateInviteBadge()})
     .catch(function(e){var b=el("friendBody");
       if(b)b.innerHTML="<p style=\"line-height:1.8\">好同學載入失敗："+esc(e.message)+
         "<br>請確認家長已登入雲端帳號，再重新打開。</p>"});
@@ -231,7 +256,7 @@ function openFriends(){
 }
 function addEntry(){
   var old=el("friendEntryBtn");if(old)old.remove();
-  if(el("ppFriends"))return;
+  if(el("ppFriends")){updateInviteBadge();return;}
   var panel=el("petPanel");if(!panel)return;
   var b=document.createElement("button");
   b.id="ppFriends";b.type="button";b.className="btn ghost";
@@ -246,6 +271,7 @@ function addEntry(){
     if(chg&&chg.parentNode===panel)panel.insertBefore(b,chg);
     else panel.appendChild(b);
   }
+  updateInviteBadge();
 }
 /* 家長控制：家長專區雲端區下方 */
 function renderParentFriends(){
@@ -279,7 +305,7 @@ function renderParentFriends(){
     var on=el("parentFriendToggle").checked;
     el("parentFriendMsg").textContent="儲存中…";
     syncProfile(on).then(function(){return api("/api/friends")})
-      .then(function(d){state=d;renderParentFriends();
+      .then(function(d){state=d;renderParentFriends();updateInviteBadge();
         var m=el("parentFriendMsg");if(m)m.textContent=on?"已開啟好同學模式。":"已關閉，別人看不到也加不了。"})
       .catch(function(e){el("parentFriendMsg").textContent="儲存失敗："+e.message});
   };
@@ -289,13 +315,16 @@ function renderParentFriends(){
       api("/api/friends/remove",{method:"POST",
         body:{friendshipId:b.getAttribute("data-parentremove")}})
         .then(function(){return api("/api/friends")})
-        .then(function(d){state=d;renderParentFriends()})
+        .then(function(d){state=d;renderParentFriends();updateInviteBadge()})
         .catch(function(e){var m=el("parentFriendMsg");if(m)m.textContent=e.message});
     };});
 }
-function init(){addEntry();renderParentFriends();
-  if(cloud().token)api("/api/friends").then(function(d){state=d;renderParentFriends()}).catch(function(){});
+function checkInvites(){
+  if(!cloud().token||window.__previewMode)return;
+  api("/api/friends").then(function(d){state=d;renderParentFriends();updateInviteBadge()}).catch(function(){});
 }
+function init(){addEntry();renderParentFriends();checkInvites();}
+setInterval(checkInvites,60000);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
 else init();
 setTimeout(init,1600);
