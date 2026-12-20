@@ -121,8 +121,10 @@ function renderBankMatrix(){
   for(var g=1;g<=6;g++){
     counts[g]={};
     subjectsOf(g).forEach(function(s){
-      var seen={},n=0;
-      ((BANK[g]&&BANK[g][s])||[]).forEach(function(q){
+      var seen={},n=0,st=window.__bankStats;
+      /* 題庫分年級載入後，用 build 預先算好的全部題數，不為了顯示數字去下載每個年級 */
+      if(st&&st.counts&&st.counts[g]&&st.counts[g][s]!==undefined)n=st.counts[g][s];
+      else ((BANK[g]&&BANK[g][s])||[]).forEach(function(q){
         if(!seen[q[0]]){seen[q[0]]=1;n++}
       });
       counts[g][s]=n;total+=n;

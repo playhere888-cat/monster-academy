@@ -55,6 +55,14 @@ for (const [w, h] of [[390, 844], [1280, 800]]) {
     await p.waitForTimeout(3300); const xp = await p.evaluate(() => petState.xp);
     await p.reload(); await p.waitForFunction(() => window.__entryReady); await p.waitForTimeout(500);
     ok('重新整理後進度還在', await p.evaluate(() => petState.xp) === xp && xp > 0, `${xp} xp`);
+    // 題庫分年級載入（2026-12-20）：有存檔時開頁就併入自己年級，不下載其他年級
+    ok('開頁就載入自己年級的題庫', await p.evaluate(() => window.__bankBoot === 3 && (window.__bankLoadedGrades || []).indexOf(3) >= 0), await p.evaluate(() => JSON.stringify(window.__bankLoadedGrades)));
+    ok('題庫只載入目前年級', await p.evaluate(() => [...performance.getEntriesByType('resource')].filter(r => /\/js\/bank\/g\d\.js/.test(r.name)).map(r => r.name.match(/g(\d)\.js/)[1]).join()) === '3',
+      await p.evaluate(() => [...performance.getEntriesByType('resource')].filter(r => /\/js\/bank\//.test(r.name)).map(r => r.name.replace(location.origin, '')).join(' ')));
+    ok('題庫總題數用全部年級計算', await p.evaluate(() => window.__bankTotal === window.__bankStats.total && window.__bankTotal > 30000), await p.evaluate(() => window.__bankTotal));
+    await p.evaluate(() => { void BANK[5]; });
+    await p.waitForFunction(() => (window.__bankLoadedGrades || []).indexOf(5) >= 0, null, { timeout: 8000 }).catch(() => {});
+    ok('讀到其他年級時才補載', await p.evaluate(() => (window.__bankLoadedGrades || []).indexOf(5) >= 0 && window.__bankTotal === window.__bankStats.total));
     ok('連續天數不歸零', await p.evaluate(() => streakDays()) === 120, await p.evaluate(() => streakDays()));
     await p.evaluate(() => document.getElementById('eyeRestNow').click()); await p.waitForTimeout(300);
     await p.reload(); await p.waitForFunction(() => window.__entryReady); await p.waitForTimeout(300);

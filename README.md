@@ -2,7 +2,7 @@
 
 國小 1–6 年級免費課業複習網站：<https://monster-academy.onrender.com/>（舊網址 <https://playhere888-cat.github.io/monster-academy/> 保留，會提示帶進度搬家）
 
-純靜態網頁，不需要編譯，推上 `main` 後由 Render 與 GitHub Pages 同時發布。
+純靜態網頁，不需要編譯。改在分支上做、開合併請求，GitHub 檢查全過再合併；推上 `main` 後檢查通過才由 Render 與 GitHub Pages 發布。
 
 > **修改前請先抓 `main` 最新版。** 這個網站已拆成多個檔案，請勿用舊的單一 `index.html`（約 1.9 MB）整份覆蓋，否則選單、進度與護眼等修正會全部消失。
 
@@ -13,6 +13,8 @@
 | `index.html` | 頁面結構、SEO 資訊、功能圖示、首屏入口程式（必須最早執行，所以留在頁內） |
 | `css/style.css` | 全站樣式 |
 | `js/01-question-bank.js` | 題庫、字卡、數學出題器 |
+| `js/01b-question-bank-extra.js` | 題庫擴充的原始檔（不直接載入，`node tools/build.mjs` 拆成 `js/bank/g1.js`～`g6.js`，依年級載入） |
+| `js/01c-question-bank-loader.js` | 題庫分年級載入程式（build 產生，勿手改） |
 | `js/02-core-quiz.js` | 共用工具、練習挑戰、字卡、速算、學習單 |
 | `js/03-pets.js` | 怪獸養成、進站建檔 |
 | `js/04-challenge.js` | 闖關、計時、每日挑戰 |
@@ -46,16 +48,19 @@
 ## 修改時注意
 
 - JS 依編號順序載入，後面的檔案會擴充前面的函式，不要調換順序。
-- 改了 CSS 或 JS，請把 `index.html` 裡的 `?v=日期` 全部換成新的，使用者才會立刻拿到新版。
+- 改完跑 `node tools/build.mjs`：版號依內容自動計算、更新紀錄與題庫分年級檔自動組好，不要手改 `?v=`。
 - 整個資料夾要一起上傳，只傳 `index.html` 會缺樣式和功能。
 
 ## 自動防護與偵錯
 
-每次推上 `main`，GitHub Actions（`.github/workflows/guard.yml`）會自動：
+合併請求與推上 `main` 時，GitHub Actions（`.github/workflows/guard.yml`）會自動：
 
 1. **健檢**（`tools/check.mjs`）：檔案、語法、版本號、元素 id。
-2. **被舊的單一檔案覆蓋時自動還原**（`tools/restore.sh`），對方的內容留在 `overwritten/日期-編號` 分支，並開一個 issue 通知。
-3. **操作測試**（`tools/smoke.mjs`）：用手機與電腦尺寸實際操作主要流程，失敗會開 issue。
+2. **被舊的單一檔案覆蓋時自動還原**（`tools/restore.sh`，只在 main），對方的內容留在 `overwritten/日期-編號` 分支，並開一個 issue 通知。
+3. **組版檢查**：忘了跑 `node tools/build.mjs` 時，main 上自動補一次提交，合併請求上算沒過。
+4. **操作測試**（`tools/smoke.mjs`）：用手機與電腦尺寸實際操作主要流程。
+5. **全部通過才發布** GitHub Pages；Render 設成 CI 檢查通過後才部署。
+6. **通知**：沒過只會有一則「網站檢查沒過」issue，之後沒過只更新內容，下一次通過自動關閉。
 
 本機檢查：`node tools/check.mjs`
 
