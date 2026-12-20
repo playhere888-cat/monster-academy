@@ -3149,3 +3149,7 @@ html.fest-on .legal .sources span{color:#cfe0d4}
 @supports (background:color-mix(in srgb,red 50%,black)){
 html.fest-on:not(.xmas) .btn.solid-o{background:color-mix(in srgb,var(--fest-b) 62%,#000)}
 }
+/* 觸控描寫：按鈕兩欄排整齊（手機不再一顆一行拉很長） */
+#trace .qactions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin-left:auto;margin-right:auto}
+#trace .qactions .btn{width:100%;justify-content:center;padding-left:8px;padding-right:8px;white-space:nowrap;margin:0}
+#traceOrder.on{background:#e0702e;border-color:#e0702e}

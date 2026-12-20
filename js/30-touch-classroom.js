@@ -13,27 +13,171 @@ var TRACE={
 var tKind="注音",tIdx=0,tDone=0,drawing=false,last=null,hasInk=false;
 var cv=$("traceCanvas");
 function traceItem(){return TRACE[tKind].items[tIdx]}
-function drawGuide(){
-  if(!cv)return;
+/* ── 筆順：國字用 hanzi-writer 資料（30-stroke-data.js），其他用自繪路徑 ── */
+var SHZ=window.__STROKE_HZ||{},SPATH=window.__STROKE_PATH||{};
+var animId=0,animating=false,measurer=null;
+function pathLen(d){
+  try{
+    if(!measurer){
+      var svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      svg.setAttribute("width","0");svg.setAttribute("height","0");
+      svg.style.cssText="position:absolute;width:0;height:0;overflow:hidden;visibility:hidden";
+      measurer=document.createElementNS("http://www.w3.org/2000/svg","path");
+      svg.appendChild(measurer);document.body.appendChild(svg);
+    }
+    measurer.setAttribute("d",d);return measurer.getTotalLength()||1;
+  }catch(e){return 100}
+}
+function polyLen(m){var L=0;for(var i=1;i<m.length;i++)L+=Math.hypot(m[i][0]-m[i-1][0],m[i][1]-m[i-1][1]);return L||1}
+var cache={};
+function strokesOf(ch){
+  if(cache[ch])return cache[ch];
+  var list=null;
+  if(SHZ[ch])list=SHZ[ch].map(function(s){
+    return {hz:true,o:new Path2D(s.o),m:s.m,clip:s.clip,len:polyLen(s.m),start:s.m[0]};
+  });
+  else if(SPATH[ch])list=SPATH[ch].map(function(d){
+    var subs=d.split(/(?=M)/).map(function(x){return x.trim()}).filter(Boolean);
+    var parts=subs.map(function(x){return {p:new Path2D(x),len:pathLen(x)}});
+    var n=d.match(/-?[\d.]+/g);
+    return {hz:false,parts:parts,whole:new Path2D(d),len:parts.reduce(function(t,x){return t+x.len},0),start:[+n[0],+n[1]]};
+  });
+  if(list)cache[ch]=list;
+  return list;
+}
+function geo(){var W=cv.width;return {off:W*0.08,k:W*0.84/100}}
+function setHz(ctx){var g=geo(),s=g.k*100/1024;ctx.setTransform(s,0,0,-s,g.off,g.off+900*s)}
+function setPath(ctx){var g=geo();ctx.setTransform(g.k,0,0,g.k,g.off,g.off)}
+function startPx(st){
+  var g=geo();
+  if(st.hz){var s=g.k*100/1024;return [g.off+st.start[0]*s,g.off+(900-st.start[1])*s]}
+  return [g.off+st.start[0]*g.k,g.off+st.start[1]*g.k];
+}
+function fillHz(ctx,st){
+  if(st.clip){ctx.save();ctx.beginPath();ctx.rect(st.clip[0],-300,st.clip[1]-st.clip[0],1500);ctx.clip();ctx.fill(st.o);ctx.restore()}
+  else ctx.fill(st.o);
+}
+/* 畫一畫的前 t（0–1）部分 */
+function drawStroke(ctx,st,t,color){
+  ctx.save();
+  if(st.hz){
+    setHz(ctx);ctx.beginPath();
+    if(st.clip){ctx.rect(st.clip[0],-300,st.clip[1]-st.clip[0],1500);ctx.clip()}
+    ctx.clip(st.o);
+    ctx.strokeStyle=color;ctx.lineWidth=170;ctx.lineCap="round";ctx.lineJoin="round";
+    ctx.setLineDash([Math.max(0.01,st.len*t),st.len+400]);
+    ctx.beginPath();ctx.moveTo(st.m[0][0],st.m[0][1]);
+    for(var i=1;i<st.m.length;i++)ctx.lineTo(st.m[i][0],st.m[i][1]);
+    ctx.stroke();
+  }else{
+    setPath(ctx);ctx.strokeStyle=color;ctx.lineWidth=9;ctx.lineCap="round";ctx.lineJoin="round";
+    var left=st.len*t;
+    st.parts.forEach(function(pt){
+      if(left<=0)return;
+      ctx.setLineDash([Math.max(0.01,Math.min(left,pt.len)),pt.len+50]);
+      ctx.stroke(pt.p);left-=pt.len;
+    });
+  }
+  ctx.restore();
+}
+function drawNumbers(ctx,list){
+  var W=cv.width,r=Math.round(W*0.026);
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);
+  var placed=[],D=r*2.15;
+  list.forEach(function(st,i){
+    var p0=startPx(st),p=p0;
+    /* 起點太近就往旁邊挪，數字不疊在一起 */
+    var cands=[[0,0]];
+    [1,1.8].forEach(function(m){[[0,-1],[-1,0],[1,0],[0,1],[-.7,-.7],[.7,-.7],[-.7,.7],[.7,.7]].forEach(function(d){cands.push([d[0]*D*m,d[1]*D*m])})});
+    for(var c=0;c<cands.length;c++){
+      var q=[p0[0]+cands[c][0],p0[1]+cands[c][1]];
+      if(q[0]<r||q[1]<r||q[0]>W-r||q[1]>W-r)continue;
+      if(placed.every(function(o){return Math.hypot(o[0]-q[0],o[1]-q[1])>=D})){p=q;break}
+    }
+    placed.push(p);
+    if(p!==p0){ctx.strokeStyle="rgba(224,112,46,.55)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();
+      ctx.beginPath();ctx.arc(p0[0],p0[1],3,0,Math.PI*2);ctx.fillStyle="rgba(224,112,46,.8)";ctx.fill()}
+    ctx.beginPath();ctx.arc(p[0],p[1],r,0,Math.PI*2);
+    ctx.fillStyle="rgba(224,112,46,.88)";ctx.fill();
+    ctx.fillStyle="#fff";ctx.font="900 "+Math.round(r*1.15)+"px system-ui,sans-serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(i+1),p[0],p[1]+1);
+  });
+  ctx.restore();
+}
+function drawBase(withNumbers){
   var ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
+  ctx.setTransform(1,0,0,1,0,0);
   ctx.clearRect(0,0,W,H);
   ctx.fillStyle="#fffdf6";ctx.fillRect(0,0,W,H);
   ctx.strokeStyle="#cfe6e2";ctx.lineWidth=2;ctx.setLineDash([8,8]);
   ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.moveTo(0,H/2);ctx.lineTo(W,H/2);ctx.stroke();
   ctx.setLineDash([]);
   ctx.strokeStyle="#e3efe9";ctx.strokeRect(W*0.08,H*0.08,W*0.84,H*0.84);
-  ctx.fillStyle="rgba(46,139,116,.16)";
-  ctx.font="900 "+Math.round(H*0.72)+"px 'DFKai-SB','BiauKai','KaiTi','標楷體',serif";
-  ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.fillText(traceItem(),W/2,H/2+4);
+  var list=strokesOf(traceItem()),guide="#d5ebe3";
+  if(list){
+    ctx.save();
+    list.forEach(function(st){
+      if(st.hz){setHz(ctx);ctx.fillStyle=guide;fillHz(ctx,st)}
+      else{setPath(ctx);ctx.strokeStyle=guide;ctx.lineWidth=9;ctx.lineCap="round";ctx.lineJoin="round";ctx.stroke(st.whole)}
+    });
+    ctx.restore();
+    if(withNumbers)drawNumbers(ctx,list);
+  }else{
+    ctx.fillStyle=guide;
+    ctx.font="900 "+Math.round(H*0.72)+"px 'DFKai-SB','BiauKai','KaiTi','標楷體',serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText(traceItem(),W/2,H/2+4);
+  }
+  return list;
+}
+function drawGuide(){
+  if(!cv)return;
+  animId++;animating=false;
+  var b=$("traceOrder");if(b)b.classList.remove("on");
+  drawBase(true);
   hasInk=false;
+}
+/* 看筆順：一畫一畫慢慢畫出來 */
+function playOrder(){
+  if(!cv)return;
+  if(animating){drawGuide();return}
+  var list=strokesOf(traceItem());if(!list)return;
+  drawGuide();
+  var my=++animId;animating=true;
+  var b=$("traceOrder");if(b)b.classList.add("on");
+  var ctx=cv.getContext("2d"),i=0,t0=0;
+  var msg=$("traceMsg");if(msg)msg.textContent="仔細看：「"+traceItem()+"」共 "+list.length+" 畫，照著數字順序寫。";
+  drawBase(false);
+  function dur(st){return Math.min(1100,Math.max(420,(st.hz?st.len/1024:st.len/100)*900))}
+  function frame(ts){
+    if(my!==animId)return;
+    if(!t0)t0=ts;
+    var st=list[i],t=Math.min(1,(ts-t0)/dur(st));
+    drawStroke(ctx,st,t,"#e0702e");
+    if(t>=1){
+      i++;t0=0;
+      if(i>=list.length){
+        setTimeout(function(){
+          if(my!==animId)return;
+          drawNumbers(ctx,list);
+          setTimeout(function(){if(my===animId){drawGuide();if(msg)msg.textContent="換你了！從 1 號開始，一畫一畫描描看。"}},1400);
+        },250);
+        return;
+      }
+      setTimeout(function(){if(my===animId)requestAnimationFrame(frame)},180);
+      return;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 }
 function traceUI(){
   var box=$("traceKinds");if(!box)return;
-  box.innerHTML=Object.keys(TRACE).map(function(k){
-    return '<button type="button" class="chip'+(k===tKind?" on":"")+'" data-trace-kind="'+k+'">'+k+'</button>';
+  box.innerHTML='<span class="lab">種類</span>'+Object.keys(TRACE).map(function(k){
+    return '<button type="button" class="pill'+(k===tKind?" on":"")+'" data-trace-kind="'+k+'">'+k+'</button>';
   }).join("");
-  $("traceNow").textContent="描寫："+traceItem()+"（"+TRACE[tKind].age+"）";
+  var sl=strokesOf(traceItem());
+  $("traceNow").textContent="描寫："+traceItem()+(sl?"・共 "+sl.length+" 畫":"")+"（"+TRACE[tKind].age+"）";
   $("traceCount").textContent="第 "+(tIdx+1)+" / "+TRACE[tKind].items.length+" 個・已完成 "+tDone+" 個 ⭐";
 }
 function traceGo(d){
@@ -50,7 +194,7 @@ if(cv){
     var r=cv.getBoundingClientRect();
     return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height};
   }
-  cv.addEventListener("pointerdown",function(e){drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId);e.preventDefault()});
+  cv.addEventListener("pointerdown",function(e){if(animating)drawGuide();drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId);e.preventDefault()});
   cv.addEventListener("pointermove",function(e){
     if(!drawing)return;
     var p=pos(e),ctx=cv.getContext("2d");
@@ -60,6 +204,7 @@ if(cv){
   });
   ["pointerup","pointercancel"].forEach(function(ev){cv.addEventListener(ev,function(){drawing=false})});
   $("traceClear").addEventListener("click",drawGuide);
+  var ob=$("traceOrder");if(ob)ob.addEventListener("click",playOrder);
   $("tracePrev").addEventListener("click",function(){traceGo(-1)});
   $("traceNext").addEventListener("click",function(){traceGo(1)});
   $("traceDone").addEventListener("click",function(){
