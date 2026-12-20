@@ -36,13 +36,33 @@ function conceptOf(q){
   return "A:"+a.replace(/\s+/g,"").toLowerCase();
 }
 window.__conceptOf=conceptOf;
+/* 同概念／同句型題組（46b 號檔，晚一步載入，第一次用到才解析） */
+var GROUP=null;
+function groupOf(q){
+  if(!GROUP){
+    if(!window.__CONCEPT_GROUP_RAW)return "";
+    GROUP={};
+    window.__CONCEPT_GROUP_RAW.split(";").forEach(function(g,i){g.split(",").forEach(function(h){GROUP[h]="G"+i})});
+  }
+  return GROUP[hash(textOf(q))]||"";
+}
+/* 一題可能同時有概念鍵和題組鍵，任一個重複就算同概念 */
+function keysOf(q){var k=[conceptOf(q)],g=groupOf(q);if(g)k.push(g);return k}
+window.__groupOf=groupOf;
+function anyUsed(used,q){return keysOf(q).some(function(k){return used[k]})}
+function useKeys(used,q){keysOf(q).forEach(function(k){used[k]=1})}
 function ageQ(q){var t=mem.q[hash(textOf(q))];return t?Date.now()-t:Infinity}
 function ageC(q){var t=mem.c[conceptOf(q)];return t?Date.now()-t:Infinity}
 function seenPenalty(q){var a=ageQ(q);return a<DAY?60:a<3*DAY?30:a<7*DAY?12:a<14*DAY?5:0}
-function conceptPenalty(q){var a=ageC(q);return a<DAY?18:a<3*DAY?8:a<7*DAY?3:0}
+function conceptPenalty(q){
+  var a=ageC(q),p=a<DAY?18:a<3*DAY?8:a<7*DAY?3:0,g=groupOf(q);
+  /* 題組跨輪只稍微延後：同組題可能有幾十題，不能整組好幾天都抽不到 */
+  if(g&&mem.c[g]){var b=Date.now()-mem.c[g];p+=b<3*3600000?8:b<DAY?3:0}
+  return p;
+}
 function mark(q){
   if(!q||!textOf(q))return;
-  var now=Date.now();mem.q[hash(textOf(q))]=now;mem.c[conceptOf(q)]=now;save();
+  var now=Date.now(),g=groupOf(q);mem.q[hash(textOf(q))]=now;mem.c[conceptOf(q)]=now;if(g)mem.c[g]=now;save();
 }
 window.__markSeenQ=mark;
 
@@ -66,7 +86,7 @@ if(typeof preferFresh==="function"){
       return {q:q,s:s};
     }).sort(function(a,b){return a.s-b.s});
     var used={},head=[],tail=[];
-    scored.forEach(function(x){var c=conceptOf(x.q);if(used[c])tail.push(x.q);else{used[c]=1;head.push(x.q)}});
+    scored.forEach(function(x){if(anyUsed(used,x.q))tail.push(x.q);else{useKeys(used,x.q);head.push(x.q)}});
     return head.concat(tail);
   };
 }
@@ -83,15 +103,15 @@ function refreshRound(qs,pool){
   qs.forEach(function(q){inRound[textOf(q)]=1});
   var cand=preferFresh(pool.filter(function(q){return !inRound[textOf(q)]})),ci=0;
   qs.forEach(function(q){
-    var c=conceptOf(q),bad=!isReview(q)&&(usedC[c]||(q.subj!=="數學"&&ageQ(q)<DAY));
+    var bad=!isReview(q)&&(anyUsed(usedC,q)||(q.subj!=="數學"&&ageQ(q)<DAY));
     if(bad){
       while(ci<cand.length){
-        var r=cand[ci++],rc=conceptOf(r);
-        if(usedC[rc]||inRound[textOf(r)]||ageQ(r)<DAY)continue;
-        if(r.subj===q.subj||!q.subj){q=finalizeBankQ(r,r.g||q.g||window.quizGrade||3);c=rc;break}
+        var r=cand[ci++];
+        if(anyUsed(usedC,r)||inRound[textOf(r)]||ageQ(r)<DAY)continue;
+        if(r.subj===q.subj||!q.subj){q=finalizeBankQ(r,r.g||q.g||window.quizGrade||3);break}
       }
     }
-    usedC[c]=1;inRound[textOf(q)]=1;out.push(q);
+    useKeys(usedC,q);inRound[textOf(q)]=1;out.push(q);
   });
   return out;
 }
