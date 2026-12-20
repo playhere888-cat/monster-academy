@@ -44,6 +44,8 @@
   document.getElementById("a2hsChip").addEventListener("click",openPanel);
   document.getElementById("a2hsClose").addEventListener("click",function(){finish(30);});
   document.getElementById("a2hsOk").addEventListener("click",function(){panel.classList.add("hidden");});
+  var panelClose=document.getElementById("a2hsPanelClose");
+  if(panelClose)panelClose.addEventListener("click",function(){panel.classList.add("hidden");});
   var openBtn=document.getElementById("a2hsOpen");
   if(openBtn)openBtn.addEventListener("click",function(){done=true;hideBar();panel.classList.remove("hidden");panel.scrollTop=0;});
   document.addEventListener("keydown",function(e){

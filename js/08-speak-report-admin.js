@@ -1001,10 +1001,14 @@ function sanitizeAdminData(data){
     .map(function(b){return{rewardId:str(b.rewardId,30),label:str(b.label,40),
       icon:str(b.icon,20)||"trophy",kind:str(b.kind,12),at:num(b.at)}});
   var sp=(data&&data.speak)||{};
-  LS.speak={total:num(sp.total),stars:num(sp.stars),done:{}};
+  LS.speak={total:num(sp.total),stars:num(sp.stars),done:{},learned:{}};
   if(sp.done&&typeof sp.done==="object")
     Object.keys(sp.done).slice(-120).forEach(function(k){
       LS.speak.done[str(k,80)]=Math.min(3,num(sp.done[k]));
+    });
+  if(sp.learned&&typeof sp.learned==="object")
+    Object.keys(sp.learned).slice(-3000).forEach(function(k){
+      LS.speak.learned[str(k,80)]=str(sp.learned[k],12);
     });
   LS.answerLog=(data&&Array.isArray(data.answerLog)?data.answerLog:[]).slice(0,200)
     .filter(function(a){return a&&typeof a.q==="string"})

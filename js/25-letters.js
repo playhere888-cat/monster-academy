@@ -147,7 +147,7 @@ document.head.appendChild(css);
 var cat=$("parentCat-letter");
 var form=null;
 if(cat){
- var box=document.createElement("div");box.className="progress-code ltr-form";box.id="letterBox";
+ var box=document.createElement("div");box.className="progress-code ltr-form";box.id="letterFormBox";
  box.innerHTML=
   '<h4>寫一封敲敲話 <span class="sub-free-badge">免費</span></h4>'+
   '<p>平常不好意思當面說的話，寫成一封信吧。孩子下次打開怪獸學院，'+h(petName())+'會跳出來通知「有信來了」。</p>'+

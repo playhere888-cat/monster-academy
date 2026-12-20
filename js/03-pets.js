@@ -895,6 +895,8 @@ $("levelupOk").addEventListener("click",function(){
   $("levelup").classList.add("hidden");window.setPetMood(petBaseMood);
 });
 $("petPill").addEventListener("click",function(){$("petPanel").classList.toggle("hidden")});
+var petPanelClose=$("petPanelClose");
+if(petPanelClose)petPanelClose.addEventListener("click",function(){$("petPanel").classList.add("hidden")});
 $("ppFeed").addEventListener("click",function(){
   if(petState.coins<10){toast("金幣不夠餵點心，先答對幾題賺金幣吧！");window.setPetMood("oops",1000);return}
   petState.coins-=10;petState.fed++;

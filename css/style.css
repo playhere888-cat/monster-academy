@@ -1646,7 +1646,10 @@ html.xmas .a2hs-bar{background:#1e5c4a}
 .a2hs-col ol{margin:0;padding-left:22px;font-weight:700;color:#3d5c63;line-height:1.9}
 .a2hs-col b{color:var(--orange-d)}
 .a2hs-note{margin:14px 0 0;font-weight:700;color:var(--muted);font-size:14.5px}
-.a2hs-panel .qactions{justify-content:center;margin-top:18px}
+.a2hs-panel .qactions{justify-content:center;margin-top:18px;position:sticky;bottom:-22px;background:var(--paper);padding:12px 0 4px}
+.a2hs-panel-x{position:absolute;top:10px;right:10px;z-index:2}
+#worldBox,.wd-back{scroll-margin-top:96px}
+.pet-panel{position:relative}.pet-panel-x{position:absolute;top:8px;right:8px;z-index:2}
 @media(max-width:640px){.a2hs-cols{grid-template-columns:1fr}
   .a2hs-track{font-size:15.5px}.a2hs-chip{padding:9px 14px}}
 @media(prefers-reduced-motion:reduce){.a2hs-track.run{animation:none;transform:none;padding-left:16px;white-space:normal}}
@@ -3126,8 +3129,6 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{f
 .mp-close:hover{background:#f2f4f3}
 @media(prefers-reduced-motion:reduce){.mission-pop.pop-in{animation:none}}
 .mascot .mission-pop p{max-width:none;margin-left:0;margin-right:0}
-/* 低年級簡化會藏 .mascot p，但任務對話框的說話與題數要顯示 */
-body.grade-low .mascot .mission-pop p{display:block}
 .mascot .mission-pop .mp-say{font-size:17px;margin:0 30px 4px 0;color:#2c4a43}
 .mascot .mission-pop .mp-what{font-size:14.5px;margin:0 0 10px;color:#6b7c78}
 @media(max-width:360px){.mascot .mission-pop .mp-say{font-size:15.5px}}

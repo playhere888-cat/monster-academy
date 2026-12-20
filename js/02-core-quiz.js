@@ -603,11 +603,14 @@ function setFlashGrade(g){
   buildPills($("flashKinds"),[{v:"chinese",t:"國語生字",ic:"subj-chinese"},{v:"english",t:"英文單字",ic:"subj-english"},{v:"idiom",t:"成語練習",ic:"subj-chinese"}],flashKind,function(k){flashKind=k;setFlashGrade(flashGrade)},true);
   resetFlash(false);
 }
+var flashSeq=0;
 function showFlash(){
   var card=flashDeck()[flashOrder[flashPos]];
   var wasFlipped=$("flashCard").classList.contains("flipped");
   $("flashCard").classList.remove("flipped");
+  var mySeq=++flashSeq;
   setTimeout(function(){
+    if(mySeq!==flashSeq)return;
     $("flashFront").textContent=card[0];
     $("flashFrontSub").textContent=flashKind==="chinese"
       ?(flashGrade===1?card[1]+"　拼拼看，這是什麼字？":"想一想：注音和詞語是什麼？")
@@ -1008,9 +1011,21 @@ function genWorksheet(){
       it.a=it.front;
     });
   }else{
-    wsItems=((FLASH[wsGrade]||{})[wsKind]||[]).map(function(c){
+    var base=((FLASH[wsGrade]||{})[wsKind]||[]).map(function(c){
       return{front:c[0],sub:c[1],back:c[2],extra:c[3]};
     });
+    var term=(window.FLASH_TERM&&FLASH_TERM[wsKind==="chinese"?"zh":"en"]&&FLASH_TERM[wsKind==="chinese"?"zh":"en"][wsGrade])||{};
+    var SEQ2=[9,10,11,12,1,2,3,4,5,6],nowM2=new Date().getMonth()+1,nowI2=SEQ2.indexOf(nowM2);
+    if(nowI2<0)nowI2=SEQ2.length-1;
+    var seenF={};base.forEach(function(it){seenF[it.front]=1});
+    SEQ2.slice(0,nowI2+1).forEach(function(m){
+      String(term[m]||"").split(";").forEach(function(x){
+        var p=x.split("|"),w=(p[0]||"").trim(),mean=(p[1]||"").trim();
+        if(!w||!mean||seenF[w])return;seenF[w]=1;
+        base.push({front:w,sub:"",back:mean,extra:""});
+      });
+    });
+    wsItems=shuffle(base).slice(0,Math.min(12,base.length));
   }
   /* 同一題/同一字在一張學習單只出現一次，答案也就不會重複 */
   var seenItem={};

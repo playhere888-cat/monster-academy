@@ -27,8 +27,14 @@ function idiomPool(g){
 }
 function genIdiom(){
   wsShowAns=false;
-  var pool=shuffle(idiomPool(wsGrade));
-  wsItems=pool.slice(0,Math.min(state.idiomCount,pool.length)).map(function(it,i){
+  var all=idiomPool(wsGrade),nowM=new Date().getMonth()+1;
+  var cur=shuffle(all.filter(function(it){return it.mon===nowM}));
+  var back=shuffle(all.filter(function(it){return it.mon!==nowM}));
+  var target=Math.min(state.idiomCount,all.length);
+  var takeCur=Math.min(cur.length,Math.ceil(target/2));
+  var pool=shuffle(cur.slice(0,takeCur).concat(back.slice(0,target-takeCur)));
+  if(pool.length<target)pool=pool.concat(cur.slice(takeCur,takeCur+(target-pool.length)));
+  wsItems=pool.slice(0,target).map(function(it,i){
     var fill=i%2===0;
     return{q:fill?it.sent:("「"+it.mean+"」是哪一個成語？____"),a:it.word,
       mean:it.mean,sent:it.sent,fill:fill,idiom:true};

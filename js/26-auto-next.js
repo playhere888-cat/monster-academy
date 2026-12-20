@@ -26,8 +26,16 @@
       var next=document.getElementById(nextId);
       if(my!==seq||!next||!fb.classList.contains("good"))return;
       if(!fb.isConnected||!next.isConnected)return;
-      /* 升級、獎勵等彈窗開著時先等它關掉 */
-      if(modalOpen()&&tries<60){timer=setTimeout(function(){go(my,tries+1)},500);return}
+      /* 已離開作答區（作答區被藏起來）就不在背景代按；等待中的按鈕本身 display:none 不能拿來判斷 */
+      var anc=fb.parentElement,leftQuiz=false;
+      while(anc&&anc!==document.body){if(anc.classList&&anc.classList.contains("hidden")){leftQuiz=true;break}anc=anc.parentElement}
+      if(leftQuiz){next.classList.remove("auto-next-wait");return}
+      /* 升級、獎勵等彈窗開著時先等它關掉；等太久就解除等待，讓孩子自己按（不要卡死） */
+      if(modalOpen()){
+        if(tries<60){timer=setTimeout(function(){go(my,tries+1)},500)}
+        else{next.classList.remove("auto-next-wait");fired=false}
+        return;
+      }
       /* 同一次答對只代按一次（避免最後一題「看結算」被一直重按、重複發獎勵） */
       fired=true;
       if(next.classList.contains("auto-next-wait"))next.classList.remove("auto-next-wait");
