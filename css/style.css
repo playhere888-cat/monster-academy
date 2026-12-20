@@ -3203,3 +3203,8 @@ body.grade-low #grades .more-info,body.grade-mid #grades .more-info{display:bloc
 #speakSelfStars .btn{font-size:16px!important;padding:10px 2px;border-radius:18px}
 #speakSelfStars .btn .st{font-size:20px;line-height:1}
 #speakSelfStars>span{font-size:17px}
+
+/* 好同學移入怪獸面板：整列方塊，與餵點心同排版（2026-12-20） */
+#petPanel .pp-actions #ppFriends{grid-column:1/-1;flex-direction:row;gap:12px;padding:12px 14px;justify-content:center;background:#eaf7ee;border:2px solid #2e9e5b;color:#1c5a50}
+#petPanel .pp-actions #ppFriends .btn-ic{font-size:28px;line-height:1}
+#petPanel .pp-actions #ppFriends small{color:#4a7a5c}

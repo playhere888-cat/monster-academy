@@ -48,37 +48,21 @@ if(typeof recordAnswer==="function"&&!window.__friendHook){
     try{var s=myStats(),k=dayKey(new Date());
       if(!s[k])s[k]={t:0,c:0};s[k].t++;if(right)s[k].c++;
       var keys=Object.keys(s).sort();while(keys.length>60)delete s[keys.shift()];
-      saveStats(s);
-      if(cloud().token&&!window.__friendSyncTimer){
-        window.__friendSyncTimer=setTimeout(function(){
-          window.__friendSyncTimer=null;syncProfile().catch(function(){});
-        },20000);
-      }}catch(e){}
+      saveStats(s);}catch(e){}
     return orig(q,right,source,grade);
   };
-}
-function todayScores(){
-  var s=myStats(),v=s[dayKey(new Date())];
-  if(v)return{total:v.t||0,correct:v.c||0};
-  var total=0,correct=0,start=new Date();start.setHours(0,0,0,0);
-  if(typeof LS!=="undefined"){
-    total=(LS.days&&LS.days[dayKey(new Date())])||0;
-    (LS.history||[]).forEach(function(h){if(h.t>=start.getTime()&&h.right)correct++});
-    if(correct>total)correct=total;
-  }
-  return{total:total,correct:correct};
 }
 function nickname(){
   try{return localStorage.getItem("ma-friend-nick")||
     ((typeof profile!=="undefined"&&profile.name)?profile.name:"小怪獸")}catch(e){return"小怪獸"}
 }
 function syncProfile(enabled){
-  var w=weekScores(),today=todayScores();
+  var w=weekScores();
   var body={nickname:nickname(),
     petName:(typeof profile!=="undefined"&&profile.pet)?profile.pet.name:"",
     grade:(typeof profile!=="undefined"&&profile.grade)||0,
     level:(typeof currentPetLevel==="function")?currentPetLevel():1,
-    weekTotal:w.total,weekCorrect:w.correct,todayTotal:today.total,todayCorrect:today.correct,
+    weekTotal:w.total,weekCorrect:w.correct,
     streak:(typeof streakDays==="function")?streakDays():0};
   if(enabled!==undefined)body.enabled=enabled;
   return api("/api/friends/profile",{method:"POST",body:body});
@@ -320,7 +304,7 @@ function startBossQuiz(){
   }
   show();
 }
-/* 入口：浮動按鈕，不動首圖版面 */
+/* 入口：怪獸面板功能方塊（2026-12-20 移入面板、移除左下浮動按鈕） */
 function openFriends(){
   var old=el("friendOverlay");if(old)old.remove();
   var d=document.createElement("div");d.id="friendOverlay";
@@ -340,15 +324,22 @@ function openFriends(){
   if(cloud().token)refresh();
 }
 function addEntry(){
-  if(el("friendEntryBtn"))return;
+  var old=el("friendEntryBtn");if(old)old.remove();
+  if(el("ppFriends"))return;
+  var panel=el("petPanel");if(!panel)return;
   var b=document.createElement("button");
-  b.id="friendEntryBtn";b.type="button";b.textContent="👥 好同學";
+  b.id="ppFriends";b.type="button";b.className="btn ghost";
   b.setAttribute("aria-label","開啟好同學好友模式");
-  b.style.cssText="position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));"+
-    "z-index:9990;background:#2e9e5b;color:#fff;border:none;border-radius:999px;"+
-    "padding:12px 18px;font-size:16px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer";
-  b.onclick=openFriends;
-  document.body.appendChild(b);
+  b.innerHTML="<span class=\"btn-ic\" aria-hidden=\"true\">👥</span>"+
+    "<span>好同學<br><small>互相監督・週挑戰・組隊</small></span>";
+  b.onclick=function(){panel.classList.add("hidden");openFriends()};
+  var grid=panel.querySelector(".pp-actions");
+  if(grid)grid.appendChild(b);
+  else{
+    var chg=el("ppChange");
+    if(chg&&chg.parentNode===panel)panel.insertBefore(b,chg);
+    else panel.appendChild(b);
+  }
 }
 /* 家長控制：家長專區雲端區下方 */
 function renderParentFriends(){
