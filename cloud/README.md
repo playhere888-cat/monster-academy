@@ -181,3 +181,19 @@ curl -X POST https://monster-academy-cloud.<你的子網域>.workers.dev/api/reg
 （120 血、每人每天最多 30 傷害）。家長可在家長專區關閉或移除好友。
 資料表由 Worker 自動建立（friend_profiles/friendships/star_gifts/teams/
 team_members/team_hits），不用手動建。本機測試：`node cloud/test-friends.mjs`。
+
+## 站長監測後台（2026-12-20）
+
+- 網址：Worker 網址加 `/admin`（正式站為
+  https://monster-academy.playhere888.workers.dev/admin ）。
+- 先設定管理員密碼 secret（至少 12 字，不要貼聊天室、不要寫進 repo）：
+  Cloudflare 後台 Workers → monster-academy → Settings → Variables and Secrets
+  → Add → 名稱 `ADMIN_PASSWORD`、類型 Secret、值填自己記得住的強密碼。
+  也可以用 `npx wrangler secret put ADMIN_PASSWORD`。
+  未設定前後台停用；設定後不用重新部署。
+- 內容：總覽（註冊、今日活躍、今日答題、題庫數）、好同學／週挑戰／組隊、
+  系統健康與未處理錯誤／留言、公告發布／下架、用戶清單（註冊、最後同步、
+  進度大小，不看答題內容）、寄密碼重設信、刪除帳號（需二次輸入 Email）。
+- 安全：登入失敗 8 次鎖來源 15 分鐘；後台 session 12 小時、只存雜湊；
+  頁面 noindex、不快取。今日答題由好同學同步（todayTotal/todayCorrect）累計，
+  只同步有登入雲端帳號的裝置。

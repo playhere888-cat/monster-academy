@@ -27,3 +27,9 @@ database_id = "22932d7b-c3f3-44c8-a962-77aff7a0cf21"
 #   npx wrangler secret put MAIL_FROM
 # 也可以在 Cloudflare 後台 Workers → monster-academy → Settings →
 # Variables and Secrets 新增同名 secret。沒設之前忘記密碼按鈕會提示設定中。
+
+# 站長監測後台（/admin）：管理員密碼只放 secret，絕不寫進這個檔案或 repo。
+#   npx wrangler secret put ADMIN_PASSWORD
+# 或 Cloudflare 後台 Workers → monster-academy → Settings →
+# Variables and Secrets 新增 ADMIN_PASSWORD（Secret 類型，至少 12 字）。
+# 未設定前後台登入會停用並提示設定；設定後不用重新部署即可登入。

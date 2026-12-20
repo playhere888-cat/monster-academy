@@ -1,6 +1,6 @@
 "use strict";
 /* ═══════════ 免費補強：錯誤自動回報＋QR 搬家 ═══════════
-   - 錯誤經既有 sendm8 留言管道回報：只送錯誤訊息、檔案位置、版本、螢幕尺寸，
+   - 錯誤經既有 sendm8 留言管道＋雲端後台回報：只送錯誤訊息、檔案位置、版本、螢幕尺寸，
      不送孩子名字、學校、進度或網址參數。同一錯誤只送一次、每天最多 3 次、間隔至少 10 分鐘。
    - QR 只帶正式站網址（進度碼太長放不進 QR）；另一台裝置掃描開站後，
      再用備份檔／進度碼搬移進度。QR 圖形為本機產生的靜態矩陣，不連外。 */
@@ -36,6 +36,10 @@ function report(msg,src){
     "螢幕："+window.innerWidth+"×"+window.innerHeight,
     "時間："+new Date(now).toLocaleString("zh-TW")].join("\n"));
   try{fetch(ENDPOINT,{method:"POST",headers:{Accept:"application/json"},body:fd,keepalive:true}).catch(function(){})}catch(e){}
+  try{fetch("https://monster-academy.playhere888.workers.dev/api/report",{method:"POST",
+    headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({type:"error",
+    name:"怪獸學院錯誤回報",version:ver,message:("錯誤："+msg+"\n位置："+clean(src||"未知")+
+    "\n螢幕："+window.innerWidth+"×"+window.innerHeight).slice(0,1000)})}).catch(function(){})}catch(e){}
 }
 window.addEventListener("error",function(e){
   if(e.target&&e.target!==window)return; /* 檔案載入失敗由首頁既有提示處理，不重複回報 */

@@ -292,6 +292,9 @@ var fd=new FormData();
 fd.append("name",$("msgName").value.trim().slice(0,20)||"怪獸學院家長");
 fd.append("message",text);
 fd.append("_subject","怪獸學院留言");
+try{fetch("https://monster-academy.playhere888.workers.dev/api/report",{method:"POST",
+headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({type:"message",
+name:$("msgName").value.trim().slice(0,20),message:text.slice(0,1000)})}).catch(function(){})}catch(e){}
 fetch(DEFAULT_MSG_ENDPOINT,{method:"POST",headers:{Accept:"application/json"},body:fd})
 .then(function(r){
 return r.text().then(function(t){

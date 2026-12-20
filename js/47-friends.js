@@ -48,21 +48,37 @@ if(typeof recordAnswer==="function"&&!window.__friendHook){
     try{var s=myStats(),k=dayKey(new Date());
       if(!s[k])s[k]={t:0,c:0};s[k].t++;if(right)s[k].c++;
       var keys=Object.keys(s).sort();while(keys.length>60)delete s[keys.shift()];
-      saveStats(s);}catch(e){}
+      saveStats(s);
+      if(cloud().token&&!window.__friendSyncTimer){
+        window.__friendSyncTimer=setTimeout(function(){
+          window.__friendSyncTimer=null;syncProfile().catch(function(){});
+        },20000);
+      }}catch(e){}
     return orig(q,right,source,grade);
   };
+}
+function todayScores(){
+  var s=myStats(),v=s[dayKey(new Date())];
+  if(v)return{total:v.t||0,correct:v.c||0};
+  var total=0,correct=0,start=new Date();start.setHours(0,0,0,0);
+  if(typeof LS!=="undefined"){
+    total=(LS.days&&LS.days[dayKey(new Date())])||0;
+    (LS.history||[]).forEach(function(h){if(h.t>=start.getTime()&&h.right)correct++});
+    if(correct>total)correct=total;
+  }
+  return{total:total,correct:correct};
 }
 function nickname(){
   try{return localStorage.getItem("ma-friend-nick")||
     ((typeof profile!=="undefined"&&profile.name)?profile.name:"小怪獸")}catch(e){return"小怪獸"}
 }
 function syncProfile(enabled){
-  var w=weekScores();
+  var w=weekScores(),today=todayScores();
   var body={nickname:nickname(),
     petName:(typeof profile!=="undefined"&&profile.pet)?profile.pet.name:"",
     grade:(typeof profile!=="undefined"&&profile.grade)||0,
     level:(typeof currentPetLevel==="function")?currentPetLevel():1,
-    weekTotal:w.total,weekCorrect:w.correct,
+    weekTotal:w.total,weekCorrect:w.correct,todayTotal:today.total,todayCorrect:today.correct,
     streak:(typeof streakDays==="function")?streakDays():0};
   if(enabled!==undefined)body.enabled=enabled;
   return api("/api/friends/profile",{method:"POST",body:body});

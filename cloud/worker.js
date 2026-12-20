@@ -10,6 +10,9 @@
 //   POST /api/forgot-password { email }                -> 200 { ok: true }（一律回成功，不洩漏是否註冊）
 //   POST /api/reset-password  { token, password }      -> 200 { ok: true }
 //   GET  /              健康檢查                        -> 200 { ok: true, service: "monster-academy-cloud" }
+//   GET  /admin         站長監測後台（ADMIN_PASSWORD secret 保護）
+//   GET  /api/announcement                              -> 目前公告
+//   POST /api/report    { type, name, message, version } -> 錯誤/留言同步進後台
 //
 // 進度碼相容：code 就是前端 encodeProgress() 產生的 "MA1." + base64 字串，
 // 原樣存、原樣回，前端拿回去直接 restoreProgress(code) 即可。
@@ -518,20 +521,23 @@ async function handleFriendProfile(request, env, origin) {
   const weekTotal = clampInt(body.weekTotal, 0, 100000);
   const weekCorrect = Math.min(weekTotal, clampInt(body.weekCorrect, 0, 100000));
   const streak = clampInt(body.streak, 0, 3650);
+  const dayKey = taipeiDayKey(now);
+  const dayTotal = clampInt(body.todayTotal, 0, 100000);
+  const dayCorrect = Math.min(dayTotal, clampInt(body.todayCorrect, 0, 100000));
   const existing = await getFriendProfile(env, auth.userId);
   if (existing) {
     const enabled = body.enabled === undefined ? existing.enabled : body.enabled ? 1 : 0;
     await env.DB.prepare(
-      "UPDATE friend_profiles SET nickname=?, pet_name=?, grade=?, level=?, week_key=?, week_total=?, week_correct=?, streak=?, enabled=?, updated_at=? WHERE user_id=?",
-    ).bind(nickname, petName, grade, level, weekKey, weekTotal, weekCorrect, streak, enabled, now, auth.userId).run();
+      "UPDATE friend_profiles SET nickname=?, pet_name=?, grade=?, level=?, week_key=?, week_total=?, week_correct=?, streak=?, enabled=?, day_key=?, day_total=?, day_correct=?, updated_at=? WHERE user_id=?",
+    ).bind(nickname, petName, grade, level, weekKey, weekTotal, weekCorrect, streak, enabled, dayKey, dayTotal, dayCorrect, now, auth.userId).run();
     return json(origin, 200, { me: publicProfile(await getFriendProfile(env, auth.userId), weekKey) });
   }
   const enabled = body.enabled === false ? 0 : 1;
   for (let tries = 0; tries < 8; tries++) {
     try {
       await env.DB.prepare(
-        "INSERT INTO friend_profiles (user_id, code, nickname, pet_name, grade, level, week_key, week_total, week_correct, streak, enabled, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
-      ).bind(auth.userId, genFriendCode(), nickname, petName, grade, level, weekKey, weekTotal, weekCorrect, streak, enabled, now, now).run();
+        "INSERT INTO friend_profiles (user_id, code, nickname, pet_name, grade, level, week_key, week_total, week_correct, streak, enabled, created_at, updated_at, day_key, day_total, day_correct) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+      ).bind(auth.userId, genFriendCode(), nickname, petName, grade, level, weekKey, weekTotal, weekCorrect, streak, enabled, now, now, dayKey, dayTotal, dayCorrect).run();
       return json(origin, 200, { me: publicProfile(await getFriendProfile(env, auth.userId), weekKey) });
     } catch (e) {
       if (!String(e && e.message).includes("UNIQUE")) throw e; // 好友碼撞號就換一組
@@ -798,6 +804,487 @@ async function handleDeleteAccount(request, env, origin) {
   await deleteUserData(env, auth.userId);
   return json(origin, 200, { ok: true, deleted: true });
 }
+
+// ── 站長監測後台（2026-12-20）──────────────────────────────────────────
+// 入口 GET /admin；API /api/admin/*。管理員密碼只讀 Cloudflare secret
+// ADMIN_PASSWORD（不寫進公開 repo）；未設定時後台停用。登入失敗依來源
+// IP 雜湊鎖定，session token 只存雜湊、12 小時有效。後台只看營運統計與
+// 帳號 metadata，不讀孩子答題內容（progress 只算大小與最後同步時間）。
+const ADMIN_SESSION_TTL_MS = 12 * 60 * 60 * 1000;
+const ADMIN_MAX_FAILED = 8;
+const QUESTION_BANK_FALLBACK = 30005;
+
+function taipeiDayStart(now) {
+  const d = new Date(now + 8 * 3600 * 1000);
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - 8 * 3600 * 1000;
+}
+async function sha256Bytes(text) {
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", encoder.encode(text)));
+}
+async function adminIpHash(request, env) {
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  return bytesToBase64(await sha256Bytes((env.SESSION_PEPPER || "") + ":admin-ip:" + ip));
+}
+async function adminAuthenticate(request, env) {
+  const header = request.headers.get("Authorization") || "";
+  const match = /^Bearer\s+(.+)$/i.exec(header.trim());
+  if (!match) return false;
+  const row = await env.DB.prepare(
+    "SELECT expires_at FROM admin_sessions WHERE token_hash = ?",
+  ).bind(await hashToken(env, "admin:" + match[1].trim())).first();
+  return Boolean(row && row.expires_at > Date.now());
+}
+async function requireAdmin(request, env, origin) {
+  if (!env.ADMIN_PASSWORD) return fail(origin, 503, "後台尚未設定管理員密碼（Cloudflare secret ADMIN_PASSWORD）");
+  if (!(await adminAuthenticate(request, env))) return fail(origin, 401, "請先登入後台");
+  return null;
+}
+async function handleAdminLogin(request, env, origin) {
+  if (!env.ADMIN_PASSWORD) return fail(origin, 503, "後台尚未設定管理員密碼（Cloudflare secret ADMIN_PASSWORD）");
+  const { body, error } = await readJsonBody(request, MAX_AUTH_BODY);
+  if (error) return fail(origin, 400, error);
+  const ipHash = await adminIpHash(request, env);
+  const now = Date.now();
+  const guard = await env.DB.prepare(
+    "SELECT failed, locked_until FROM admin_login_guard WHERE ip_hash = ?",
+  ).bind(ipHash).first();
+  if (guard && guard.locked_until > now) return fail(origin, 429, "登入失敗太多次，請 15 分鐘後再試");
+  const given = typeof body.password === "string" ? body.password : "";
+  const ok = timingSafeEqual(await sha256Bytes(given), await sha256Bytes(String(env.ADMIN_PASSWORD)));
+  if (!ok) {
+    const failed = (guard ? guard.failed || 0 : 0) + 1;
+    const locked = failed >= ADMIN_MAX_FAILED ? now + LOCK_MS : 0;
+    await env.DB.prepare(
+      "INSERT INTO admin_login_guard (ip_hash, failed, locked_until, updated_at) VALUES (?, ?, ?, ?) " +
+      "ON CONFLICT(ip_hash) DO UPDATE SET failed = excluded.failed, locked_until = excluded.locked_until, updated_at = excluded.updated_at",
+    ).bind(ipHash, locked ? 0 : failed, locked, now).run();
+    return fail(origin, 401, "管理員密碼不正確");
+  }
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM admin_login_guard WHERE ip_hash = ?").bind(ipHash),
+    env.DB.prepare("DELETE FROM admin_sessions WHERE expires_at <= ?").bind(now),
+  ]);
+  const token = bytesToBase64Url(crypto.getRandomValues(new Uint8Array(32)));
+  await env.DB.prepare(
+    "INSERT INTO admin_sessions (token_hash, created_at, expires_at, last_used_at) VALUES (?, ?, ?, ?)",
+  ).bind(await hashToken(env, "admin:" + token), now, now + ADMIN_SESSION_TTL_MS, now).run();
+  return json(origin, 200, { token, expiresAt: new Date(now + ADMIN_SESSION_TTL_MS).toISOString() });
+}
+async function handleAdminLogout(request, env, origin) {
+  const denied = await requireAdmin(request, env, origin);
+  if (denied) return denied;
+  const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
+  await env.DB.prepare("DELETE FROM admin_sessions WHERE token_hash = ?")
+    .bind(await hashToken(env, "admin:" + token)).run();
+  return json(origin, 200, { ok: true });
+}
+async function countRow(env, sql, ...args) {
+  const row = await env.DB.prepare(sql).bind(...args).first();
+  return row ? Number(row.n || 0) : 0;
+}
+async function siteMeta() {
+  try {
+    const r = await fetch(DEFAULT_SITE_URL + "/?admin-meta=" + Date.now(), {
+      headers: { "Cache-Control": "no-cache" },
+    });
+    if (!r.ok) throw new Error("site " + r.status);
+    const html = await r.text();
+    const bank = /題庫擴充[^<]*?([\d,]+)\s*題/.exec(html);
+    const ver = /\?v=([A-Za-z0-9_-]+)/.exec(html);
+    return {
+      questionBank: bank ? Number(bank[1].replace(/,/g, "")) : QUESTION_BANK_FALLBACK,
+      siteVersion: ver ? ver[1] : "未知",
+      siteOk: true,
+    };
+  } catch (e) {
+    return { questionBank: QUESTION_BANK_FALLBACK, siteVersion: "讀取失敗", siteOk: false };
+  }
+}
+async function handleAdminOverview(request, env, origin) {
+  const denied = await requireAdmin(request, env, origin);
+  if (denied) return denied;
+  const now = Date.now();
+  const dayStart = taipeiDayStart(now);
+  const dayKey = taipeiDayKey(now);
+  const weekKey = taipeiWeekKey(now);
+  const meta = await siteMeta();
+  const today = await env.DB.prepare(
+    "SELECT COALESCE(SUM(day_total),0) AS total, COALESCE(SUM(day_correct),0) AS correct " +
+    "FROM friend_profiles WHERE day_key = ?",
+  ).bind(dayKey).first();
+  const announcement = await env.DB.prepare(
+    "SELECT id, title, body, enabled, created_at, updated_at FROM announcements ORDER BY updated_at DESC LIMIT 1",
+  ).first();
+  return json(origin, 200, {
+    generatedAt: new Date(now).toISOString(),
+    overview: {
+      users: await countRow(env, "SELECT COUNT(*) AS n FROM users"),
+      newUsersToday: await countRow(env, "SELECT COUNT(*) AS n FROM users WHERE created_at >= ?", dayStart),
+      activeToday: await countRow(env,
+        "SELECT COUNT(*) AS n FROM (" +
+        "SELECT user_id FROM progress WHERE updated_at >= ? UNION " +
+        "SELECT user_id FROM friend_profiles WHERE updated_at >= ? UNION " +
+        "SELECT user_id FROM sessions WHERE created_at >= ?)",
+        dayStart, dayStart, dayStart),
+      answersToday: today ? Number(today.total || 0) : 0,
+      correctToday: today ? Number(today.correct || 0) : 0,
+      questionBank: meta.questionBank,
+      progressAccounts: await countRow(env, "SELECT COUNT(DISTINCT user_id) AS n FROM progress"),
+      progressBytes: await countRow(env, "SELECT COALESCE(SUM(LENGTH(chunk)),0) AS n FROM progress"),
+    },
+    friends: {
+      profiles: await countRow(env, "SELECT COUNT(*) AS n FROM friend_profiles"),
+      enabledProfiles: await countRow(env, "SELECT COUNT(*) AS n FROM friend_profiles WHERE enabled != 0"),
+      acceptedPairs: await countRow(env, "SELECT COUNT(*) AS n FROM friendships WHERE status = 'accepted'"),
+      pendingInvites: await countRow(env, "SELECT COUNT(*) AS n FROM friendships WHERE status = 'pending'"),
+      starsToday: await countRow(env, "SELECT COUNT(*) AS n FROM star_gifts WHERE day = ?", dayKey),
+      starsTotal: await countRow(env, "SELECT COUNT(*) AS n FROM star_gifts"),
+      teamsThisWeek: await countRow(env, "SELECT COUNT(*) AS n FROM teams WHERE week_key = ?", weekKey),
+      teamMembersThisWeek: await countRow(env,
+        "SELECT COUNT(*) AS n FROM team_members m JOIN teams t ON t.id = m.team_id WHERE t.week_key = ?", weekKey),
+      defeatedThisWeek: await countRow(env,
+        "SELECT COUNT(*) AS n FROM teams WHERE week_key = ? AND boss_hp <= 0", weekKey),
+      weeklyChallengeUsers: await countRow(env,
+        "SELECT COUNT(*) AS n FROM friend_profiles WHERE week_key = ? AND week_total > 0", weekKey),
+      weeklyAnswers: await countRow(env,
+        "SELECT COALESCE(SUM(week_total),0) AS n FROM friend_profiles WHERE week_key = ?", weekKey),
+      weeklyCorrect: await countRow(env,
+        "SELECT COALESCE(SUM(week_correct),0) AS n FROM friend_profiles WHERE week_key = ?", weekKey),
+    },
+    system: {
+      ok: true,
+      siteOk: meta.siteOk,
+      siteVersion: meta.siteVersion,
+      mailConfigured: mailConfigured(env),
+      adminConfigured: Boolean(env.ADMIN_PASSWORD),
+      unresolvedErrors: await countRow(env,
+        "SELECT COUNT(*) AS n FROM site_reports WHERE type = 'error' AND resolved_at = 0"),
+      unresolvedMessages: await countRow(env,
+        "SELECT COUNT(*) AS n FROM site_reports WHERE type = 'message' AND resolved_at = 0"),
+      errorsToday: await countRow(env,
+        "SELECT COUNT(*) AS n FROM site_reports WHERE type = 'error' AND created_at >= ?", dayStart),
+      messagesToday: await countRow(env,
+        "SELECT COUNT(*) AS n FROM site_reports WHERE type = 'message' AND created_at >= ?", dayStart),
+    },
+    announcement: announcement ? {
+      id: announcement.id, title: announcement.title, body: announcement.body,
+      enabled: announcement.enabled !== 0, updatedAt: announcement.updated_at,
+    } : null,
+  });
+}
+async function handleAdminUsers(request, env, origin, url) {
+  const denied = await requireAdmin(request, env, origin);
+  if (denied) return denied;
+  const q = String(url.searchParams.get("q") || "").trim().slice(0, 80);
+  const limit = Math.min(200, Math.max(1, Number(url.searchParams.get("limit")) || 100));
+  const where = q ? "WHERE u.email LIKE ?" : "";
+  const args = q ? ["%" + q.replace(/[%_]/g, "") + "%", limit] : [limit];
+  const { results } = await env.DB.prepare(
+    "SELECT u.id, u.email, u.created_at, u.updated_at, u.locked_until, " +
+    "(SELECT MAX(updated_at) FROM progress p WHERE p.user_id = u.id) AS last_sync_at, " +
+    "(SELECT COALESCE(SUM(LENGTH(chunk)),0) FROM progress p WHERE p.user_id = u.id) AS progress_bytes, " +
+    "(SELECT COUNT(*) FROM sessions s WHERE s.user_id = u.id AND s.expires_at > ?) AS sessions, " +
+    "f.code AS friend_code, f.nickname, f.grade, f.level, f.enabled AS friend_enabled, " +
+    "f.week_total, f.week_correct, f.day_key, f.day_total, f.day_correct, f.updated_at AS friend_updated_at " +
+    "FROM users u LEFT JOIN friend_profiles f ON f.user_id = u.id " + where +
+    " ORDER BY u.created_at DESC LIMIT ?",
+  ).bind(Date.now(), ...args).all();
+  const dayKey = taipeiDayKey(Date.now());
+  return json(origin, 200, {
+    users: (results || []).map((u) => ({
+      id: u.id, email: u.email, createdAt: u.created_at, updatedAt: u.updated_at,
+      lockedUntil: u.locked_until || 0, lastSyncAt: u.last_sync_at || null,
+      progressBytes: Number(u.progress_bytes || 0), sessions: Number(u.sessions || 0),
+      friendCode: u.friend_code || null, nickname: u.nickname || null,
+      grade: u.grade || 0, level: u.level || 0,
+      friendEnabled: u.friend_code ? u.friend_enabled !== 0 : null,
+      weekTotal: u.week_total || 0, weekCorrect: u.week_correct || 0,
+      todayTotal: u.day_key === dayKey ? u.day_total || 0 : 0,
+      todayCorrect: u.day_key === dayKey ? u.day_correct || 0 : 0,
+      friendUpdatedAt: u.friend_updated_at || null,
+    })),
+  });
+}
+async function handleAdminDeleteUser(request, env, origin) {
+  const denied = await requireAdmin(request, env, origin);
+  if (denied) return denied;
+  const { body, error } = await readJsonBody(request, MAX_AUTH_BODY);
+  if (error) return fail(origin, 400, error);
+  const email = normalizeEmail(body.email);
+  if (!email || normalizeEmail(body.confirmEmail) !== email) {
+    return fail(origin, 400, "請輸入相同 Email 兩次確認刪除");
+  }
+  const user = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first();
+  if (!user) return fail(origin, 404, "找不到這個帳號");
+  await deleteUserData(env, user.id);
+  return json(origin, 200, { ok: true, deleted: email });
+}
+async function handleAdminResetUser(request, env, origin) {
+  const denied = await requireAdmin(request, env, origin);
+  if (denied) return denied;
+  if (!mailConfigured(env)) return fail(origin, 503, "寄信服務尚未設定，無法寄重設信");
+  const { body, error } = await readJsonBody(request, MAX_AUTH_BODY);
+  if (error) return fail(origin, 400, error);
+  const email = normalizeEmail(body.email);
+  if (!email) return fail(origin, 400, "Email 格式不正確");
+  const user = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first();
+  if (!user) return fail(origin, 404, "找不到這個帳號");
+  const now = Date.now();
+  const token = bytesToBase64Url(crypto.getRandomValues(new Uint8Array(32)));
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM password_resets WHERE user_id = ? AND used_at = 0").bind(user.id),
+    env.DB.prepare(
+      "INSERT INTO password_resets (token_hash, user_id, created_at, expires_at, used_at) VALUES (?, ?, ?, ?, 0)",
+    ).bind(await hashToken(env, token), user.id, now, now + RESET_TTL_MS),
+  ]);
+  const site = String(env.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, "");
+  await sendResetEmail(env, email, site + "/?reset=" + encodeURIComponent(token));
+  return json(origin, 200, { ok: true, sentTo: email });
+}
+async function handleAdminAnnouncements(request, env, origin) {
+  const denied = await requireAdmin(request, env, origin);
+  if (denied) return denied;
+  if (request.method === "GET") {
+    const { results } = await env.DB.prepare(
+      "SELECT id, title, body, enabled, created_at, updated_at FROM announcements ORDER BY updated_at DESC LIMIT 20",
+    ).all();
+    return json(origin, 200, { announcements: results || [] });
+  }
+  const { body, error } = await readJsonBody(request, MAX_AUTH_BODY);
+  if (error) return fail(origin, 400, error);
+  const now = Date.now();
+  if (body.action === "delete") {
+    await env.DB.prepare("DELETE FROM announcements WHERE id = ?").bind(String(body.id || "")).run();
+    return json(origin, 200, { ok: true });
+  }
+  const title = cleanText(body.title, 60);
+  const text = typeof body.body === "string" ? body.body.replace(/[<>&]/g, "").trim().slice(0, 500) : "";
+  if (!title || !text) return fail(origin, 400, "公告標題和內容都要填");
+  const enabled = body.enabled === false ? 0 : 1;
+  if (body.id) {
+    const old = await env.DB.prepare("SELECT id FROM announcements WHERE id = ?").bind(String(body.id)).first();
+    if (!old) return fail(origin, 404, "找不到這則公告");
+    await env.DB.prepare(
+      "UPDATE announcements SET title = ?, body = ?, enabled = ?, updated_at = ? WHERE id = ?",
+    ).bind(title, text, enabled, now, String(body.id)).run();
+    return json(origin, 200, { ok: true, id: String(body.id) });
+  }
+  const id = crypto.randomUUID();
+  await env.DB.prepare(
+    "INSERT INTO announcements (id, title, body, enabled, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)",
+  ).bind(id, title, text, enabled, now, now).run();
+  return json(origin, 201, { ok: true, id });
+}
+async function handlePublicAnnouncement(request, env, origin) {
+  const row = await env.DB.prepare(
+    "SELECT id, title, body, updated_at FROM announcements WHERE enabled != 0 ORDER BY updated_at DESC LIMIT 1",
+  ).first();
+  return json(origin, 200, {
+    announcement: row ? { id: row.id, title: row.title, body: row.body, updatedAt: row.updated_at } : null,
+  });
+}
+async function handlePublicReport(request, env, origin) {
+  const { body, error } = await readJsonBody(request, MAX_AUTH_BODY);
+  if (error) return fail(origin, 400, error);
+  const type = body.type === "error" ? "error" : body.type === "message" ? "message" : null;
+  if (!type) return fail(origin, 400, "回報類型不正確");
+  const message = typeof body.message === "string"
+    ? body.message.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[信箱]").trim().slice(0, 1000) : "";
+  if (!message) return fail(origin, 400, "內容不能空白");
+  const name = cleanText(body.name, 30);
+  const version = cleanText(body.version, 40);
+  const ipHash = await adminIpHash(request, env);
+  const now = Date.now();
+  const recent = await countRow(env,
+    "SELECT COUNT(*) AS n FROM site_reports WHERE ip_hash = ? AND created_at > ?",
+    ipHash, now - 60 * 60 * 1000);
+  if (recent >= 20) return fail(origin, 429, "送出太頻繁，請稍後再試");
+  await env.DB.prepare(
+    "INSERT INTO site_reports (id, type, name, message, version, ip_hash, created_at, resolved_at) VALUES (?, ?, ?, ?, ?, ?, ?, 0)",
+  ).bind(crypto.randomUUID(), type, name, message, version, ipHash, now).run();
+  return json(origin, 201, { ok: true });
+}
+async function handleAdminReports(request, env, origin, url) {
+  const denied = await requireAdmin(request, env, origin);
+  if (denied) return denied;
+  if (request.method === "POST") {
+    const { body, error } = await readJsonBody(request, MAX_AUTH_BODY);
+    if (error) return fail(origin, 400, error);
+    await env.DB.prepare("UPDATE site_reports SET resolved_at = ? WHERE id = ?")
+      .bind(body.resolved === false ? 0 : Date.now(), String(body.id || "")).run();
+    return json(origin, 200, { ok: true });
+  }
+  const type = url.searchParams.get("type");
+  const where = type === "error" || type === "message" ? "WHERE type = ?" : "";
+  const args = where ? [type] : [];
+  const { results } = await env.DB.prepare(
+    "SELECT id, type, name, message, version, created_at, resolved_at FROM site_reports " +
+    where + " ORDER BY created_at DESC LIMIT 100",
+  ).bind(...args).all();
+  return json(origin, 200, { reports: results || [] });
+}
+function adminPage() {
+  const html = `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>怪獸學院監測後台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:#f3f7f4;color:#173f2c}
+.wrap{max-width:1180px;margin:auto;padding:20px}h1{margin:4px 0 4px;font-size:30px}h2{margin:0 0 14px;font-size:21px}
+.sub{color:#5d7a68;margin:0 0 18px}.card{background:#fff;border:1px solid #d9e8dd;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(30,80,50,.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}.kpi{background:#eef8f0;border-radius:14px;padding:15px}
+.kpi b{display:block;font-size:30px;line-height:1.15}.kpi span{color:#52705e;font-weight:700}
+input,textarea,select{width:100%;padding:12px;border:1px solid #bcd8c3;border-radius:12px;font:inherit;background:#fff}
+button{border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer;background:#2e9e5b;color:#fff}
+button.ghost{background:#eef8f0;color:#24513a}button.danger{background:#c0392b}button:disabled{opacity:.55}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row>button{flex:0 0 auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px;border-bottom:1px solid #e3eee5;text-align:left;vertical-align:top}
+.scroll{overflow:auto}.msg{min-height:26px;font-weight:700}.muted{color:#637d6d}.hide{display:none!important}
+.pill{display:inline-block;background:#e8f5eb;border-radius:999px;padding:3px 9px;font-weight:700}.bad{background:#fdecec;color:#8b2727}
+@media(max-width:640px){.wrap{padding:13px}h1{font-size:25px}.kpi b{font-size:25px}}
+</style></head><body><main class="wrap">
+<h1>怪獸學院監測後台</h1><p class="sub">站長專用・不公開・只看營運統計，不看孩子答題內容</p>
+<section id="loginCard" class="card"><h2>管理員登入</h2>
+<p class="muted">密碼是 Cloudflare Worker 的 secret <b>ADMIN_PASSWORD</b>，不會寫進公開程式碼。</p>
+<div class="row"><input id="pw" type="password" autocomplete="current-password" placeholder="輸入管理員密碼">
+<button id="loginBtn">登入後台</button></div><p id="loginMsg" class="msg"></p></section>
+<div id="dash" class="hide">
+<div class="row"><p id="updated" class="muted" style="margin:0"></p><button id="refreshBtn" class="ghost">重新整理</button>
+<button id="logoutBtn" class="ghost">登出</button></div><p id="dashMsg" class="msg"></p>
+<section class="card"><h2>總覽</h2><div id="overview" class="grid"></div></section>
+<section class="card"><h2>好同學與週挑戰</h2><div id="friends" class="grid"></div></section>
+<section class="card"><h2>系統健康</h2><div id="system" class="grid"></div>
+<p class="muted">錯誤與留言由網站同步寫入雲端後台；原本 sendm8 信箱通知照常保留。</p></section>
+<section class="card"><h2>公告發布</h2>
+<input id="annTitle" maxlength="60" placeholder="公告標題">
+<textarea id="annBody" maxlength="500" rows="3" placeholder="公告內容（會顯示在網站首頁上方，可關閉）" style="margin-top:10px"></textarea>
+<label class="row" style="justify-content:flex-start;margin:10px 0"><input id="annEnabled" type="checkbox" checked style="width:auto;flex:0"> 立即顯示</label>
+<div class="row"><button id="annSave">發布／更新公告</button><button id="annOff" class="ghost">下架目前公告</button></div>
+<p id="annMsg" class="msg"></p><div id="annList"></div></section>
+<section class="card"><h2>用戶清單</h2><div class="row">
+<input id="userQ" placeholder="搜尋 Email"><button id="userSearch" class="ghost">搜尋</button></div>
+<p class="muted">只顯示註冊、最後同步、進度大小與好同學暱稱；不顯示進度內容或錯題。</p>
+<div class="scroll"><table><thead><tr><th>Email／暱稱</th><th>註冊</th><th>最後同步</th><th>進度大小</th>
+<th>今日／本週</th><th>管理</th></tr></thead><tbody id="users"></tbody></table></div></section>
+<section class="card"><h2>錯誤與留言</h2><div class="row">
+<select id="reportType"><option value="">全部</option><option value="error">程式錯誤</option><option value="message">家長留言</option></select>
+<button id="reportLoad" class="ghost">載入</button></div><div id="reports"></div></section>
+</div></main><script>
+var token=sessionStorage.getItem("ma-admin-token")||"";
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(n){return Number(n||0).toLocaleString("zh-TW")}
+function time(v){return v?new Date(v).toLocaleString("zh-TW",{hour12:false}):"—"}
+function bytes(n){n=Number(n||0);if(n<1024)return n+" B";if(n<1048576)return(n/1024).toFixed(1)+" KB";return(n/1048576).toFixed(2)+" MB"}
+function api(path,opts){opts=opts||{};var h={"Content-Type":"application/json"};if(token)h.Authorization="Bearer "+token;
+return fetch(path,{method:opts.method||"GET",headers:h,body:opts.body?JSON.stringify(opts.body):undefined})
+.then(function(r){return r.json().catch(function(){return{}}).then(function(d){
+if(!r.ok)throw new Error(d.error||("錯誤 "+r.status));return d})})}
+function kpi(label,value){return '<div class="kpi"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>'}
+function showDash(on){$("loginCard").classList.toggle("hide",on);$("dash").classList.toggle("hide",!on)}
+var currentAnnouncement=null;
+function load(){
+if(!token){showDash(false);return}
+$("dashMsg").textContent="載入中…";
+return api("/api/admin/overview").then(function(d){
+showDash(true);$("dashMsg").textContent="";
+$("updated").textContent="更新時間："+time(d.generatedAt);
+var o=d.overview,f=d.friends,s=d.system;
+$("overview").innerHTML=kpi("註冊帳號",fmt(o.users))+kpi("今日新註冊",fmt(o.newUsersToday))+
+kpi("今日活躍帳號",fmt(o.activeToday))+kpi("今日答題",fmt(o.answersToday))+
+kpi("今日答對",fmt(o.correctToday))+kpi("題庫題數",fmt(o.questionBank))+
+kpi("有雲端進度",fmt(o.progressAccounts))+kpi("雲端進度總大小",bytes(o.progressBytes));
+$("friends").innerHTML=kpi("好同學檔案",fmt(f.profiles))+kpi("已開啟模式",fmt(f.enabledProfiles))+
+kpi("好友對數",fmt(f.acceptedPairs))+kpi("待同意邀請",fmt(f.pendingInvites))+
+kpi("週挑戰參與",fmt(f.weeklyChallengeUsers))+kpi("本週答題",fmt(f.weeklyAnswers))+
+kpi("本週答對",fmt(f.weeklyCorrect))+kpi("今日送星星",fmt(f.starsToday))+
+kpi("本週隊伍",fmt(f.teamsThisWeek))+kpi("組隊人數",fmt(f.teamMembersThisWeek))+
+kpi("本週打敗魔王",fmt(f.defeatedThisWeek));
+$("system").innerHTML=kpi("雲端後端",s.ok?"正常":"異常")+kpi("正式站",s.siteOk?"正常":"讀取失敗")+
+kpi("網站版本",s.siteVersion)+kpi("寄信設定",s.mailConfigured?"已設定":"未設定")+
+kpi("未處理錯誤",fmt(s.unresolvedErrors))+kpi("未處理留言",fmt(s.unresolvedMessages))+
+kpi("今日錯誤",fmt(s.errorsToday))+kpi("今日留言",fmt(s.messagesToday));
+currentAnnouncement=d.announcement;
+if(currentAnnouncement){$("annTitle").value=currentAnnouncement.title;$("annBody").value=currentAnnouncement.body;
+$("annEnabled").checked=!!currentAnnouncement.enabled;
+$("annList").innerHTML='<p>目前公告：<span class="pill'+(currentAnnouncement.enabled?"":" bad")+'">'+
+(currentAnnouncement.enabled?"顯示中":"已下架")+'</span> '+esc(currentAnnouncement.title)+'・'+time(currentAnnouncement.updatedAt)+'</p>'}
+else $("annList").innerHTML='<p class="muted">目前沒有公告。</p>';
+return Promise.all([loadUsers(),loadReports()]);
+}).catch(function(e){token="";sessionStorage.removeItem("ma-admin-token");showDash(false);
+$("loginMsg").textContent=e.message});
+}
+function loadUsers(){
+var q=encodeURIComponent($("userQ").value.trim());
+return api("/api/admin/users?limit=100&q="+q).then(function(d){
+$("users").innerHTML=d.users.map(function(u){
+return "<tr><td><b>"+esc(u.email)+"</b><br>"+esc(u.nickname||"未設暱稱")+
+(u.friendCode?"・"+esc(u.friendCode):"")+(u.grade?"・"+u.grade+"年級":"")+
+(u.level?"・Lv."+u.level:"")+"</td><td>"+time(u.createdAt)+"</td><td>"+time(u.lastSyncAt)+
+"<br><span class=muted>登入裝置 "+u.sessions+"</span></td><td>"+bytes(u.progressBytes)+"</td><td>今日 "+
+fmt(u.todayTotal)+" 題／答對 "+fmt(u.todayCorrect)+"<br>本週 "+fmt(u.weekTotal)+"／"+fmt(u.weekCorrect)+
+'</td><td><div class="row"><button class="ghost" data-reset="'+esc(u.email)+'">寄重設密碼信</button>'+
+'<button class="danger" data-del="'+esc(u.email)+'">刪除帳號</button></div></td></tr>'}).join("")||
+'<tr><td colspan="6">沒有符合的帳號。</td></tr>';
+document.querySelectorAll("[data-reset]").forEach(function(b){b.onclick=function(){
+if(!confirm("寄密碼重設信給 "+b.dataset.reset+"？"))return;b.disabled=true;
+api("/api/admin/users/reset-password",{method:"POST",body:{email:b.dataset.reset}})
+.then(function(){alert("重設信已寄出，1 小時內有效。")}).catch(function(e){alert(e.message)})
+.then(function(){b.disabled=false})}});
+document.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){
+var email=b.dataset.del;var again=prompt("刪除後帳號、雲端進度與好友資料都不能復原。請再輸入一次 Email 確認：");
+if(!again)return;b.disabled=true;
+api("/api/admin/users/delete",{method:"POST",body:{email:email,confirmEmail:again}})
+.then(function(){alert("帳號已刪除。");return load()}).catch(function(e){alert(e.message)})
+.then(function(){b.disabled=false})}});
+});
+}
+function loadReports(){
+var t=$("reportType").value;
+return api("/api/admin/reports"+(t?"?type="+encodeURIComponent(t):"")).then(function(d){
+$("reports").innerHTML=d.reports.map(function(r){
+return '<div class="card" style="box-shadow:none"><div class="row"><b>'+
+(r.type==="error"?"程式錯誤":"家長留言")+"・"+esc(r.name||"未填名字")+'</b><span class="muted">'+time(r.created_at)+
+(r.version?"・版本 "+esc(r.version):"")+'</span><span class="pill'+(r.resolved_at?"":" bad")+'">'+
+(r.resolved_at?"已處理":"未處理")+'</span></div><p style="white-space:pre-wrap;line-height:1.7">'+esc(r.message)+
+'</p><button class="ghost" data-resolve="'+esc(r.id)+'" data-on="'+(r.resolved_at?"0":"1")+'">'+
+(r.resolved_at?"改回未處理":"標記已處理")+"</button></div>"}).join("")||'<p class="muted">目前沒有紀錄。</p>';
+document.querySelectorAll("[data-resolve]").forEach(function(b){b.onclick=function(){
+api("/api/admin/reports",{method:"POST",body:{id:b.dataset.resolve,resolved:b.dataset.on==="1"}})
+.then(load).catch(function(e){alert(e.message)})}});
+});
+}
+$("loginBtn").onclick=function(){var b=$("loginBtn");b.disabled=true;$("loginMsg").textContent="登入中…";
+api("/api/admin/login",{method:"POST",body:{password:$("pw").value}}).then(function(d){
+token=d.token;sessionStorage.setItem("ma-admin-token",token);$("pw").value="";$("loginMsg").textContent="";return load();
+}).catch(function(e){$("loginMsg").textContent=e.message}).then(function(){b.disabled=false})};
+$("pw").addEventListener("keydown",function(e){if(e.key==="Enter")$("loginBtn").click()});
+$("refreshBtn").onclick=load;
+$("logoutBtn").onclick=function(){api("/api/admin/logout",{method:"POST",body:{}}).catch(function(){})
+.then(function(){token="";sessionStorage.removeItem("ma-admin-token");showDash(false)})};
+$("userSearch").onclick=loadUsers;$("reportLoad").onclick=loadReports;
+$("annSave").onclick=function(){var b=$("annSave");b.disabled=true;$("annMsg").textContent="發布中…";
+api("/api/admin/announcements",{method:"POST",body:{id:currentAnnouncement?currentAnnouncement.id:null,
+title:$("annTitle").value,body:$("annBody").value,enabled:$("annEnabled").checked}})
+.then(function(){$("annMsg").textContent="公告已更新，網站重新整理後顯示。";return load()})
+.catch(function(e){$("annMsg").textContent=e.message}).then(function(){b.disabled=false})};
+$("annOff").onclick=function(){if(!currentAnnouncement)return;
+api("/api/admin/announcements",{method:"POST",body:{id:currentAnnouncement.id,
+title:currentAnnouncement.title,body:currentAnnouncement.body,enabled:false}})
+.then(function(){$("annMsg").textContent="公告已下架。";return load()})
+.catch(function(e){$("annMsg").textContent=e.message})};
+load();
+</script></body></html>`;
+  return new Response(html, {
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Robots-Tag": "noindex, nofollow",
+      "Referrer-Policy": "no-referrer",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
 let schemaReady=false;
 async function ensureSchema(env){
   if(schemaReady)return;
@@ -808,14 +1295,22 @@ async function ensureSchema(env){
     env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions(expires_at)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS password_resets (token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,created_at INTEGER NOT NULL,expires_at INTEGER NOT NULL,used_at INTEGER NOT NULL DEFAULT 0)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_resets_user ON password_resets(user_id)"),
-    env.DB.prepare("CREATE TABLE IF NOT EXISTS friend_profiles (user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,code TEXT NOT NULL UNIQUE,nickname TEXT NOT NULL DEFAULT '',pet_name TEXT NOT NULL DEFAULT '',grade INTEGER NOT NULL DEFAULT 0,level INTEGER NOT NULL DEFAULT 1,week_key TEXT NOT NULL DEFAULT '',week_total INTEGER NOT NULL DEFAULT 0,week_correct INTEGER NOT NULL DEFAULT 0,streak INTEGER NOT NULL DEFAULT 0,enabled INTEGER NOT NULL DEFAULT 1,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS friend_profiles (user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,code TEXT NOT NULL UNIQUE,nickname TEXT NOT NULL DEFAULT '',pet_name TEXT NOT NULL DEFAULT '',grade INTEGER NOT NULL DEFAULT 0,level INTEGER NOT NULL DEFAULT 1,week_key TEXT NOT NULL DEFAULT '',week_total INTEGER NOT NULL DEFAULT 0,week_correct INTEGER NOT NULL DEFAULT 0,streak INTEGER NOT NULL DEFAULT 0,enabled INTEGER NOT NULL DEFAULT 1,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL,day_key TEXT NOT NULL DEFAULT '',day_total INTEGER NOT NULL DEFAULT 0,day_correct INTEGER NOT NULL DEFAULT 0)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS friendships (id TEXT PRIMARY KEY,a_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,b_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,status TEXT NOT NULL DEFAULT 'pending',requested_by TEXT NOT NULL,created_at INTEGER NOT NULL,UNIQUE(a_id,b_id))"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS star_gifts (id TEXT PRIMARY KEY,from_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,to_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,msg_idx INTEGER NOT NULL DEFAULT 0,day TEXT NOT NULL,created_at INTEGER NOT NULL)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS teams (id TEXT PRIMARY KEY,name TEXT NOT NULL,owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,boss_hp INTEGER NOT NULL,boss_max INTEGER NOT NULL,week_key TEXT NOT NULL,created_at INTEGER NOT NULL)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS team_members (team_id TEXT NOT NULL REFERENCES teams(id) ON DELETE CASCADE,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,contributed INTEGER NOT NULL DEFAULT 0,joined_at INTEGER NOT NULL,PRIMARY KEY(team_id,user_id))"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS team_hits (id TEXT PRIMARY KEY,team_id TEXT NOT NULL,user_id TEXT NOT NULL,damage INTEGER NOT NULL,day TEXT NOT NULL,created_at INTEGER NOT NULL)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS admin_sessions (token_hash TEXT PRIMARY KEY,created_at INTEGER NOT NULL,expires_at INTEGER NOT NULL,last_used_at INTEGER NOT NULL)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS admin_login_guard (ip_hash TEXT PRIMARY KEY,failed INTEGER NOT NULL DEFAULT 0,locked_until INTEGER NOT NULL DEFAULT 0,updated_at INTEGER NOT NULL)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS announcements (id TEXT PRIMARY KEY,title TEXT NOT NULL,body TEXT NOT NULL,enabled INTEGER NOT NULL DEFAULT 1,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS site_reports (id TEXT PRIMARY KEY,type TEXT NOT NULL,name TEXT NOT NULL DEFAULT '',message TEXT NOT NULL,version TEXT NOT NULL DEFAULT '',ip_hash TEXT NOT NULL DEFAULT '',created_at INTEGER NOT NULL,resolved_at INTEGER NOT NULL DEFAULT 0)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_reports_type_created ON site_reports(type,created_at)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS progress (user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,chunk_index INTEGER NOT NULL,total_chunks INTEGER NOT NULL,chunk TEXT NOT NULL,updated_at INTEGER NOT NULL,PRIMARY KEY (user_id, chunk_index))")
   ]);
+  for (const col of ["day_key TEXT NOT NULL DEFAULT ''", "day_total INTEGER NOT NULL DEFAULT 0", "day_correct INTEGER NOT NULL DEFAULT 0"]) {
+    try { await env.DB.prepare("ALTER TABLE friend_profiles ADD COLUMN " + col).run(); } catch (e) { /* 已存在 */ }
+  }
   schemaReady=true;
 }
 export default {
@@ -830,7 +1325,8 @@ export default {
     }
 
     try {
-      if (path.startsWith("/api/")) await ensureSchema(env);
+      if (path.startsWith("/api/") || path === "/admin") await ensureSchema(env);
+      if (path === "/admin" && request.method === "GET") return adminPage();
       if (path === "/" && request.method === "GET") {
         return json(origin, 200, { ok: true, service: "monster-academy-cloud" });
       }
@@ -866,6 +1362,16 @@ export default {
       if (path === "/api/team/add" && request.method === "POST") return await handleTeamAdd(request, env, origin);
       if (path === "/api/team/hit" && request.method === "POST") return await handleTeamHit(request, env, origin);
       if (path === "/api/team/leave" && request.method === "POST") return await handleTeamLeave(request, env, origin);
+      if (path === "/api/announcement" && request.method === "GET") return await handlePublicAnnouncement(request, env, origin);
+      if (path === "/api/report" && request.method === "POST") return await handlePublicReport(request, env, origin);
+      if (path === "/api/admin/login" && request.method === "POST") return await handleAdminLogin(request, env, origin);
+      if (path === "/api/admin/logout" && request.method === "POST") return await handleAdminLogout(request, env, origin);
+      if (path === "/api/admin/overview" && request.method === "GET") return await handleAdminOverview(request, env, origin);
+      if (path === "/api/admin/users" && request.method === "GET") return await handleAdminUsers(request, env, origin, url);
+      if (path === "/api/admin/users/delete" && request.method === "POST") return await handleAdminDeleteUser(request, env, origin);
+      if (path === "/api/admin/users/reset-password" && request.method === "POST") return await handleAdminResetUser(request, env, origin);
+      if (path === "/api/admin/announcements" && (request.method === "GET" || request.method === "POST")) return await handleAdminAnnouncements(request, env, origin);
+      if (path === "/api/admin/reports" && (request.method === "GET" || request.method === "POST")) return await handleAdminReports(request, env, origin, url);
       if (path.startsWith("/api/")) return fail(origin, 404, "找不到這個功能");
       return fail(origin, 404, "找不到這個頁面");
     } catch (e) {

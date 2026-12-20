@@ -49,3 +49,24 @@ CREATE TABLE IF NOT EXISTS password_resets (
   used_at    INTEGER NOT NULL DEFAULT 0           -- 0 = 未使用
 );
 CREATE INDEX IF NOT EXISTS idx_resets_user ON password_resets(user_id);
+
+-- 站長監測後台（2026-12-20）：session 只存雜湊；公告；錯誤/留言同步。
+CREATE TABLE IF NOT EXISTS admin_sessions (
+  token_hash TEXT PRIMARY KEY, created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL, last_used_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS admin_login_guard (
+  ip_hash TEXT PRIMARY KEY, failed INTEGER NOT NULL DEFAULT 0,
+  locked_until INTEGER NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS announcements (
+  id TEXT PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL,
+  enabled INTEGER NOT NULL DEFAULT 1,
+  created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS site_reports (
+  id TEXT PRIMARY KEY, type TEXT NOT NULL, name TEXT NOT NULL DEFAULT '',
+  message TEXT NOT NULL, version TEXT NOT NULL DEFAULT '',
+  ip_hash TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL,
+  resolved_at INTEGER NOT NULL DEFAULT 0
+);
