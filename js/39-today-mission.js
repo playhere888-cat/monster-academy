@@ -1,6 +1,6 @@
 "use strict";
 /* ═══════════ 今日任務：一鍵開始 ═══════════
-   首頁最上面一張大卡片，按一下就用練習的作答畫面開始今天該做的：
+   首頁內容區最上面一張大卡片，按一下就用練習的作答畫面開始今天該做的：
    到期的間隔複習（最多 3 題）→ 錯題本（最多 3 題，錯最多次的先）→ 數學（22 號檔會偏向目前單元）→ 最弱的一科 → 其他科補滿。
    題數＝每日目標（goalTarget：8／12／15）。複習題答對照錯題本的規則排下一次複習。
    完成後當天標記 ma-mission（每個孩子各自，36 號檔 EXTRA），第一次完成多給一份獎勵，之後可以「再來一輪」。 */
@@ -86,28 +86,15 @@ var _sq=startQuiz;startQuiz=function(){active=false;return _sq.apply(this,argume
 $("startQuiz").addEventListener("click",function(){active=false},true);
 $("qQuit").addEventListener("click",function(){active=false});
 
-/* 首頁卡片 */
-/* 2026-12-20：改成首頁小怪獸講話的對話泡泡（在小怪獸正下方，尾巴指向牠），× 關掉後當天不再出現 */
-/* 2026-12-20 改：× 只關這次開頁，整個關掉再打開會再出現（記在記憶體，不存 localStorage） */
-var sec=document.createElement("section");sec.className="mission-pop";sec.id="todayMission";sec.setAttribute("aria-label","今日任務");
-var pet=document.getElementById("foxImg");
-if(pet&&pet.parentNode)pet.parentNode.insertBefore(sec,pet.nextSibling);
-else{var anchor=document.querySelector("main .entries")||document.getElementById("training");if(anchor)anchor.parentNode.insertBefore(sec,anchor)}
-var HIDE_KEY="ma-mission-hide";
-var closedThisOpen="";  /* 記關掉當天日期，隔天就算沒重開也會再出現 */
-try{localStorage.removeItem(HIDE_KEY)}catch(e){}
-function hiddenToday(){return closedThisOpen===dayKeyOf(new Date())}
-sec.addEventListener("click",function(e){
-  if(e.target.closest("[data-mission-close]")){
-    closedThisOpen=dayKeyOf(new Date());
-    sec.classList.add("bye");setTimeout(render,260);return;
-  }
-  if(e.target.closest("[data-mission]"))start();
-});
+/* 首頁卡片：恢復最初樣子。怪獸上方只留打氣對話泡泡，今日任務是下方內容區的大卡片，
+   不再在怪獸下方疊第二個「開始任務」提示泡泡。 */
+var sec=document.createElement("section");sec.className="sec mission";sec.id="todayMission";sec.setAttribute("aria-label","今日任務");
+var anchor=document.querySelector("main .entries")||document.getElementById("learnStrip")||document.getElementById("goalPanel")||document.getElementById("training");
+if(anchor)anchor.parentNode.insertBefore(sec,anchor);
+sec.addEventListener("click",function(e){if(e.target.closest("[data-mission]"))start()});
 function render(){
-  if(!hasMe()||window.__previewMode&&!profile.name||hiddenToday()){sec.innerHTML="";sec.hidden=true;return}
-  var wasHidden=sec.hidden;sec.hidden=false;sec.classList.remove("bye");
-  if(wasHidden||!sec.innerHTML){sec.classList.remove("pop-in");void sec.offsetWidth;sec.classList.add("pop-in")}
+  if(!hasMe()||window.__previewMode&&!profile.name){sec.innerHTML="";sec.hidden=true;return}
+  sec.hidden=false;
   var due=0,wrong=0;try{due=dueReviews().length;wrong=LS.wrong.length}catch(e){}
   var g=+profile.grade||3,n=goalTarget(),weak=weakest(g),parts=[];
   if(due)parts.push("複習 "+Math.min(3,due)+" 題");
@@ -116,11 +103,11 @@ function render(){
   if(weak&&weak!=="數學")parts.push("加強"+subjLabel(weak,g));
   parts.push("其他科");
   var done=doneToday();
-  var petName=(profile.pet&&profile.pet.name)||"小怪獸";
-  sec.innerHTML='<button type="button" class="mp-close" data-mission-close="1" aria-label="先關掉">×</button>'
-    +'<p class="mp-say"><b>'+esc(petName)+'：</b>'+(done?"今天的任務完成了，好棒！想再陪我練一輪嗎？":"今天的任務準備好了，我們一起完成吧！")+'</p>'
-    +'<p class="mp-what">'+(done?"再來一輪 "+n+" 題":n+" 題・"+esc(parts.join("、")))+'</p>'
-    +'<button type="button" class="mp-go'+(done?" done":"")+'" data-mission="1">'+iconSVG(done?"retry":"play","")+(done?"再來一輪":"開始任務")+'</button>';
+  sec.innerHTML='<button type="button" class="mission-btn'+(done?" done":"")+'" data-mission="1">'
+    +'<span class="mission-ic" aria-hidden="true">'+iconSVG(done?"check":"play","")+'</span>'
+    +'<span class="mission-txt"><b>'+(done?"今日任務完成了 ✓":"開始今天的任務")+'</b>'
+    +'<span>'+(done?"想多練一點？再來一輪 "+n+" 題":n+" 題・"+esc(parts.join("、")))+'</span></span>'
+    +'<span class="mission-go" aria-hidden="true">'+(done?"再來":"開始")+'</span></button>';
 }
 window.renderTodayMission=render;
 render();

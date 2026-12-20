@@ -3108,27 +3108,6 @@ body.grade-low .shop-card .btn{font-size:17px;padding:10px 6px;white-space:nowra
    所有輸入欄至少 16px；瀏覽器預設 13.3px 的也一起蓋過 */
 input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px}
 #progressCode,#parentForgotCode,#cloudApi,#cloudEmail,#cloudPass,textarea[aria-label="貼上進度碼"]{font-size:16px!important}
-/* 今日任務：小怪獸下方的對話泡泡（2026-12-20） */
-.mission-pop{position:relative;z-index:3;max-width:340px;margin:-34px auto 14px;background:#fff;border:3px solid #f0c75e;border-radius:24px;padding:14px 16px 14px;text-align:left;box-shadow:0 10px 26px rgba(60,50,20,.18)}
-.mission-pop[hidden]{display:none}
-.mission-pop::before{content:"";position:absolute;left:50%;top:-17px;margin-left:-14px;border:14px solid transparent;border-top:0;border-bottom:17px solid #f0c75e}
-.mission-pop::after{content:"";position:absolute;left:50%;top:-12px;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom:13px solid #fff}
-.mission-pop.pop-in{animation:mpIn .45s cubic-bezier(.2,1.4,.4,1) both}
-.mission-pop.bye{transition:opacity .25s,transform .25s;opacity:0;transform:scale(.9) translateY(-6px)}
-@keyframes mpIn{from{opacity:0;transform:scale(.7) translateY(-10px)}to{opacity:1;transform:none}}
-.mp-say{margin:0 26px 4px 0;font-weight:900;font-size:17px;line-height:1.5;color:#2c4a43}
-.mp-say b{color:#c85a32}
-.mp-what{margin:0 0 10px;font-weight:800;font-size:14px;color:#6b7c78;line-height:1.5}
-.mp-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;font:inherit;font-weight:900;font-size:17px;cursor:pointer;box-shadow:0 4px 12px rgba(31,111,95,.25)}
-.mp-go svg{width:22px;height:22px}
-.mp-go.done{background:#fff;color:var(--green);border:2.5px solid #bfe0d3;box-shadow:none}
-.mp-close{position:absolute;top:6px;right:6px;width:34px;height:34px;border:0;background:transparent;color:#9aa8a4;font-size:24px;line-height:1;border-radius:50%;cursor:pointer}
-.mp-close:hover{background:#f2f4f3}
-@media(prefers-reduced-motion:reduce){.mission-pop.pop-in{animation:none}}
-.mascot .mission-pop p{max-width:none;margin-left:0;margin-right:0}
-.mascot .mission-pop .mp-say{font-size:17px;margin:0 30px 4px 0;color:#2c4a43}
-.mascot .mission-pop .mp-what{font-size:14.5px;margin:0 0 10px;color:#6b7c78}
-@media(max-width:360px){.mascot .mission-pop .mp-say{font-size:15.5px}}
 /* 首頁標語（會隨節慶換字）：窄螢幕不讓星星掉到第二行 */
 @media (max-width:380px){.hero .slogan{white-space:nowrap;font-size:clamp(16px,5.6vw,21px);padding:9px 14px;letter-spacing:.03em}
 .hero .slogan .slogan-star{margin:0 4px}}
