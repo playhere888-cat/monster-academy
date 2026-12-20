@@ -529,19 +529,51 @@ function showCloudGuide(){
       .catch(function(e){status("登入失敗："+e.message)});
   };
 }
+/* 2026-12-21：不在孩子按「開始學習」時跳（孩子第一眼不該是大人的註冊表單）。
+   首次建檔只先記下「待提醒」，等家長第一次進家長專區（解鎖後），或孩子練習滿 3 天時再跳一次。 */
+var CLOUD_GUIDE_PENDING="ma-cloud-guide-pending";
+function guidePending(){try{return localStorage.getItem(CLOUD_GUIDE_PENDING)==="1"}catch(e){return false}}
 document.addEventListener("click",function(e){
   var t=e.target&&e.target.closest?e.target.closest("#gateStart"):null;
   if(!t||t.disabled)return;
   if(window.__previewMode||window.__autoRestoring)return;
   if(typeof petState==="undefined"||petState.welcomed)return; /* 只引導首次建檔 */
   if(cloudGuideShown()||cloudState().token)return;
+  try{localStorage.setItem(CLOUD_GUIDE_PENDING,"1")}catch(e2){}
+},true);
+function guideReady(){
+  return guidePending()&&!cloudGuideShown()&&!cloudState().token&&!window.__previewMode&&!window.__loadFailed;
+}
+function parentUnlocked(){
+  var b=document.body,p=el("parents");
+  return b.classList.contains("parent-page")&&!b.classList.contains("parent-demo")&&p&&!p.classList.contains("locked");
+}
+function practiceDays(){
+  try{var d=(typeof LS!=="undefined"&&LS.days)||{},n=0;for(var k in d)if(Number(d[k])>0)n++;return n}catch(e){return 0}
+}
+var guideWaiting=false;
+function queueGuide(forParent){
+  if(guideWaiting||!guideReady())return;
+  guideWaiting=true;
   var tries=0;
   (function wait(){
-    if(++tries>90||cloudGuideShown())return;
-    if(cloudGuideBusy()){setTimeout(wait,700);return;}
+    if(++tries>90||!guideReady()){guideWaiting=false;return}
+    if(forParent){
+      if(!parentUnlocked()){guideWaiting=false;return}
+      var ids=["levelup","rewardModal","eyeRest","letterModal","a2hsPanel","cloudResetBox"],busy=false;
+      ids.forEach(function(i){var e=el(i);if(e&&!e.classList.contains("hidden")&&e.offsetParent!==null)busy=true});
+      if(busy){setTimeout(wait,700);return}
+    }else if(cloudGuideBusy()){setTimeout(wait,700);return}
+    guideWaiting=false;
     showCloudGuide();
   })();
-},true);
+}
+if(window.MutationObserver){
+  var guideMo=function(){if(parentUnlocked())queueGuide(true)};
+  new MutationObserver(guideMo).observe(document.body,{attributes:true,attributeFilter:["class"]});
+  var pEl=el("parents");if(pEl)new MutationObserver(guideMo).observe(pEl,{attributes:true,attributeFilter:["class"]});
+}
+setTimeout(function(){if(practiceDays()>=3)queueGuide(false)},4000);
 function init(){addSlowBtn();renderAdaptive();renderCloud();checkResetLink()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
 else init();

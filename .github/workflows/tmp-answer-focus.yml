@@ -1,0 +1,22 @@
+name: 暫時測試 作答專心模式
+on:
+  push:
+    branches: [claude/answer-focus-20261221]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/check.mjs
+      - run: |
+          npm install --no-save --no-package-lock --silent playwright@1
+          npx playwright install --with-deps chromium > /dev/null
+      - name: 操作測試
+        run: node tools/smoke.mjs
+      - name: 新功能測試
+        if: always()
+        run: node tools/answer-focus-test.mjs

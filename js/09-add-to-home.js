@@ -56,7 +56,7 @@
   function busy(){
     var b=document.body;
     if(b.classList.contains("gate-open")||b.classList.contains("parent-page"))return true;
-    var ids=["levelup","rewardModal","entryModal","eyeRest","letterModal"];
+    var ids=["levelup","rewardModal","entryModal","eyeRest","letterModal","streakPop","cloudGuideBox"];
     for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);
       if(el&&!el.classList.contains("hidden")&&el.offsetParent!==null)return true;}
     return false;
@@ -76,13 +76,21 @@
       openPanel();
     })();
   }
+  /* 2026-12-21：不在按「開始學習」時立刻跳；先記下「待提醒」，第一次完成一回合（練習、今日任務或挑戰）後才打開（60 號檔呼叫） */
+  var PEND_KEY="monsterAcademyA2hsPending";
   document.addEventListener("click",function(e){
     var t=e.target&&e.target.closest?e.target.closest("#gateStart"):null;
     if(!t||t.disabled)return;
     if(window.__previewMode||window.__autoRestoring||standalone||shownNew())return;
     if(typeof petState==="undefined"||petState.welcomed)return; /* 回來的舊用戶不跳 */
-    setTimeout(welcomeNew,1800);
+    try{localStorage.setItem(PEND_KEY,"1")}catch(e2){}
   },true);
+  window.__a2hsAfterRound=function(){
+    var pend=false;try{pend=localStorage.getItem(PEND_KEY)==="1"}catch(e){}
+    if(!pend||window.__previewMode||standalone||shownNew())return;
+    try{localStorage.removeItem(PEND_KEY)}catch(e){}
+    setTimeout(welcomeNew,1500);
+  };
   if(!document.body.classList.contains("gate-open")){
     setTimeout(run,600);
   }else if(window.MutationObserver){
