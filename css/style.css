@@ -3145,3 +3145,7 @@ html.fest-on .legal .legal-intro,html.fest-on .legal ol,html.fest-on .legal ul{c
 html.fest-on .legal h4{color:#f3d9a4}
 html.fest-on .legal .sources li{background:rgba(255,255,255,.08)}
 html.fest-on .legal .sources span{color:#cfe0d4}
+/* 節慶第二色多半是淺金色，白字按鈕會看不清：按鈕底色加深 */
+@supports (background:color-mix(in srgb,red 50%,black)){
+html.fest-on:not(.xmas) .btn.solid-o{background:color-mix(in srgb,var(--fest-b) 62%,#000)}
+}
