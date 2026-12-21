@@ -43,6 +43,17 @@ html = html.replace(/((?:<script defer src="js\/[^"]+"><\/script>\n)+<script def
   }).join('\n');
 });
 
+// ── 2b. js/ 裡有、index.html 沒引用的程式檔自動補上（放在 01b 前面），避免別的對話用舊版 index.html 推送時漏掉新檔 ──
+{
+  const have = new Set([...html.matchAll(/src="js\/([^"?]+)/g)].map(m => m[1]));
+  const miss = fs.readdirSync('js').filter(f => f.endsWith('.js') && !have.has(f)).sort();
+  const anchor = html.match(/<script defer src="js\/01b-[^"]+"><\/script>/);
+  if (miss.length && anchor) {
+    html = html.replace(anchor[0], miss.map(f => `<script defer src="js/${f}?v="></script>`).join('\n') + '\n' + anchor[0]);
+    console.log('補上沒被引用的程式檔：' + miss.join('、'));
+  }
+}
+
 // ── 3. 版號 ──
 const hash = parts => crypto.createHash('sha1').update(parts.join('\0')).digest('hex').slice(0, 10);
 const refs = [...html.matchAll(/(?:src|href)="((?:js|css)\/[^"?]+)\?v=[^"]*"/g)].map(m => m[1]);
