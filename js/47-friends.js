@@ -134,12 +134,12 @@ function updateInviteBadge(){
     b.setAttribute("aria-label","開啟好同學好友模式，有 "+n+" 個好友邀請待同意");
     if(!badge){badge=document.createElement("span");badge.className="invite-badge";badge.setAttribute("aria-hidden","true");b.appendChild(badge)}
     badge.textContent=n>9?"9+":String(n);
-    if(small)small.textContent=fr?"📩 有人想加你！點我同意":"🛡️ 有人邀你組隊！到地圖魔王關同意";
+    if(small)small.innerHTML=fr?"📩 有人想加你！<br>點我同意":"🛡️ 有人邀你組隊！<br>到地圖魔王關同意";
   }else{
     b.classList.remove("has-invite");
     b.setAttribute("aria-label","開啟好同學好友模式");
     if(badge)badge.remove();
-    if(small)small.textContent="互相監督・週挑戰・送星星";
+    if(small)small.innerHTML="互相監督・週挑戰<br>送星星";
   }
 }
 function badgeFor(rank,correct){
@@ -350,7 +350,7 @@ function addEntry(){
   b.id="ppFriends";b.type="button";b.className="btn ghost";
   b.setAttribute("aria-label","開啟好同學好友模式");
   b.innerHTML="<span class=\"btn-ic\" aria-hidden=\"true\">👥</span>"+
-    "<span>好同學<br><small>互相監督・週挑戰・送星星</small></span>";
+    "<span>好同學<br><small>互相監督・週挑戰<br>送星星</small></span>";
   b.onclick=function(){panel.classList.add("hidden");openFriends()};
   var grid=panel.querySelector(".pp-actions");
   if(grid)grid.appendChild(b);

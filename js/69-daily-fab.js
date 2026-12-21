@@ -80,7 +80,8 @@ css.textContent=
 ".dp-daily .dp-opt{position:relative;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;text-align:center;padding:12px 5px 10px;margin:0;min-height:96px;border-radius:18px;border-width:2.5px}"+
 ".dp-daily .dp-opt .dp-ic{font-size:26px;line-height:1.1}"+
 ".dp-daily .dp-opt b{font-size:16.5px;line-height:1.25;white-space:nowrap}"+
-".dp-daily .dp-opt span{font-size:12px;line-height:1.35;margin-top:1px;word-break:break-word}"+
+".dp-daily .dp-opt span{font-size:12px;line-height:1.45;margin-top:1px;word-break:break-word;text-wrap:balance}"+
+".dp-daily .dp-opt .dp-sub{display:block;white-space:nowrap}"+
 ".dp-daily .dp-opt .dp-tag{position:absolute;top:5px;right:5px;margin:0;padding:0 7px;font-size:12px;line-height:1.55}"+
 "#petPanel .pp-head{display:flex;align-items:center;gap:12px;margin:0;padding-top:2px}"+
 "#petPanel .pp-art{width:68px;height:68px;flex:none;border-radius:16px;padding:3px 6px 0}"+
@@ -92,7 +93,7 @@ css.textContent=
 "#petPanel .stat-ic{width:18px;height:18px;margin:0;flex:none}"+
 "#petPanel .pet-stats b{display:inline;font-size:17px;line-height:1.2}"+
 "#petPanel .pet-stats span{display:inline;font-size:11.5px}"+
-"#petPanel .pet-xp-text{font-size:12.5px;margin:7px 0 0;line-height:1.5;white-space:normal;overflow:visible;color:#6b7c78}"+
+"#petPanel .pet-xp-text{font-size:12px;margin:8px 0 0;line-height:1.65;letter-spacing:.01em;text-wrap:balance;white-space:normal;overflow:visible;color:#6b7c78}"+
 "#petPanel .evo-track{display:flex;gap:4px;margin:7px 0 0}"+
 "#petPanel .evo-step{flex:1;min-width:0;padding:5px 0;font:inherit;font-size:10.5px;font-weight:900;line-height:1.3;border-radius:9px;white-space:nowrap;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}"+
 "#petPanel .evo-step.open{outline:2.5px solid #dd9a2e;outline-offset:1px}"+
@@ -106,7 +107,7 @@ css.textContent=
 "#petPanel .pp-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}"+
 "#petPanel .pp-actions .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:72px;padding:10px 6px;font-size:16px;white-space:nowrap;line-height:1.3;border-radius:16px}"+
 "#petPanel .pp-actions .btn .btn-ic svg{width:26px;height:26px}"+
-"#petPanel .pp-actions .btn small{display:block;font-size:12px;white-space:normal;line-height:1.35}"+
+"#petPanel .pp-actions .btn small{display:block;font-size:12px;white-space:normal;line-height:1.5;text-wrap:balance}"+
 "#petPanel .pp-actions #ppFriends{grid-column:auto;flex-direction:column;gap:3px;padding:10px 6px;text-align:center}"+
 "#petPanel .pp-actions #ppFriends .btn-ic{font-size:25px;line-height:1.1}"+
 "#petPanel .pp-foot{margin-top:11px;padding-top:9px;border-top:1.5px dashed #dcebe4}"+
@@ -115,8 +116,10 @@ css.textContent=
 "#petPanel #ppLetters small{font-size:12px}"+
 "#petPanel #ppLetters br{display:none}"+
 "#petPanel .pp-me-row{display:flex;gap:8px;margin-top:8px}"+
-"#petPanel #ppChange,#petPanel #ppKids{flex:1;min-width:0;width:auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;margin:0;padding:6px 4px;font-size:13px;white-space:nowrap;overflow:hidden;border-radius:13px}"+
-"#petPanel #ppChange .btn-ic svg,#petPanel #ppKids .btn-ic svg{width:16px;height:16px}"+
+"#petPanel #ppChange,#petPanel #ppKids{min-width:0;width:auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;margin:0;padding:6px 4px;font-size:13px;white-space:nowrap;border-radius:13px}"+
+"#petPanel #ppChange{flex:1.5 1 0;letter-spacing:-.02em}"+
+"#petPanel #ppKids{flex:.85 1 0}"+
+"#petPanel #ppChange .btn-ic svg,#petPanel #ppKids .btn-ic svg{width:15px;height:15px;flex:none}"+
 "#petPanel .pet-earn{display:none}"+
 ".pet-sub{position:fixed;inset:0;z-index:960;background:rgba(30,45,40,.45);display:flex;align-items:flex-end;justify-content:center}"+
 ".pet-sub[hidden]{display:none}"+
@@ -174,8 +177,8 @@ else petPanel.insertBefore(dailyBox,petPanel.querySelector(".pp-head"));
   var actions=petPanel.querySelector(".pp-actions");
   var myPet=document.createElement("button");
   myPet.type="button";myPet.className="btn solid-o";myPet.id="ppMyPet";
-  myPet.innerHTML='<span class="btn-ic" aria-hidden="true">🐾</span><span>我的寵物<small>餵食・商店・衣櫥・怪獸們</small></span>';
-  if(actions){actions.appendChild(myPet);var fr=document.getElementById("ppFriends");if(fr)actions.appendChild(fr)}
+  myPet.innerHTML='<span class="btn-ic" aria-hidden="true">🐾</span><span>我的寵物<small>餵食・商店<br>衣櫥・怪獸們</small></span>';
+  if(actions){actions.appendChild(myPet);var fr=document.getElementById("ppFriends");if(fr){actions.appendChild(fr);var fsm=fr.querySelector("small");if(fsm)fsm.innerHTML="互相監督・週挑戰<br>送星星"}}
   var sub=document.createElement("div");sub.className="pet-sub";sub.id="petSubPanel";sub.hidden=true;
   sub.setAttribute("role","dialog");sub.setAttribute("aria-modal","true");sub.setAttribute("aria-label","我的寵物");
   sub.innerHTML='<div class="pet-sub-card"><div class="dp-head"><h3>🐾 我的寵物</h3><button type="button" class="dp-close" data-pet-sub-close aria-label="關閉">×</button></div><p class="dp-say">餵點心、買裝扮、換衣服、領養新怪獸都在這裡。</p><div class="pet-sub-grid"></div><button type="button" class="dp-back" data-pet-sub-back>← 回小怪獸面板</button></div>';
@@ -247,13 +250,14 @@ function renderDailyBox(){
   var petName=(profile.pet&&profile.pet.name)||"小怪獸";
   var mdone=missionDone(),sdone=signedToday(),mi=microInfo();
   var n=typeof goalTarget==="function"?goalTarget():12;
-  var microSub=mi.pick?mi.sub.replace("，看觀念＋答 3 題",""):"看觀念＋答 3 題";
+  var microParts=mi.pick?mi.sub.replace("，看觀念＋答 3 題","").split("・"):["看觀念","答 3 題"];
+  var microSub=microParts.map(function(x){return '<span class="dp-sub">'+esc2(x)+"</span>"}).join("");
   dailyBox.innerHTML='<div class="dp-head"><h3>'+esc2(petName)+'提醒你</h3></div>'
     +'<p class="dp-say">'+(mdone&&sdone?"今天都完成了，好棒！":"今天一起完成吧！")+"</p>"
     +'<div class="dp-grid">'
-    +'<button type="button" class="dp-opt" data-dp-mission><span class="dp-ic">▶️</span><span><b>每日任務</b><span>'+(mdone?"完成・再來一輪":n+" 題・複習＋錯題")+"</span></span>"+(mdone?'<span class="dp-tag ok">✓</span>':'<span class="dp-tag">!</span>')+"</button>"
-    +'<button type="button" class="dp-opt" data-dp-signin><span class="dp-ic">📅</span><span><b>簽到表</b><span>'+(sdone?"已簽到・連續 "+streak()+" 天":"未簽到・點我打卡")+"</span></span>"+(sdone?'<span class="dp-tag ok">✓</span>':'<span class="dp-tag">!</span>')+"</button>"
-    +'<button type="button" class="dp-opt" data-dp-micro><span class="dp-ic">📚</span><span><b>微課程</b><span>'+esc2(microSub)+"</span></span></button>"
+    +'<button type="button" class="dp-opt" data-dp-mission><span class="dp-ic">▶️</span><span><b>每日任務</b><span>'+(mdone?'<span class="dp-sub">已完成</span><span class="dp-sub">再來一輪</span>':'<span class="dp-sub">'+n+' 題</span><span class="dp-sub">複習＋錯題</span>')+"</span></span>"+(mdone?'<span class="dp-tag ok">✓</span>':'<span class="dp-tag">!</span>')+"</button>"
+    +'<button type="button" class="dp-opt" data-dp-signin><span class="dp-ic">📅</span><span><b>簽到表</b><span>'+(sdone?'<span class="dp-sub">已簽到</span><span class="dp-sub">連續 '+streak()+' 天</span>':'<span class="dp-sub">未簽到</span><span class="dp-sub">點我打卡</span>')+"</span></span>"+(sdone?'<span class="dp-tag ok">✓</span>':'<span class="dp-tag">!</span>')+"</button>"
+    +'<button type="button" class="dp-opt" data-dp-micro><span class="dp-ic">📚</span><span><b>微課程</b><span>'+microSub+"</span></span></button>"
     +"</div>";
 }
 function openPanel(view){
