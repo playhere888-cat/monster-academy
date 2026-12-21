@@ -1,0 +1,27 @@
+name: 暫時測試（修正優化 1221）
+on:
+  push:
+    branches: [claude/sweep-20261221]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock --silent playwright@1 && npx playwright install --with-deps chromium > /dev/null
+      - run: node tools/check.mjs
+      - name: 功能測試
+        continue-on-error: true
+        run: node tools/ft.mjs
+      - name: 截圖
+        continue-on-error: true
+        run: for f in /tmp/shots/*.jpg; do echo "SHOT $f"; base64 -w0 "$f" > /tmp/b64; python3 -c "import sys;d=open('/tmp/b64').read();[print(d[i:i+8000],flush=True) for i in range(0,len(d),8000)]"; echo; echo "ENDSHOT"; done
+      - name: smoke
+        continue-on-error: true
+        run: node tools/smoke.mjs
+      - name: sweep
+        continue-on-error: true
+        run: node tools/sweep.mjs --widths=320 --only=challenge,quiz,resource
