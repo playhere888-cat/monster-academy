@@ -3368,3 +3368,6 @@ html.fest-on:not(.xmas) #worksheet #wsAnswers.is-on{background:var(--fest-a);bor
 @media(max-width:560px){.wk-stats{grid-template-columns:repeat(2,1fr)}.wk-actions .btn{flex:1 1 100%;justify-content:center}
   .stuck-help .sh-pet{flex-basis:52px;width:52px}}
 @media(max-width:380px){.streak-pop .levelup-card{padding:24px 18px}.streak-pop .levelup-card h3{font-size:24px}.streak-pop .levelup-card p{font-size:14.5px;margin-bottom:16px}.sp-art{width:140px}}
+
+/* 2026-12-21：320px 窄螢幕年級按鈕「1 年級」不換行 */
+@media (max-width:360px){.sel-row .pill{padding-left:6px;padding-right:6px;white-space:nowrap;letter-spacing:0}}

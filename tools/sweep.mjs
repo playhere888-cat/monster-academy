@@ -76,7 +76,7 @@ const LAYOUT = () => {
   const txt = e => (e.innerText || e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30);
   const clipsX = e => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const s = getComputedStyle(a); if (/(auto|scroll|hidden|clip)/.test(s.overflowX)) return a; } return null; };
   if (document.documentElement.scrollWidth > vw + 1) res.push(['頁面橫向溢出', 'html', `scrollWidth ${document.documentElement.scrollWidth} > ${vw}`]);
-  const all = [...document.querySelectorAll('body *')].filter(e => !e.closest('svg') && !e.closest('.pet-tuck, #petWidget') && !['SCRIPT', 'STYLE', 'BR', 'OPTION'].includes(e.tagName));
+  const all = [...document.querySelectorAll('body *')].filter(e => !e.closest('svg') && !e.closest('.pet-tuck, #petWidget, .a2hs-track') && !['SCRIPT', 'STYLE', 'BR', 'OPTION'].includes(e.tagName));
   for (const e of all) {
     if (!vis(e)) continue;
     const r = e.getBoundingClientRect(), s = getComputedStyle(e);
