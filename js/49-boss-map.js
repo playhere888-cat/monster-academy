@@ -83,7 +83,7 @@ function render(){
   var b=bossInfo(),frag=fragments(),unlocked=frag>=NEED_FRAG;
   var head="<h3 style=\"margin:0 0 4px;color:#7a2e2e\">👹 最終關・錯題魔王</h3>"+
     "<p style=\"margin:0;color:#8a5a5a;line-height:1.7\">魔王就住在飛船旁邊！本週是<b>"+b.subj+
-    "魔王 Lv."+b.level+"</b>（"+b.hp+" 血，下週更強）。和好同學組隊，答對自己的錯題就扣魔王血，"+
+    "魔王 Lv."+b.level+"</b>（"+b.hp+" 血，下週更強）。和好同學組隊，答對自己的錯題就扣魔王血，連續答對 3 題起每題爆擊扣 2 血，"+
     "打贏全隊領限定徽章＋20 顆星星。</p>";
   if(!unlocked){
     box.innerHTML=head+"<p style=\"font-weight:800;color:#7a2e2e;margin:10px 0 0\">🔒 收集 "+
@@ -199,11 +199,13 @@ function startBossQuiz(){
   var host=el("bossQuiz");if(!host)return;
   var qs=bossQuestions();
   if(!qs.length){host.innerHTML="<p>目前沒有題目可以打，先去練習幾題再回來。</p>";return}
-  var idx=0,correct=0;
+  /* 2026-12-21 魔王規則：連擊爆擊。答對扣 1 血，連續答對第 3 題起每題扣 2 血，答錯連擊歸零。
+     傷害仍由後端上限把關（每次 20、每人每天 30）。 */
+  var idx=0,correct=0,streak=0,dmg=0;
   function show(){
     if(idx>=qs.length){
-      host.innerHTML="<p style=\"font-weight:800\">⚔️ 打完了！答對 "+correct+" / "+qs.length+" 題，送出傷害中…</p>";
-      api("/api/team/hit",{method:"POST",body:{correct:correct}})
+      host.innerHTML="<p style=\"font-weight:800\">⚔️ 打完了！答對 "+correct+" / "+qs.length+" 題，連擊爆擊後共 "+dmg+" 點傷害，送出中…</p>";
+      api("/api/team/hit",{method:"POST",body:{correct:Math.min(20,dmg)}})
         .then(function(d){
           host.innerHTML="<p style=\"font-weight:800\">造成 "+d.damage+" 點傷害！"+
             (d.defeated?"🎉 魔王被打敗了！":"魔王還剩 "+d.bossHp+" 血。")+"</p>";
@@ -214,7 +216,8 @@ function startBossQuiz(){
     }
     var q=qs[idx];
     host.innerHTML="<div style=\"margin-top:12px;background:#fff;border-radius:14px;padding:14px\">"+
-      "<div style=\"color:#7a2e2e;font-weight:700\">第 "+(idx+1)+" / "+qs.length+" 題・已答對 "+correct+"</div>"+
+      "<div style=\"color:#7a2e2e;font-weight:700\">第 "+(idx+1)+" / "+qs.length+" 題・已打 "+dmg+" 血"+
+        (streak>=2?"・連擊 ×"+streak+(streak===2?"（再對一題就爆擊）":"（爆擊中）"):"")+"</div>"+
       "<div style=\"font-size:19px;font-weight:700;margin:8px 0;line-height:1.6\">"+esc(q.q)+"</div>"+
       q.opts.map(function(o,i){
         return "<button type=\"button\" class=\"btn ghost\" data-bossans=\""+i+
@@ -224,11 +227,12 @@ function startBossQuiz(){
     host.querySelectorAll("[data-bossans]").forEach(function(btn){
       btn.onclick=function(){
         var pick=Number(btn.getAttribute("data-bossans")),right=pick===q.ans;
-        if(right)correct++;
+        var hit=0;
+        if(right){correct++;streak++;hit=streak>=3?2:1;dmg+=hit}else streak=0;
         if(typeof recordAnswer==="function")
           try{recordAnswer({q:q.q,opts:q.opts,ans:q.ans,ex:q.ex,subj:"錯題魔王"},right,"組隊闖關")}catch(e){}
         host.querySelectorAll("[data-bossans]").forEach(function(x){x.disabled=true});
-        el("bossFb").textContent=right?"答對了！魔王扣血 ⚔️":
+        el("bossFb").textContent=right?(hit===2?"連擊爆擊！魔王扣 2 血 ⚔️⚔️":"答對了！魔王扣 1 血 ⚔️"):
           "答錯了，正確答案是「"+q.opts[q.ans]+"」"+(q.ex?"。"+q.ex:"");
         setTimeout(function(){idx++;show()},right?700:1800);
       };});

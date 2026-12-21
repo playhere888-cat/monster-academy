@@ -3372,3 +3372,31 @@ html.fest-on:not(.xmas) #worksheet #wsAnswers.is-on{background:var(--fest-a);bor
 /* 2026-12-21：320px 窄螢幕年級按鈕「1 年級」不換行 */
 @media (max-width:360px){.sel-row .pill{padding-left:6px;padding-right:6px;white-space:nowrap;letter-spacing:0}}
 @media (max-width:360px){#speedTitleText{white-space:nowrap;font-size:.92em}}
+
+/* 2026-12-21：挑戰玩法分化（62 號檔）：是非快答、填空、配對、闖關愛心 */
+.pv-rule{margin:12px 0 4px;font-weight:900;color:var(--green);line-height:1.6}
+.pv-box{margin-top:4px}
+.pv-tag{margin:0 0 8px;font-weight:900;color:var(--orange-d);display:flex;align-items:center;gap:6px}
+.pv-claim{margin:0 0 12px;font-size:clamp(19px,3vw,24px);font-weight:900;line-height:1.5}
+.pv-claim b{color:var(--green)}
+.opts.pv-tf{grid-template-columns:1fr 1fr}
+.pv-tf .opt{justify-content:center;font-size:22px;font-weight:900}
+.pv-fill .fill-input{max-width:200px}
+.pv-fill .fill-input.pv-ok{border-color:var(--green2)}
+.pv-fill .fill-input.pv-bad{border-color:#e07a5f}
+.pv-unit{font-size:22px;font-weight:900}
+.pv-swap{margin-top:10px;background:none;border:0;color:var(--muted);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:6px 0}
+.pv-match{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}
+.pv-col{display:flex;flex-direction:column;gap:10px}
+.pv-left,.pv-right{font:inherit;font-weight:800;font-size:17px;line-height:1.45;text-align:left;border:2.5px solid var(--line);
+  background:#fff;border-radius:16px;padding:12px;min-height:58px;cursor:pointer;color:var(--ink);display:flex;gap:8px;align-items:center}
+.pv-right{justify-content:center;text-align:center;font-size:19px}
+.pv-left.on{border-color:var(--orange-d);box-shadow:0 0 0 3px rgba(240,160,60,.25)}
+.pv-left.right,.pv-right.right{border-color:var(--green2);background:#e9f8ef;cursor:default}
+.pv-right.wrong{border-color:#e07a5f;background:#fdeceb}
+.pv-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:900}
+.pv-pairs{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.pv-hearts{color:#e05252;font-weight:900;letter-spacing:1px;font-size:20px}
+.pv-hearts .off{color:#d9cfcf}
+.pv-heart-note{font-weight:900;color:#c0392b}
+@media (max-width:420px){.pv-match{grid-template-columns:1.4fr 1fr}.pv-left{font-size:15.5px}.pv-right{font-size:17px}}
