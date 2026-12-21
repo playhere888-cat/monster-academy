@@ -2,8 +2,8 @@
 // 1. 更新紀錄：把 changelog/*.html（每個檔案一行 <li>…</li>）依檔名新到舊組進 index.html 的自動區塊。
 // 2. 版號：依檔案內容算雜湊，寫進所有 ?v= 與 <meta name="ma-version">。
 //    內容一樣版號就一樣，誰來跑結果都相同，兩個對話不會因為「各自換版號」而衝突。
-//    題庫組（01／01b）只看題庫檔內容；程式組看其他 JS、CSS 與 index.html（不含版號本身）。
-// 3. 連續的程式檔引用依檔名排序（延後題庫 01-question-bank2… 接在程式後、01b 最後），重複的只留一行。
+//    題庫組只看 01 core＋bank-g1…g6 分檔內容；程式組看其他 JS、CSS 與 index.html（不含版號本身）。
+// 3. 連續的程式檔引用依檔名排序，重複的只留一行。年級分檔題庫不寫死在 index.html。
 // 加 --check：只檢查是否需要重組，不寫檔（需要時結束碼 1）。
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -38,8 +38,7 @@ html = html.replace(/((?:<script defer src="js\/[^"]+"><\/script>\n)+<script def
   const seen = new Set();
   return tags.filter(t => !seen.has(name(t)) && seen.add(name(t))).sort((x, y) => {
     const a = name(x), b = name(y);
-    /* 延後載入的題庫（不擋首屏）：01-question-bank2、3… 排在程式後面，01b 永遠最後 */
-    const rank = n => n.startsWith('01b-') ? 2 : /^01-question-bank\d/.test(n) ? 1 : 0;
+    const rank = n => 0;
     if (rank(a) !== rank(b)) return rank(a) - rank(b);
     return a < b ? -1 : a > b ? 1 : 0;
   }).join('\n');
@@ -48,27 +47,24 @@ html = html.replace(/((?:<script defer src="js\/[^"]+"><\/script>\n)+<script def
 // ── 2b. js/ 裡有、index.html 沒引用的程式檔自動補上（放在 01b 前面），避免別的對話用舊版 index.html 推送時漏掉新檔 ──
 {
   const have = new Set([...html.matchAll(/src="js\/([^"?]+)/g)].map(m => m[1]));
-  /* 延後題庫（01-question-bank2…）移到 01b 前面 */
-  const lateTags = [...html.matchAll(/<script defer src="js\/01-question-bank\d[^"]*"><\/script>\n/g)].map(m => m[0]);
-  const a01b = html.match(/<script defer src="js\/01b-[^"]+"><\/script>/);
-  if (lateTags.length && a01b) { for (const t of lateTags) html = html.replace(t, ''); html = html.replace(a01b[0], lateTags.join('') + a01b[0]); }
-  const miss = fs.readdirSync('js').filter(f => f.endsWith('.js') && !have.has(f)).sort();
-  /* 新程式檔要放在延後題庫前面（2026-12-21 修：原本會插在延後題庫後面，健檢不過） */
-  const anchor = html.match(/<script defer src="js\/01-question-bank\d[^"]*"><\/script>/) || html.match(/<script defer src="js\/01b-[^"]+"><\/script>/);
-  if (miss.length && anchor) {
-    html = html.replace(anchor[0], miss.map(f => `<script defer src="js/${f}?v="></script>`).join('\n') + '\n' + anchor[0]);
+  /* 年級分檔題庫 bank-g1…g6 由 bootstrap 依年級動態載入，不寫死在 index.html */
+  const miss = fs.readdirSync('js').filter(f => f.endsWith('.js') && !have.has(f) && !/^bank-g[1-6]\.js$/.test(f)).sort();
+  const anchor = null;
+  if (miss.length) {
+    html = html.replace('</body>', miss.map(f => `<script defer src="js/${f}?v="></script>`).join('\n') + '\n</body>');
     console.log('補上沒被引用的程式檔：' + miss.join('、'));
   }
 }
 
 // ── 3. 版號 ──
 const hash = parts => crypto.createHash('sha1').update(parts.join('\0')).digest('hex').slice(0, 10);
-const refs = [...html.matchAll(/(?:src|href)="((?:js|css)\/[^"?]+)\?v=[^"]*"/g)].map(m => m[1]);
-const isBank = f => /^js\/01b?-question-bank/.test(f);
+const refs = [...html.matchAll(/(?:src|href)="((?:js|css)\/[^"?]+)\?v=[^"]*"/g)].map(m => m[1]).filter(f => !f.includes("'") && !/^js\/bank-g/.test(f));
+const isBank = f => f === 'js/01-question-bank.js';
+const bankGradeFiles = [1,2,3,4,5,6].map(g => `js/bank-g${g}.js`).filter(f => fs.existsSync(f));
 const bankFiles = [...new Set(refs.filter(isBank))].sort();
 const appFiles = [...new Set(refs.filter(f => !isBank(f)))].sort();
 const skeleton = html.replace(/\?v=[0-9a-z]+"/g, '?v="').replace(/(name="ma-version" content=")[^"]*"/, '$1"');
-const bankVer = 'b' + hash(bankFiles.map(f => f + '\n' + read(f)));
+const bankVer = 'b' + hash([...bankFiles, ...bankGradeFiles].map(f => f + '\n' + read(f)));
 const appVer = 'a' + hash([skeleton, ...appFiles.map(f => f + '\n' + read(f))]);
 html = html.replace(/((?:src|href)="((?:js|css)\/[^"?]+)\?v=)[0-9a-z]*"/g, (m, pre, f) => pre + (isBank(f) ? bankVer : appVer) + '"');
 html = html.replace(/(name="ma-version" content=")[^"]*"/, '$1' + appVer + '"');

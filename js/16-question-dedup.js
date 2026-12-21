@@ -121,10 +121,8 @@ function renderBankMatrix(){
   for(var g=1;g<=6;g++){
     counts[g]={};
     subjectsOf(g).forEach(function(s){
-      var seen={},n=0;
-      ((BANK[g]&&BANK[g][s])||[]).forEach(function(q){
-        if(!seen[q[0]]){seen[q[0]]=1;n++}
-      });
+      /* 題庫依年級分檔：未載入的年級用 manifest 題數，不必整包下載 */
+      var n=(window.BANK_COUNTS&&window.BANK_COUNTS[g]&&window.BANK_COUNTS[g][s])||((BANK[g]&&BANK[g][s])||[]).length;
       counts[g][s]=n;total+=n;
       if(n<min)min=n;
     });

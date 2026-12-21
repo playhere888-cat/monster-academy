@@ -1,7 +1,7 @@
 // 新一輪題庫檢查（2026-12-21）：node tools/bank-check.mjs 新題檔.js [--write=過濾後.js]
 // 新題檔內容：var BANK_Vn_FACT={"年級|科目":"題目|正解|錯1|錯2|錯3|解析|難度\n…"};
 // 檢查：每題 7 欄、4 個選項不重複不空白、難度 1–3、本輪不重複、和舊題完全相同或字詞相似度 ≥0.6（同概念或只換數字）。
-// --write 會把有問題的題目剔除後另存，再用這份併入 js/01b-question-bank-extra.js 檔尾。
+// --write 會把有問題的題目剔除後另存；通過的題目再加進對應 js/bank-g{年級}.js 科目陣列，跑 tools/split-bank.mjs 更新 manifest。
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,7 +21,8 @@ await new Promise(r => server.once('listening', r));
 const url = `http://localhost:${server.address().port}/`;
 const browser = await chromium.launch();
 const ctx = await browser.newContext(); await ctx.route(u => !u.href.startsWith(url), r => r.abort());
-const page = await ctx.newPage(); await page.goto(url); await page.waitForFunction(() => window.__bankExtraLoaded, null, { timeout: 90000 });
+const page = await ctx.newPage(); await page.goto(url); await page.waitForFunction(() => window.ensureBankGrade, null, { timeout: 90000 });
+await page.evaluate(async () => { for (let g = 1; g <= 6; g++) await window.ensureBankGrade(g); });
 const r = await page.evaluate(src => {
   eval(src.replace(/^\s*var (BANK_V\d+_FACT)\s*=/m, 'window.__NEWF='));
   const F = window.__NEWF, bad = [], drop = new Set(), per = {}; let n = 0, total = 0;

@@ -959,7 +959,7 @@ const ADMIN_SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 const ADMIN_COOKIE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const ADMIN_COOKIE_NAME = "ma-admin";
 const ADMIN_MAX_FAILED = 8;
-const QUESTION_BANK_FALLBACK = 30005;
+const QUESTION_BANK_FALLBACK = 50000;
 
 function taipeiDayStart(now) {
   const d = new Date(now + 8 * 3600 * 1000);
@@ -1085,6 +1085,48 @@ async function siteMeta() {
     return { questionBank: QUESTION_BANK_FALLBACK, siteVersion: "讀取失敗", siteOk: false };
   }
 }
+// ── 模式使用統計（2026-12-21）：只存日期×模式×次數，不記個人/IP/年級/帳號 ──
+const MODE_LABELS = {
+  quiz: "練習挑戰", stage: "闖關", daily: "加分回合", timed: "計時挑戰",
+  speed: "速算", contest: "競賽模擬", sprint: "考前衝刺", micro: "微課程",
+  subject: "科目玩法", knowledge: "章節魔王", wrong: "錯題重練／魔王",
+  weak: "弱點專練", teach: "教學", world: "知識冒險", today: "今日任務",
+  mastery: "精熟試煉",
+};
+async function handleModeHit(request, env, origin) {
+  if (!origin) return fail(origin, 403, "不允許的來源");
+  const { body, error } = await readJsonBody(request, 1024);
+  if (error) return fail(origin, 400, error);
+  const mode = String(body.mode || "");
+  if (!Object.prototype.hasOwnProperty.call(MODE_LABELS, mode)) {
+    return fail(origin, 400, "未知的模式");
+  }
+  await env.DB.prepare(
+    "INSERT INTO mode_daily (day, mode, count) VALUES (?, ?, 1) " +
+    "ON CONFLICT(day, mode) DO UPDATE SET count = count + 1",
+  ).bind(taipeiDayKey(Date.now()), mode).run();
+  return json(origin, 200, { ok: true });
+}
+async function modeStats(env, now) {
+  const days = [];
+  for (let i = 0; i < 7; i++) days.push(taipeiDayKey(now - i * 86400000));
+  const today = days[0];
+  const placeholders = days.map(() => "?").join(",");
+  const { results } = await env.DB.prepare(
+    "SELECT mode, " +
+    "SUM(CASE WHEN day = ? THEN count ELSE 0 END) AS today, " +
+    "SUM(CASE WHEN day IN (" + placeholders + ") THEN count ELSE 0 END) AS week, " +
+    "SUM(count) AS total FROM mode_daily GROUP BY mode",
+  ).bind(today, ...days).all();
+  const byMode = {};
+  for (const r of results || []) byMode[r.mode] = r;
+  return Object.keys(MODE_LABELS).map((mode) => ({
+    mode, label: MODE_LABELS[mode],
+    today: byMode[mode] ? Number(byMode[mode].today || 0) : 0,
+    week: byMode[mode] ? Number(byMode[mode].week || 0) : 0,
+    total: byMode[mode] ? Number(byMode[mode].total || 0) : 0,
+  })).sort((a, b) => b.total - a.total || b.week - a.week);
+}
 async function handleAdminOverview(request, env, origin) {
   const denied = await requireAdmin(request, env, origin);
   if (denied) return denied;
@@ -1155,6 +1197,7 @@ async function handleAdminOverview(request, env, origin) {
       id: announcement.id, title: announcement.title, body: announcement.body,
       enabled: announcement.enabled !== 0, updatedAt: announcement.updated_at,
     } : null,
+    modes: await modeStats(env, now),
   });
 }
 async function handleAdminUsers(request, env, origin, url) {
@@ -1336,6 +1379,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px;borde
 <div class="row"><p id="updated" class="muted" style="margin:0"></p><button id="refreshBtn" class="ghost">重新整理</button>
 <button id="logoutBtn" class="ghost">登出</button></div><p id="dashMsg" class="msg"></p>
 <section class="card"><h2>總覽</h2><div id="overview" class="grid"></div></section>
+<section class="card"><h2>模式使用</h2>
+<p class="muted">只記日期×模式×開始次數，不記個人、IP、年級或帳號。用來看哪些玩法常被玩、哪些可以收掉。</p>
+<div class="scroll"><table><thead><tr><th>模式</th><th>今日</th><th>近 7 日</th><th>累計</th></tr></thead>
+<tbody id="modes"></tbody></table></div></section>
 <section class="card"><h2>好同學與週挑戰</h2><div id="friends" class="grid"></div></section>
 <section class="card"><h2>系統健康</h2><div id="system" class="grid"></div>
 <p class="muted">錯誤與留言由網站同步寫入雲端後台；原本 sendm8 信箱通知照常保留。</p></section>
@@ -1377,6 +1424,9 @@ $("overview").innerHTML=kpi("註冊帳號",fmt(o.users))+kpi("今日新註冊",f
 kpi("今日活躍帳號",fmt(o.activeToday))+kpi("今日答題",fmt(o.answersToday))+
 kpi("今日答對",fmt(o.correctToday))+kpi("題庫題數",fmt(o.questionBank))+
 kpi("有雲端進度",fmt(o.progressAccounts))+kpi("雲端進度總大小",bytes(o.progressBytes));
+$("modes").innerHTML=(d.modes||[]).map(function(m){
+return "<tr><td><b>"+esc(m.label)+"</b></td><td>"+fmt(m.today)+"</td><td>"+fmt(m.week)+"</td><td>"+fmt(m.total)+"</td></tr>"}).join("")||
+'<tr><td colspan="4">還沒有資料。</td></tr>';
 $("friends").innerHTML=kpi("好同學檔案",fmt(f.profiles))+kpi("已開啟模式",fmt(f.enabledProfiles))+
 kpi("好友對數",fmt(f.acceptedPairs))+kpi("待同意邀請",fmt(f.pendingInvites))+
 kpi("週挑戰參與",fmt(f.weeklyChallengeUsers))+kpi("本週答題",fmt(f.weeklyAnswers))+
@@ -1496,7 +1546,9 @@ async function ensureSchema(env){
     env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_team_invites_to ON team_invites(to_id,week_key,status)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS boss_claims (user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,week_key TEXT NOT NULL,team_id TEXT NOT NULL,created_at INTEGER NOT NULL,PRIMARY KEY(user_id,week_key))"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS friend_code_tries (id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,created_at INTEGER NOT NULL)"),
-    env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_friend_tries_user ON friend_code_tries(user_id,created_at)")
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_friend_tries_user ON friend_code_tries(user_id,created_at)"),
+    // 2026-12-21：模式使用統計，只存日期×模式×次數
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS mode_daily (day TEXT NOT NULL,mode TEXT NOT NULL,count INTEGER NOT NULL DEFAULT 0,PRIMARY KEY (day,mode))")
   ]);
   for (const col of ["day_key TEXT NOT NULL DEFAULT ''", "day_total INTEGER NOT NULL DEFAULT 0", "day_correct INTEGER NOT NULL DEFAULT 0"]) {
     try { await env.DB.prepare("ALTER TABLE friend_profiles ADD COLUMN " + col).run(); } catch (e) { /* 已存在 */ }
@@ -1556,6 +1608,7 @@ export default {
       if (path === "/api/team/leave" && request.method === "POST") return await handleTeamLeave(request, env, origin);
       if (path === "/api/announcement" && request.method === "GET") return await handlePublicAnnouncement(request, env, origin);
       if (path === "/api/report" && request.method === "POST") return await handlePublicReport(request, env, origin);
+      if (path === "/api/mode-hit" && request.method === "POST") return await handleModeHit(request, env, origin);
       if (path === "/api/admin/login" && request.method === "POST") return await handleAdminLogin(request, env, origin);
       if (path === "/api/admin/logout" && request.method === "POST") return await handleAdminLogout(request, env, origin);
       if (path === "/api/admin/overview" && request.method === "GET") return await handleAdminOverview(request, env, origin);
