@@ -182,7 +182,7 @@ plan.innerHTML=
  '<div class="sub-unlock-row"><input id="subUnlockCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="輸入試閱碼" aria-label="試閱碼">'+
  '<button class="btn solid" id="subUnlockBtn" type="button">啟用免費試閱</button></div>'+
  '<p class="sub-unlock-msg" id="subUnlockMsg" role="status">輸入站長提供的試閱碼，月報、弱點排程與雲端預覽等鎖定區立即全開 7 天；到期自動鎖回。試閱不扣款、不會自動訂閱。</p></div>'+
- '<p class="sub-fine">'+(SHOW_PRICES?"上方月費僅為版面示意，不構成報價。":"")+'試閱狀態存在這台裝置，也會跟著進度碼保存；每組試閱碼在同一份進度只能啟用一次。訂閱正式開放前會另行公告價格、功能範圍、付款與退訂方式；免費功能與孩子練習不受影響。</p>';
+ '<p class="sub-fine">'+(SHOW_PRICES?"上方月費僅為版面示意，不構成報價。":"")+'全部功能免費開放，不鎖定、不用試閱碼，也沒有訂閱與收款，希望大家能好好學習。</p>';
 var overview=$("parentCat-overview");
 if(overview){
  /* 方案卡放在練習報告與積分總覽之後，家長一進來先看到孩子的狀況 */
