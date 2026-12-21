@@ -22,7 +22,10 @@ for (const f of new Set(refs)) if (!fs.existsSync(f)) bad.push(`缺少檔案：$
 // 2. 每個 JS 都要被載入、語法正確、順序由小到大
 const loaded = refs.filter(f => f.endsWith('.js'));
 for (const f of fs.readdirSync('js').filter(f => f.endsWith('.js'))) if (!loaded.includes('js/' + f)) bad.push(`js/${f} 沒有被 index.html 載入`);
-const order = loaded.filter(f => f !== 'js/01b-question-bank-extra.js');
+const late = f => /^js\/01-question-bank\d/.test(f); /* 延後題庫：接在程式後、01b 前，不擋首屏 */
+const order = loaded.filter(f => f !== 'js/01b-question-bank-extra.js' && !late(f));
+const lateIdx = loaded.map((f, i) => late(f) ? i : -1).filter(i => i >= 0);
+if (lateIdx.length && (lateIdx[0] !== loaded.length - 1 - lateIdx.length || lateIdx.some((v, i) => i && v !== lateIdx[i - 1] + 1))) bad.push('延後題庫（01-question-bank2…）要接在程式檔後面、01b 前面');
 if (order.join() !== [...order].sort().join()) bad.push('JS 載入順序和檔名編號不一致');
 if (loaded[loaded.length-1] !== 'js/01b-question-bank-extra.js') bad.push('01b 題庫擴充檔必須最後載入（defer 順序）');
 let all = '';
