@@ -89,7 +89,7 @@ $("qQuit").addEventListener("click",function(){active=false});
 /* 首頁卡片 */
 /* 2026-12-20：改成首頁小怪獸講話的對話泡泡（在小怪獸正下方，尾巴指向牠），× 關掉後當天不再出現 */
 /* 2026-12-20 改：× 只關這次開頁，整個關掉再打開會再出現（記在記憶體，不存 localStorage） */
-var sec=document.createElement("section");sec.className="mission-pop";sec.id="todayMission";sec.setAttribute("aria-label","今日任務");
+var sec=document.createElement("section");sec.className="mission-pop";sec.id="todayMission";sec.setAttribute("aria-label","每日金句");
 var pet=document.getElementById("foxImg");
 if(pet&&pet.parentNode)pet.parentNode.insertBefore(sec,pet.nextSibling);
 else{var anchor=document.querySelector("main .entries")||document.getElementById("training");if(anchor)anchor.parentNode.insertBefore(sec,anchor)}
@@ -104,23 +104,18 @@ sec.addEventListener("click",function(e){
   }
   if(e.target.closest("[data-mission]"))start();
 });
+var QUOTES=["今天比昨天多懂一點，就是進步。", "答錯沒關係，知道錯在哪裡就變強了。", "慢慢來，認真做完比做得快更重要。", "遇到難題先深呼吸，一步一步想。", "你的好奇心，是最厲害的超能力。", "願意再試一次的人，已經贏了一半。", "每天練一點點，累積起來很驚人。", "不會的題目，是來教你新本事的。", "專心十分鐘，勝過分心一小時。", "把字寫工整，也是一種認真。", "問問題不丟臉，不懂裝懂才可惜。", "小小的努力，怪獸都看在眼裡。", "今天的你，正在變成更厲害的自己。", "錯題本不是罰單，是升級地圖。", "先想一想，再下筆，答案會更穩。", "勇敢舉手，說出你的想法。", "讀書像爬山，一階一階就到山頂。", "相信自己，你比想像中更能幹。", "把難題拆小，就沒有那麼可怕了。", "完成比完美更重要，先做完再修好。", "對同學好一點，快樂會加倍。", "誠實說出不懂，老師最喜歡這樣的你。", "今天也要開開心心學新東西。", "失敗是練習的另一種名字。", "你的想法很特別，值得說出來。", "整理好書包，明天的你會謝謝你。", "讀一頁書，就多看見一個世界。", "不跟別人比，跟昨天的自己比。", "遇到挫折休息一下，再出發也不遲。", "把每一題當小怪獸，一隻一隻打倒。", "認真的眼睛，最閃亮。", "學會等待和輪流，也是一種本事。", "謝謝你今天也努力學習。", "夢想很大，腳步可以很小很穩。", "先做會的，再挑戰難的。", "你的笑容，讓教室都亮起來。", "記住的知識，誰也拿不走。", "跌倒了拍拍灰，我們繼續走。", "今天的任務，從右下角小怪獸開始喔。", "快樂學習，學習好快樂！"];
+function dailyQuote(){var d=new Date();var day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);return QUOTES[((day%QUOTES.length)+QUOTES.length)%QUOTES.length]}
+window.dailyQuote=dailyQuote;window.DAILY_QUOTES=QUOTES;
 function render(){
   if(!hasMe()||window.__previewMode&&!profile.name||hiddenToday()){sec.innerHTML="";sec.hidden=true;return}
   var wasHidden=sec.hidden;sec.hidden=false;sec.classList.remove("bye");
   if(wasHidden||!sec.innerHTML){sec.classList.remove("pop-in");void sec.offsetWidth;sec.classList.add("pop-in")}
-  var due=0,wrong=0;try{due=dueReviews().length;wrong=LS.wrong.length}catch(e){}
-  var g=+profile.grade||3,n=goalTarget(),weak=weakest(g),parts=[];
-  if(due)parts.push("複習 "+Math.min(3,due)+" 題");
-  if(wrong)parts.push("錯題 "+Math.min(3,wrong)+" 題");
-  if(subjectsOf(g).indexOf("數學")>=0)parts.push("數學");
-  if(weak&&weak!=="數學")parts.push("加強"+subjLabel(weak,g));
-  parts.push("其他科");
-  var done=doneToday();
   var petName=(profile.pet&&profile.pet.name)||"小怪獸";
   sec.innerHTML='<button type="button" class="mp-close" data-mission-close="1" aria-label="先關掉">×</button>'
-    +'<p class="mp-say"><b>'+esc(petName)+'：</b>'+(done?"今天的任務完成了，好棒！想再陪我練一輪嗎？":"今天的任務準備好了，我們一起完成吧！")+'</p>'
-    +'<p class="mp-what">'+(done?"再來一輪 "+n+" 題":n+" 題・"+esc(parts.join("、")))+'</p>'
-    +'<button type="button" class="mp-go'+(done?" done":"")+'" data-mission="1">'+iconSVG(done?"retry":"play","")+(done?"再來一輪":"開始任務")+'</button>';
+    +'<p class="mp-say"><b>'+esc(petName)+'的每日金句：</b></p>'
+    +'<p class="mp-what" style="font-size:19px;line-height:1.6;color:#2c4a43">「'+esc(dailyQuote())+'」</p>'
+    +'<p class="mp-what">開始任務點右下角小怪獸喔！</p>';
 }
 window.renderTodayMission=render;
 /* 切年級或回首頁時，任務對話重新出現（× 只關這一次停留） */

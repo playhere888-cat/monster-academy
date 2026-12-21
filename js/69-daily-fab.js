@@ -1,7 +1,7 @@
 "use strict";
-/* ═══════════ 右下怪獸：每日任務／簽到表／今日微課程 ═══════════
-   取代首頁「開始任務」對話泡泡：右下浮動小怪獸，有未完成任務或未簽到時顯示驚嘆號。
-   點開選單可選每日任務、每日簽到表、今日微課程。
+/* ═══════════ 右下怪獸（合併原本入口）：每日任務／簽到表／今日微課程 ═══════════
+   取代首頁「開始任務」對話泡泡：只留原本右下小怪獸一個入口，驚嘆號徽章掛在原本按鈕上，
+   點開原本面板，面板最上方就是每日任務、每日簽到表、今日微課程，下方保留原本功能。
    簽到紀錄 LS.signin 跟進度碼／雲端同步；一天只能簽一次，獎勵依連續天數、防刷。 */
 (function(){
 if(typeof LS==="undefined")return;
@@ -67,14 +67,16 @@ window.dailySignin={doSignin:doSignin,signedToday:signedToday,streak:streak};
 /* ── 樣式 ── */
 var css=document.createElement("style");
 css.textContent=
-"#todayMission{display:none!important}"+
-".daily-fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:900;width:72px;height:72px;border:3px solid #f0c75e;border-radius:50%;background:#fff;box-shadow:0 10px 26px rgba(60,50,20,.28);cursor:pointer;padding:6px;-webkit-tap-highlight-color:transparent}"+
-".daily-fab:active{transform:scale(.94)}"+
-".daily-fab .df-art{display:block;width:100%;height:100%;pointer-events:none}"+
-".daily-fab .df-art svg,.daily-fab .df-art img{width:100%;height:100%}"+
-".daily-fab .df-badge{position:absolute;top:-4px;right:-4px;width:28px;height:28px;border-radius:50%;background:#e4572e;color:#fff;font-weight:900;font-size:19px;line-height:28px;text-align:center;border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.25);animation:dfPulse 1.6s ease-in-out infinite}"+
+".pet-pill{position:relative}"+
+".pet-pill .df-badge{position:absolute;top:-8px;left:-8px;width:28px;height:28px;border-radius:50%;background:#e4572e;color:#fff;font-weight:900;font-size:19px;line-height:28px;text-align:center;border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.25);animation:dfPulse 1.6s ease-in-out infinite;z-index:3}"+
 "@keyframes dfPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}"+
-"@media(prefers-reduced-motion:reduce){.daily-fab .df-badge{animation:none}}"+
+"@media(prefers-reduced-motion:reduce){.pet-pill .df-badge{animation:none}}"+
+"#petPanel{max-height:calc(100dvh - 176px);overflow-y:auto;overscroll-behavior:contain}"+
+".dp-daily{margin:0 0 6px}"+
+".dp-daily .dp-say{margin:2px 0 10px}"+
+".dp-daily .dp-opt{padding:11px 12px;margin:0 0 8px}"+
+".dp-daily .dp-opt .dp-ic{font-size:24px}"+
+".dp-daily .dp-opt b{font-size:16.5px}"+
 ".daily-panel{position:fixed;inset:0;z-index:950;background:rgba(30,45,40,.45);display:flex;align-items:flex-end;justify-content:center}"+
 ".daily-panel[hidden]{display:none}"+
 ".dp-card{background:#fff;width:min(430px,100%);max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 34px rgba(0,0,0,.25)}"+
@@ -102,31 +104,29 @@ css.textContent=
 ".dp-back{border:0;background:transparent;color:#1f6f5f;font:inherit;font-weight:900;font-size:16px;cursor:pointer;padding:6px 0}";
 document.head.appendChild(css);
 
-/* ── 右下怪獸按鈕 ── */
-var fab=document.createElement("button");
-fab.type="button";fab.className="daily-fab";fab.id="dailyFab";
-fab.setAttribute("aria-label","每日任務和簽到表");
-fab.innerHTML='<span class="df-art" aria-hidden="true"></span><span class="df-badge" hidden>!</span>';
-document.body.appendChild(fab);
+/* ── 合併原本右下入口：驚嘆號掛 petPill，選項放進 petPanel 最上方 ── */
+var fab=document.getElementById("petPill");
+var petPanel=document.getElementById("petPanel");
+if(!fab||!petPanel)return;
+var badge=document.createElement("span");
+badge.className="df-badge";badge.hidden=true;badge.textContent="!";badge.setAttribute("aria-hidden","true");
+fab.appendChild(badge);
+var dailyBox=document.createElement("div");
+dailyBox.className="dp-daily";dailyBox.id="dpDaily";
+petPanel.insertBefore(dailyBox,petPanel.querySelector(".pp-head"));
 var panel=document.createElement("div");
 panel.className="daily-panel";panel.id="dailyPanel";panel.hidden=true;
-panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","true");panel.setAttribute("aria-label","每日任務和簽到表");
+panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","true");panel.setAttribute("aria-label","每日簽到表");
 panel.innerHTML='<div class="dp-card"></div>';
 document.body.appendChild(panel);
 var card=panel.firstChild;
 
 function refresh(){
-  var show=hasMe()&&!(window.__previewMode&&!profile.name);
-  fab.hidden=!show;
-  if(!show)return;
-  var art=fab.querySelector(".df-art");
-  try{
-    var html=(typeof petStageHTML==="function"&&profile.pet)?petStageHTML(profile.pet.id,"happy",typeof currentPetLevel==="function"?currentPetLevel():1):"🐲";
-    if(art.dataset.pet!==profile.pet.id){art.innerHTML=html;art.dataset.pet=profile.pet.id}
-  }catch(e){if(!art.innerHTML)art.textContent="🐲"}
-  var need=!missionDone()||!signedToday();
-  fab.querySelector(".df-badge").hidden=!need;
-  fab.setAttribute("aria-label",need?"每日任務和簽到表，有新提醒":"每日任務和簽到表");
+  var show=hasMe();
+  var need=show&&(!missionDone()||!signedToday());
+  badge.hidden=!need;
+  fab.setAttribute("aria-label",need?"打開小怪獸面板，有每日任務或簽到提醒":"打開小怪獸面板");
+  renderDailyBox();
 }
 window.refreshDailyFab=refresh;
 
@@ -157,32 +157,45 @@ function renderPanel(view){
       +'<button type="button" class="dp-back" data-dp-menu>← 回選單</button>';
     return;
   }
+  renderDailyBox();
+}
+function renderDailyBox(){
+  if(!hasMe()){dailyBox.innerHTML="";return}
+  var petName=(profile.pet&&profile.pet.name)||"小怪獸";
   var mdone=missionDone(),sdone=signedToday(),mi=microInfo();
   var n=typeof goalTarget==="function"?goalTarget():12;
-  card.innerHTML='<div class="dp-head"><h3>'+esc2(petName)+'提醒你</h3><button type="button" class="dp-close" data-dp-close aria-label="關閉">×</button></div>'
+  dailyBox.innerHTML='<div class="dp-head"><h3>'+esc2(petName)+'提醒你</h3></div>'
     +'<p class="dp-say">'+(mdone&&sdone?"今天的任務和簽到都完成了，好棒！想再練一輪也可以。":"今天的任務準備好了，我們一起完成吧！")+"</p>"
     +'<button type="button" class="dp-opt" data-dp-mission><span class="dp-ic">▶️</span><span><b>'+(mdone?"每日任務（再來一輪）":"開始每日任務")+"</b><span>"+n+" 題・複習、錯題、數學和加強科目</span></span>"+(mdone?'<span class="dp-tag ok">完成</span>':'<span class="dp-tag">!</span>')+"</button>"
     +'<button type="button" class="dp-opt" data-dp-signin><span class="dp-ic">📅</span><span><b>每日簽到表</b><span>'+(sdone?"今天已簽到，連續 "+streak()+" 天":"今天還沒簽到，點進來打卡領獎勵")+"</span></span>"+(sdone?'<span class="dp-tag ok">✓</span>':'<span class="dp-tag">!</span>')+"</button>"
     +'<button type="button" class="dp-opt" data-dp-micro><span class="dp-ic">📚</span><span><b>'+esc2(mi.label)+"</b><span>"+esc2(mi.sub)+"</span></span></button>";
 }
-function openPanel(view){if(!hasMe())return;renderPanel(view||"menu");panel.hidden=false}
+function openPanel(view){
+  if(!hasMe())return;
+  if(view==="signin"){renderPanel("signin");panel.hidden=false;return}
+  petPanel.classList.remove("hidden");refresh();
+}
 function closePanel(){panel.hidden=true;refresh()}
-fab.addEventListener("click",function(){openPanel("menu")});
-panel.addEventListener("click",function(e){
-  if(e.target===panel||e.target.closest("[data-dp-close]")){closePanel();return}
-  if(e.target.closest("[data-dp-menu]")){renderPanel("menu");return}
-  if(e.target.closest("[data-dp-signin]")){renderPanel("signin");return}
-  if(e.target.closest("[data-dp-sign]")){doSignin();return}
+function handleDailyClick(e){
+  if(e.target.closest("[data-dp-signin]")){petPanel.classList.add("hidden");openPanel("signin");return true}
   if(e.target.closest("[data-dp-mission]")){
-    closePanel();
+    petPanel.classList.add("hidden");
     if(typeof startTodayMission==="function")startTodayMission();
-    return;
+    return true;
   }
   if(e.target.closest("[data-dp-micro]")){
-    var mi=microInfo();closePanel();
+    var mi=microInfo();petPanel.classList.add("hidden");
     if(mi.pick&&typeof startMicroLesson==="function")startMicroLesson(mi.pick.g,mi.pick.s,mi.pick.idx);
-    return;
+    return true;
   }
+  return false;
+}
+dailyBox.addEventListener("click",handleDailyClick);
+fab.addEventListener("click",function(){setTimeout(refresh,0)});
+panel.addEventListener("click",function(e){
+  if(e.target===panel||e.target.closest("[data-dp-close]")){closePanel();return}
+  if(e.target.closest("[data-dp-menu]")){closePanel();petPanel.classList.remove("hidden");return}
+  if(e.target.closest("[data-dp-sign]")){doSignin();return}
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden)closePanel()});
 window.openDailyPanel=openPanel;
