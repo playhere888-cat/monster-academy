@@ -58,6 +58,15 @@ function bringIntoView(box){
   if(top>=nb-4&&top<=window.innerHeight*0.45)return;
   var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   var y=window.scrollY+top-nb-12;
+  /* 小螢幕：連錯的小怪獸提示若被切到下緣，再往下捲一點，但題目本身不能被主選單蓋住 */
+  var help=box.querySelector(".stuck-help"),qt=box.querySelector(".qtext");
+  if(help&&help.getClientRects().length){
+    var hb=window.scrollY+help.getBoundingClientRect().bottom,extra=hb-(y+window.innerHeight)+12;
+    if(extra>0){
+      var maxY=qt?window.scrollY+qt.getBoundingClientRect().top-nb-8:y;
+      y=Math.max(y,Math.min(y+extra,maxY));
+    }
+  }
   try{window.scrollTo({top:Math.max(0,y),behavior:reduced?"auto":"smooth"})}catch(e){window.scrollTo(0,Math.max(0,y))}
 }
 document.addEventListener("click",function(e){

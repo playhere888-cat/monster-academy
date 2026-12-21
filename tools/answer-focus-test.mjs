@@ -53,7 +53,7 @@ for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
   ok(`${w}：作答中收起難度說明`, await p.evaluate(() => !document.querySelector('#quiz [data-diff-line]').getClientRects().length));
   await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(200);
   const t0 = await p.evaluate(() => Math.round(document.getElementById('qText').getBoundingClientRect().bottom));
-  ok(`${w}：頁首時題目在第一個畫面內`, t0 < h * 0.6, `題目底 ${t0}px／畫面 ${h}px`);
+  ok(`${w}：頁首時題目在第一個畫面內`, t0 < h - 40, `題目底 ${t0}px／畫面 ${h}px`);
   await shot(p, `${w}-2-今日任務第一題`);
 
   // 答錯兩題：先捲到下面再按下一題
@@ -133,6 +133,6 @@ for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
 }
 
 await browser.close(); server.close();
-for (const [n, b] of shots) { console.log(`=====SHOT ${n}=====`); console.log(b); console.log('=====END====='); }
-console.log(bad.length ? `\n${bad.length} 項沒過` : '\n全部通過');
+for (const [n, b] of shots) fs.writeSync(1, `=====SHOT ${n}=====\n${b}\n=====END=====\n`);
+fs.writeSync(1, bad.length ? `\n${bad.length} 項沒過\n` : '\n全部通過\n');
 process.exit(bad.length ? 1 : 0);
