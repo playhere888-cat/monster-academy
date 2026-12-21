@@ -53,7 +53,8 @@ html = html.replace(/((?:<script defer src="js\/[^"]+"><\/script>\n)+<script def
   const a01b = html.match(/<script defer src="js\/01b-[^"]+"><\/script>/);
   if (lateTags.length && a01b) { for (const t of lateTags) html = html.replace(t, ''); html = html.replace(a01b[0], lateTags.join('') + a01b[0]); }
   const miss = fs.readdirSync('js').filter(f => f.endsWith('.js') && !have.has(f)).sort();
-  const anchor = html.match(/<script defer src="js\/01b-[^"]+"><\/script>/);
+  /* 新程式檔要放在延後題庫前面（2026-12-21 修：原本會插在延後題庫後面，健檢不過） */
+  const anchor = html.match(/<script defer src="js\/01-question-bank\d[^"]*"><\/script>/) || html.match(/<script defer src="js\/01b-[^"]+"><\/script>/);
   if (miss.length && anchor) {
     html = html.replace(anchor[0], miss.map(f => `<script defer src="js/${f}?v="></script>`).join('\n') + '\n' + anchor[0]);
     console.log('補上沒被引用的程式檔：' + miss.join('、'));

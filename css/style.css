@@ -3400,3 +3400,16 @@ html.fest-on:not(.xmas) #worksheet #wsAnswers.is-on{background:var(--fest-a);bor
 .pv-hearts .off{color:#d9cfcf}
 .pv-heart-note{font-weight:900;color:#c0392b}
 @media (max-width:420px){.pv-match{grid-template-columns:1.4fr 1fr}.pv-left{font-size:15.5px}.pv-right{font-size:17px}}
+
+/* 2026-12-21：合併重複模式（63 號檔）：每日分頁收進今日任務、錯題本改打錯題魔王 */
+#modeTabs [data-mode="daily"]{display:none}
+@media (min-width:641px){.mode-tabs.mm-two{grid-template-columns:repeat(2,1fr)}}
+.mm-bonus-note{margin:18px 0 0;text-align:center;font-weight:900;color:var(--green)}
+.mm-boss{background:#fdf2f2;border:2px solid #f3c2c2;border-radius:18px;padding:12px 14px;margin-bottom:14px}
+.mm-boss-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:900;color:#7a2e2e}
+.mm-boss-face{font-size:30px;line-height:1}
+.mm-boss-top b{font-size:19px}
+.mm-boss-bar{background:#f3d9d9;border-radius:999px;height:16px;margin:8px 0 6px;overflow:hidden}
+.mm-boss-bar i{display:block;height:100%;background:#e05252;transition:width .3s}
+.mm-boss-tip{margin:0;font-weight:800;color:#8a5a5a}
+.mm-boss-end{font-weight:900;color:#7a2e2e;font-size:18px;margin:0 0 10px}

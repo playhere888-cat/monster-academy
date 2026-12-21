@@ -28,12 +28,12 @@ function renderTrainingPath(){
      done:historyToday()},
     {t:"交錯練習",d:"科目和題型混著練，不容易忘",href:"#typelab",link:"玩交錯挑戰",
      done:historyToday("交錯挑戰")||subjectsToday()>=2},
-    {t:"錯題與間隔複習",d:due?"今天有 "+due+" 題到期複習":"答錯的題目隔天、三天後再出現",
-     href:"#wrongbook",link:"看錯題本",
+    {t:"打錯題魔王",d:due?"今天有 "+due+" 題到期複習":"答錯的題目隔天、三天後再出現",
+     href:"#wrongbook",link:"打錯題魔王",
      done:historyToday("錯題重練")||historyToday("間隔複習")||(historyToday()&&!LS.wrong.length&&!due)},
     {t:"認知訓練",d:"記憶翻牌和專注找找，練專注力",href:"#cogTabs",link:"玩小遊戲",
      done:LS.cogDay===dayKeyOf(new Date())},
-    {t:"每日挑戰",d:"完成今天的挑戰，保持連續天數",href:"#challenge",link:"去挑戰",
+    {t:"今日任務加分回合",d:"做完今日任務，再玩題型混合的加分回合",href:"#top",link:"去今日任務",
      done:dailyDoneToday}
   ];
   var doneCount=steps.filter(function(s){return s.done}).length;

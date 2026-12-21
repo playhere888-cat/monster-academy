@@ -195,7 +195,7 @@ function festRenderCard(){
       +(festPreview?'<span class="fc-date">（家長預覽中）</span>':"")
       +'</div><h2>'+esc(f.know.t)+'</h2><p>'+esc(f.know.body)+'</p>'
       +'<p class="fc-fact"><b>小知識：</b>'+esc(f.know.fact)+'</p>'
-      +'<div class="fc-actions"><a class="btn solid" href="#challenge">'
+      +'<div class="fc-actions"><a class="btn solid" href="#challenge" data-daily-bonus="1">'
       +iconSVG("calendar-sun")+'去玩每日挑戰</a>'
       +'<span class="fc-note">今天的每日挑戰裡有 '+dailyN+' 題'+esc(f.name)+'限定小知識題</span>'
       +'<a class="btn ghost" href="#calendar">'+iconSVG("calendar-star")+'看行事曆</a></div></div>';
