@@ -452,6 +452,8 @@ function bindItems(r,place,takeBack){
         if(t)place(i,+(t.getAttribute("data-bin")||t.getAttribute("data-slot")));
         return;}
       if(r.done)return;
+      /* 已選取待放的東西時，點到籃子／格子裡已放的東西＝放進同一籃／格，不要把已放的拿回來 */
+      if(r.sel>=0&&r.sel!==i&&r.items[i].at>=0){var host=b.closest("[data-bin],[data-slot]");if(host){place(r.sel,+(host.getAttribute("data-bin")||host.getAttribute("data-slot")));return}}
       if(r.items[i].at>=0)takeBack(i);
       else{r.sel=r.sel===i?-1:i;box.querySelectorAll("[data-it]").forEach(function(x){x.classList.toggle("sel",+x.getAttribute("data-it")===r.sel)})}
     }

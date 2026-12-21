@@ -2304,6 +2304,7 @@ body.in-parents .pet-widget{opacity:0;pointer-events:none;transform:translateY(1
 #previewGrades{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .guest-bar{width:max-content;max-width:min(720px,calc(100vw - 24px))}
 body.preview-on{padding-bottom:230px}
+@media(max-width:560px){.guest-bar{gap:8px;padding:8px 10px}#previewGrades button{padding:6px 10px!important;min-height:38px!important;font-size:14px!important}.guest-bar .btn{padding:8px 16px}body.preview-on{padding-bottom:186px}body.preview-on .pet-widget{bottom:calc(178px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
 body.preview-on .pet-widget{bottom:calc(222px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media(min-width:721px){body.preview-on{padding-bottom:170px}
 body.preview-on .pet-widget{bottom:calc(162px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}

@@ -117,6 +117,9 @@ $("gateStart").addEventListener("click",function(){$("guestBar").classList.add("
 $("trialModal").addEventListener("click",function(e){
   if(e.target===this)this.classList.add("hidden");
 });
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&!$("trialModal").classList.contains("hidden"))$("trialModal").classList.add("hidden");
+});
 
 /* ═══ P0：家長密碼重置成人驗證（兩位數乘法）═══ */
 var adultVerifyAns=null,adultResetArmed=false;

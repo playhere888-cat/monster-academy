@@ -9,7 +9,8 @@ if(typeof FLASH==="undefined"||typeof speakItems!=="function")return;
 var SEQ=[9,10,11,12,1,2,3,4,5,6],PER=8;
 function nowIdx(){var m=new Date().getMonth()+1,i=SEQ.indexOf(m);return i<0?SEQ.length:i}
 function dayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
-if(!LS.speak.learned||typeof LS.speak.learned!=="object")LS.speak.learned={};
+function ensureLearned(){if(!LS.speak||typeof LS.speak!=="object")LS.speak={total:0,stars:0,done:{}};if(!LS.speak.learned||typeof LS.speak.learned!=="object")LS.speak.learned={};return LS.speak.learned}
+ensureLearned();
 function seeded(arr,seedStr){
   var h=2166136261;for(var i=0;i<seedStr.length;i++){h^=seedStr.charCodeAt(i);h=Math.imul(h,16777619)}
   var rng=typeof mulberry32==="function"?mulberry32(h>>>0):Math.random,a=arr.slice();
@@ -44,7 +45,7 @@ speakItems=function(){
     return seeded(sents,today+"|"+g+"|sentence");
   }
   var pool=taught(g),order=seeded(pool,today+"|"+g+"|word");
-  function fresh(c){var v=LS.speak.learned[learnedKey(g,c.text)];return !v||v===today}
+  var learned=ensureLearned();function fresh(c){var v=learned[learnedKey(g,c.text)];return !v||v===today}
   var cur=order.filter(function(c){return c.mon===m&&fresh(c)});
   var back=order.filter(function(c){return c.mon!==m&&fresh(c)});
   var old=order.filter(function(c){return !fresh(c)});
@@ -56,10 +57,10 @@ recordSpeak=function(stars,item,source,heardText){
   _origRecord(stars,item,source,heardText);
   if(stars>=2&&item&&item.text){
     var g=Math.min(6,Math.max(1,currentGrade||3));
-    var k=learnedKey(g,item.text);
-    if(!LS.speak.learned[k])LS.speak.learned[k]=dayKey();
-    var keys=Object.keys(LS.speak.learned);
-    if(keys.length>3000)keys.slice(0,keys.length-3000).forEach(function(x){delete LS.speak.learned[x]});
+    var k=learnedKey(g,item.text),learned=ensureLearned();
+    if(!learned[k])learned[k]=dayKey();
+    var keys=Object.keys(learned);
+    if(keys.length>3000)keys.slice(0,keys.length-3000).forEach(function(x){delete learned[x]});
   }
 };
 /* 標題列顯示月份進度與已學會數 */
@@ -68,7 +69,7 @@ renderSpeak=function(){
   _origRender();
   var g=Math.min(6,Math.max(1,currentGrade||3)),m=new Date().getMonth()+1;
   var summer=nowIdx()>=SEQ.length,pool=taught(g);
-  var done=pool.filter(function(c){return LS.speak.learned[learnedKey(g,c.text)]}).length;
+  var learned=ensureLearned(),done=pool.filter(function(c){return learned[learnedKey(g,c.text)]}).length;
   var el=document.getElementById("speakGradeLine");if(!el)return;
   var items=speakItems();
   el.textContent=g+" 年級"+(speakMode==="word"?"單字":"句子")+"・"+(summer?"暑假複習":m+" 月進度")

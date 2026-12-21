@@ -100,7 +100,7 @@ function exitPreviewToFormal(){
   /* 預覽期間的闖關、每日挑戰、成績與口說紀錄不帶進正式進度 */
   stageProgress={};dailyDone={};speedBest={};
   LS.sessions=[];LS.days={};LS.contests=[];LS.answerLog=[];LS.monthly={};
-  LS.speak={total:0,stars:0,done:{}};
+  LS.speak={total:0,stars:0,done:{},learned:{}};
   openGate();
   gateSel.grade=g;gateSel.pet=null;
   buildGate();buildVersionSelects();gateCheck();

@@ -125,6 +125,56 @@ const IMAGES = () => {
 };
 
 const browser = await chromium.launch();
+// 預覽→試玩彈窗 Esc→正式開始建檔流程（2026-12-21 新增：曾因預覽重置漏欄位讓口說跟讀出錯，正式建檔流程掃不到）
+{
+  const w = WIDTHS[0], tag = { v: 'preview-flow' };
+  const ctx = await browser.newContext({ viewport: { width: w, height: 844 }, locale: 'zh-TW', timezoneId: 'Asia/Taipei', reducedMotion: 'reduce' });
+  await ctx.route(u => !u.href.startsWith(url), r => r.abort());
+  const p = await ctx.newPage(); p.setDefaultTimeout(8000);
+  p.on('pageerror', e => out.errors.push(`[${w}] preview-flow: ${e.message}`));
+  p.on('dialog', d => d.dismiss().catch(() => {}));
+  try {
+    await p.goto(url + (LIVE ? '?nc=' + Date.now() : '')); await p.waitForFunction(() => window.__entryReady); await p.waitForTimeout(800);
+    await p.click('#previewStart'); await p.waitForTimeout(1200);
+    const barH = await p.evaluate(() => document.getElementById('guestBar').getBoundingClientRect().height);
+    if (w <= 560 && barH > 190) out.layout.push(`[${w}] preview-flow 預覽底列太高: ${Math.round(barH)}px`);
+    await p.click('#guestBarTrial'); await p.waitForTimeout(600);
+    await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+    if (await p.evaluate(() => !document.getElementById('trialModal').classList.contains('hidden'))) out.noreact.push('preview-flow: 試玩彈窗按 Esc 沒關閉');
+    await p.click('#guestBarJoin'); await p.waitForTimeout(800);
+    await p.click('#gateGrades button:nth-child(3)'); await p.fill('#gateName', '測試'); await p.click('#gatePets button:nth-child(1)'); await p.click('#gateStart');
+    await p.waitForTimeout(2000);
+    await p.evaluate(() => { __showPage('quiz'); document.querySelector('.pg-sub[data-sub="speaking"]').click(); });
+    await p.waitForTimeout(800);
+  } catch (e) { out.errors.push(`[${w}] preview-flow 掃描失敗: ${e.message.split('\n')[0]}`); }
+  await ctx.close();
+}
+// 科目玩法（64 號檔）五科逐一切換＋知識冒險路線（65 號檔）卡片檢查（2026-12-21 新增）
+{
+  const w = WIDTHS[0], snap = await setup(browser, w), tag = { v: 'subject-play' };
+  const { p, ctx } = await freshPage(browser, w, snap, tag);
+  try {
+    await p.evaluate(() => { __showPage('quiz'); document.querySelector('.pg-sub[data-sub="typelab"]').click(); });
+    await p.waitForTimeout(600);
+    if (!await p.evaluate(() => !!document.querySelector('[data-subject-play]'))) out.noreact.push('subject-play: 找不到科目玩法分頁');
+    else {
+      await p.evaluate(() => document.querySelector('[data-subject-play]').click()); await p.waitForTimeout(600);
+      const subjs = await p.evaluate(() => [...document.querySelectorAll('[data-sp-subj]')].map(b => b.dataset.spSubj));
+      if (subjs.length < 4) out.noreact.push('subject-play: 科目按鈕只有 ' + subjs.length + ' 個');
+      for (const s of subjs) {
+        await p.evaluate(s => document.querySelector(`[data-sp-subj="${s}"]`).click(), s); await p.waitForTimeout(500);
+        for (const [k, n, i] of await p.evaluate(LAYOUT)) out.layout.push(`[${w}] subject-play:${s} ${k}: ${n} ${i || ''}`);
+        for (const [k, i] of await p.evaluate(IMAGES)) out.images.push(`[${w}] subject-play:${s} ${k}: ${i}`);
+      }
+    }
+    await p.evaluate(() => { __showPage('adventure'); document.querySelector('[data-plus-tab="world"]').click(); });
+    await p.waitForTimeout(900);
+    const km = await p.evaluate(() => ({ card: !!document.getElementById('kmapCard'), nodes: document.querySelectorAll('.km-node').length }));
+    if (!km.card || km.nodes < 2) out.noreact.push('knowledge-map: 路線卡不存在或格子太少 ' + JSON.stringify(km));
+    for (const [k, n, i] of await p.evaluate(LAYOUT)) out.layout.push(`[${w}] knowledge-map ${k}: ${n} ${i || ''}`);
+  } catch (e) { out.errors.push(`[${w}] subject-play 掃描失敗: ${e.message.split('\n')[0]}`); }
+  await ctx.close();
+}
 for (const w of WIDTHS) {
   const snap = await setup(browser, w);
   for (const [sec, go] of SECTIONS) {
