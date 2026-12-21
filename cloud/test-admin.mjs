@@ -96,6 +96,21 @@ ok(ov.data.overview.questionBank >= 30005, '題庫數 ' + ov.data.overview.quest
 ok(ov.data.friends.acceptedPairs === 1 && ov.data.friends.teamsThisWeek === 1, '好友對與隊伍統計');
 ok(ov.data.system.unresolvedErrors === 1 && ov.data.system.unresolvedMessages === 1, '未處理錯誤/留言各 1');
 
+// 模式使用統計：只存日期×模式×次數
+const mh1 = await call('POST', '/api/mode-hit', null, { mode: 'quiz' });
+const mh2 = await call('POST', '/api/mode-hit', null, { mode: 'quiz' });
+const mh3 = await call('POST', '/api/mode-hit', null, { mode: 'micro' });
+const mhBad = await call('POST', '/api/mode-hit', null, { mode: 'hack' });
+ok(mh1.status === 200 && mh2.status === 200 && mh3.status === 200, '模式統計寫入');
+ok(mhBad.status === 400, '未知模式擋下');
+const ovM = await call('GET', '/api/admin/overview', admin);
+const qMode = (ovM.data.modes || []).find((m) => m.mode === 'quiz');
+const miMode = (ovM.data.modes || []).find((m) => m.mode === 'micro');
+ok(qMode && qMode.today === 2 && qMode.week === 2 && qMode.total === 2, '後台模式統計 quiz 今日/7日/累計=2');
+ok(miMode && miMode.total === 1 && ovM.data.modes.length === 16, '後台模式統計 16 個模式齊全');
+const modeRows = db.prepare('SELECT * FROM mode_daily').all();
+ok(modeRows.length === 2 && modeRows.every((r) => Object.keys(r).sort().join() === 'count,day,mode'), 'mode_daily 只存 day/mode/count');
+
 const users = await call('GET', '/api/admin/users', admin);
 ok(users.data.users.length === 2 && !JSON.stringify(users.data).includes('password'), '用戶清單不含密碼');
 ok(users.data.users.some((u) => u.todayTotal === 12), '用戶今日答題');

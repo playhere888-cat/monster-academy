@@ -16,27 +16,25 @@ if (overwritten) {
 }
 
 // 1. 引用的檔案都要存在
-const refs = [...html.matchAll(/(?:src|href|data-xmas-src)="((?:js|css|img)\/[^"?]+|manifest\.webmanifest)/g)].map(m => m[1]);
+const refs = [...html.matchAll(/(?:src|href|data-xmas-src)="((?:js|css|img)\/[^"?]+|manifest\.webmanifest)/g)].map(m => m[1]).filter(f => !f.includes("'") && !/^js\/bank-g/.test(f));
 for (const f of new Set(refs)) if (!fs.existsSync(f)) bad.push(`缺少檔案：${f}`);
 
 // 2. 每個 JS 都要被載入、語法正確、順序由小到大
 const loaded = refs.filter(f => f.endsWith('.js'));
-for (const f of fs.readdirSync('js').filter(f => f.endsWith('.js'))) if (!loaded.includes('js/' + f)) bad.push(`js/${f} 沒有被 index.html 載入`);
-const late = f => /^js\/01-question-bank\d/.test(f); /* 延後題庫：接在程式後、01b 前，不擋首屏 */
-const order = loaded.filter(f => f !== 'js/01b-question-bank-extra.js' && !late(f));
-const lateIdx = loaded.map((f, i) => late(f) ? i : -1).filter(i => i >= 0);
-if (lateIdx.length && (lateIdx[0] !== loaded.length - 1 - lateIdx.length || lateIdx.some((v, i) => i && v !== lateIdx[i - 1] + 1))) bad.push('延後題庫（01-question-bank2…）要接在程式檔後面、01b 前面');
+for (const f of fs.readdirSync('js').filter(f => f.endsWith('.js'))) if (!loaded.includes('js/' + f) && !/^bank-g[1-6]\.js$/.test(f)) bad.push(`js/${f} 沒有被 index.html 載入`);
+for (let g = 1; g <= 6; g++) if (!fs.existsSync(`js/bank-g${g}.js`)) bad.push(`缺少年級分檔題庫 js/bank-g${g}.js`);
+if (!html.includes('js/bank-g')) bad.push('index.html 缺少依年級載入題庫的 bootstrap');
+const order = loaded;
 if (order.join() !== [...order].sort().join()) bad.push('JS 載入順序和檔名編號不一致');
-if (loaded[loaded.length-1] !== 'js/01b-question-bank-extra.js') bad.push('01b 題庫擴充檔必須最後載入（defer 順序）');
 let all = '';
-for (const f of loaded) if (fs.existsSync(f)) {
+for (const f of [...loaded, ...[1,2,3,4,5,6].map(g => `js/bank-g${g}.js`)]) if (fs.existsSync(f)) {
   const code = read(f); all += code + '\n';
   try { new vm.Script(code, { filename: f }); } catch (e) { bad.push(`語法錯誤 ${f}：${e.message}`); }
 }
 
 // 3. 版本號要一致，否則使用者可能拿到新舊混用的檔案
-const bankVers = new Set([...html.matchAll(/js\/01b?-question-bank[^"?]*\?v=([^"]+)"/g)].map(m => m[1]));
-const appVers = new Set([...html.matchAll(/(?:js\/(?!01b?-question-bank)[^"?]+|css\/[^"?]+)\?v=([^"]+)"/g)].map(m => m[1]));
+const bankVers = new Set([...html.matchAll(/js\/01-question-bank\.js\?v=([^"]+)"/g)].map(m => m[1]));
+const appVers = new Set([...html.matchAll(/(?:js\/(?!01-question-bank\.js)(?!bank-g)[^"?']+|css\/[^"?]+)\?v=([^"]+)"/g)].map(m => m[1]));
 const vers = appVers;
 if (bankVers.size !== 1) bad.push(`題庫 ?v= 版本號不一致：${[...bankVers].join('、') || '沒有版本號'}`);
 if (appVers.size !== 1) bad.push(`程式 ?v= 版本號不一致：${[...appVers].join('、') || '沒有版本號'}`);

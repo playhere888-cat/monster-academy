@@ -70,3 +70,11 @@ CREATE TABLE IF NOT EXISTS site_reports (
   ip_hash TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL,
   resolved_at INTEGER NOT NULL DEFAULT 0
 );
+
+-- 模式使用統計（2026-12-21）：只存日期×模式×開始次數，不記個人/IP/年級/帳號。
+CREATE TABLE IF NOT EXISTS mode_daily (
+  day   TEXT NOT NULL,               -- 台北日期 YYYY-M-D（taipeiDayKey）
+  mode  TEXT NOT NULL,               -- 白名單模式代號
+  count INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, mode)
+);
