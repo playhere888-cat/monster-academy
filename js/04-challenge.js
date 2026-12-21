@@ -84,9 +84,13 @@ function stageState(){
   var k=stageKey(),today=todayKey(),st=stageProgress[k];
   if(!st)st=stageProgress[k]={unlocked:1,stars:{},scores:{},best:{},day:today};
   if(!st.best||typeof st.best!=="object")st.best={};
+  /* 防刷（2026-12-21）：passes＝今天同關通過次數、fails＝沒通過領安慰獎次數、heartCoins＝今天愛心換的金幣；都跟著進度存、每日歸零 */
+  if(!st.passes||typeof st.passes!=="object")st.passes={};
+  if(!st.fails||typeof st.fails!=="object")st.fails={};
+  if(typeof st.heartCoins!=="number")st.heartCoins=0;
   if(st.day!==today){
     Object.keys(st.stars||{}).forEach(function(n){if((st.stars[n]||0)>(st.best[n]||0))st.best[n]=st.stars[n]});
-    st.unlocked=1;st.stars={};st.scores={};st.day=today;
+    st.unlocked=1;st.stars={};st.scores={};st.passes={};st.fails={};st.heartCoins=0;st.day=today;
   }
   return st;
 }
@@ -150,10 +154,10 @@ function renderDailyBox(){
   var key=todayKey()+"-"+chGrade,done=dailyDone[key];
   var n=diffOf(chGrade).daily;
   $("chDailyBox").innerHTML='<div class="daily-card"><div class="d-date">'+iconSVG("calendar-sun","hud-ic")+todayKey()+" · "+chGrade+" 年級難度</div>"+
-    "<h3>"+iconSVG("calendar-sun","daily-ic")+"今日挑戰 "+n+" 題</h3><p>今天的題目已經排好了，同年級的大家都是同一組。連續答對有連擊加分，完成拿星星和小怪獸經驗值。"
+    "<h3>"+iconSVG("calendar-sun","daily-ic")+"加分回合 "+n+" 題</h3><p>今天的題目已經排好了，同年級的大家都是同一組。連續答對有連擊加分，完成拿星星和小怪獸經驗值。"
     +(window.__festDailyNote&&window.__festDailyNote()?"<b>"+esc(window.__festDailyNote())+"</b>":"")+"</p>"+
     (done?'<p style="font-weight:900;color:var(--green2)">今天已完成：答對 '+done.correct+" / "+n+" 題 · "+done.score+" 分 · "+"★".repeat(done.stars)+"</p>":"")+
-    '<button class="btn solid" id="chDailyStart" type="button">'+iconSVG(done?"retry":"play")+(done?"再挑戰一次（不重複給獎）":"開始今日挑戰")+"</button></div>";
+    '<button class="btn solid" id="chDailyStart" type="button">'+iconSVG(done?"retry":"play")+(done?"再玩一次（不重複給獎）":"開始加分回合")+"</button></div>";
   $("chDailyStart").onclick=startDaily;
 }
 document.querySelectorAll("#modeTabs .mode-tab").forEach(function(t){
@@ -200,7 +204,7 @@ function startDaily(){
     }
   }
   ch.stage=0;
-  beginPlay("每日挑戰 · "+todayKey()+" · "+chGrade+" 年級難度");
+  beginPlay("加分回合 · "+todayKey()+" · "+chGrade+" 年級難度");
 }
 $("chTimedStart").addEventListener("click",function(){
   ch.stage=0;ch.left=diffOf(chGrade).timed;
@@ -330,18 +334,28 @@ function finishChallenge(){
   var title,extra="";
   if(chMode==="stage"){
     var st=stageState(),passed=ratio>=0.4;
-    if(stars>(st.stars[ch.stage]||0))st.stars[ch.stage]=stars;
+    var prevStars=st.stars[ch.stage]||0;
+    if(stars>prevStars)st.stars[ch.stage]=stars;
     if(ch.score>(st.scores[ch.stage]||0))st.scores[ch.stage]=ch.score;
     if(passed&&ch.stage<6)st.unlocked=Math.max(st.unlocked,ch.stage+1);
     title=passed?("第 "+ch.stage+" 關通過！"):"這一關還沒通過，再試一次";
     extra=passed&&ch.stage<6?"下一關已經解鎖了。":passed?"六關全部完成，你是闖關高手！":"答對率達四成就能過關，看完解析再挑戰。";
-    if(window.award)award(passed?15:5,passed?5:2,stars,"闖關結算");
+    /* 防刷：同一關今天第一次通過全額，之後結算獎勵 50%→25%→0；沒通過的安慰獎同一關每天只給第一次；
+       星星只給比今天這一關最佳多出來的（進步才有星，重刷不刷星） */
+    var factor=0;
+    if(passed){var pc=st.passes[ch.stage]||0;factor=pc===0?1:pc===1?0.5:pc===2?0.25:0;st.passes[ch.stage]=pc+1}
+    else if(!(st.fails[ch.stage]>0)){factor=1;st.fails[ch.stage]=1}
+    var xpGain=Math.floor((passed?15:5)*factor),coinGain=Math.floor((passed?5:2)*factor);
+    var starGain=Math.max(0,stars-prevStars);
+    if(passed&&(st.passes[ch.stage]||0)>1)extra+=factor>0?"同一關今天重複通過，結算獎勵遞減中。":"同一關今天的結算獎勵領完了，練習照常，星星只給進步的部分。";
+    else if(!passed&&factor===0)extra+="同一關今天的安慰獎領過了，過關就有完整獎勵！";
+    if(window.award&&(xpGain||coinGain||starGain))award(xpGain,coinGain,starGain,"闖關結算");
   }else if(chMode==="daily"){
     var key=todayKey()+"-"+chGrade,first=!dailyDone[key];
     dailyDone[key]={correct:ch.correct,score:ch.score,stars:stars};
-    title="今日挑戰完成！";
+    title="加分回合完成！";
     extra=first?"明天會有新的一組題目，記得回來挑戰。":"重複挑戰不重複給獎，明天見！";
-    if(first&&window.award)award(25,10,stars,"每日挑戰完成");
+    if(first&&window.award)award(25,10,stars,"加分回合完成");
   }else{
     title=diffOf(chGrade).timed+" 秒答對 "+ch.correct+" 題！";
     extra="最高連擊 ×"+ch.bestCombo+"。";
@@ -358,7 +372,7 @@ function finishChallenge(){
     (chMode==="stage"&&ratio>=0.4&&ch.stage<6?'<button class="btn solid" id="chNextStage" type="button">'+iconSVG("map-flag")+'挑戰下一關</button>':"")+
     '<button class="btn '+(chMode==="stage"&&ratio>=0.4&&ch.stage<6?"ghost":"solid")+'" id="chRetry" type="button">'+iconSVG("retry")+'再挑戰一次</button>'+
     '<button class="btn ghost" id="chBack" type="button">'+iconSVG("compass")+'回挑戰選單</button>'+
-    (chMode==="daily"?'<button class="btn ghost" id="chCopy" type="button">'+iconSVG("copy")+'複製今日成績</button>':"")+
+    (chMode==="daily"?'<button class="btn ghost" id="chCopy" type="button">'+iconSVG("copy")+'複製加分回合戰績</button>':"")+
     "</div></div>";
   box.classList.remove("hidden");
   box.scrollIntoView({behavior:"smooth",block:"start"});
@@ -375,7 +389,7 @@ function finishChallenge(){
   };
   var cp=$("chCopy");
   if(cp)cp.onclick=function(){
-    var text="【每日挑戰 "+todayKey()+"】"+chGrade+"年級答對 "+ch.correct+"/"+diffOf(chGrade).daily+" 題，"+ch.score+" 分，"+"★".repeat(stars);
+    var text="【加分回合 "+todayKey()+"】"+chGrade+"年級答對 "+ch.correct+"/"+diffOf(chGrade).daily+" 題，"+ch.score+" 分，"+"★".repeat(stars);
     if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){cp.innerHTML=iconSVG("check")+"已複製！"},function(){cp.textContent=text});
     else cp.textContent=text;
   };

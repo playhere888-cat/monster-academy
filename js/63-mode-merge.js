@@ -2,7 +2,7 @@
 /* ═══════════ 63：合併重複的模式（2026-12-21，使用者同意「照計畫合併」）═══════════
    1. 每日挑戰併進今日任務：挑戰頁不再有「每日」分頁（預設闖關）；做完今日任務的成績畫面多一個
       「加分回合」按鈕，玩的就是原本的每日挑戰（同一組題目、題型混合、獎勵與 dailyDone 紀錄都不變）。
-      節慶卡的「去玩每日挑戰」也直接開加分回合（data-daily-bonus）。
+      節慶卡的「去玩加分回合」也直接開加分回合（data-daily-bonus）。
    2. 錯題收成一個出口：錯題本的「全部錯題重練一輪」改成「打錯題魔王」，一個人就能打、不用雲端。
       題目和原本重練一樣（到期複習＋錯題本），答對照原本規則移出錯題本、排間隔複習；
       魔王血量＝題數，答對扣 1 血，連續答對第 3 題起每題扣 2 血。不另外發獎、不新增存檔欄位。
@@ -56,7 +56,7 @@ if(typeof showResult==="function"){
         if(acts&&!$("mmBonus")){
           var done=dailyDoneToday(),n=diffOf(chGrade).daily;
           var b=document.createElement("button");b.type="button";b.id="mmBonus";b.className="btn solid";
-          b.innerHTML=ic("calendar-sun")+(done?"再玩一次加分回合（不重複給獎）":"加分回合：今日挑戰 "+n+" 題");
+          b.innerHTML=ic("calendar-sun")+(done?"再玩一次加分回合（不重複給獎）":"加分回合 "+n+" 題");
           b.onclick=startDailyBonus;
           acts.insertBefore(b,acts.firstChild);
           var p=document.createElement("p");p.className="mm-bonus-note";
@@ -128,7 +128,8 @@ function drawHud(hit){
   hud.innerHTML='<div class="mm-boss-top"><span class="mm-boss-face" aria-hidden="true">👹</span><b>錯題魔王</b>'+
     '<span>'+(boss.beaten?"被你打倒了！":"血量 "+boss.hp+" / "+boss.max)+'</span></div>'+
     '<div class="mm-boss-bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+boss.max+'" aria-valuenow="'+boss.hp+'"><i style="width:'+pct+'%"></i></div>'+
-    '<p class="mm-boss-tip">'+(hit===2?"連擊爆擊！魔王扣 2 血":hit===1?"答對了！魔王扣 1 血":
+    '<p class="mm-boss-tip">'+(boss.beaten?"魔王已經被打倒了，剩下的錯題一起收服吧！":
+      hit===2?"連擊爆擊！魔王扣 2 血":hit===1?"答對了！魔王扣 1 血":
       boss.streak===2?"連對 2 題，再對一題就爆擊":"答對扣 1 血，連續答對 3 題起每題扣 2 血")+"</p>";
 }
 window.__modeMerge={boss:boss,startDailyBonus:startDailyBonus}; /* 測試用 */

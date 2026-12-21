@@ -196,8 +196,8 @@ function festRenderCard(){
       +'</div><h2>'+esc(f.know.t)+'</h2><p>'+esc(f.know.body)+'</p>'
       +'<p class="fc-fact"><b>小知識：</b>'+esc(f.know.fact)+'</p>'
       +'<div class="fc-actions"><a class="btn solid" href="#challenge" data-daily-bonus="1">'
-      +iconSVG("calendar-sun")+'去玩每日挑戰</a>'
-      +'<span class="fc-note">今天的每日挑戰裡有 '+dailyN+' 題'+esc(f.name)+'限定小知識題</span>'
+      +iconSVG("calendar-sun")+'去玩加分回合</a>'
+      +'<span class="fc-note">今天的加分回合裡有 '+dailyN+' 題'+esc(f.name)+'限定小知識題</span>'
       +'<a class="btn ghost" href="#calendar">'+iconSVG("calendar-star")+'看行事曆</a></div></div>';
   }else{
     var next=window.__festCal.nextFestival(new Date());
@@ -292,7 +292,7 @@ function festRenderPreviewChip(){
     +'<button type="button" id="festPreviewChipEnd">結束預覽</button>';
   document.getElementById("festPreviewChipEnd").onclick=function(){applyFest(festAutoId())};
 }
-/* ── 每日挑戰限定題 ── */
+/* ── 加分回合限定題 ── */
 window.__festDailyCount=function(){return festCurrent?(festCurrent==="solemn228"?1:2):0};
 window.__festDailyNote=function(){
   if(!festCurrent)return "";
@@ -432,7 +432,7 @@ function calItems(){
             +"）・在聖誕主題期間內，版面維持聖誕主題；冬至吃湯圓，家長可在後台預覽冬至主題"
           :"節慶日 "+festFmt(x.day)+"（星期"+CAL_WEEK[x.day.getDay()]+"）・主題版面 "
           +festFmt(x.start)+(x.start.getTime()===x.end.getTime()?"":" – "+festFmt(x.end))
-          +"，含小知識卡與每日挑戰限定題"});
+          +"，含小知識卡與加分回合限定題"});
     });
   });
   /* 考試預估（沿用考前衝刺的常見時程）；家長設定考試日時取代最近一次預估 */
