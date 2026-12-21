@@ -96,7 +96,7 @@ if(typeof recordAnswer==="function"&&!window.__friendHook){
       if(!s[k])s[k]={t:0,c:0};s[k].t++;if(right)s[k].c++;
       var keys=Object.keys(s).sort();while(keys.length>60)delete s[keys.shift()];
       saveStats(s);}catch(e){}
-    return orig(q,right,source,grade);
+    return orig.apply(this,arguments); /* 2026-12-21：要把第 5 個參數（作答明細）傳下去，否則家長看不到孩子的答案 */
   };
 }
 function nickname(){
