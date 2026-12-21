@@ -32,6 +32,9 @@ const LOCK_MS = 15 * 60 * 1000;
 const MAX_CODE_CHARS = 5000000; // 進度碼上限 500 萬字
 const CHUNK_CHARS = 500000; // 每列存 50 萬字，避開 D1 單列上限
 const MAX_AUTH_BODY = 16384;
+const MAX_REPORT_BODY = 600000; // 留言可附 1 張壓縮截圖（JPEG data URL，約 360KB 內）
+const REPORT_IMAGE_MAX_CHARS = 520000;
+const REPORT_IMAGE_KEEP_MS = 90 * 24 * 60 * 60 * 1000; // 附圖保留 90 天，之後自動清除圖片只留文字
 const MAX_PROGRESS_BODY = MAX_CODE_CHARS + 65536;
 const RESET_TTL_MS = 60 * 60 * 1000; // 重設連結 1 小時有效
 const MAX_RESET_PER_HOUR = 3; // 同一帳號每小時最多寄 3 封
@@ -1312,13 +1315,23 @@ async function handlePublicAnnouncement(request, env, origin) {
   });
 }
 async function handlePublicReport(request, env, origin) {
-  const { body, error } = await readJsonBody(request, MAX_AUTH_BODY);
+  const { body, error } = await readJsonBody(request, MAX_REPORT_BODY);
   if (error) return fail(origin, 400, error);
   const type = body.type === "error" ? "error" : body.type === "message" ? "message" : null;
   if (!type) return fail(origin, 400, "回報類型不正確");
   const message = typeof body.message === "string"
     ? body.message.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[信箱]").trim().slice(0, 1000) : "";
   if (!message) return fail(origin, 400, "內容不能空白");
+  // 附圖：只收前端壓縮後的 JPEG data URL（檔頭 /9j/），大小設上限，不收其他格式
+  let image = "";
+  if (body.image != null && body.image !== "") {
+    if (type !== "message" || typeof body.image !== "string" ||
+        body.image.length > REPORT_IMAGE_MAX_CHARS ||
+        !/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/=]+$/.test(body.image)) {
+      return fail(origin, 400, "附圖格式不正確，請重新選擇截圖");
+    }
+    image = body.image;
+  }
   const name = cleanText(body.name, 30);
   const version = cleanText(body.version, 40);
   const ipHash = await adminIpHash(request, env);
@@ -1327,10 +1340,22 @@ async function handlePublicReport(request, env, origin) {
     "SELECT COUNT(*) AS n FROM site_reports WHERE ip_hash = ? AND created_at > ?",
     ipHash, now - 60 * 60 * 1000);
   if (recent >= 20) return fail(origin, 429, "送出太頻繁，請稍後再試");
+  if (image) {
+    const recentImages = await countRow(env,
+      "SELECT COUNT(*) AS n FROM site_reports WHERE ip_hash = ? AND image != '' AND created_at > ?",
+      ipHash, now - 60 * 60 * 1000);
+    if (recentImages >= 5) return fail(origin, 429, "附圖送出太頻繁，請稍後再試");
+  }
   await env.DB.prepare(
-    "INSERT INTO site_reports (id, type, name, message, version, ip_hash, created_at, resolved_at) VALUES (?, ?, ?, ?, ?, ?, ?, 0)",
-  ).bind(crypto.randomUUID(), type, name, message, version, ipHash, now).run();
-  return json(origin, 201, { ok: true });
+    "INSERT INTO site_reports (id, type, name, message, version, ip_hash, created_at, resolved_at, image) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?)",
+  ).bind(crypto.randomUUID(), type, name, message, version, ipHash, now, image).run();
+  // 附圖保留 90 天：順手清除過期圖片（文字保留）
+  try {
+    await env.DB.prepare(
+      "UPDATE site_reports SET image = '' WHERE image != '' AND created_at < ?",
+    ).bind(now - REPORT_IMAGE_KEEP_MS).run();
+  } catch (e) { /* 清除失敗不影響本次送出 */ }
+  return json(origin, 201, { ok: true, image: Boolean(image) });
 }
 async function handleAdminReports(request, env, origin, url) {
   const denied = await requireAdmin(request, env, origin);
@@ -1346,7 +1371,7 @@ async function handleAdminReports(request, env, origin, url) {
   const where = type === "error" || type === "message" ? "WHERE type = ?" : "";
   const args = where ? [type] : [];
   const { results } = await env.DB.prepare(
-    "SELECT id, type, name, message, version, created_at, resolved_at FROM site_reports " +
+    "SELECT id, type, name, message, version, created_at, resolved_at, image FROM site_reports " +
     where + " ORDER BY created_at DESC LIMIT 100",
   ).bind(...args).all();
   return json(origin, 200, { reports: results || [] });
@@ -1480,7 +1505,8 @@ return '<div class="card" style="box-shadow:none"><div class="row"><b>'+
 (r.type==="error"?"程式錯誤":"家長留言")+"・"+esc(r.name||"未填名字")+'</b><span class="muted">'+time(r.created_at)+
 (r.version?"・版本 "+esc(r.version):"")+'</span><span class="pill'+(r.resolved_at?"":" bad")+'">'+
 (r.resolved_at?"已處理":"未處理")+'</span></div><p style="white-space:pre-wrap;line-height:1.7">'+esc(r.message)+
-'</p><button class="ghost" data-resolve="'+esc(r.id)+'" data-on="'+(r.resolved_at?"0":"1")+'">'+
+'</p>'+(r.image?'<p><img src="'+esc(r.image)+'" alt="家長附的截圖" loading="lazy" style="max-width:100%;max-height:480px;border:1px solid #d9e8dd;border-radius:12px"></p>':"")+
+'<button class="ghost" data-resolve="'+esc(r.id)+'" data-on="'+(r.resolved_at?"0":"1")+'">'+
 (r.resolved_at?"改回未處理":"標記已處理")+"</button></div>"}).join("")||'<p class="muted">目前沒有紀錄。</p>';
 document.querySelectorAll("[data-resolve]").forEach(function(b){b.onclick=function(){
 api("/api/admin/reports",{method:"POST",body:{id:b.dataset.resolve,resolved:b.dataset.on==="1"}})
@@ -1538,7 +1564,7 @@ async function ensureSchema(env){
     env.DB.prepare("CREATE TABLE IF NOT EXISTS admin_sessions (token_hash TEXT PRIMARY KEY,created_at INTEGER NOT NULL,expires_at INTEGER NOT NULL,last_used_at INTEGER NOT NULL)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS admin_login_guard (ip_hash TEXT PRIMARY KEY,failed INTEGER NOT NULL DEFAULT 0,locked_until INTEGER NOT NULL DEFAULT 0,updated_at INTEGER NOT NULL)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS announcements (id TEXT PRIMARY KEY,title TEXT NOT NULL,body TEXT NOT NULL,enabled INTEGER NOT NULL DEFAULT 1,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL)"),
-    env.DB.prepare("CREATE TABLE IF NOT EXISTS site_reports (id TEXT PRIMARY KEY,type TEXT NOT NULL,name TEXT NOT NULL DEFAULT '',message TEXT NOT NULL,version TEXT NOT NULL DEFAULT '',ip_hash TEXT NOT NULL DEFAULT '',created_at INTEGER NOT NULL,resolved_at INTEGER NOT NULL DEFAULT 0)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS site_reports (id TEXT PRIMARY KEY,type TEXT NOT NULL,name TEXT NOT NULL DEFAULT '',message TEXT NOT NULL,version TEXT NOT NULL DEFAULT '',ip_hash TEXT NOT NULL DEFAULT '',created_at INTEGER NOT NULL,resolved_at INTEGER NOT NULL DEFAULT 0,image TEXT NOT NULL DEFAULT '')"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_reports_type_created ON site_reports(type,created_at)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS progress (user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,chunk_index INTEGER NOT NULL,total_chunks INTEGER NOT NULL,chunk TEXT NOT NULL,updated_at INTEGER NOT NULL,PRIMARY KEY (user_id, chunk_index))"),
     // 2026-12-20：組隊邀請要對方同意、魔王獎勵每人每週一次、好友碼嘗試限流
@@ -1553,6 +1579,8 @@ async function ensureSchema(env){
   for (const col of ["day_key TEXT NOT NULL DEFAULT ''", "day_total INTEGER NOT NULL DEFAULT 0", "day_correct INTEGER NOT NULL DEFAULT 0"]) {
     try { await env.DB.prepare("ALTER TABLE friend_profiles ADD COLUMN " + col).run(); } catch (e) { /* 已存在 */ }
   }
+  // 2026-12-21：留言附圖欄位（壓縮 JPEG data URL，90 天後清除）
+  try { await env.DB.prepare("ALTER TABLE site_reports ADD COLUMN image TEXT NOT NULL DEFAULT ''").run(); } catch (e) { /* 已存在 */ }
   schemaReady=true;
 }
 export default {

@@ -68,7 +68,8 @@ CREATE TABLE IF NOT EXISTS site_reports (
   id TEXT PRIMARY KEY, type TEXT NOT NULL, name TEXT NOT NULL DEFAULT '',
   message TEXT NOT NULL, version TEXT NOT NULL DEFAULT '',
   ip_hash TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL,
-  resolved_at INTEGER NOT NULL DEFAULT 0
+  resolved_at INTEGER NOT NULL DEFAULT 0,
+  image TEXT NOT NULL DEFAULT ''  -- 留言附圖（壓縮 JPEG data URL，90 天後清除）
 );
 
 -- 模式使用統計（2026-12-21）：只存日期×模式×開始次數，不記個人/IP/年級/帳號。

@@ -125,6 +125,17 @@ await call('POST', '/api/admin/announcements', admin,
 const pub2 = await call('GET', '/api/announcement');
 ok(pub2.data.announcement === null, '公告下架後讀不到');
 
+// 留言附圖：只收壓縮 JPEG data URL，後台看得到，壞格式擋下
+const tinyJpeg = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////2wBDAf//////////////////////////////////////////////////////////////////////////////////////wAARCAABAAEDASIAAhEBAxEB/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/xAAUAQEAAAAAAAAAAAAAAAAAAAAA/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AvwH/2Q==';
+const repImg = await call('POST', '/api/report', null,
+  { type: 'message', name: '家長', message: '附圖留言', image: tinyJpeg });
+ok(repImg.status === 201 && repImg.data.image === true, '留言附圖寫入');
+const repBadImg = await call('POST', '/api/report', null,
+  { type: 'message', name: '家長', message: '壞圖', image: 'data:image/png;base64,iVBORw0KGgo=' });
+ok(repBadImg.status === 400, '非 JPEG 附圖擋下');
+const msgReports = await call('GET', '/api/admin/reports?type=message', admin);
+ok(msgReports.data.reports.some((r) => r.image === tinyJpeg), '後台留言看得到附圖');
+
 const reports = await call('GET', '/api/admin/reports?type=error', admin);
 ok(reports.data.reports.length === 1 && !reports.data.reports[0].message.includes('a@test.tw'),
   '錯誤清單且信箱已遮蔽');
