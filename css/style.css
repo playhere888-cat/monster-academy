@@ -3371,3 +3371,4 @@ html.fest-on:not(.xmas) #worksheet #wsAnswers.is-on{background:var(--fest-a);bor
 
 /* 2026-12-21：320px 窄螢幕年級按鈕「1 年級」不換行 */
 @media (max-width:360px){.sel-row .pill{padding-left:6px;padding-right:6px;white-space:nowrap;letter-spacing:0}}
+@media (max-width:360px){#speedTitleText{white-space:nowrap;font-size:.92em}}
