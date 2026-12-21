@@ -71,52 +71,60 @@ css.textContent=
 ".pet-pill .df-badge{position:absolute;top:-8px;left:-8px;width:28px;height:28px;border-radius:50%;background:#e4572e;color:#fff;font-weight:900;font-size:19px;line-height:28px;text-align:center;border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.25);animation:dfPulse 1.6s ease-in-out infinite;z-index:3}"+
 "@keyframes dfPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}"+
 "@media(prefers-reduced-motion:reduce){.pet-pill .df-badge{animation:none}}"+
-"#petPanel{width:min(344px,calc(100vw - 16px));max-width:calc(100vw - 16px);padding:12px 12px 10px;max-height:calc(100dvh - 104px);overflow-y:auto;overscroll-behavior:contain}"+
-".dp-daily{margin:0 0 8px}"+
-".dp-daily .dp-head h3{font-size:16px}"+
-".dp-daily .dp-say{display:inline;margin:0 0 0 6px;font-size:12.5px;line-height:1.4}"+
+"#petPanel{width:min(360px,calc(100vw - 16px));max-width:calc(100vw - 16px);padding:16px 16px 14px;max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain}"+
+".dp-daily{margin:0 0 12px}"+
+".dp-daily .dp-head h3{font-size:19px}"+
+".dp-daily .dp-say{display:inline;margin:0 0 0 8px;font-size:14px;line-height:1.45}"+
 ".dp-daily .dp-head{display:inline}"+
-".dp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}"+
-".dp-daily .dp-opt{position:relative;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;text-align:center;padding:8px 3px 7px;margin:0;min-height:76px;border-radius:15px;border-width:2px}"+
-".dp-daily .dp-opt .dp-ic{font-size:21px;line-height:1.1}"+
-".dp-daily .dp-opt b{font-size:14.5px;line-height:1.2;white-space:nowrap}"+
-".dp-daily .dp-opt span{font-size:10.5px;line-height:1.3;margin-top:1px;word-break:break-word}"+
-".dp-daily .dp-opt .dp-tag{position:absolute;top:4px;right:4px;margin:0;padding:0 6px;font-size:11px;line-height:1.5}"+
-"#petPanel .pp-head{display:flex;align-items:center;gap:9px;margin:0;padding-top:8px;border-top:1.5px dashed #dcebe4}"+
-"#petPanel .pp-art{width:44px;height:44px;flex:none;border-radius:13px;padding:2px 4px 0}"+
-"#petPanel .pp-head h3{display:inline;font-size:16.5px;line-height:1.2;margin-right:6px}"+
-"#petPanel .pp-title{display:inline;font-size:12px}"+
-"#petPanel .pet-mini-bar{width:150px!important;height:7px!important;margin-top:4px}"+
-"#petPanel .pet-stats{display:flex;gap:6px;margin:7px 0 0}"+
-"#petPanel .pet-stats div{flex:1;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4px;min-height:0;padding:4px 2px;border-radius:11px}"+
-"#petPanel .stat-ic{width:16px;height:16px;margin:0}"+
-"#petPanel .pet-stats b{display:inline;font-size:15px;line-height:1.2}"+
-"#petPanel .pet-stats span{display:inline;font-size:10.5px}"+
-"#petPanel .pet-xp-text{font-size:11px;margin:5px 0 0;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#6b7c78}"+
-"#petPanel .evo-track{display:flex;gap:3px;margin:5px 0 0}"+
-"#petPanel .evo-step{flex:1;padding:2px 0;font-size:9.5px;line-height:1.25;border-radius:8px;white-space:nowrap;overflow:hidden}"+
-"#petPanel .evo-step b{font-size:10px;margin-right:2px}"+
+".dp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}"+
+".dp-daily .dp-opt{position:relative;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;text-align:center;padding:12px 5px 10px;margin:0;min-height:96px;border-radius:18px;border-width:2.5px}"+
+".dp-daily .dp-opt .dp-ic{font-size:26px;line-height:1.1}"+
+".dp-daily .dp-opt b{font-size:16.5px;line-height:1.25;white-space:nowrap}"+
+".dp-daily .dp-opt span{font-size:12px;line-height:1.35;margin-top:1px;word-break:break-word}"+
+".dp-daily .dp-opt .dp-tag{position:absolute;top:5px;right:5px;margin:0;padding:0 7px;font-size:12px;line-height:1.55}"+
+"#petPanel .pp-head{display:flex;align-items:center;gap:12px;margin:0;padding-top:12px;border-top:1.5px dashed #dcebe4}"+
+"#petPanel .pp-art{width:68px;height:68px;flex:none;border-radius:16px;padding:3px 6px 0}"+
+"#petPanel .pp-head h3{display:inline;font-size:20px;line-height:1.2;margin-right:7px}"+
+"#petPanel .pp-title{display:inline;font-size:14px}"+
+"#petPanel .pet-mini-bar{width:170px!important;height:9px!important;margin-top:6px}"+
+"#petPanel .pet-stats{display:flex;gap:8px;margin:10px 0 0}"+
+"#petPanel .pet-stats div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:64px;padding:7px 2px;border-radius:14px}"+
+"#petPanel .stat-ic{width:20px;height:20px;margin:0}"+
+"#petPanel .pet-stats b{display:block;font-size:18px;line-height:1.2}"+
+"#petPanel .pet-stats span{display:block;font-size:12px}"+
+"#petPanel .pet-xp-text{font-size:12.5px;margin:7px 0 0;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#6b7c78}"+
+"#petPanel .evo-track{display:flex;gap:4px;margin:7px 0 0}"+
+"#petPanel .evo-step{flex:1;padding:4px 0;font-size:10.5px;line-height:1.3;border-radius:9px;white-space:nowrap;overflow:hidden}"+
+"#petPanel .evo-step b{font-size:11px;margin-right:2px}"+
 "#petPanel .evo-ic{display:none}"+
-"#petPanel .evo-next{padding:4px 8px;gap:0;margin-top:4px;border-radius:10px}"+
+"#petPanel .evo-next{padding:7px 10px;gap:0;margin-top:6px;border-radius:12px}"+
 "#petPanel .evo-next-art{display:none}"+
-"#petPanel .evo-next p{font-size:11px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}"+
+"#petPanel .evo-next p{font-size:12.5px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}"+
 "#petPanel .evo-next p br{display:none}"+
-"#petPanel .pp-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:8px}"+
-"#petPanel .pp-actions .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:5px 1px;font-size:11.5px;white-space:nowrap;line-height:1.25;border-radius:13px}"+
-"#petPanel .pp-actions .btn .btn-ic svg{width:19px;height:19px}"+
-"#petPanel .pp-actions .btn small{display:none}"+
-"#petPanel .pp-actions #ppFeed,#petPanel .pp-actions #ppFriends{grid-column:auto;flex-direction:column;gap:1px;padding:5px 2px;text-align:center}"+
-"#petPanel .pp-actions #ppFeed .btn-ic svg{width:19px;height:19px}"+
-"#petPanel .pp-actions #ppFriends .btn-ic{font-size:19px;line-height:1.1}"+
-"#petPanel .pp-foot{margin-top:8px;padding-top:7px;border-top:1.5px dashed #dcebe4}"+
-"#petPanel #ppLetters{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;width:100%;min-height:36px;height:36px;padding:4px 8px;font-size:12.5px;border-radius:11px;opacity:.92}"+
-"#petPanel #ppLetters .btn-ic svg{width:16px;height:16px}"+
-"#petPanel #ppLetters small{font-size:11px}"+
+"#petPanel .pp-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}"+
+"#petPanel .pp-actions .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:72px;padding:10px 6px;font-size:16px;white-space:nowrap;line-height:1.3;border-radius:16px}"+
+"#petPanel .pp-actions .btn .btn-ic svg{width:26px;height:26px}"+
+"#petPanel .pp-actions .btn small{display:block;font-size:12px;white-space:normal;line-height:1.35}"+
+"#petPanel .pp-actions #ppFriends{grid-column:auto;flex-direction:column;gap:3px;padding:10px 6px;text-align:center}"+
+"#petPanel .pp-actions #ppFriends .btn-ic{font-size:25px;line-height:1.1}"+
+"#petPanel .pp-foot{margin-top:11px;padding-top:9px;border-top:1.5px dashed #dcebe4}"+
+"#petPanel #ppLetters{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;width:calc(100% - 22px);margin-left:22px;min-height:42px;height:42px;padding:6px 10px;font-size:14px;border-radius:13px;opacity:.94}"+
+"#petPanel #ppLetters .btn-ic svg{width:18px;height:18px}"+
+"#petPanel #ppLetters small{font-size:12px}"+
 "#petPanel #ppLetters br{display:none}"+
-"#petPanel .pp-me-row{display:flex;gap:6px;margin-top:6px}"+
-"#petPanel #ppChange,#petPanel #ppKids{flex:1;width:auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:34px;margin:0;padding:4px 6px;font-size:12px;border-radius:11px}"+
-"#petPanel #ppChange .btn-ic svg,#petPanel #ppKids .btn-ic svg{width:15px;height:15px}"+
+"#petPanel .pp-me-row{display:flex;gap:8px;margin-top:8px}"+
+"#petPanel #ppChange,#petPanel #ppKids{flex:1;width:auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;margin:0;padding:6px 8px;font-size:13.5px;border-radius:13px}"+
+"#petPanel #ppChange .btn-ic svg,#petPanel #ppKids .btn-ic svg{width:16px;height:16px}"+
 "#petPanel .pet-earn{display:none}"+
+".pet-sub{position:fixed;inset:0;z-index:960;background:rgba(30,45,40,.45);display:flex;align-items:flex-end;justify-content:center}"+
+".pet-sub[hidden]{display:none}"+
+".pet-sub-card{background:#fff;width:min(430px,100%);max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 34px rgba(0,0,0,.25)}"+
+"@media(min-width:640px){.pet-sub{align-items:center}.pet-sub-card{border-radius:26px}}"+
+".pet-sub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}"+
+".pet-sub-grid .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:92px;padding:14px 8px;font-size:17px;line-height:1.3;border-radius:18px;text-align:center}"+
+".pet-sub-grid .btn .btn-ic svg{width:32px;height:32px}"+
+".pet-sub-grid .btn small{display:block;font-size:12.5px;margin-top:3px}"+
+".pet-sub-grid #ppFeed{grid-column:1/-1;flex-direction:row;gap:12px;min-height:72px}"+
 ".daily-panel{position:fixed;inset:0;z-index:950;background:rgba(30,45,40,.45);display:flex;align-items:flex-end;justify-content:center}"+
 ".daily-panel[hidden]{display:none}"+
 ".dp-card{background:#fff;width:min(430px,100%);max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 34px rgba(0,0,0,.25)}"+
@@ -157,7 +165,24 @@ petPanel.insertBefore(dailyBox,petPanel.querySelector(".pp-head"));
 /* 面板重排：功能小格在中、敲敲話與資料收最底 */
 (function(){
   var actions=petPanel.querySelector(".pp-actions");
-  if(actions)["ppFeed","ppShop","ppWardrobe","ppRoster","ppFriends"].forEach(function(id){var el=document.getElementById(id);if(el)actions.appendChild(el)});
+  var myPet=document.createElement("button");
+  myPet.type="button";myPet.className="btn solid-o";myPet.id="ppMyPet";
+  myPet.innerHTML='<span class="btn-ic" aria-hidden="true">🐾</span><span>我的寵物<small>餵食・商店・衣櫥・怪獸們</small></span>';
+  if(actions){actions.appendChild(myPet);var fr=document.getElementById("ppFriends");if(fr)actions.appendChild(fr)}
+  var sub=document.createElement("div");sub.className="pet-sub";sub.id="petSubPanel";sub.hidden=true;
+  sub.setAttribute("role","dialog");sub.setAttribute("aria-modal","true");sub.setAttribute("aria-label","我的寵物");
+  sub.innerHTML='<div class="pet-sub-card"><div class="dp-head"><h3>🐾 我的寵物</h3><button type="button" class="dp-close" data-pet-sub-close aria-label="關閉">×</button></div><p class="dp-say">餵點心、買裝扮、換衣服、領養新怪獸都在這裡。</p><div class="pet-sub-grid"></div><button type="button" class="dp-back" data-pet-sub-back>← 回小怪獸面板</button></div>';
+  document.body.appendChild(sub);
+  var subGrid=sub.querySelector(".pet-sub-grid");
+  ["ppFeed","ppShop","ppWardrobe","ppRoster"].forEach(function(id){var el=document.getElementById(id);if(el)subGrid.appendChild(el)});
+  function closeSub(){sub.hidden=true}
+  myPet.addEventListener("click",function(){petPanel.classList.add("hidden");sub.hidden=false});
+  sub.addEventListener("click",function(e){
+    if(e.target===sub||e.target.closest("[data-pet-sub-close]")){closeSub();return}
+    if(e.target.closest("[data-pet-sub-back]")){closeSub();petPanel.classList.remove("hidden");return}
+    if(e.target.closest("#ppFeed,#ppShop,#ppWardrobe,#ppRoster"))setTimeout(closeSub,0);
+  });
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!sub.hidden)closeSub()});
   var foot=document.createElement("div");foot.className="pp-foot";petPanel.appendChild(foot);
   var letters=document.getElementById("ppLetters");if(letters)foot.appendChild(letters);
   var meRow=petPanel.querySelector(".pp-me-row");
