@@ -348,6 +348,7 @@ function finishLesson(){
 }
 window.openMicroLesson=openHome;
 window.startMicroLesson=startLesson;
+window.todayMicroPick=function(){return todayPick()};
 window.microUnits=MICRO;
 window.microPickQuestions=pickQuestions;
 
@@ -402,7 +403,7 @@ if(typeof setUnitGrade==="function"){
 }
 
 /* ── 入口 3：每日任務對話泡泡（39 號檔會重繪，用 MutationObserver 補按鈕） ── */
-function injectMissionEntry(){
+function injectMissionEntry(){return; /* 對話泡泡已移除，入口在右下怪獸選單（69 號檔） */
   var sec=document.getElementById("todayMission");if(!sec||sec.hidden)return;
   if(sec.querySelector("[data-micro-mission]"))return;
   var go=sec.querySelector("[data-mission]");if(!go)return;
