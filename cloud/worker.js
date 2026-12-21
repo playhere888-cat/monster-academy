@@ -65,10 +65,10 @@ function corsHeaders(origin) {
   };
 }
 
-function json(origin, status, body) {
+function json(origin, status, body, extraHeaders) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8", ...corsHeaders(origin) },
+    headers: { "Content-Type": "application/json; charset=utf-8", ...corsHeaders(origin), ...(extraHeaders || {}) },
   });
 }
 
@@ -952,9 +952,12 @@ async function handleDeleteAccount(request, env, origin) {
 // ── 站長監測後台（2026-12-20）──────────────────────────────────────────
 // 入口 GET /admin；API /api/admin/*。管理員密碼只讀 Cloudflare secret
 // ADMIN_PASSWORD（不寫進公開 repo）；未設定時後台停用。登入失敗依來源
-// IP 雜湊鎖定，session token 只存雜湊、12 小時有效。後台只看營運統計與
+// IP 雜湊鎖定。登入成功發 30 天簽章 cookie 記住裝置（HttpOnly，密碼不存
+// 前端），同時保留 12 小時 Bearer token 相容舊版。後台只看營運統計與
 // 帳號 metadata，不讀孩子答題內容（progress 只算大小與最後同步時間）。
 const ADMIN_SESSION_TTL_MS = 12 * 60 * 60 * 1000;
+const ADMIN_COOKIE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+const ADMIN_COOKIE_NAME = "ma-admin";
 const ADMIN_MAX_FAILED = 8;
 const QUESTION_BANK_FALLBACK = 30005;
 
@@ -969,7 +972,34 @@ async function adminIpHash(request, env) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   return bytesToBase64(await sha256Bytes((env.SESSION_PEPPER || "") + ":admin-ip:" + ip));
 }
+// 記住裝置 cookie：值 = 到期時間.簽章，簽章金鑰由 ADMIN_PASSWORD 衍生
+// （改密碼後舊 cookie 自動失效）。密碼本身不進 cookie、也不存前端。
+async function adminCookieSignature(env, expiresAt) {
+  const keyBytes = await sha256Bytes("ma-admin-cookie-key:" + String(env.ADMIN_PASSWORD || ""));
+  const key = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", key, encoder.encode("ma-admin:" + expiresAt));
+  return bytesToBase64Url(new Uint8Array(sig));
+}
+async function adminCookieHeader(env, expiresAt) {
+  const value = expiresAt + "." + (await adminCookieSignature(env, expiresAt));
+  return ADMIN_COOKIE_NAME + "=" + value + "; Path=/; Max-Age=" + Math.floor(ADMIN_COOKIE_TTL_MS / 1000) +
+    "; HttpOnly; Secure; SameSite=Lax";
+}
+function adminCookieClearHeader() {
+  return ADMIN_COOKIE_NAME + "=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax";
+}
+async function adminCookieValid(request, env) {
+  if (!env.ADMIN_PASSWORD) return false;
+  const cookie = request.headers.get("Cookie") || "";
+  const match = new RegExp("(?:^|;\\s*)" + ADMIN_COOKIE_NAME + "=([0-9]+)\\.([A-Za-z0-9_-]+)").exec(cookie);
+  if (!match) return false;
+  const expiresAt = Number(match[1]);
+  if (!expiresAt || expiresAt <= Date.now() || expiresAt > Date.now() + ADMIN_COOKIE_TTL_MS + 60000) return false;
+  const expected = await adminCookieSignature(env, expiresAt);
+  return timingSafeEqual(encoder.encode(match[2]), encoder.encode(expected));
+}
 async function adminAuthenticate(request, env) {
+  if (await adminCookieValid(request, env)) return true;
   const header = request.headers.get("Authorization") || "";
   const match = /^Bearer\s+(.+)$/i.exec(header.trim());
   if (!match) return false;
@@ -1012,15 +1042,22 @@ async function handleAdminLogin(request, env, origin) {
   await env.DB.prepare(
     "INSERT INTO admin_sessions (token_hash, created_at, expires_at, last_used_at) VALUES (?, ?, ?, ?)",
   ).bind(await hashToken(env, "admin:" + token), now, now + ADMIN_SESSION_TTL_MS, now).run();
-  return json(origin, 200, { token, expiresAt: new Date(now + ADMIN_SESSION_TTL_MS).toISOString() });
+  const cookieExpiresAt = now + ADMIN_COOKIE_TTL_MS;
+  return json(origin, 200, {
+    token,
+    expiresAt: new Date(now + ADMIN_SESSION_TTL_MS).toISOString(),
+    rememberedUntil: new Date(cookieExpiresAt).toISOString(),
+  }, { "Set-Cookie": await adminCookieHeader(env, cookieExpiresAt) });
 }
 async function handleAdminLogout(request, env, origin) {
   const denied = await requireAdmin(request, env, origin);
   if (denied) return denied;
   const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
-  await env.DB.prepare("DELETE FROM admin_sessions WHERE token_hash = ?")
-    .bind(await hashToken(env, "admin:" + token)).run();
-  return json(origin, 200, { ok: true });
+  if (token) {
+    await env.DB.prepare("DELETE FROM admin_sessions WHERE token_hash = ?")
+      .bind(await hashToken(env, "admin:" + token)).run();
+  }
+  return json(origin, 200, { ok: true }, { "Set-Cookie": adminCookieClearHeader() });
 }
 async function countRow(env, sql, ...args) {
   const row = await env.DB.prepare(sql).bind(...args).first();
@@ -1033,8 +1070,12 @@ async function siteMeta() {
     });
     if (!r.ok) throw new Error("site " + r.status);
     const html = await r.text();
-    const bank = /題庫擴充[^<]*?([\d,]+)\s*題/.exec(html);
-    const ver = /\?v=([A-Za-z0-9_-]+)/.exec(html);
+    // 更新紀錄第一筆就是最新題數，寫法有「題庫新增 N 題（共 M 題）」與舊的
+    // 「題庫擴充 …：M 題」；優先抓「共 M 題」，避免抓到新增題數或舊紀錄。
+    const bank = /題庫(?:新增|擴充)[^<]*?共\s*([\d,]+)\s*題/.exec(html) ||
+      /題庫擴充[^<]*?([\d,]+)\s*題/.exec(html);
+    const ver = /name="ma-version" content="([^"]+)"/.exec(html) ||
+      /js\/01b?-question-bank[^"]*\?v=([A-Za-z0-9_-]+)/.exec(html);
     return {
       questionBank: bank ? Number(bank[1].replace(/,/g, "")) : QUESTION_BANK_FALLBACK,
       siteVersion: ver ? ver[1] : "未知",
@@ -1288,7 +1329,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px;borde
 </style></head><body><main class="wrap">
 <h1>怪獸學院監測後台</h1><p class="sub">站長專用・不公開・只看營運統計，不看孩子答題內容</p>
 <section id="loginCard" class="card"><h2>管理員登入</h2>
-<p class="muted">密碼是 Cloudflare Worker 的 secret <b>ADMIN_PASSWORD</b>，不會寫進公開程式碼。</p>
+<p class="muted">密碼是 Cloudflare Worker 的 secret <b>ADMIN_PASSWORD</b>，不會寫進公開程式碼。登入後這台裝置會記住 30 天，之後開啟不用再輸入；按「登出」可清除。</p>
 <div class="row"><input id="pw" type="password" autocomplete="current-password" placeholder="輸入管理員密碼">
 <button id="loginBtn">登入後台</button></div><p id="loginMsg" class="msg"></p></section>
 <div id="dash" class="hide">
@@ -1313,21 +1354,20 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px;borde
 <select id="reportType"><option value="">全部</option><option value="error">程式錯誤</option><option value="message">家長留言</option></select>
 <button id="reportLoad" class="ghost">載入</button></div><div id="reports"></div></section>
 </div></main><script>
-var token=sessionStorage.getItem("ma-admin-token")||"";
+var token="";
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fmt(n){return Number(n||0).toLocaleString("zh-TW")}
 function time(v){return v?new Date(v).toLocaleString("zh-TW",{hour12:false}):"—"}
 function bytes(n){n=Number(n||0);if(n<1024)return n+" B";if(n<1048576)return(n/1024).toFixed(1)+" KB";return(n/1048576).toFixed(2)+" MB"}
 function api(path,opts){opts=opts||{};var h={"Content-Type":"application/json"};if(token)h.Authorization="Bearer "+token;
-return fetch(path,{method:opts.method||"GET",headers:h,body:opts.body?JSON.stringify(opts.body):undefined})
+return fetch(path,{method:opts.method||"GET",headers:h,credentials:"same-origin",body:opts.body?JSON.stringify(opts.body):undefined})
 .then(function(r){return r.json().catch(function(){return{}}).then(function(d){
 if(!r.ok)throw new Error(d.error||("錯誤 "+r.status));return d})})}
 function kpi(label,value){return '<div class="kpi"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>'}
 function showDash(on){$("loginCard").classList.toggle("hide",on);$("dash").classList.toggle("hide",!on)}
 var currentAnnouncement=null;
 function load(){
-if(!token){showDash(false);return}
 $("dashMsg").textContent="載入中…";
 return api("/api/admin/overview").then(function(d){
 showDash(true);$("dashMsg").textContent="";
@@ -1354,7 +1394,7 @@ $("annList").innerHTML='<p>目前公告：<span class="pill'+(currentAnnouncemen
 (currentAnnouncement.enabled?"顯示中":"已下架")+'</span> '+esc(currentAnnouncement.title)+'・'+time(currentAnnouncement.updatedAt)+'</p>'}
 else $("annList").innerHTML='<p class="muted">目前沒有公告。</p>';
 return Promise.all([loadUsers(),loadReports()]);
-}).catch(function(e){token="";sessionStorage.removeItem("ma-admin-token");showDash(false);
+}).catch(function(e){token="";showDash(false);
 $("loginMsg").textContent=e.message});
 }
 function loadUsers(){
@@ -1399,12 +1439,12 @@ api("/api/admin/reports",{method:"POST",body:{id:b.dataset.resolve,resolved:b.da
 }
 $("loginBtn").onclick=function(){var b=$("loginBtn");b.disabled=true;$("loginMsg").textContent="登入中…";
 api("/api/admin/login",{method:"POST",body:{password:$("pw").value}}).then(function(d){
-token=d.token;sessionStorage.setItem("ma-admin-token",token);$("pw").value="";$("loginMsg").textContent="";return load();
+token=d.token;$("pw").value="";$("loginMsg").textContent="";return load();
 }).catch(function(e){$("loginMsg").textContent=e.message}).then(function(){b.disabled=false})};
 $("pw").addEventListener("keydown",function(e){if(e.key==="Enter")$("loginBtn").click()});
 $("refreshBtn").onclick=load;
 $("logoutBtn").onclick=function(){api("/api/admin/logout",{method:"POST",body:{}}).catch(function(){})
-.then(function(){token="";sessionStorage.removeItem("ma-admin-token");showDash(false)})};
+.then(function(){token="";showDash(false)})};
 $("userSearch").onclick=loadUsers;$("reportLoad").onclick=loadReports;
 $("annSave").onclick=function(){var b=$("annSave");b.disabled=true;$("annMsg").textContent="發布中…";
 api("/api/admin/announcements",{method:"POST",body:{id:currentAnnouncement?currentAnnouncement.id:null,
