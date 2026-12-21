@@ -32,7 +32,7 @@ function init(){
   };
   if(l)l.onclick=function(){
     window.open("https://line.me/R/msg/text/?"+encodeURIComponent(TEXT+SITE),
-      "_blank","noopener");
+      "monster-share","noopener");
   };
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);

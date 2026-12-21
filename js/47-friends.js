@@ -278,7 +278,7 @@ function bind(){
   if(sl)sl.onclick=function(){
     var code=state&&state.me?state.me.code:"";
     window.open("https://line.me/R/msg/text/?"+
-      encodeURIComponent(friendShareText(code)),"_blank","noopener");
+      encodeURIComponent(friendShareText(code)),"monster-share","noopener");
   };
   var add=el("friendAdd");
   if(add)add.onclick=function(){

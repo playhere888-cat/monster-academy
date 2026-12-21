@@ -102,7 +102,7 @@ function render(){
       '<li><b>下週小目標：</b>'+esc(goalText(w))+'</li></ul>'+
     (w.partial?'<p class="wk-line wk-muted">這週答題很多，答對率以最近 200 題計算。</p>':"")+
     '<div class="qactions wk-actions">'+
-      '<a class="btn solid wk-line-btn" id="weeklyLine" target="_blank" rel="noopener" href="https://line.me/R/share?text='+encodeURIComponent(shareText(w))+'">'+iconSVG("arrow-right")+'分享到 LINE</a>'+
+      '<a class="btn solid wk-line-btn" id="weeklyLine" target="monster-share" rel="noopener" href="https://line.me/R/share?text='+encodeURIComponent(shareText(w))+'">'+iconSVG("arrow-right")+'分享到 LINE</a>'+
       '<button class="btn ghost" type="button" id="weeklyShare">'+iconSVG("copy")+(navigator.share?"其他分享方式":"複製文字")+'</button></div>'+
     '<p class="wk-line wk-muted wk-note" id="weeklyNote" aria-live="polite"></p>';
   $("weeklyLine").onclick=function(){
