@@ -38,6 +38,7 @@ async function solve(p, right) {
   if (kind === 'line') {
     const [tgt, n] = await p.evaluate(() => { const r = __subjectPlay.current(); return [r.cfg.target, r.cfg.n]; });
     const want = right ? tgt : (tgt + 1 <= n ? tgt + 1 : tgt - 1);
+    await p.locator('#spLine').scrollIntoViewIfNeeded();
     const b = await p.locator('#spLine').boundingBox();
     await p.mouse.click(b.x + b.width * want / n, b.y + b.height / 2);
     const pos = await p.evaluate(() => __subjectPlay.current().pos);
@@ -63,6 +64,7 @@ async function solve(p, right) {
         let d = r.kind === 'sort' ? it.bin : it.ord; if (!right && r.kind === 'timeline') d = (it.ord + 1) % r.ev.length; else if (!right && k === 0) d = (it.bin + 1) % r.set.bins.length; return [i, d]; }, [k, right]);
       const attr = kind === 'sort' ? 'data-bin' : 'data-slot';
       if (k === 1) { // 用拖拉的
+        await p.evaluate(() => { const x = document.querySelector('.sp-bins,.sp-tl'); x.scrollIntoView({ block: 'end' }); });
         const s = await p.locator(`[data-it="${idx}"]`).boundingBox(), t = await p.locator(`[${attr}="${dest}"]`).boundingBox();
         await p.mouse.move(s.x + s.width / 2, s.y + s.height / 2); await p.mouse.down();
         await p.mouse.move(s.x + 30, s.y + 30, { steps: 4 }); await p.mouse.move(t.x + t.width / 2, t.y + t.height / 2, { steps: 6 }); await p.mouse.up();
@@ -110,6 +112,7 @@ for (const [w, h, g] of [[390, 844, 3], [320, 640, 1], [1280, 800, 5], [390, 844
       if (!right) ok(`${s}：答錯進錯題本`, await p.evaluate(n => LS.wrong.length > n, wrongBefore));
       ok(`${w}/${g}/${s}：沒有橫向捲動`, !(await overflowX(p)));
       if (k === 0) await p.screenshot({ path: `shots/${w}-${g}-${s}.jpg`, type: 'jpeg', quality: 50 });
+      if (k === 0 && (w === 390 && g === 3 || w === 320)) { const buf = await p.locator('#typelab .panel').screenshot({ type: 'jpeg', quality: 40 }); console.log('SHOT', `${w}-${g}-${s}`, buf.toString('base64')); }
       await next(p);
       if (right) ok(`${s}：答對後換下一題`, await p.evaluate(() => !document.getElementById('typeFeedback').classList.contains('show')));
     }
@@ -132,6 +135,7 @@ for (const [w, h, g] of [[390, 844, 3], [320, 640, 1], [1280, 800, 5], [390, 844
   ok(`${w}/${g}：地圖沒有橫向捲動`, !(await overflowX(p)));
   await p.locator('#kmapCard').scrollIntoViewIfNeeded();
   await p.screenshot({ path: `shots/${w}-${g}-map.jpg`, type: 'jpeg', quality: 50 });
+  if (w === 390 && g === 3 || w === 1280) { const buf = await p.locator('#kmapCard').screenshot({ type: 'jpeg', quality: 40 }); console.log('SHOT', `${w}-${g}-map`, buf.toString('base64')); }
   await p.click('#kmapCard [data-km-unit="1"]');
   ok(`${w}/${g}：鎖住的格子不會開`, !(await p.isVisible('#microModal')));
   await p.click('#kmapCard [data-km-unit="0"]'); await p.waitForTimeout(300);
@@ -157,7 +161,9 @@ for (const [w, h, g] of [[390, 844, 3], [320, 640, 1], [1280, 800, 5], [390, 844
     for (let k = 0; k < 10; k++) {
       if (!(await p.isVisible('[data-km-opt]'))) break;
       const a = await p.evaluate(() => { const f = __knowledgeMap.fight(); return f.qs[f.i].ans; });
-      await p.click(`[data-km-opt="${a}"]`); await closeModals(p); await p.click('#kmNext');
+      await p.click(`[data-km-opt="${a}"]`); await closeModals(p);
+      if (round === 0 && k === 1 && w === 390 && g === 3) { const buf = await p.locator('#kmapModal .trial-card').screenshot({ type: 'jpeg', quality: 40 }); console.log('SHOT', 'boss', buf.toString('base64')); }
+      await p.click('#kmNext');
     }
     await closeModals(p);
     ok(`${w}/${g}：第 ${round + 1} 次打倒魔王`, await p.evaluate(() => /打倒/.test(document.getElementById('kmapBody').textContent)));
