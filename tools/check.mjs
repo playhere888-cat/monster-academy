@@ -54,6 +54,10 @@ if (missing.length) bad.push(`程式找不到這些元素：${missing.join('、'
 const css = fs.existsSync('css/style.css') ? read('css/style.css').replace(/\/\*[\s\S]*?\*\//g, '') : '';
 if (css.split('{').length !== css.split('}').length) bad.push('css/style.css 大括號不成對');
 
+// 6. 開關用詞不可歧義（2026-12-21）：「開關打開」口語是接通、電路圖是斷開，題目一律寫切到 ON（接通）／OFF（斷開）
+for (const w of ['開關打開', '打開開關', '開關關上', '關上開關', '開關關閉'])
+  if (all.includes(w)) bad.push(`題目有歧義用詞「${w}」，請改成開關切到 ON（接通）／OFF（斷開）`);
+
 if (bad.length) { console.log('健檢沒過：\n- ' + bad.join('\n- ')); process.exit(1); }
 console.log(`健檢通過：${loaded.length} 個 JS、${ids.length} 個元素、版本 ${[...vers][0]}`);
 if (size > 900_000) console.log(`提醒：index.html 已 ${Math.round(size / 1024)} KB，超過 1.5 MB 會被當成舊檔還原，請把內容搬到 js/ 或 changelog/`);

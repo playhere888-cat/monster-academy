@@ -182,7 +182,7 @@ function render(){
   var me=state.me;
   if(me&&me.enabled===false){
     box.innerHTML="<p style=\"line-height:1.8\">家長已關閉好同學模式。"+
-      "要重新開啟，請家長到<b>家長專區 → 好同學好友模式</b>打開開關。</p>";return;
+      "要重新開啟，請家長到<b>家長專區 → 好同學好友模式</b>開啟開關。</p>";return;
   }
   var html="";
   /* 排版（2026-12-20）：監督牆優先，好友碼與分享連結收最底 */
