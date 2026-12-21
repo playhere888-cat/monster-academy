@@ -73,9 +73,9 @@ css.textContent=
 "@media(prefers-reduced-motion:reduce){.pet-pill .df-badge{animation:none}}"+
 "#petPanel{width:min(360px,calc(100vw - 16px));max-width:calc(100vw - 16px);padding:16px 16px 14px;max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain}"+
 ".dp-daily{margin:12px 0 0;padding-top:12px;border-top:1.5px dashed #dcebe4}"+
-".dp-daily .dp-head h3{font-size:19px}"+
-".dp-daily .dp-say{display:inline;margin:0 0 0 8px;font-size:14px;line-height:1.45}"+
-".dp-daily .dp-head{display:inline}"+
+".dp-daily .dp-head{display:flex;align-items:baseline;justify-content:flex-start;gap:8px;flex-wrap:nowrap}"+
+".dp-daily .dp-head h3{font-size:16.5px;line-height:1.3;white-space:nowrap}"+
+".dp-daily .dp-say{margin:0;font-size:13px;line-height:1.4;white-space:nowrap;color:#5b6b66;font-weight:700}"+
 ".dp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}"+
 ".dp-daily .dp-opt{position:relative;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;text-align:center;padding:12px 5px 10px;margin:0;min-height:96px;border-radius:18px;border-width:2.5px}"+
 ".dp-daily .dp-opt .dp-ic{font-size:26px;line-height:1.1}"+
@@ -111,12 +111,12 @@ css.textContent=
 "#petPanel .pp-actions #ppFriends{grid-column:auto;flex-direction:column;gap:3px;padding:10px 6px;text-align:center}"+
 "#petPanel .pp-actions #ppFriends .btn-ic{font-size:25px;line-height:1.1}"+
 "#petPanel .pp-foot{margin-top:11px;padding-top:9px;border-top:1.5px dashed #dcebe4}"+
-"#petPanel #ppLetters{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;width:calc(100% - 22px);margin-left:22px;min-height:42px;height:42px;padding:6px 10px;font-size:14px;border-radius:13px;opacity:.94}"+
+"#petPanel #ppLetters{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;width:calc(100% - 22px);margin-left:22px;min-height:46px;height:46px;padding:8px 10px;font-size:14.5px;line-height:1.3;border-radius:14px;opacity:.94;white-space:nowrap}"+
 "#petPanel #ppLetters .btn-ic svg{width:18px;height:18px}"+
 "#petPanel #ppLetters small{font-size:12px}"+
 "#petPanel #ppLetters br{display:none}"+
 "#petPanel .pp-me-row{display:flex;gap:8px;margin-top:8px}"+
-"#petPanel #ppChange,#petPanel #ppKids{min-width:0;width:auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;margin:0;padding:6px 4px;font-size:13px;white-space:nowrap;border-radius:13px}"+
+"#petPanel #ppChange,#petPanel #ppKids{min-width:0;width:auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:46px;height:46px;margin:0;padding:8px 4px;font-size:13.5px;line-height:1.3;white-space:nowrap;border-radius:14px}"+
 "#petPanel #ppChange{flex:1.5 1 0;letter-spacing:-.02em}"+
 "#petPanel #ppKids{flex:.85 1 0}"+
 "#petPanel #ppChange .btn-ic svg,#petPanel #ppKids .btn-ic svg{width:15px;height:15px;flex:none}"+
@@ -252,8 +252,8 @@ function renderDailyBox(){
   var n=typeof goalTarget==="function"?goalTarget():12;
   var microParts=mi.pick?mi.sub.replace("，看觀念＋答 3 題","").split("・"):["看觀念","答 3 題"];
   var microSub=microParts.map(function(x){return '<span class="dp-sub">'+esc2(x)+"</span>"}).join("");
-  dailyBox.innerHTML='<div class="dp-head"><h3>'+esc2(petName)+'提醒你</h3></div>'
-    +'<p class="dp-say">'+(mdone&&sdone?"今天都完成了，好棒！":"今天一起完成吧！")+"</p>"
+  dailyBox.innerHTML='<div class="dp-head"><h3>'+esc2(petName)+'提醒你</h3>'
+    +'<p class="dp-say">'+(mdone&&sdone?"今天都完成了，好棒！":"今天一起完成吧！")+"</p></div>"
     +'<div class="dp-grid">'
     +'<button type="button" class="dp-opt" data-dp-mission><span class="dp-ic">▶️</span><span><b>每日任務</b><span>'+(mdone?'<span class="dp-sub">已完成</span><span class="dp-sub">再來一輪</span>':'<span class="dp-sub">'+n+' 題</span><span class="dp-sub">複習＋錯題</span>')+"</span></span>"+(mdone?'<span class="dp-tag ok">✓</span>':'<span class="dp-tag">!</span>')+"</button>"
     +'<button type="button" class="dp-opt" data-dp-signin><span class="dp-ic">📅</span><span><b>簽到表</b><span>'+(sdone?'<span class="dp-sub">已簽到</span><span class="dp-sub">連續 '+streak()+' 天</span>':'<span class="dp-sub">未簽到</span><span class="dp-sub">點我打卡</span>')+"</span></span>"+(sdone?'<span class="dp-tag ok">✓</span>':'<span class="dp-tag">!</span>')+"</button>"
