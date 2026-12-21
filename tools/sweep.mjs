@@ -175,6 +175,22 @@ const browser = await chromium.launch();
   } catch (e) { out.errors.push(`[${w}] subject-play 掃描失敗: ${e.message.split('\n')[0]}`); }
   await ctx.close();
 }
+// 節慶主題字體檢查（2026-12-21 新增）：17 個節慶逐一切換，查吃字／溢出／重疊
+for (const w of WIDTHS) {
+  const snap = await setup(browser, w), tag = { v: 'festival' };
+  const { p, ctx } = await freshPage(browser, w, snap, tag);
+  try {
+    await p.evaluate(() => __showPage('home')); await p.waitForTimeout(600);
+    const ids = await p.evaluate(() => window.__festCal.ids);
+    for (const id of ids) {
+      await p.evaluate(id => { applyFest(id, { preview: true }); window.scrollTo(0, 0); }, id);
+      await p.waitForTimeout(200);
+      for (const [k, n, i] of await p.evaluate(LAYOUT)) out.layout.push(`[${w}] festival:${id} ${k}: ${n} ${i || ''}`);
+    }
+    await p.evaluate(() => applyFest(null));
+  } catch (e) { out.errors.push(`[${w}] festival 掃描失敗: ${e.message.split('\n')[0]}`); }
+  await ctx.close();
+}
 for (const w of WIDTHS) {
   const snap = await setup(browser, w);
   for (const [sec, go] of SECTIONS) {

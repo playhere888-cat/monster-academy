@@ -76,14 +76,8 @@ html+='<h5 style="color:var(--green);font-size:16px;margin:14px 0 4px">各科目
 el.innerHTML=html;
 }
 function renderCloudSettings(){
-var pc=$("cloudParentCode");
-if(pc&&document.activeElement!==pc)pc.value=cloudSettings.parentCode;
 var cs=$("cloudCounterStatus");
 if(cs)cs.textContent="全站計數已啟用（hits.sh）。";
-var ps=$("cloudParentStatus");
-if(ps)ps.textContent=cloudSettings.parentCode
-?"串接代碼已保存（雲端尚未連線，紀錄仍只存在這台裝置）。"
-:"尚未產生串接代碼，目前使用同台裝置家長後台。";
 }
 /* 答題時累積年級／科目分布，並記住最近題目避免短期重複 */
 var _visitRecordAnswer=recordAnswer;
@@ -169,32 +163,6 @@ renderVisitStats();renderCloudSettings();
 }
 };
 }
-/* 預留設定與留言事件 */
-$("cloudCodeGen").onclick=function(){
-var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",code="MA-";
-for(var i=0;i<8;i++)code+=chars[Math.floor(Math.random()*chars.length)];
-$("cloudParentCode").value=code;
-cloudSettings.parentCode=code;cloudSave();renderCloudSettings();
-toast("串接代碼已產生並保存，請妥善保管");
-};
-$("cloudCodeSave").onclick=function(){
-var code=$("cloudParentCode").value.trim().toUpperCase().slice(0,24);
-if(code&&!/^[A-Z0-9-]{4,24}$/.test(code)){
-$("cloudParentStatus").textContent="代碼請用英文字母、數字和「-」，長度 4–24。";
-return;
-}
-cloudSettings.parentCode=code;$("cloudParentCode").value=code;
-cloudSave();renderCloudSettings();
-toast(code?"串接代碼已保存":"串接代碼已清除");
-};
-$("cloudCodeCopy").onclick=function(){
-var code=$("cloudParentCode").value.trim()||cloudSettings.parentCode;
-if(!code){toast("先產生串接代碼再複製");return}
-if(navigator.clipboard)navigator.clipboard.writeText(code).then(
-function(){toast("串接代碼已複製")},
-function(){$("cloudParentCode").select();toast("請長按代碼手動複製")});
-else{$("cloudParentCode").select();toast("請長按代碼手動複製")}
-};
 function buildParentMessage(){
 var name=$("msgName").value.trim().slice(0,20);
 var body=$("msgBody").value.trim().slice(0,600);

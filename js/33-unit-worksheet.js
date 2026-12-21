@@ -341,7 +341,7 @@ renderWorksheet=function(){
   html+='<div class="ws-unit-items">'+wsItems.map(itemHTML).join("")+"</div>";
   if(wsItems.length&&U.subj==="數學"&&wsItems.length<U.count)html+='<p class="ws-unit-note">這些單元目前能出 '+wsItems.length+" 題不重複的題目，想要更多題可以多選幾個單元。</p>";
   if(wsShowAns)html+='<div class="ws-answer-box"><h4>答案</h4><p>'+wsItems.map(function(it,i){return esc(ansText(it,i))}).join("　")+"</p></div>";
-  html+='<p class="ws-source">出處：怪獸團長個人製作・玩學教育天地｜單元順序整理自各校公開課程計畫，題目為自編，不使用出版社內容｜可供個人、親子共學與學校課堂免費列印，未經授權不得營利使用</p>';
+  html+='<p class="ws-source">出處：怪獸團長與 AI 協同製作・玩學教育天地｜單元順序整理自各校公開課程計畫，題目為自編，不使用出版社內容｜可供個人、親子共學與學校課堂免費列印，未經授權不得營利使用</p>';
   $("wsPreview").innerHTML=html;
   $("wsAnswers").innerHTML=iconSVG("eye")+(wsShowAns?"隱藏答案":"顯示答案");
   $("wsAnswers").setAttribute("aria-pressed",wsShowAns?"true":"false");
@@ -356,7 +356,7 @@ $("wsDownload").addEventListener("click",function(e){
   }).join("")+"<hr><h3>答案</h3><p>"+wsItems.map(function(it,i){return esc(ansText(it,i))}).join("　")+"</p>";
   var doc="<!doctype html><html lang='zh-Hant'><head><meta charset='utf-8'><title>"+esc(worksheetTitle())+"</title><style>body{font-family:sans-serif;max-width:760px;margin:40px auto;padding:0 24px;line-height:2}h1{text-align:center}</style></head><body>"
     +"<h1>"+esc(worksheetTitle())+"</h1><p>姓名：＿＿＿＿＿＿　日期：＿＿月＿＿日　得分：＿＿＿＿</p><p>"+esc(worksheetNote())+"</p>"+body
-    +"<p style='margin-top:32px;border-top:1px solid #ccc;padding-top:8px;font-size:13px;color:#666;line-height:1.6'>出處：怪獸團長個人製作・玩學教育天地。單元順序整理自各校公開課程計畫，題目為自編。可供個人、親子共學與學校課堂免費列印使用；未經授權不得營利使用。</p></body></html>";
+    +"<p style='margin-top:32px;border-top:1px solid #ccc;padding-top:8px;font-size:13px;color:#666;line-height:1.6'>出處：怪獸團長與 AI 協同製作・玩學教育天地。單元順序整理自各校公開課程計畫，題目為自編。可供個人、親子共學與學校課堂免費列印使用；未經授權不得營利使用。</p></body></html>";
   var blob=new Blob([doc],{type:"text/html;charset=utf-8"}),a=document.createElement("a");
   a.href=URL.createObjectURL(blob);a.download="學習單-"+worksheetTitle().replace(/\s/g,"")+".html";
   document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
