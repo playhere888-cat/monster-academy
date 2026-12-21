@@ -25,7 +25,7 @@ async function call(method, path, token, body) {
   }), env);
   const text = await r.text();
   let data; try { data = JSON.parse(text); } catch { data = text; }
-  return { status: r.status, data };
+  return { status: r.status, data, headers: r.headers };
 }
 let pass = 0, fail = 0;
 function ok(cond, name) { if (cond) { pass++; console.log('✓', name); } else { fail++; console.log('✗', name); } }
@@ -40,6 +40,27 @@ ok(wrong.status === 401, '密碼錯誤擋下');
 const login = await call('POST', '/api/admin/login', null, { password: 'test-admin-pass' });
 ok(login.status === 200 && login.data.token, '管理員登入');
 const admin = login.data.token;
+const setCookie = login.headers.get('set-cookie') || '';
+ok(setCookie.includes('ma-admin=') && setCookie.includes('HttpOnly') &&
+  setCookie.includes('Secure') && setCookie.includes('SameSite=Lax') &&
+  setCookie.includes('Max-Age=2592000'), '登入發 30 天 HttpOnly 記住裝置 cookie');
+const cookiePair = setCookie.split(';')[0];
+async function callCookie(method, path, cookie, body) {
+  const r = await worker.fetch(new Request('https://x' + path, {
+    method, headers: { ...H, Cookie: cookie },
+    body: body ? JSON.stringify(body) : undefined,
+  }), env);
+  const text = await r.text();
+  let data; try { data = JSON.parse(text); } catch { data = text; }
+  return { status: r.status, data, headers: r.headers };
+}
+const cookieOv = await callCookie('GET', '/api/admin/overview', cookiePair);
+ok(cookieOv.status === 200, '只帶 cookie 可看總覽（重開免登入）');
+const tampered = await callCookie('GET', '/api/admin/overview', cookiePair.slice(0, -2) + 'xx');
+ok(tampered.status === 401, '竄改 cookie 簽章擋下');
+const expired = await callCookie('GET', '/api/admin/overview',
+  'ma-admin=' + (Date.now() - 1000) + '.' + cookiePair.split('.')[1]);
+ok(expired.status === 401, '過期 cookie 擋下');
 
 // 未設定密碼時停用
 const envNoPw = { DB: env.DB };
@@ -110,6 +131,8 @@ ok(loginB.status === 401, '被刪帳號無法登入');
 const ov3 = await call('GET', '/api/admin/overview', admin);
 ok(ov3.data.overview.users === 1 && ov3.data.friends.acceptedPairs === 0, '刪除後統計更新');
 
+const logout = await callCookie('POST', '/api/admin/logout', cookiePair, {});
+ok((logout.headers.get('set-cookie') || '').includes('Max-Age=0'), '登出清除 cookie');
 await call('POST', '/api/admin/logout', admin, {});
 const afterLogout = await call('GET', '/api/admin/overview', admin);
 ok(afterLogout.status === 401, '登出後 token 失效');
