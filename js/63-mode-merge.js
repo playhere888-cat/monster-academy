@@ -90,7 +90,7 @@ if(wa&&typeof startWrongRetry==="function"&&typeof showWrongQuestion==="function
     var r=_sw.apply(this,arguments);
     try{
       if(!boss.on)return r;
-      if(typeof wrongCurrent!=="undefined"&&!wrongCurrent){
+      if(typeof wrongQueue!=="undefined"&&!wrongQueue.length){
         var end=document.createElement("p");end.className="mm-boss-end";
         end.textContent=boss.beaten?"🎉 你打倒了錯題魔王！"
           :"👹 錯題魔王還剩 "+boss.hp+" / "+boss.max+" 血，答錯的題目還在錯題本，明天再來打！";
