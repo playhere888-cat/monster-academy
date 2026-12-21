@@ -53,10 +53,10 @@ st.textContent=
   "#kmapCard h3{margin:0 0 4px;font-size:20px}"+
   "#kmapCard .km-lead{margin:0 0 10px;color:var(--muted,#5f6b66);font-weight:700;font-size:15px;line-height:1.6}"+
   ".km-subjs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}"+
-  ".km-subjs .pill{padding:7px 14px;font-size:15px;min-height:42px}"+
+  ".km-subjs .pill{flex:0 0 auto;white-space:nowrap;padding:7px 14px;font-size:15px;min-height:42px}"+
   ".km-subjs .pill small{margin-left:4px;font-weight:900}"+
   ".km-path{list-style:none;margin:0;padding:0 0 0 6px;position:relative}"+
-  ".km-path::before{content:'';position:absolute;left:27px;top:22px;bottom:22px;width:4px;border-radius:2px;background:#cfe6dc}"+
+  ".km-path::before{content:'';position:absolute;left:36px;top:22px;bottom:22px;width:4px;border-radius:2px;background:#cfe6dc}"+
   ".km-path li{position:relative;margin:0 0 8px}"+
   ".km-node{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2.5px solid #dfe9e4;"+
   "border-radius:16px;padding:8px 12px 8px 6px;font-weight:800;font-size:16px;cursor:pointer;min-height:54px;color:inherit}"+

@@ -33,7 +33,7 @@ st.textContent=
   ".sp-line.ok .mk{color:#1f7a66}.sp-line.ok .mk::after{background:#1f7a66}"+
   ".sp-line .ans{position:absolute;top:0;width:40px;margin-left:-20px;text-align:center;font-size:24px;color:#1f7a66}"+
   ".sp-nudge{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:900;font-size:18px;margin:4px 0 10px}"+
-  ".sp-nudge button{min-width:52px;min-height:48px;font-size:20px}"+
+  ".sp-nudge span{white-space:nowrap}.sp-nudge button{flex:none;width:58px;min-width:0;min-height:48px;padding:0;font-size:20px}"+
   /* 披薩 */
   ".sp-pizza{display:block;width:min(240px,70vw);height:auto;margin:4px auto 6px}"+
   ".sp-pizza path{fill:#fff3d6;stroke:#c4861f;stroke-width:2.5;cursor:pointer}"+
