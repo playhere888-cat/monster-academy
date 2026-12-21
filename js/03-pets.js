@@ -825,16 +825,28 @@ function renderPet(){
   $("ppXpText").textContent="距離 Lv."+(info.level+1)+" 還差 "+(info.need-info.into)+" 經驗值（"+info.into+" / "+info.need+"）"+
     (nextStage?" · 距離進化成「"+nextStage.name+"」還差 "+toNextStage+" 經驗值":" · 已經是最終型態！")+
     (petState.fed?" · 已餵點心 "+petState.fed+" 次":"");
+  /* 階段介紹隱藏式：點等級階段才跳出該階段完整介紹，再點一次收起 */
+  var openStage=(typeof window.__evoOpen==="number")?window.__evoOpen:-1;
   $("evoTrack").innerHTML=EVO_STAGES.map(function(e,i){
     var evoIc=["evo-seed","evo-sprout","evo-badge","evo-wings","evo-crown"][i]||"star";
-    return '<div class="evo-step'+(i===info.stage?" now":i<info.stage?" done":"")+'">'+iconSVG(evoIc,"evo-ic")+'<b>Lv.'+e.lv+"</b>"+e.name.replace("學院","學院<wbr>")+"</div>";
+    return '<button type="button" class="evo-step'+(i===info.stage?" now":i<info.stage?" done":"")+(i===openStage?" open":"")+
+      '" data-evo-stage="'+i+'" aria-expanded="'+(i===openStage)+'" aria-label="看 Lv.'+e.lv+" "+e.name+'介紹">'+
+      iconSVG(evoIc,"evo-ic")+'<b>Lv.'+e.lv+"</b>"+e.name.replace("學院","學院<wbr>")+"</button>";
   }).join("");
-  $("evoNext").innerHTML=nextStage
-    ?'<div class="evo-next-art">'+petStageHTML(profile.pet.id,"idle",nextStage.lv)+"</div>"+
-     "<p>下一階段預覽：<b>Lv."+nextStage.lv+" "+nextStage.name+"</b><br>"+nextStage.gain+
-     "。還差 "+toNextStage+" 經驗值，繼續答題就能變身！</p>"
-    :'<div class="evo-next-art">'+petStageHTML(profile.pet.id,"celebrate",info.level)+"</div>"+
-     "<p><b>學院守護者</b>是最終型態，"+profile.pet.name+"會一直守護你學習！</p>";
+  var evoBox=$("evoNext");
+  if(openStage>=0&&EVO_STAGES[openStage]){
+    var es=EVO_STAGES[openStage],needEs=xpForLevel(es.lv)-petState.xp;
+    var status=openStage<info.stage?"已經達成這個階段了，好厲害！"
+      :openStage===info.stage?(nextStage?"這是目前的階段。還差 "+toNextStage+" 經驗值，就能進化成「"+nextStage.name+"」，繼續答題就能變身！"
+        :profile.pet.name+"會一直守護你學習！")
+      :openStage===info.stage+1?"下一階段預覽：還差 "+needEs+" 經驗值，繼續答題就能變身！"
+      :"還差 "+needEs+" 經驗值，慢慢練就會到達這個階段。";
+    evoBox.hidden=false;
+    evoBox.innerHTML='<div class="evo-next-art">'+petStageHTML(profile.pet.id,openStage<=info.stage?"celebrate":"idle",es.lv)+"</div>"+
+      "<p><b>Lv."+es.lv+" "+es.name+"</b><br>"+es.gain+"。"+status+"</p>";
+  }else{
+    evoBox.hidden=true;evoBox.innerHTML="";
+  }
 }
 function bouncePet(){
   ["pillImg","foxImg"].forEach(function(id){
@@ -895,6 +907,12 @@ $("levelupOk").addEventListener("click",function(){
   $("levelup").classList.add("hidden");window.setPetMood(petBaseMood);
 });
 $("petPill").addEventListener("click",function(){$("petPanel").classList.toggle("hidden")});
+$("evoTrack").addEventListener("click",function(e){
+  var b=e.target.closest("[data-evo-stage]");if(!b)return;
+  var i=+b.getAttribute("data-evo-stage");
+  window.__evoOpen=(window.__evoOpen===i)?-1:i;
+  renderPet();
+});
 var petPanelClose=$("petPanelClose");
 if(petPanelClose)petPanelClose.addEventListener("click",function(){$("petPanel").classList.add("hidden")});
 $("ppFeed").addEventListener("click",function(){
