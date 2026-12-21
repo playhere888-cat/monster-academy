@@ -1,7 +1,7 @@
 "use strict";
 /* ═══════════ 62：挑戰玩法分化（2026-12-21）═══════════
    使用者反映「玩法很雷同」：每個模式都是看題選四個選項。這裡不加入口，讓挑戰區三種模式各有自己的作答方式與規則：
-   - 每日：題型混合——選擇、是非快答、數字填空、配對（3 題連成一組）。
+   - 加分回合：題型混合——選擇、是非快答、數字填空、配對（3 題連成一組）。
    - 闖關：每關有愛心，答錯少一顆，用完就提前結束；愛心數＝floor(題數×0.6)+1，跟原本「答對四成過關」同一個標準。
            剩下的愛心換金幣。第 4 關起，答案是數字的題目改成自己填。
    - 計時：選擇和是非快答輪流出；連對 3 題分數 ×2、6 題 ×3，答錯連擊歸零。
@@ -294,8 +294,20 @@ if(typeof finishChallenge==="function"){
       var p=document.createElement("p");p.className="pv-heart-note";
       if(out)p.textContent="♥ 愛心用完了，這一關提前結束。答錯少一顆愛心，看懂解析再來！";
       else if(passed&&left>0){
-        p.textContent="♥ 還剩 "+left+" / "+max+" 顆愛心，換成 "+(left*2)+" 枚金幣！";
-        if(window.award)award(0,left*2,0,"闖關剩餘愛心",true);
+        /* 防刷：愛心換金幣每天上限 20 枚（所有年級／科目合計），重刷低關卡換不到更多 */
+        var cap=20,used=0;
+        try{Object.keys(stageProgress).forEach(function(k){
+          var st=stageProgress[k];if(st&&st.day===todayKey())used+=st.heartCoins||0}) }catch(e){}
+        var grant=Math.max(0,Math.min(left*2,cap-used));
+        if(grant>0){
+          try{var cur=stageState();cur.heartCoins=(cur.heartCoins||0)+grant}catch(e){}
+          if(window.award)award(0,grant,0,"闖關剩餘愛心",true);
+        }
+        p.textContent=grant>=left*2
+          ?"♥ 還剩 "+left+" / "+max+" 顆愛心，換成 "+grant+" 枚金幣！（今天愛心金幣 "+(used+grant)+" / "+cap+"）"
+          :grant>0
+          ?"♥ 還剩 "+left+" / "+max+" 顆愛心，今天愛心換金幣上限 "+cap+" 枚，這次換 "+grant+" 枚就滿了！"
+          :"♥ 還剩 "+left+" / "+max+" 顆愛心，今天愛心換金幣已達上限 "+cap+" 枚，明天再換！";
       }else p.textContent="♥ 還剩 "+left+" / "+max+" 顆愛心。";
       res.parentNode.insertBefore(p,res.nextSibling);
     }catch(e){}
@@ -305,8 +317,8 @@ if(typeof finishChallenge==="function"){
 
 /* ── 設定畫面：一句話說明這個模式的玩法 ── */
 var RULES={
-  daily:"每日玩法：選擇、是非快答、自己填、配對連連看，題型混著來。",
-  stage:"闖關玩法：每關有愛心，答錯少一顆，用完就要重來；剩下的愛心換金幣。第 4 關起，數字答案要自己填。",
+  daily:"加分回合玩法：選擇、是非快答、自己填、配對連連看，題型混著來。",
+  stage:"闖關玩法：每關有愛心，答錯少一顆，用完就要重來；剩下的愛心換金幣（每天上限 20 枚），同一關重複通過獎勵遞減。第 4 關起，數字答案要自己填。",
   timed:"計時玩法：選擇和是非快答輪流出，連對 3 題分數 ×2、連對 6 題 ×3，答錯連擊歸零。"
 };
 function drawRule(){

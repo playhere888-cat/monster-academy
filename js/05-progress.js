@@ -443,7 +443,8 @@ if(data.stageProgress&&typeof data.stageProgress==="object"){
 Object.keys(data.stageProgress).slice(0,60).forEach(function(k){
 var st=data.stageProgress[k]||{};
 stageProgress[str(k,30)]={unlocked:Math.min(6,Math.max(1,num(st.unlocked)||1)),
-stars:numMap(st.stars),scores:numMap(st.scores),best:numMap(st.best),day:typeof st.day==="string"?str(st.day,12):""};
+stars:numMap(st.stars),scores:numMap(st.scores),best:numMap(st.best),day:typeof st.day==="string"?str(st.day,12):"",
+passes:numMap(st.passes),fails:numMap(st.fails),heartCoins:Math.min(20,num(st.heartCoins))};
 });
 }
 dailyDone={};
@@ -804,7 +805,7 @@ answerCh=function(i,btn){
   var q=ch.qs[ch.idx],was=ch.answered;
   _origAnswerCh(i,btn);
   if(!was&&q){
-    var label=chMode==="stage"?"闖關挑戰":chMode==="daily"?"每日挑戰":"計時挑戰";
+    var label=chMode==="stage"?"闖關挑戰":chMode==="daily"?"加分回合":"計時挑戰";
     recordAnswer(q,i===q.ans,label,chGrade,{given:q.opts?q.opts[i]:"",correct:q.opts?q.opts[q.ans]:""});
     if(i!==q.ans&&chMode!=="timed")appendConceptMini($("chFeedback"),q.subj,chGrade);
   }
@@ -838,7 +839,7 @@ showResult=function(){
 var _origFinishChallenge=finishChallenge;
 finishChallenge=function(){
   var mode=chMode,correct=ch.correct,total=chMode==="timed"?ch.answeredCount:ch.qs.length;
-  var label=mode==="stage"?"闖關第 "+ch.stage+" 關":mode==="daily"?"每日挑戰":"計時挑戰";
+  var label=mode==="stage"?"闖關第 "+ch.stage+" 關":mode==="daily"?"加分回合":"計時挑戰";
   _origFinishChallenge();
   recordSession(chGrade+" 年級"+label,correct,total);
   renderLearnStrip();renderParentReport();

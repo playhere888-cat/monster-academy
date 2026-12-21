@@ -3413,3 +3413,9 @@ html.fest-on:not(.xmas) #worksheet #wsAnswers.is-on{background:var(--fest-a);bor
 .mm-boss-bar i{display:block;height:100%;background:#e05252;transition:width .3s}
 .mm-boss-tip{margin:0;font-weight:800;color:#8a5a5a}
 .mm-boss-end{font-weight:900;color:#7a2e2e;font-size:18px;margin:0 0 10px}
+
+/* 2026-12-21：錯題魔王 HUD 不被上方導覽列／加入主畫面橫幅遮住（比照 chPlay 的 scroll-margin） */
+#wrongPlay{scroll-margin-top:96px}
+@media(max-width:860px){#wrongPlay{scroll-margin-top:148px}}
+html.a2hs-on #wrongPlay{scroll-margin-top:154px}
+@media(max-width:860px){html.a2hs-on #wrongPlay{scroll-margin-top:206px}}

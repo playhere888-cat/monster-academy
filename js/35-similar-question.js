@@ -1,6 +1,6 @@
 "use strict";
 /* ═══════════ 答錯馬上練一題類似的 ═══════════
-   練習、闖關／每日挑戰答錯時，回饋框下方多一個「再練一題類似的」：
+   練習、闖關／加分回合答錯時，回饋框下方多一個「再練一題類似的」：
    在回饋框裡直接作答，不改變本回合的題數、分數、愛心；答對給一點經驗值。
    找題：數學先找同題型（mathKindOf 相同、數字不同），再找同課綱代碼的題庫題；
    其他科從同科題庫挑題目字詞最接近的。 */
@@ -92,7 +92,7 @@ if(typeof answerCh==="function"){
   answerCh=function(i,btn){
     var q=ch.qs[ch.idx],was=ch.answered;
     var r=_c.apply(this,arguments);
-    try{if(!was&&q&&i!==q.ans&&chMode!=="timed")offer($("chFeedback"),q,chGrade,chMode==="stage"?"闖關挑戰":"每日挑戰")}catch(e){}
+    try{if(!was&&q&&i!==q.ans&&chMode!=="timed")offer($("chFeedback"),q,chGrade,chMode==="stage"?"闖關挑戰":"加分回合")}catch(e){}
     return r;
   };
 }
