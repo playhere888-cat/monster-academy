@@ -60,7 +60,7 @@ async function solve(p, right) {
     const n = await p.evaluate(() => __subjectPlay.current().items.length);
     for (let k = 0; k < n; k++) {
       const [idx, dest] = await p.evaluate(([k, right]) => { const r = __subjectPlay.current(); const i = r.items.findIndex(x => x.at < 0); const it = r.items[i];
-        let d = r.kind === 'sort' ? it.bin : it.ord; if (!right && k === 0) d = r.kind === 'sort' ? (it.bin + 1) % r.set.bins.length : (it.ord + 1) % r.ev.length; return [i, d]; }, [k, right]);
+        let d = r.kind === 'sort' ? it.bin : it.ord; if (!right && r.kind === 'timeline') d = (it.ord + 1) % r.ev.length; else if (!right && k === 0) d = (it.bin + 1) % r.set.bins.length; return [i, d]; }, [k, right]);
       const attr = kind === 'sort' ? 'data-bin' : 'data-slot';
       if (k === 1) { // 用拖拉的
         const s = await p.locator(`[data-it="${idx}"]`).boundingBox(), t = await p.locator(`[${attr}="${dest}"]`).boundingBox();
