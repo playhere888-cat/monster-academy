@@ -250,14 +250,16 @@ function renderDailyBox(){
   if(!hasMe()){dailyBox.innerHTML="";return}
   var petName=(profile.pet&&profile.pet.name)||"小怪獸";
   var mdone=missionDone(),sdone=signedToday(),mi=microInfo();
+  /* A 包：驚嘆號只留一個主提醒（每日任務優先，其次簽到），不三處同時催 */
+  var primary=!mdone?"mission":(!sdone?"signin":"");
   var n=typeof goalTarget==="function"?goalTarget():12;
   var microParts=mi.pick?mi.sub.replace("，看觀念＋答 3 題","").split("・"):["看觀念","答 3 題"];
   var microSub=microParts.map(function(x){return '<span class="dp-sub">'+esc2(x)+"</span>"}).join("");
   dailyBox.innerHTML='<div class="dp-head"><h3>'+esc2(petName)+'提醒你</h3>'
     +'<p class="dp-say">'+(mdone&&sdone?"今天都完成了，好棒！":"今天一起完成吧！")+"</p></div>"
     +'<div class="dp-grid">'
-    +'<button type="button" class="dp-opt" data-dp-mission><span class="dp-ic">▶️</span><span><b>每日任務</b><span>'+(mdone?'<span class="dp-sub">已完成</span><span class="dp-sub">再來一輪</span>':'<span class="dp-sub">'+n+' 題</span><span class="dp-sub">複習＋錯題</span>')+"</span></span>"+(mdone?'<span class="dp-tag ok">✓</span>':'<span class="dp-tag">!</span>')+"</button>"
-    +'<button type="button" class="dp-opt" data-dp-signin><span class="dp-ic">📅</span><span><b>簽到表</b><span>'+(sdone?'<span class="dp-sub">已簽到</span><span class="dp-sub">連續 '+streak()+' 天</span>':'<span class="dp-sub">未簽到</span><span class="dp-sub">點我打卡</span>')+"</span></span>"+(sdone?'<span class="dp-tag ok">✓</span>':'<span class="dp-tag">!</span>')+"</button>"
+    +'<button type="button" class="dp-opt" data-dp-mission><span class="dp-ic">▶️</span><span><b>每日任務</b><span>'+(mdone?'<span class="dp-sub">已完成</span><span class="dp-sub">再來一輪</span>':'<span class="dp-sub">'+n+' 題</span><span class="dp-sub">複習＋錯題</span>')+"</span></span>"+(mdone?'<span class="dp-tag ok">✓</span>':primary==="mission"?'<span class="dp-tag">!</span>':"")+"</button>"
+    +'<button type="button" class="dp-opt" data-dp-signin><span class="dp-ic">📅</span><span><b>簽到表</b><span>'+(sdone?'<span class="dp-sub">已簽到</span><span class="dp-sub">連續 '+streak()+' 天</span>':'<span class="dp-sub">未簽到</span><span class="dp-sub">點我打卡</span>')+"</span></span>"+(sdone?'<span class="dp-tag ok">✓</span>':primary==="signin"?'<span class="dp-tag">!</span>':"")+"</button>"
     +'<button type="button" class="dp-opt" data-dp-micro><span class="dp-ic">📚</span><span><b>微課程</b><span>'+microSub+"</span></span></button>"
     +"</div>";
 }
