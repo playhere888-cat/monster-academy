@@ -22,6 +22,17 @@ function applyHide(){
 applyHide();
 /* 18 號檔稍後切 parent-page 時再檢查一次，避免隱藏誤傷家長頁 */
 setTimeout(applyHide,600);
+/* 頁尾小入口永遠在（2026-12-22 修：隱藏邏輯把主頁入口全擋，已有帳號的家長找不到）：
+   不明顯、不進主選單，點了仍需家長密碼；孩子裝置主選單照樣隱藏。 */
+(function(){
+  if(document.getElementById("footParentLink"))return;
+  var foot=document.querySelector("footer .foot-copy")||document.querySelector("footer");
+  if(!foot)return;
+  var p=document.createElement("p");
+  p.style.cssText="margin-top:10px;font-size:13.5px";
+  p.innerHTML='<a href="parent.html" id="footParentLink" style="color:inherit;opacity:.85;text-decoration:underline">家長專區（需家長密碼）</a>';
+  foot.appendChild(p);
+})();
 /* 從家長專區加入主畫面時，存的是家長版圖示（獨立 manifest），不是孩子版 */
 if(/[?&]parent=/.test(location.search)){
   var mf=document.querySelector('link[rel="manifest"]');
@@ -48,7 +59,10 @@ box.innerHTML=
  '<div style="border-top:2px dashed var(--line,#cfe6d6);margin-top:14px;padding-top:14px">'+
  '<p class="visit-note" style="margin:0 0 10px"><b>這台裝置的家長入口：</b>'+(hidden()?"目前隱藏（孩子手機預設）。":"目前顯示。")+'沒開過家長連結的裝置預設不顯示；需要時可在這裡強制顯示或隱藏，家長用上面的連結永遠進得來。</p>'+
  '<button class="btn '+(hidden()?"solid":"solid-o")+'" id="parentHideToggle" type="button">'+(hidden()?"在這台裝置顯示家長入口":"隱藏這台裝置的家長入口")+'</button></div>';
-host.appendChild(box);
+/* 連結卡放「設定」最上方、不進摺疊（2026-12-22 修：原本被精簡程式收進摺疊卡找不到） */
+var head=host.querySelector(".parent-cat-head");
+if(head&&head.parentNode===host)host.insertBefore(box,head.nextSibling);
+else host.insertBefore(box,host.firstChild);
 
 var copyBtn=document.getElementById("parentLinkCopy");
 copyBtn.addEventListener("click",function(){

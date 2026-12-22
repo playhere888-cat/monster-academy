@@ -165,7 +165,7 @@ setTimeout(function(){
     [].slice.call(cat.children).forEach(function(el){
       if(el.tagName==="DETAILS"&&el.classList.contains("pfold")){last=el;return}
       if(el.classList.contains("parent-sub-head")){cat.__folded=false;last=null;return}
-      if(last&&!el.classList.contains("parent-cat-head")&&!el.classList.contains("parent-demo-sample"))last.appendChild(el);
+      if(last&&el.id!=="parentLinkBox"&&!el.classList.contains("parent-cat-head")&&!el.classList.contains("parent-demo-sample"))last.appendChild(el);
     });
     if(!cat.__folded)foldCat(k);
   });
