@@ -102,6 +102,12 @@ function coversContent(){
   if(widget.classList.contains("hidden"))return false;
   var r=widget.getBoundingClientRect();
   if(r.width<=0)return false;
+  /* 作答解析和答案按鈕：只要框有重疊就收起（2026-12-22，解析框內的字常落在取樣點之間） */
+  var boxes=document.querySelectorAll(".feedback.show,.opt,#qNext,#chNext,#qQuit,#chQuit,#typeNext");
+  for(var k=0;k<boxes.length;k++){
+    var b=boxes[k].getBoundingClientRect();
+    if(b.width>0&&b.height>0&&!(b.right<r.left||b.left>r.right||b.bottom<r.top||b.top>r.bottom))return true;
+  }
   var hit=false;
   var prev=widget.style.visibility;
   widget.style.visibility="hidden";
