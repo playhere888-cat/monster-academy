@@ -75,7 +75,7 @@ for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
     await p.click('.nav-in a[href="#top"]'); await p.waitForTimeout(400);
     ok(`${w}：練習卡按鈕維持開始練習`, (await p.innerText('.entries .entry a.btn[href="#quiz"]')).trim() === '開始練習');
     ok(`${w}：金句卡沒有任務按鈕`, await p.evaluate(() => !document.querySelector('#todayMission .mp-main')));
-    ok(`${w}：右下小怪獸有驚嘆號`, await p.evaluate(() => { const b = document.querySelector('#petPill .df-badge'); return !!b && !b.hidden; }));
+    ok(`${w}：右下小怪獸有驚嘆號而且看得到`, await p.evaluate(() => { const b = document.querySelector('#petPill .df-badge'); if (!b || b.hidden) return false; const r = b.getBoundingClientRect(); return r.width > 10 && r.height > 10 && getComputedStyle(b).display !== 'none' && r.right > 0 && r.left < innerWidth; }));
     await p.evaluate(() => document.getElementById('petPill').click()); await p.waitForTimeout(500);
     const tile = await p.evaluate(() => { const t = document.querySelector('#dpDaily [data-dp-mission]'); return t ? t.textContent : ''; });
     ok(`${w}：面板每日任務顯示做到第幾題`, tile.includes(`做到 ${idx}/${tot}`), tile);
