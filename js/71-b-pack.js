@@ -164,7 +164,7 @@ function renderRoute(){
   if(!hasMe())return;
   var box=document.getElementById("dpDaily");if(!box)return;
   var ss=steps(),cur=currentStep(),r=route();
-  var labels={micro:"微課程 3 題",wrong:"到期錯題 "+snapshotItems().length+" 題",bonus:"加分回合收尾"};
+  var labels={micro:"3 題",wrong:snapshotItems().length+" 題",bonus:"收尾"}; /* 副標已有站名，不重複 */
   var anyDone=ss.some(function(x){return x.done});
   var label=!cur?"🎉 今日路線完成":(r.started?"▶ 繼續今日路線":"▶ 開始今日路線");
   var sub=!cur?"三站都完成了，今天收尾":("下一站："+cur.name+"・"+labels[cur.id]+"・完成三站就收尾");

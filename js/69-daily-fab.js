@@ -83,6 +83,14 @@ css.textContent=
 ".dp-daily .dp-opt span{font-size:12px;line-height:1.45;margin-top:1px;word-break:break-word;text-wrap:balance}"+
 ".dp-daily .dp-opt .dp-sub{display:block;white-space:nowrap}"+
 ".dp-daily .dp-opt .dp-tag{position:absolute;top:5px;right:5px;margin:0;padding:0 7px;font-size:12px;line-height:1.55}"+
+".dp-grid-single{grid-template-columns:1fr}"+
+".dp-daily .dp-grid-single .dp-opt{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;text-align:left;padding:9px 14px;min-height:52px}"+
+".dp-daily .dp-grid-single .dp-opt .dp-ic{font-size:22px}"+
+".dp-daily .dp-grid-single .dp-opt b{display:inline}"+
+".dp-daily .dp-grid-single .dp-opt .dp-sub{display:inline;margin-left:8px;font-size:13px}"+
+".dp-daily .dp-grid-single .dp-opt .dp-sub+.dp-sub{margin-left:0}"+
+".dp-daily .dp-grid-single .dp-opt .dp-sub+.dp-sub:before{content:'・'}"+
+".dp-daily .dp-grid-single .dp-opt .dp-tag{position:static;margin-left:auto}"+
 "#petPanel .pp-head{display:flex;align-items:center;gap:12px;margin:0;padding-top:2px}"+
 "#petPanel .pp-art{width:68px;height:68px;flex:none;border-radius:16px;padding:3px 6px 0}"+
 "#petPanel .pp-head h3{display:inline;font-size:20px;line-height:1.2;margin-right:7px}"+
@@ -210,21 +218,14 @@ var card=panel.firstChild;
 
 function refresh(){
   var show=hasMe();
-  var need=show&&(!missionDone()||!signedToday());
+  var need=show&&!signedToday();
   var mst=show&&typeof window.todayMissionState==="function"?window.todayMissionState():null;
   badge.hidden=!need;
-  fab.setAttribute("aria-label",mst?"打開小怪獸面板，今日任務做到第 "+Math.min(mst.n,mst.i+1)+" 題，點每日任務繼續":need?"打開小怪獸面板，有每日任務或簽到提醒":"打開小怪獸面板");
+  fab.setAttribute("aria-label",mst?"打開小怪獸面板，今日任務做到第 "+Math.min(mst.n,mst.i+1)+" 題，點每日任務繼續":need?"打開小怪獸面板，有簽到提醒":"打開小怪獸面板");
   renderDailyBox();
 }
 window.refreshDailyFab=refresh;
 
-function microInfo(){
-  try{
-    var pick=typeof todayMicroPick==="function"?todayMicroPick():null;
-    if(pick&&pick.unit)return{label:"今日微課程",sub:(pick.s==="英文"?(pick.g<=2?"英文啟蒙":"英語"):pick.s==="自然"?"自然科學":pick.s)+"・"+pick.unit[0]+"，看觀念＋答 3 題",pick:pick};
-  }catch(e){}
-  return{label:"今日微課程",sub:"看觀念＋答 3 題",pick:null};
-}
 function esc2(s){return typeof esc==="function"?esc(s):String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function renderPanel(view){
   var petName=(profile.pet&&profile.pet.name)||"小怪獸";
@@ -250,19 +251,13 @@ function renderPanel(view){
 function renderDailyBox(){
   if(!hasMe()){dailyBox.innerHTML="";return}
   var petName=(profile.pet&&profile.pet.name)||"小怪獸";
-  var mdone=missionDone(),sdone=signedToday(),mi=microInfo();
-  var mst=typeof window.todayMissionState==="function"?window.todayMissionState():null;
-  /* A 包：驚嘆號只留一個主提醒（每日任務優先，其次簽到），不三處同時催 */
-  var primary=!mdone?"mission":(!sdone?"signin":"");
-  var n=typeof goalTarget==="function"?goalTarget():12;
-  var microParts=mi.pick?mi.sub.replace("，看觀念＋答 3 題","").split("・"):["看觀念","答 3 題"];
-  var microSub=microParts.map(function(x){return '<span class="dp-sub">'+esc2(x)+"</span>"}).join("");
+  var sdone=signedToday();
+  /* 面板去重（2026-12-22）：今日路線三站為主（71 號檔），下方只留簽到，
+     每日任務／微課程不再與路線重複出現；每日任務入口在首頁練習卡 */
   dailyBox.innerHTML='<div class="dp-head"><h3>'+esc2(petName)+'提醒你</h3>'
-    +'<p class="dp-say">'+(mdone&&sdone?"今天都完成了，好棒！":"今天一起完成吧！")+"</p></div>"
-    +'<div class="dp-grid">'
-    +'<button type="button" class="dp-opt" data-dp-mission><span class="dp-ic">▶️</span><span><b>每日任務</b><span>'+(mst?'<span class="dp-sub">做到 '+Math.min(mst.n,mst.i+1)+'/'+mst.n+'</span><span class="dp-sub">點我繼續</span>':mdone?'<span class="dp-sub">已完成</span><span class="dp-sub">再來一輪</span>':'<span class="dp-sub">'+n+' 題</span><span class="dp-sub">複習＋錯題</span>')+"</span></span>"+(mdone?'<span class="dp-tag ok">✓</span>':primary==="mission"?'<span class="dp-tag">!</span>':"")+"</button>"
-    +'<button type="button" class="dp-opt" data-dp-signin><span class="dp-ic">📅</span><span><b>簽到表</b><span>'+(sdone?'<span class="dp-sub">已簽到</span><span class="dp-sub">連續 '+streak()+' 天</span>':'<span class="dp-sub">未簽到</span><span class="dp-sub">點我打卡</span>')+"</span></span>"+(sdone?'<span class="dp-tag ok">✓</span>':primary==="signin"?'<span class="dp-tag">!</span>':"")+"</button>"
-    +'<button type="button" class="dp-opt" data-dp-micro><span class="dp-ic">📚</span><span><b>微課程</b><span>'+microSub+"</span></span></button>"
+    +'<p class="dp-say">今天一起完成吧！</p></div>'
+    +'<div class="dp-grid dp-grid-single">'
+    +'<button type="button" class="dp-opt" data-dp-signin><span class="dp-ic">📅</span><span><b>簽到表</b>'+(sdone?'<span class="dp-sub">已簽到</span><span class="dp-sub">連續 '+streak()+' 天</span>':'<span class="dp-sub">未簽到</span><span class="dp-sub">點我打卡</span>')+"</span>"+(sdone?'<span class="dp-tag ok">✓</span>':'<span class="dp-tag">!</span>')+"</button>"
     +"</div>";
 }
 function openPanel(view){
@@ -273,22 +268,6 @@ function openPanel(view){
 function closePanel(){panel.hidden=true;refresh()}
 function handleDailyClick(e){
   if(e.target.closest("[data-dp-signin]")){petPanel.classList.add("hidden");openPanel("signin");return true}
-  if(e.target.closest("[data-dp-mission]")){
-    petPanel.classList.add("hidden");
-    var st=typeof window.todayMissionState==="function"?window.todayMissionState():null;
-    if(st){ /* 做到一半：回到原題，不重新開始 */
-      var qa=document.querySelector('.nav-in a[href="#quiz"]');
-      if(qa)qa.click();else{var q=document.getElementById("quiz");if(q)q.scrollIntoView({behavior:"smooth"})}
-      return true;
-    }
-    if(typeof startTodayMission==="function")startTodayMission();
-    return true;
-  }
-  if(e.target.closest("[data-dp-micro]")){
-    var mi=microInfo();petPanel.classList.add("hidden");
-    if(mi.pick&&typeof startMicroLesson==="function")startMicroLesson(mi.pick.g,mi.pick.s,mi.pick.idx);
-    return true;
-  }
   return false;
 }
 dailyBox.addEventListener("click",handleDailyClick);
