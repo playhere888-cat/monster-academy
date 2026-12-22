@@ -79,3 +79,35 @@ CREATE TABLE IF NOT EXISTS mode_daily (
   count INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, mode)
 );
+
+-- 家長邀請碼串接（2026-12-22）：孩子裝置產生 6 碼邀請碼，家長手機兌換免註冊看報告。
+-- token 與邀請碼只存雜湊；邀請碼 24 小時有效；兌換依來源 IP 限流。
+CREATE TABLE IF NOT EXISTS parent_links (
+  id TEXT PRIMARY KEY,
+  child_token_hash TEXT NOT NULL,
+  parent_token_hash TEXT NOT NULL DEFAULT '',
+  invite_code_hash TEXT NOT NULL DEFAULT '',
+  invite_expires_at INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_parent_links_invite ON parent_links(invite_code_hash, invite_expires_at);
+CREATE TABLE IF NOT EXISTS parent_link_progress (
+  link_id TEXT NOT NULL,
+  chunk_index INTEGER NOT NULL,
+  total_chunks INTEGER NOT NULL,
+  chunk TEXT NOT NULL,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (link_id, chunk_index)
+);
+CREATE TABLE IF NOT EXISTS parent_invite_tries (
+  id TEXT PRIMARY KEY,
+  ip_hash TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_invite_tries_ip ON parent_invite_tries(ip_hash, created_at);
+CREATE TABLE IF NOT EXISTS parent_link_parents (
+  token_hash TEXT PRIMARY KEY,
+  link_id TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);

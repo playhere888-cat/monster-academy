@@ -475,11 +475,11 @@ function renderAnswerLog(){
   if(mb)mb.onclick=function(){renderAnswerLog.more=shown+20;renderAnswerLog()};
 }
 function renderAdminStep1(){
-  if(LS.parentCodeHash&&!parentUnlocked)return;
+  /* 2026-12-22 家長新定義：看報告免密碼，改設定才要密碼 */
   renderPointsOverview();renderAnswerLog();
 }
 
-/* ── 家長密碼：整個家長專區上鎖，雜湊存裝置、不存明文 ── */
+/* ── 家長密碼：只保護改設定（獎勵／敲敲話／護眼／進度碼／雲端），看報告免密碼；雜湊存裝置、不存明文 ── */
 var PARENT_HASH_KEY="monsterAcademyParentHash";
 function loadParentHash(){
   try{return localStorage.getItem(PARENT_HASH_KEY)||""}catch(e){return ""}
@@ -545,23 +545,26 @@ function renderAdminLock(){
   var section=$("parents"),lock=$("parentLock");
   if(!section||!lock)return;
   var needsSetup=!LS.parentCodeHash;
-  var locked=needsSetup||!parentUnlocked;
-  section.classList.toggle("locked",locked);
-  lock.classList.toggle("hidden",!locked);
+  var locked=!parentUnlocked;
+  /* 新定義：專區本身不鎖（唯讀報告直接看）；密碼面板只在要改設定時由 74 號檔叫出 */
+  section.classList.remove("locked");
+  if(parentUnlocked){window.__parentLockWanted=false;lock.classList.add("hidden")}
+  else if(!window.__parentLockWanted)lock.classList.add("hidden");
   $("parentSetupZone").classList.toggle("hidden",!needsSetup);
   $("parentUnlockZone").classList.toggle("hidden",needsSetup);
-  $("parentLockTitle").textContent=needsSetup?"首次設定家長密碼":"家長專區已上鎖";
+  $("parentLockTitle").textContent=needsSetup?"首次設定家長密碼":"改設定前先驗證家長";
   $("parentLockDesc").textContent=needsSetup
-    ?"家長專區有孩子的報告、月報、獎勵設定和進度碼。先設定一組 4–6 位數字家長密碼，之後每次進入都要輸入驗證。"
-    :"輸入家長密碼才能看報告、月報、作答明細和獎勵設定，避免孩子自己改目標或進度。";
+    ?"看報告不用密碼。先設定一組 4–6 位數字家長密碼，之後只有改獎勵、護眼、進度碼等設定時才要輸入。"
+    :"看報告不用密碼；改獎勵、敲敲話、護眼、進度碼或雲端設定前，請輸入家長密碼，避免孩子自己改。";
   var state=$("parentCodeState");
   if(state)state.textContent=LS.parentCodeHash
-    ?(isParentDevice()?"家長密碼已設定：這台是家長裝置，解鎖一次記住 30 天；按「重新上鎖」會立刻清除。密碼只以雜湊存在這台裝置，不存明文。":"家長密碼已設定：每次開啟頁面，進家長專區要先輸入密碼解鎖。密碼只以雜湊存在這台裝置，不存明文。")
+    ?(isParentDevice()?"家長密碼已設定：看報告免密碼，改設定解鎖一次記住 30 天；按「立即上鎖」會立刻清除。密碼只以雜湊存在這台裝置，不存明文。":"家長密碼已設定：看報告免密碼，每次開啟頁面後改設定要先輸入密碼。密碼只以雜湊存在這台裝置，不存明文。")
     :"尚未設定家長密碼。";
   var clear=$("parentCodeClear"),relock=$("adminRelock");
   if(clear)clear.classList.toggle("hidden",!LS.parentCodeHash);
   if(relock)relock.classList.toggle("hidden",!LS.parentCodeHash);
-  if(!locked){renderAdminStep1();renderMonthly();renderRules()}
+  renderAdminStep1();renderMonthly();renderRules();
+  if(parentUnlocked)window.__parentLockWanted=false;
 }
 
 /* ── 學習月報 ── */
@@ -956,7 +959,7 @@ recordAnswer=function(q,right,source,grade,detail){
   syncLearnedMonthly();
   trimMonthly();
   checkRewards(false);
-  if(!LS.parentCodeHash||parentUnlocked)renderMonthly();
+  renderMonthly();
 };
 var _adminAward=window.award;
 window.award=function(xp,coins,stars,label,quiet){
@@ -969,7 +972,7 @@ renderParentReport=function(){
   syncLearnedMonthly();
   syncMonthlyContests();
   renderAdminStep1();
-  if(!LS.parentCodeHash||parentUnlocked)renderMonthly();
+  renderMonthly();
   checkRewards(true);
 };
 var _adminSyncAllGrades=syncAllGrades;
@@ -1130,7 +1133,7 @@ $("parentSetupSave").onclick=function(){
   $("parentSetupCode").value="";$("parentSetupCode2").value="";
   $("adminLockMsg").textContent="";
   renderAdminLock();
-  toast("家長密碼已設定，歡迎進家長專區");
+  toast("家長密碼已設定，可以改設定了");
 };
 var unlockFails=0,unlockLockUntil=0;
 try{unlockLockUntil=Number(localStorage.getItem("ma-parent-lock-until")||0)||0}catch(e){}
@@ -1144,7 +1147,7 @@ $("adminUnlock").onclick=function(){
     unlockFails=0;
     parentUnlocked=true;rememberParentUnlock();$("adminCodeInput").value="";
     $("adminLockMsg").textContent="";
-    renderAdminLock();toast("家長專區已解鎖");
+    window.__parentLockWanted=false;renderAdminLock();toast("已驗證家長，可以改設定了");
   }else{
     unlockFails++;
     if(unlockFails>=5){
@@ -1207,17 +1210,17 @@ $("parentCodeSave").onclick=function(){
   setParentPassword(code);
   $("parentCodeNew").value="";
   renderAdminLock();
-  toast("家長密碼已更新，下次進入家長專區要用新密碼");
+  toast("家長密碼已更新，之後改設定要用新密碼");
 };
 $("parentCodeClear").onclick=function(){
   clearParentPassword();
   renderAdminLock();
-  toast("家長密碼已清除，請重新設定一組新密碼");
+  toast("家長密碼已清除，改設定前請重新設定一組新密碼");
   $("parents").scrollIntoView({behavior:"smooth",block:"start"});
 };
 $("adminRelock").onclick=function(){
   parentUnlocked=false;forgetParentUnlock();renderAdminLock();
-  toast("家長專區已上鎖");
+  toast("設定已上鎖，看報告仍可直接看");
   $("parents").scrollIntoView({behavior:"smooth",block:"start"});
 };
 $("gateStart").addEventListener("click",function(){

@@ -11,6 +11,8 @@
 //   POST /api/reset-password  { token, password }      -> 200 { ok: true }
 //   GET  /              健康檢查                        -> 200 { ok: true, service: "monster-academy-cloud" }
 //   GET  /admin         站長監測後台（ADMIN_PASSWORD secret 保護）
+//   POST /api/parent-link/create { code } -> { inviteCode, childToken }（孩子裝置，免註冊）
+    //   POST /api/parent-link/redeem { inviteCode } -> { parentToken, code }（家長手機，免註冊）
 //   GET  /api/announcement                              -> 目前公告
 //   POST /api/report    { type, name, message, version } -> 錯誤/留言同步進後台
 //
@@ -923,6 +925,121 @@ async function handleTeamLeave(request, env, origin) {
 }
 
 
+
+// ── 家長邀請碼串接（2026-12-22 新定義）──────────────────────────────
+// 孩子裝置產生 6 碼邀請碼（24 小時有效、只存雜湊），家長手機輸入即連、免註冊。
+// 孩子端拿 childToken 之後自動上傳；家長端兌換拿 parentToken 之後唯讀抓最新。
+// 兌換限流：同來源 IP 每小時最多試 10 次，防亂猜 6 碼。
+const INVITE_TTL_MS = 24 * 60 * 60 * 1000;
+async function inviteIpHash(request, env) {
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  return bytesToBase64(await sha256Bytes((env.SESSION_PEPPER || "") + ":invite-ip:" + ip));
+}
+function genInviteCode() {
+  const b = crypto.getRandomValues(new Uint32Array(1))[0] % 1000000;
+  return String(b).padStart(6, "0");
+}
+async function storeLinkProgress(env, linkId, code) {
+  const chunks = [];
+  for (let i = 0; i < code.length; i += CHUNK_CHARS) chunks.push(code.slice(i, i + CHUNK_CHARS));
+  const now = Date.now();
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM parent_link_progress WHERE link_id = ?").bind(linkId),
+    ...chunks.map((chunk, index) =>
+      env.DB.prepare(
+        "INSERT INTO parent_link_progress (link_id, chunk_index, total_chunks, chunk, updated_at) VALUES (?, ?, ?, ?, ?)",
+      ).bind(linkId, index, chunks.length, chunk, now),
+    ),
+    env.DB.prepare("UPDATE parent_links SET updated_at = ? WHERE id = ?").bind(now, linkId),
+  ]);
+  return new Date(now).toISOString();
+}
+async function readLinkProgress(env, linkId) {
+  const { results } = await env.DB.prepare(
+    "SELECT chunk, total_chunks, updated_at FROM parent_link_progress WHERE link_id = ? ORDER BY chunk_index ASC",
+  ).bind(linkId).all();
+  if (!results || !results.length) return null;
+  if (results.length !== results[0].total_chunks) return null;
+  return { code: results.map((r) => r.chunk).join(""), updatedAt: new Date(results[0].updated_at).toISOString() };
+}
+async function linkByToken(env, request, column) {
+  const header = request.headers.get("Authorization") || "";
+  const m = /^Bearer\s+(.+)$/i.exec(header.trim());
+  if (!m) return null;
+  return env.DB.prepare("SELECT * FROM parent_links WHERE " + column + " = ?")
+    .bind(await hashToken(env, m[1].trim())).first();
+}
+async function handleParentLinkCreate(request, env, origin) {
+  const { body, error } = await readJsonBody(request, MAX_PROGRESS_BODY);
+  if (error) return fail(origin, 413, error);
+  if (!validProgressCode(body.code)) return fail(origin, 400, "進度格式不正確，沒有建立連接");
+  const now = Date.now();
+  const linkId = crypto.randomUUID();
+  const childToken = bytesToBase64Url(crypto.getRandomValues(new Uint8Array(32)));
+  const inviteCode = genInviteCode();
+  await env.DB.prepare(
+    "INSERT INTO parent_links (id, child_token_hash, parent_token_hash, invite_code_hash, invite_expires_at, created_at, updated_at) VALUES (?, ?, '', ?, ?, ?, ?)",
+  ).bind(linkId, await hashToken(env, childToken), await hashToken(env, "invite:" + inviteCode), now + INVITE_TTL_MS, now, now).run();
+  const updatedAt = await storeLinkProgress(env, linkId, body.code);
+  return json(origin, 201, { inviteCode, childToken, expiresAt: new Date(now + INVITE_TTL_MS).toISOString(), updatedAt });
+}
+async function handleParentLinkRefresh(request, env, origin) {
+  const link = await linkByToken(env, request, "child_token_hash");
+  if (!link) return fail(origin, 401, "連接已失效，請重新產生邀請碼");
+  const { body, error } = await readJsonBody(request, MAX_PROGRESS_BODY);
+  if (error) return fail(origin, 413, error);
+  if (!validProgressCode(body.code)) return fail(origin, 400, "進度格式不正確");
+  const now = Date.now();
+  const inviteCode = genInviteCode();
+  await env.DB.prepare("UPDATE parent_links SET invite_code_hash = ?, invite_expires_at = ? WHERE id = ?")
+    .bind(await hashToken(env, "invite:" + inviteCode), now + INVITE_TTL_MS, link.id).run();
+  const updatedAt = await storeLinkProgress(env, link.id, body.code);
+  return json(origin, 200, { inviteCode, expiresAt: new Date(now + INVITE_TTL_MS).toISOString(), updatedAt });
+}
+async function handleParentLinkPut(request, env, origin) {
+  const link = await linkByToken(env, request, "child_token_hash");
+  if (!link) return fail(origin, 401, "連接已失效");
+  const { body, error } = await readJsonBody(request, MAX_PROGRESS_BODY);
+  if (error) return fail(origin, 413, error);
+  if (!validProgressCode(body.code)) return fail(origin, 400, "進度格式不正確，沒有上傳");
+  const updatedAt = await storeLinkProgress(env, link.id, body.code);
+  return json(origin, 200, { updatedAt });
+}
+async function handleParentLinkRedeem(request, env, origin) {
+  const { body, error } = await readJsonBody(request, MAX_AUTH_BODY);
+  if (error) return fail(origin, 400, error);
+  const code = typeof body.inviteCode === "string" ? body.inviteCode.replace(/\D/g, "") : "";
+  if (code.length !== 6) return fail(origin, 400, "邀請碼是 6 碼數字");
+  const now = Date.now();
+  const ipHash = await inviteIpHash(request, env);
+  const recent = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM parent_invite_tries WHERE ip_hash = ? AND created_at > ?",
+  ).bind(ipHash, now - 3600 * 1000).first();
+  if (recent && recent.n >= 10) return fail(origin, 429, "邀請碼試太多次了，請 1 小時後再試，或請小朋友裝置重新產生一組");
+  await env.DB.prepare("INSERT INTO parent_invite_tries (id, ip_hash, created_at) VALUES (?, ?, ?)")
+    .bind(crypto.randomUUID(), ipHash, now).run();
+  const link = await env.DB.prepare(
+    "SELECT * FROM parent_links WHERE invite_code_hash = ? AND invite_expires_at > ? ORDER BY created_at DESC LIMIT 1",
+  ).bind(await hashToken(env, "invite:" + code), now).first();
+  if (!link) return fail(origin, 404, "邀請碼不正確或已過期（24 小時），請小朋友裝置重新產生一組");
+  const parentToken = bytesToBase64Url(crypto.getRandomValues(new Uint8Array(32)));
+  await env.DB.prepare("INSERT INTO parent_link_parents (token_hash, link_id, created_at) VALUES (?, ?, ?)")
+    .bind(await hashToken(env, parentToken), link.id, now).run();
+  const prog = await readLinkProgress(env, link.id);
+  return json(origin, 200, { parentToken, code: prog ? prog.code : null, updatedAt: prog ? prog.updatedAt : null });
+}
+async function handleParentLinkGet(request, env, origin) {
+  const header = request.headers.get("Authorization") || "";
+  const m = /^Bearer\s+(.+)$/i.exec(header.trim());
+  const row = m ? await env.DB.prepare("SELECT link_id FROM parent_link_parents WHERE token_hash = ?")
+    .bind(await hashToken(env, m[1].trim())).first() : null;
+  const link = row ? { id: row.link_id } : null;
+  if (!link) return fail(origin, 401, "連接已失效，請重新輸入邀請碼");
+  const prog = await readLinkProgress(env, link.id);
+  if (!prog) return fail(origin, 404, "還沒有進度");
+  return json(origin, 200, prog);
+}
+
 // ── 刪除帳號（2026-12-20）──────────────────────────────────────────────
 // 刪 users 與全部關聯：sessions/password_resets/progress/好友/星星/隊伍。
 async function deleteUserData(env, userId) {
@@ -1577,7 +1694,14 @@ async function ensureSchema(env){
     env.DB.prepare("CREATE TABLE IF NOT EXISTS friend_code_tries (id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,created_at INTEGER NOT NULL)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_friend_tries_user ON friend_code_tries(user_id,created_at)"),
     // 2026-12-21：模式使用統計，只存日期×模式×次數
-    env.DB.prepare("CREATE TABLE IF NOT EXISTS mode_daily (day TEXT NOT NULL,mode TEXT NOT NULL,count INTEGER NOT NULL DEFAULT 0,PRIMARY KEY (day,mode))")
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS mode_daily (day TEXT NOT NULL,mode TEXT NOT NULL,count INTEGER NOT NULL DEFAULT 0,PRIMARY KEY (day,mode))"),
+    // 2026-12-22：家長邀請碼串接（免註冊），token 與邀請碼只存雜湊
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS parent_links (id TEXT PRIMARY KEY,child_token_hash TEXT NOT NULL,parent_token_hash TEXT NOT NULL DEFAULT '',invite_code_hash TEXT NOT NULL DEFAULT '',invite_expires_at INTEGER NOT NULL DEFAULT 0,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_parent_links_invite ON parent_links(invite_code_hash,invite_expires_at)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS parent_link_progress (link_id TEXT NOT NULL,chunk_index INTEGER NOT NULL,total_chunks INTEGER NOT NULL,chunk TEXT NOT NULL,updated_at INTEGER NOT NULL,PRIMARY KEY (link_id,chunk_index))"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS parent_invite_tries (id TEXT PRIMARY KEY,ip_hash TEXT NOT NULL,created_at INTEGER NOT NULL)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_invite_tries_ip ON parent_invite_tries(ip_hash,created_at)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS parent_link_parents (token_hash TEXT PRIMARY KEY,link_id TEXT NOT NULL,created_at INTEGER NOT NULL)")
   ]);
   for (const col of ["day_key TEXT NOT NULL DEFAULT ''", "day_total INTEGER NOT NULL DEFAULT 0", "day_correct INTEGER NOT NULL DEFAULT 0", "week_days INTEGER NOT NULL DEFAULT 0"]) {
     try { await env.DB.prepare("ALTER TABLE friend_profiles ADD COLUMN " + col).run(); } catch (e) { /* 已存在 */ }
@@ -1637,6 +1761,11 @@ export default {
       if (path === "/api/team/respond" && request.method === "POST") return await handleTeamRespond(request, env, origin);
       if (path === "/api/team/claim" && request.method === "POST") return await handleTeamClaim(request, env, origin);
       if (path === "/api/team/leave" && request.method === "POST") return await handleTeamLeave(request, env, origin);
+      if (path === "/api/parent-link/create" && request.method === "POST") return await handleParentLinkCreate(request, env, origin);
+      if (path === "/api/parent-link/refresh" && request.method === "POST") return await handleParentLinkRefresh(request, env, origin);
+      if (path === "/api/parent-link/progress" && request.method === "PUT") return await handleParentLinkPut(request, env, origin);
+      if (path === "/api/parent-link/progress" && request.method === "GET") return await handleParentLinkGet(request, env, origin);
+      if (path === "/api/parent-link/redeem" && request.method === "POST") return await handleParentLinkRedeem(request, env, origin);
       if (path === "/api/announcement" && request.method === "GET") return await handlePublicAnnouncement(request, env, origin);
       if (path === "/api/report" && request.method === "POST") return await handlePublicReport(request, env, origin);
       if (path === "/api/mode-hit" && request.method === "POST") return await handleModeHit(request, env, origin);
