@@ -26,11 +26,12 @@ paintBtn();
 
 /* 小怪獸：點按鈕（作答、下一題、換分頁）後重新檢查 */
 var widget=document.getElementById("petWidget");
-var t=0;
+var t=0,t2=0;
 document.addEventListener("click",function(e){
   if(!widget||(e.target.closest&&e.target.closest(".pet-widget,#petPanel")))return;
-  clearTimeout(t);
-  t=setTimeout(function(){if(typeof window.petSettle==="function")window.petSettle()},450);
+  clearTimeout(t);clearTimeout(t2);
+  function go(){if(typeof window.petSettle==="function")window.petSettle()}
+  t=setTimeout(go,450);t2=setTimeout(go,1300); /* 解析框展開、畫面捲動停下後再看一次 */
 },true);
 
 /* 提示條：蓋到按鈕或連結就移到上方 */
