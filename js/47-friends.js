@@ -77,16 +77,16 @@ function dayKey(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function weekStart(){var d=new Date();var dow=(d.getDay()+6)%7;d.setHours(0,0,0,0);
   d.setDate(d.getDate()-dow);return d}
 function weekScores(){
-  var s=myStats(),start=weekStart(),total=0,correct=0,has=false;
+  var s=myStats(),start=weekStart(),total=0,correct=0,days=0,has=false;
   for(var i=0;i<7;i++){var d=new Date(start);d.setDate(d.getDate()+i);
-    var v=s[dayKey(d)];if(v){has=true;total+=v.t||0;correct+=v.c||0}}
+    var v=s[dayKey(d)];if(v){has=true;total+=v.t||0;correct+=v.c||0;if((v.t||0)>0)days++}}
   if(!has&&typeof LS!=="undefined"){ /* 第一次：用既有紀錄估本週 */
     for(var j=0;j<7;j++){var d2=new Date(start);d2.setDate(d2.getDate()+j);
-      total+=(LS.days&&LS.days[dayKey(d2)])||0}
+      var n=(LS.days&&LS.days[dayKey(d2)])||0;total+=n;if(n>0)days++}
     (LS.history||[]).forEach(function(h){if(h.t>=start.getTime()&&h.right)correct++});
     if(correct>total)correct=total;
   }
-  return{total:total,correct:correct};
+  return{total:total,correct:correct,days:Math.min(7,days)};
 }
 if(typeof recordAnswer==="function"&&!window.__friendHook){
   window.__friendHook=true;
@@ -109,7 +109,7 @@ function syncProfile(enabled){
     petName:(typeof profile!=="undefined"&&profile.pet)?profile.pet.name:"",
     grade:(typeof profile!=="undefined"&&profile.grade)||0,
     level:(typeof currentPetLevel==="function")?currentPetLevel():1,
-    weekTotal:w.total,weekCorrect:w.correct,todayTotal:today.t||0,todayCorrect:today.c||0,
+    weekTotal:w.total,weekCorrect:w.correct,weekDays:w.days,todayTotal:today.t||0,todayCorrect:today.c||0,
     streak:(typeof streakDays==="function")?streakDays():0};
   if(enabled!==undefined)body.enabled=enabled;
   return api("/api/friends/profile",{method:"POST",body:body});
@@ -139,7 +139,7 @@ function updateInviteBadge(){
     b.classList.remove("has-invite");
     b.setAttribute("aria-label","開啟好同學好友模式");
     if(badge)badge.remove();
-    if(small)small.innerHTML="互相監督・週挑戰<br>送星星";
+    if(small)small.innerHTML="互相監督・合作目標<br>送星星";
   }
 }
 function badgeFor(rank,correct){
@@ -162,6 +162,7 @@ function friendCard(f,rank,isMe){
     "<div style=\"color:#4a7a5c;font-size:13px;line-height:1.6\">"+
     (f.petName?"怪獸 "+esc(f.petName)+"・":"")+"Lv."+(f.level||1)+
     (f.grade?"・"+f.grade+"年級":"")+"<br>本週 "+f.weekTotal+" 題・答對 "+f.weekCorrect+
+    (typeof f.weekDays==="number"?"・練習 "+f.weekDays+" 天":"")+
     "<br>🔥 連續 "+f.streak+" 天"+(b?"<br><b>"+b+"</b>":"")+"</div>"+
     (isMe?"":"<div style=\"display:flex;gap:6px;margin-top:8px;flex-wrap:wrap\">"+
       "<button type=\"button\" class=\"btn ghost\" data-star=\""+esc(f.code)+"\" style=\"padding:6px 12px\">⭐ 送星星</button>"+
@@ -187,11 +188,26 @@ function render(){
   var html="";
   /* 排版（2026-12-20）：監督牆優先，好友碼與分享連結收最底 */
   var all=(me?[Object.assign({},me,{__me:true})]:[]).concat(state.friends);
-  all.sort(function(a,b){return b.weekCorrect-a.weekCorrect||b.weekTotal-a.weekTotal});
-  html+="<h4 style=\"color:#24513a;margin:2px 0 4px\">👀 互相監督牆・本週挑戰排行</h4>"+
-    "<p style=\"color:#4a7a5c;margin:0 0 8px;font-size:14px\">比本週答對題數，週一重新開始。前三名有獎牌，答對 50 題本週之星、100 題本週王者！</p>"+
+  /* 合作週目標（B 包）：大家合計本週練習天數，不排名、不比誰多；
+     後端還沒回 weekDays 時，先用既有本週答對數合計，標示照實寫。 */
+  var hasDays=all.length&&all.every(function(f){return typeof f.weekDays==="number"});
+  var people=Math.max(1,all.length);
+  var goal=hasDays?Math.min(14,5+Math.max(0,people-2)*2):100;
+  var got=all.reduce(function(n,f){return n+(hasDays?(f.weekDays||0):(f.weekCorrect||0))},0);
+  var pct=Math.min(100,Math.round(got/goal*100));
+  html+="<div style=\"background:#eef8f0;border:2px solid #9fd3bd;border-radius:16px;padding:12px 14px;margin:0 0 12px\">"+
+    "<h4 style=\"color:#24513a;margin:0 0 4px\">🤝 合作週目標</h4>"+
+    "<p style=\"color:#24513a;margin:0;font-size:15px;line-height:1.65\">"+
+    (state.friends.length?
+      "大家一起完成：本週合計"+(hasDays?"練習 <b>"+got+" / "+goal+" 天</b>":"答對 <b>"+got+" / "+goal+" 題</b>")+
+      (got>=goal?"，達成了！一起慶祝 🎉":"，還差 "+(goal-got)+(hasDays?" 天":" 題")+"。每個人練一點點就好，不用比誰多。"):
+      "加一位好同學後，大家本週的練習天數會合起來算，一起完成合作目標。")+"</p>"+
+    "<div role=\"progressbar\" aria-label=\"合作週目標進度\" aria-valuemin=\"0\" aria-valuemax=\""+goal+"\" aria-valuenow=\""+Math.min(got,goal)+"\" style=\"height:14px;border-radius:7px;background:#dcebe4;overflow:hidden;margin-top:8px\">"+
+    "<i style=\"display:block;height:100%;width:"+pct+"%;background:#35a07f\"></i></div></div>";
+  html+="<h4 style=\"color:#24513a;margin:2px 0 4px\">👀 互相監督牆</h4>"+
+    "<p style=\"color:#4a7a5c;margin:0 0 8px;font-size:14px\">看看好同學這週有沒有一起練習，週一重新開始。送一顆星星鼓勵對方吧！</p>"+
     "<div style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px\">"+
-    all.map(function(f,i){return friendCard(f,i,!!f.__me)}).join("")+"</div>";
+    all.map(function(f){return friendCard(f,-1,!!f.__me)}).join("")+"</div>";
   if(!state.friends.length)
     html+="<p style=\"color:#4a7a5c;margin:8px 0 0\">還沒有好同學，到最下面把好友分享連結傳給同學，或輸入同學的好友碼送邀請。</p>";
   if(state.incoming.length){
@@ -350,7 +366,7 @@ function addEntry(){
   b.id="ppFriends";b.type="button";b.className="btn ghost";
   b.setAttribute("aria-label","開啟好同學好友模式");
   b.innerHTML="<span class=\"btn-ic\" aria-hidden=\"true\">👥</span>"+
-    "<span>好同學<br><small>互相監督・週挑戰<br>送星星</small></span>";
+    "<span>好同學<br><small>互相監督・合作目標<br>送星星</small></span>";
   b.onclick=function(){panel.classList.add("hidden");openFriends()};
   var grid=panel.querySelector(".pp-actions");
   if(grid)grid.appendChild(b);

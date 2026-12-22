@@ -530,6 +530,7 @@ function publicProfile(row, weekKey) {
     level: row.level || 1,
     weekTotal: sameWeek ? row.week_total : 0,
     weekCorrect: sameWeek ? row.week_correct : 0,
+    weekDays: sameWeek ? Math.min(7, row.week_days || 0) : 0,
     streak: row.streak || 0,
     enabled: row.enabled !== 0,
     updatedAt: row.updated_at,
@@ -550,6 +551,7 @@ async function handleFriendProfile(request, env, origin) {
   const level = clampInt(body.level, 1, 30);
   const weekTotal = clampInt(body.weekTotal, 0, 100000);
   const weekCorrect = Math.min(weekTotal, clampInt(body.weekCorrect, 0, 100000));
+  const weekDays = clampInt(body.weekDays, 0, 7);
   const streak = clampInt(body.streak, 0, 3650);
   const dayKey = taipeiDayKey(now);
   const dayTotal = clampInt(body.todayTotal, 0, 100000);
@@ -560,19 +562,20 @@ async function handleFriendProfile(request, env, origin) {
     /* 同一週/同一天成績只進不退：第二台裝置沒玩過也不能把本週成績洗成 0 */
     const keepWeekTotal = existing.week_key === weekKey ? Math.max(existing.week_total || 0, weekTotal) : weekTotal;
     const keepWeekCorrect = existing.week_key === weekKey ? Math.max(existing.week_correct || 0, weekCorrect) : weekCorrect;
+    const keepWeekDays = existing.week_key === weekKey ? Math.max(existing.week_days || 0, weekDays) : weekDays;
     const keepDayTotal = existing.day_key === dayKey ? Math.max(existing.day_total || 0, dayTotal) : dayTotal;
     const keepDayCorrect = existing.day_key === dayKey ? Math.max(existing.day_correct || 0, dayCorrect) : dayCorrect;
     await env.DB.prepare(
-      "UPDATE friend_profiles SET nickname=?, pet_name=?, grade=?, level=?, week_key=?, week_total=?, week_correct=?, streak=?, enabled=?, day_key=?, day_total=?, day_correct=?, updated_at=? WHERE user_id=?",
-    ).bind(nickname, petName, grade, level, weekKey, keepWeekTotal, keepWeekCorrect, streak, enabled, dayKey, keepDayTotal, keepDayCorrect, now, auth.userId).run();
+      "UPDATE friend_profiles SET nickname=?, pet_name=?, grade=?, level=?, week_key=?, week_total=?, week_correct=?, week_days=?, streak=?, enabled=?, day_key=?, day_total=?, day_correct=?, updated_at=? WHERE user_id=?",
+    ).bind(nickname, petName, grade, level, weekKey, keepWeekTotal, keepWeekCorrect, keepWeekDays, streak, enabled, dayKey, keepDayTotal, keepDayCorrect, now, auth.userId).run();
     return json(origin, 200, { me: publicProfile(await getFriendProfile(env, auth.userId), weekKey) });
   }
   const enabled = body.enabled === false ? 0 : 1;
   for (let tries = 0; tries < 8; tries++) {
     try {
       await env.DB.prepare(
-        "INSERT INTO friend_profiles (user_id, code, nickname, pet_name, grade, level, week_key, week_total, week_correct, streak, enabled, created_at, updated_at, day_key, day_total, day_correct) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-      ).bind(auth.userId, genFriendCode(), nickname, petName, grade, level, weekKey, weekTotal, weekCorrect, streak, enabled, now, now, dayKey, dayTotal, dayCorrect).run();
+        "INSERT INTO friend_profiles (user_id, code, nickname, pet_name, grade, level, week_key, week_total, week_correct, week_days, streak, enabled, created_at, updated_at, day_key, day_total, day_correct) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+      ).bind(auth.userId, genFriendCode(), nickname, petName, grade, level, weekKey, weekTotal, weekCorrect, weekDays, streak, enabled, now, now, dayKey, dayTotal, dayCorrect).run();
       return json(origin, 200, { me: publicProfile(await getFriendProfile(env, auth.userId), weekKey) });
     } catch (e) {
       if (!String(e && e.message).includes("UNIQUE")) throw e; // 好友碼撞號就換一組
@@ -1555,7 +1558,7 @@ async function ensureSchema(env){
     env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions(expires_at)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS password_resets (token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,created_at INTEGER NOT NULL,expires_at INTEGER NOT NULL,used_at INTEGER NOT NULL DEFAULT 0)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_resets_user ON password_resets(user_id)"),
-    env.DB.prepare("CREATE TABLE IF NOT EXISTS friend_profiles (user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,code TEXT NOT NULL UNIQUE,nickname TEXT NOT NULL DEFAULT '',pet_name TEXT NOT NULL DEFAULT '',grade INTEGER NOT NULL DEFAULT 0,level INTEGER NOT NULL DEFAULT 1,week_key TEXT NOT NULL DEFAULT '',week_total INTEGER NOT NULL DEFAULT 0,week_correct INTEGER NOT NULL DEFAULT 0,streak INTEGER NOT NULL DEFAULT 0,enabled INTEGER NOT NULL DEFAULT 1,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL,day_key TEXT NOT NULL DEFAULT '',day_total INTEGER NOT NULL DEFAULT 0,day_correct INTEGER NOT NULL DEFAULT 0)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS friend_profiles (user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,code TEXT NOT NULL UNIQUE,nickname TEXT NOT NULL DEFAULT '',pet_name TEXT NOT NULL DEFAULT '',grade INTEGER NOT NULL DEFAULT 0,level INTEGER NOT NULL DEFAULT 1,week_key TEXT NOT NULL DEFAULT '',week_total INTEGER NOT NULL DEFAULT 0,week_correct INTEGER NOT NULL DEFAULT 0,week_days INTEGER NOT NULL DEFAULT 0,streak INTEGER NOT NULL DEFAULT 0,enabled INTEGER NOT NULL DEFAULT 1,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL,day_key TEXT NOT NULL DEFAULT '',day_total INTEGER NOT NULL DEFAULT 0,day_correct INTEGER NOT NULL DEFAULT 0)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS friendships (id TEXT PRIMARY KEY,a_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,b_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,status TEXT NOT NULL DEFAULT 'pending',requested_by TEXT NOT NULL,created_at INTEGER NOT NULL,UNIQUE(a_id,b_id))"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS star_gifts (id TEXT PRIMARY KEY,from_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,to_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,msg_idx INTEGER NOT NULL DEFAULT 0,day TEXT NOT NULL,created_at INTEGER NOT NULL)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS teams (id TEXT PRIMARY KEY,name TEXT NOT NULL,owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,boss_hp INTEGER NOT NULL,boss_max INTEGER NOT NULL,week_key TEXT NOT NULL,created_at INTEGER NOT NULL)"),
@@ -1576,7 +1579,7 @@ async function ensureSchema(env){
     // 2026-12-21：模式使用統計，只存日期×模式×次數
     env.DB.prepare("CREATE TABLE IF NOT EXISTS mode_daily (day TEXT NOT NULL,mode TEXT NOT NULL,count INTEGER NOT NULL DEFAULT 0,PRIMARY KEY (day,mode))")
   ]);
-  for (const col of ["day_key TEXT NOT NULL DEFAULT ''", "day_total INTEGER NOT NULL DEFAULT 0", "day_correct INTEGER NOT NULL DEFAULT 0"]) {
+  for (const col of ["day_key TEXT NOT NULL DEFAULT ''", "day_total INTEGER NOT NULL DEFAULT 0", "day_correct INTEGER NOT NULL DEFAULT 0", "week_days INTEGER NOT NULL DEFAULT 0"]) {
     try { await env.DB.prepare("ALTER TABLE friend_profiles ADD COLUMN " + col).run(); } catch (e) { /* 已存在 */ }
   }
   // 2026-12-21：留言附圖欄位（壓縮 JPEG data URL，90 天後清除）
