@@ -73,13 +73,16 @@ for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
     }
     const idx = await p.evaluate(() => quizIdx + 1), tot = await p.evaluate(() => quizQs.length);
     await p.click('.nav-in a[href="#top"]'); await p.waitForTimeout(400);
-    const btxt = await p.innerText('.entries .entry a.btn[href="#quiz"]');
-    ok(`${w}：首頁按鈕顯示繼續今日任務`, btxt.includes(`繼續今日任務 ${idx}/${tot}`), btxt);
-    await p.click('.entries .entry a.btn[href="#quiz"]'); await p.waitForTimeout(400);
-    ok(`${w}：按了回到任務原題`, await p.isVisible('#quizPlay') && await p.evaluate(() => quizIdx + 1) === idx);
+    ok(`${w}：練習卡按鈕維持開始練習`, (await p.innerText('.entries .entry a.btn[href="#quiz"]')).trim() === '開始練習');
+    ok(`${w}：金句卡沒有任務按鈕`, await p.evaluate(() => !document.querySelector('#todayMission .mp-main')));
+    ok(`${w}：右下小怪獸有驚嘆號`, await p.evaluate(() => { const b = document.querySelector('#petPill .df-badge'); return !!b && !b.hidden; }));
+    await p.evaluate(() => document.getElementById('petPill').click()); await p.waitForTimeout(500);
+    const tile = await p.evaluate(() => { const t = document.querySelector('#dpDaily [data-dp-mission]'); return t ? t.textContent : ''; });
+    ok(`${w}：面板每日任務顯示做到第幾題`, tile.includes(`做到 ${idx}/${tot}`), tile);
+    await p.evaluate(() => document.querySelector('#dpDaily [data-dp-mission]').click()); await p.waitForTimeout(600);
+    ok(`${w}：點了接著做原題，不重新開始`, await p.isVisible('#quizPlay') && await p.evaluate(() => quizIdx + 1) === idx && await p.evaluate(() => quizQs.length) === tot);
     await p.click('#qQuit'); await p.waitForTimeout(300); await closeModals(p);
     await p.click('.nav-in a[href="#top"]'); await p.waitForTimeout(400);
-    ok(`${w}：結束任務後按鈕恢復開始練習`, (await p.innerText('.entries .entry a.btn[href="#quiz"]')).trim() === '開始練習');
     ok(`${w}：首頁沒有橫向捲動`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     // 4. 隔天就會回來複習
     await p.evaluate(t => { LS.wrong.forEach(x => { if (x.q === t) x.last = Date.now() - 2 * 864e5; }); }, wq);
