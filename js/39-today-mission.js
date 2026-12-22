@@ -20,7 +20,7 @@ function plan(){
   var g=+profile.grade||currentGrade||3,n=goalTarget(),out=[],seen={},info={review:0,wrong:0,math:0,weak:"",weakN:0};
   function add(q){if(!q||!q.q||seen[q.q]||!q.opts||q.ans<0||q.ans>=q.opts.length)return false;seen[q.q]=1;out.push(q);return true}
   dueReviews().slice(0,3).forEach(function(r){if(add({q:r.q,opts:r.opts.slice(),ans:r.ans,ex:r.ex,subj:r.subj,diff:2,_review:true,stage:r.stage,grade:r.grade,misses:r.misses}))info.review++});
-  LS.wrong.slice().sort(function(a,b){return (b.misses||1)-(a.misses||1)}).slice(0,3).forEach(function(w){
+  LS.wrong.filter(function(w){return typeof wrongReady!=="function"||wrongReady(w)}).sort(function(a,b){return (b.misses||1)-(a.misses||1)}).slice(0,3).forEach(function(w){
     if(add({q:w.q,opts:w.opts.slice(),ans:w.ans,ex:w.ex,subj:w.subj,diff:2,grade:w.grade}))info.wrong++});
   var left=n-out.length,subs=subjectsOf(g);
   var mathN=subs.indexOf("數學")>=0?Math.max(2,Math.round(left*0.35)):0;
@@ -52,6 +52,11 @@ function start(){
   },350);
 }
 window.startTodayMission=start;
+/* 首頁「開始練習」按鈕用：任務做到一半時回報進度（70 號檔） */
+window.todayMissionState=function(){
+  var p=document.getElementById("quizPlay");
+  return active&&p&&!p.classList.contains("hidden")&&quizQs&&quizQs.length?{i:quizIdx,n:quizQs.length}:null;
+};
 
 /* 作答：複習題答對要排下一次（同錯題本規則） */
 var _ans=answer;

@@ -1,0 +1,57 @@
+"use strict";
+/* ═══ 首頁繼續任務＋浮動元件避讓（2026-12-22）═══
+   1. 首頁「練習挑戰」卡的「開始練習」：今日任務做到一半時改成「繼續今日任務 3/12」，
+      按了一樣去練習頁（任務停在原題），不另開入口、不改版面。
+   2. 右下小怪獸：答題、換題後也檢查會不會蓋住解析或按鈕，會就收到旁邊（24 號檔只在捲動後檢查）。
+   3. 提示條：出現時若蓋住按鈕，改顯示在畫面上方。 */
+(function(){
+var btn=document.querySelector('.entries .entry a.btn[href="#quiz"]');
+var origHTML=btn?btn.innerHTML:"";
+function paintBtn(){
+  if(!btn)return;
+  var st=typeof window.todayMissionState==="function"?window.todayMissionState():null;
+  if(st){
+    var n=Math.min(st.n,st.i+1);
+    btn.innerHTML='<span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-play"/></svg></span>繼續今日任務 '+n+'/'+st.n;
+    btn.setAttribute("data-resume","1");
+  }else if(btn.getAttribute("data-resume")){
+    btn.innerHTML=origHTML;btn.removeAttribute("data-resume");
+  }
+}
+window.addEventListener("ma-page",function(e){if(e.detail&&e.detail.page==="home")paintBtn()});
+if(typeof showQuestion==="function"){var _sq=showQuestion;showQuestion=function(){var r=_sq.apply(this,arguments);try{paintBtn()}catch(e){}return r}}
+if(typeof showResult==="function"){var _sr=showResult;showResult=function(){var r=_sr.apply(this,arguments);try{paintBtn()}catch(e){}return r}}
+var qq=document.getElementById("qQuit");if(qq)qq.addEventListener("click",function(){setTimeout(paintBtn,0)});
+paintBtn();
+
+/* 小怪獸：點按鈕（作答、下一題、換分頁）後重新檢查 */
+var widget=document.getElementById("petWidget");
+var t=0;
+document.addEventListener("click",function(e){
+  if(!widget||(e.target.closest&&e.target.closest(".pet-widget,#petPanel")))return;
+  clearTimeout(t);
+  t=setTimeout(function(){if(typeof window.petSettle==="function")window.petSettle()},450);
+},true);
+
+/* 提示條：蓋到按鈕或連結就移到上方 */
+var wrap=document.getElementById("toastWrap");
+function coversButton(){
+  if(!wrap||!wrap.children.length)return false;
+  var r=wrap.getBoundingClientRect();if(r.width<=0||r.height<=0)return false;
+  for(var x=0;x<5;x++)for(var y=0;y<2;y++){
+    var el=document.elementFromPoint(r.left+r.width*(0.1+x*0.2),r.top+r.height*(0.3+y*0.4));
+    if(el&&el.closest&&el.closest("button,a,input,select,textarea,label,[role=button]"))return true;
+  }
+  return false;
+}
+if(wrap&&"MutationObserver" in window){
+  new MutationObserver(function(){
+    if(!wrap.children.length){wrap.classList.remove("toast-top");return}
+    if(wrap.classList.contains("toast-top"))return;
+    if(coversButton())wrap.classList.add("toast-top");
+  }).observe(wrap,{childList:true});
+}
+var css=document.createElement("style");
+css.textContent=".toast-wrap.toast-top{bottom:auto!important;top:calc(88px + env(safe-area-inset-top,0px))}";
+document.head.appendChild(css);
+})();

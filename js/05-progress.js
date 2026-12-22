@@ -148,13 +148,45 @@ function renderConceptCard(){
     '</ol><p class="cc-ex">'+esc(c.e)+"</p>"+
     '<p style="margin:8px 0 0;font-weight:900;color:var(--green)">主動回想：先遮住例子，在心裡把三個步驟唸一次，再開始答題。</p>';
 }
-function appendConceptMini(fb,subj,grade){
+/* 答錯後的觀念複習（2026-12-22）：依「這一題」找所屬單元（61 號檔微課程單元關鍵字），
+   找不到就用通用的訂正步驟，不再套用和題目無關的科目策略卡 */
+function conceptUnitFor(q,subj,grade){
+  var M=window.microUnits;if(!M||!q||!q.q)return null;
+  var g=+grade||+currentGrade||3,s=normSubj(subj||q.subj);
+  var us=(M[g]&&M[g][s])||[];if(!us.length)return null;
+  var text=String(q.q)+" "+(q.opts&&q.opts[q.ans]!=null?q.opts[q.ans]:"")+" "+(q.ex||"");
+  var best=null,bs=0;
+  us.forEach(function(u){
+    var sc=0;
+    String(u[2]||"").split(/\s+/).forEach(function(k){
+      if(!k)return;
+      if(/^[A-Za-z]+$/.test(k)&&k.length<3)return;
+      if(text.indexOf(k)>=0)sc+=k.length>=2?2:1;
+    });
+    if(sc>bs){bs=sc;best=u}
+  });
+  return bs>=2?best:null;
+}
+function appendConceptMini(fb,subj,grade,q){
   if(!fb||fb.querySelector(".concept-mini"))return;
-  var c=conceptFor(subj,grade);
   var div=document.createElement("div");div.className="concept-mini";
-  div.innerHTML="<b>觀念複習・"+esc(c.t)+"：</b>"+c.s.map(esc).join(" → ")+"。<br>"+esc(c.e);
+  var u=conceptUnitFor(q,subj,grade);
+  if(u){
+    div.innerHTML="<b>這題的單元・"+esc(u[0])+"：</b>"+esc(u[1])+"。";
+  }else{
+    var tag=(q&&typeof window.unitTagText==="function")?String(window.unitTagText(q)||""):"";
+    var topic=tag&&tag.indexOf("綜合複習")<0?tag.split("・").pop():"";
+    div.innerHTML="<b>"+(topic?"這題考的是・"+esc(topic)+"：":"訂正小步驟：")+"</b>"+
+      "把正確答案唸一遍 → 想想其他選項錯在哪裡 → 明天這題會再出現，再挑戰一次。";
+  }
   fb.appendChild(div);
 }
+/* 今天才答錯的題，今天先不在其他模式重出（隔天再複習）；錯題本、錯題魔王自己點進去不受影響 */
+function wrongReady(w){
+  if(!w||!w.last)return true;
+  return dayKeyOf(new Date(w.last))!==dayKeyOf(new Date());
+}
+window.wrongReady=wrongReady;
 
 /* ── 語音朗讀（聽力）── */
 /* 語速適中：中文 1–2 年級 0.9、3 年級以上 0.95；英文稍慢一點方便聽清楚（0.85／0.9） */
@@ -294,7 +326,7 @@ var fb=$("wrongFeedback");
 fb.className="feedback show "+(right?"good":"bad");
 fb.innerHTML=iconSVG(right?"check":"sprout-check","fb-ic")+"<span>"+
 (right?"<b>答對了，這題學會了！</b> ":"<b>差一點，正確答案是「"+esc(w.opts[w.ans])+"」。</b> ")+esc(w.ex)+"</span>";
-if(!right)appendConceptMini(fb,w.subj,w.grade);
+if(!right)appendConceptMini(fb,w.subj,w.grade,w);
 var next=$("wrongNext");
 next.innerHTML=(wrongQueue.length>1?"下一題":"完成重練")+iconSVG("arrow-right");
 next.classList.remove("hidden");next.focus();
@@ -653,7 +685,7 @@ function typeFeedback(right){
   fb.className="feedback show "+(right?"good":"bad");
   fb.innerHTML=iconSVG(right?"check":"sprout-check","fb-ic")+"<span>"+
     (right?"<b>答對了，好棒！</b> ":"<b>差一點！</b> ")+esc(typeQ.ex)+"</span>";
-  if(!right)appendConceptMini(fb,typeQ.subj,currentGrade);
+  if(!right)appendConceptMini(fb,typeQ.subj,currentGrade,typeQ);
   $("typeNext").classList.remove("hidden");
 }
 function finishTypeAnswer(right,given,correct){
@@ -797,7 +829,7 @@ answer=function(i,btn){
   _origAnswer(i,btn);
   if(!was&&q){
     recordAnswer(q,i===q.ans,"練習挑戰",quizGrade,{given:q.opts?q.opts[i]:"",correct:q.opts?q.opts[q.ans]:""});
-    if(i!==q.ans)appendConceptMini($("qFeedback"),q.subj,quizGrade);
+    if(i!==q.ans)appendConceptMini($("qFeedback"),q.subj,quizGrade,q);
   }
 };
 var _origAnswerCh=answerCh;
@@ -807,7 +839,7 @@ answerCh=function(i,btn){
   if(!was&&q){
     var label=chMode==="stage"?"闖關挑戰":chMode==="daily"?"加分回合":"計時挑戰";
     recordAnswer(q,i===q.ans,label,chGrade,{given:q.opts?q.opts[i]:"",correct:q.opts?q.opts[q.ans]:""});
-    if(i!==q.ans&&chMode!=="timed")appendConceptMini($("chFeedback"),q.subj,chGrade);
+    if(i!==q.ans&&chMode!=="timed")appendConceptMini($("chFeedback"),q.subj,chGrade,q);
   }
 };
 var _origShowQuestion=showQuestion;

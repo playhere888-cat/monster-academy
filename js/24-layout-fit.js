@@ -129,6 +129,7 @@ window.addEventListener("scroll",function(){
   clearTimeout(timer);timer=setTimeout(settle,700);
 },{passive:true});
 window.addEventListener("ma-page",function(){clearTimeout(timer);timer=setTimeout(settle,400)});
+window.petSettle=function(){if(Date.now()<heldOpen||panelOpen())return;clearTimeout(timer);timer=setTimeout(settle,0)};
 window.addEventListener("resize",function(){clearTimeout(timer);timer=setTimeout(settle,400)});
 /* 收起時第一下點擊只把小怪獸拉出來，不觸發原本的動作 */
 widget.addEventListener("click",function(e){

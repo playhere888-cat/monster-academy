@@ -95,7 +95,7 @@ if(typeof preferFresh==="function"){
 /* 錯題複習排進來的題不換（16 號檔 withDueWrong） */
 function isReview(q){
   if(typeof LS==="undefined"||!LS.wrong)return false;
-  var t=textOf(q);return LS.wrong.some(function(w){return w&&w.q===t});
+  var t=textOf(q);return LS.wrong.some(function(w){return w&&w.q===t&&(typeof wrongReady!=="function"||wrongReady(w))});
 }
 function refreshRound(qs,pool){
   if(!qs||!qs.length||!pool||!pool.length)return qs;

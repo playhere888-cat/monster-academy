@@ -51,6 +51,7 @@ function dueWrongPriority(g,subject,existing){
   var out=[];
   due.concat(wrong).forEach(function(item){
     if(out.length>=2||!item||!item.q||seen[item.q])return;
+    if(typeof wrongReady==="function"&&!wrongReady(item))return; /* 今天才答錯的先不重出 */
     if(item.grade&&+item.grade!==g)return;
     var subj=typeof normSubj==="function"?normSubj(item.subj):item.subj;
     if(subject&&subject!=="綜合"&&subj!==subject)return;
