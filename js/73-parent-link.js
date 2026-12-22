@@ -16,14 +16,22 @@ function hidden(){
 function applyHide(){
   if(document.body.classList.contains("parent-page"))return;
   var hide=hidden();
-  var nav=document.querySelector("[data-parent-nav]");if(nav)nav.style.display=hide?"none":"";
   var sec=document.getElementById("parents");if(sec)sec.style.display=hide?"none":"";
 }
 applyHide();
 /* 18 號檔稍後切 parent-page 時再檢查一次，避免隱藏誤傷家長頁 */
 setTimeout(applyHide,600);
+/* 首頁家長方塊「分享家長連結給家長」：原生分享，沒支援就複製連結 */
+var homeShare=document.getElementById("parentHomeShare");
+if(homeShare)homeShare.addEventListener("click",function(){
+  var link=location.origin+location.pathname.replace(/[^/]*$/,"")+"parent.html";
+  var data={title:"怪獸學院家長專區",text:"怪獸學院家長專區（需家長密碼）：",url:link};
+  if(navigator.share){navigator.share(data).catch(function(){});return}
+  function done(){var o=homeShare.textContent;homeShare.textContent="已複製家長連結 ✓";setTimeout(function(){homeShare.textContent=o},2000)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(done,function(){});
+});
 /* 家長入口在首頁分享卡下方方塊（index.html #parentHomeCard，2026-12-22 定版），
-   頁尾小連結已移除避免重複；主選單家長入口照樣依裝置隱藏。 */
+   頁尾小連結與主選單家長標籤已移除避免重複（2026-12-22 使用者定版），只留方塊入口。 */
 /* 從家長專區加入主畫面時，存的是家長版圖示（獨立 manifest），不是孩子版 */
 if(/[?&]parent=/.test(location.search)){
   var mf=document.querySelector('link[rel="manifest"]');

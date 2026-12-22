@@ -648,13 +648,12 @@ window.__gatePick=function(kind,val,btn){
 </div>
 
 <nav aria-label="主選單"><div class="nav-in nav-collapsed" id="navIn">
-  <!-- 主選單固定 6 項；練習、挑戰、資源頁內再用小標籤切換（23 號檔） -->
+  <!-- 主選單固定 5 項；練習、挑戰、資源頁內再用小標籤切換（23 號檔） -->
   <a href="#top" class="on"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-planet-home"/></svg></span>首頁</a>
   <a href="#quiz"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-pencil"/></svg></span>練習</a>
   <a href="#challenge"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-rocket"/></svg></span>挑戰</a>
   <a href="#monsterPlus"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-map-flag"/></svg></span>大冒險</a>
   <a href="#grades"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-books"/></svg></span>資源</a>
-  <a href="#parents" data-parent-nav="1"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-heart-house"/></svg></span>家長專區</a>
   <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navIn"><span id="navToggleText">更多</span><i aria-hidden="true"></i></button>
 </div></nav>
 
@@ -675,7 +674,7 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" style="padding-bottom:24px">
 
   <div class="entries">
     <div class="entry green">
@@ -1922,36 +1921,36 @@ window.__gatePick=function(kind,val,btn){
   </section>
 
   <!-- 加入主畫面（首頁最下方） -->
-  <section class="sec" id="a2hsHome" aria-label="加入主畫面">
-    <div class="panel a2hs-home" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px">
+  <section class="sec" id="a2hsHome" aria-label="加入主畫面" style="padding:16px 0 0">
+    <div class="panel a2hs-home" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:18px">
       <div style="flex:1 1 260px;min-width:0">
-        <h3 style="color:var(--green);font-size:22px;margin-bottom:6px"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-planet-home"/></svg></span>加入主畫面，像 App 一樣打開</h3>
-        <p style="margin:0;color:var(--muted);font-weight:700">把怪獸學院放到手機主畫面，孩子點圖示就能開始學習，不用再找網址。</p>
+        <h3 style="color:var(--green);font-size:19px;margin-bottom:4px"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-planet-home"/></svg></span>加入主畫面，像 App 一樣打開</h3>
+        <p style="margin:0;color:var(--muted);font-weight:700;font-size:15px;line-height:1.5">放到手機主畫面，點圖示就能開始學習，不用找網址。</p>
       </div>
-      <button class="btn solid" id="a2hsOpen" type="button">看加入步驟</button>
+      <button class="btn solid" id="a2hsOpen" type="button" style="padding:10px 20px;font-size:15px">看加入步驟</button>
     </div>
   </section>
 
   <!-- 好站分享（首頁最下方） -->
-  <section class="sec" id="shareHome" aria-label="好站分享">
-    <div class="panel" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px">
-      <div style="flex:1 1 260px;min-width:0">
-        <h3 style="color:var(--green);font-size:22px;margin-bottom:6px">💌 好站分享，揪朋友一起玩</h3>
-        <p style="margin:0;color:var(--muted);font-weight:700">覺得怪獸學院不錯？把連結傳給其他家長，小孩還能加好同學、互相監督、組隊打魔王。免費、不用註冊就能玩。</p>
-        <p id="shareMsg" role="status" style="margin:8px 0 0;color:var(--green);font-weight:800;min-height:24px"></p>
+  <section class="sec" id="shareHome" aria-label="好站分享" style="padding:14px 0 0">
+    <div class="panel" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:18px">
+      <div style="flex:1 1 220px;min-width:0">
+        <h3 style="color:var(--green);font-size:19px;margin-bottom:4px">💌 好站分享，揪朋友一起玩</h3>
+        <p style="margin:0;color:var(--muted);font-weight:700;font-size:15px;line-height:1.5">傳給其他家長，小孩還能加好同學、組隊打魔王。免費、免註冊。</p>
+        <p id="shareMsg" role="status" style="margin:4px 0 0;color:var(--green);font-weight:800;font-size:14px"></p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn solid" id="shareCopy" type="button">複製連結</button>
-        <button class="btn solid" id="shareNative" type="button">分享給朋友</button>
-        <button class="btn ghost" id="shareLine" type="button">LINE 分享</button>
+        <button class="btn solid" id="shareCopy" type="button" style="padding:10px 20px;font-size:15px">複製連結</button>
+        <button class="btn solid" id="shareNative" type="button" style="padding:10px 20px;font-size:15px">分享給朋友</button>
+        <button class="btn ghost" id="shareLine" type="button" style="padding:10px 20px;font-size:15px">LINE 分享</button>
       </div>
     </div>
   </section>
 
   <!-- 家長專區方塊（分享卡下方，2026-12-22：入口移到這裡，家長找得到） -->
-  <section class="sec" id="parentHomeCard" aria-label="家長專區">
-    <div class="panel" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:linear-gradient(135deg,#eaf7ee,#fff8ec)">
-      <svg viewBox="0 0 220 150" width="170" height="116" role="img" aria-label="家長怪獸陪小怪獸看學習報告" style="flex:0 0 auto;max-width:46vw;height:auto">
+  <section class="sec" id="parentHomeCard" aria-label="家長專區" style="padding:14px 0 0">
+    <div class="panel" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:18px;background:linear-gradient(135deg,#eaf7ee,#fff8ec)">
+      <svg viewBox="0 0 220 150" width="104" height="71" role="img" aria-label="家長怪獸陪小怪獸看學習報告" style="flex:0 0 auto;max-width:46vw;height:auto">
         <path d="M18 72 L110 16 L202 72" fill="none" stroke="#1d6b4f" stroke-width="9" stroke-linecap="round"/>
         <path d="M38 66 V132 H182 V66" fill="#fffdf6" stroke="#1d6b4f" stroke-width="5" stroke-linejoin="round"/>
         <circle cx="74" cy="88" r="25" fill="#ffe3c2" stroke="#234" stroke-width="3.5"/>
@@ -1968,11 +1967,12 @@ window.__gatePick=function(kind,val,btn){
         <path d="M158 112 l7-9 6 5 9-13" fill="none" stroke="#e07840" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M169 66 c-3-7-16-5-16 3 0 7 9 10 16 16 7-6 16-9 16-16 0-8-13-10-16-3z" fill="#ff8fa3" stroke="#234" stroke-width="3"/>
       </svg>
-      <div style="flex:1 1 240px;min-width:0">
-        <h3 style="color:var(--green);font-size:24px;margin-bottom:6px">🏠 家長專區</h3>
-        <p style="margin:0;color:var(--muted);font-weight:700">看孩子的學習報告、弱點專練與設定。家長用自己的手機開，加入主畫面就是獨立圖示，和小朋友玩的畫面分開。</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-          <a class="btn solid" href="parent.html" style="text-decoration:none">進入家長專區（需家長密碼）</a>
+      <div style="flex:1 1 180px;min-width:0">
+        <h3 style="color:var(--green);font-size:20px;margin-bottom:4px">🏠 家長專區</h3>
+        <p style="margin:0;color:var(--muted);font-weight:700;font-size:15px;line-height:1.5">看學習報告、弱點專練與設定。家長手機開，加入主畫面是獨立圖示。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <a class="btn solid" href="parent.html" style="text-decoration:none;padding:10px 20px;font-size:15px">進入家長專區（需家長密碼）</a>
+          <button class="btn ghost" id="parentHomeShare" type="button" style="padding:10px 20px;font-size:15px">🔗 分享家長連結給家長</button>
         </div>
       </div>
     </div>
@@ -1980,7 +1980,7 @@ window.__gatePick=function(kind,val,btn){
 
 </main>
 
-<footer>
+<footer style="margin-top:20px">
   <div class="wrap foot-notes">
     <p class="slogan-note" id="sloganNote"><span class="nb">找到問題嗎？</span><span class="nb">來家長專區<a href="?parent=msg" id="sloganMsgLink">「聯絡我們」</a>跟怪獸說一聲吧！</span></p>
     <p class="slogan-note test" id="publicTestNote" hidden>公開測試中：歡迎大家一起來找碴</p>
