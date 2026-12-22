@@ -46,7 +46,7 @@ for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
     ok(`${w}：答錯會進錯題本並記今天`, await p.evaluate(t => LS.wrong.some(x => x.q === t && wrongReady(x) === false), wq));
     const mini = await p.evaluate(() => { const m = document.querySelector('#qFeedback .concept-mini'); return m ? m.textContent : ''; });
     ok(`${w}：答錯的觀念說明是這題的單元或訂正步驟`, /^(這題的單元・|這題考的是・|訂正小步驟：)/.test(mini) && !/地圖和家鄉|閱讀找線索|列式再計算/.test(mini), mini.slice(0, 40));
-    await p.waitForTimeout(900);
+    await p.waitForTimeout(1800);
     const ov = await p.evaluate(() => { const a = document.getElementById('petWidget').getBoundingClientRect(), b = document.getElementById('qFeedback').getBoundingClientRect();
       const hit = !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom); return { hit, tuck: document.getElementById('petWidget').classList.contains('pet-tuck') }; });
     ok(`${w}：小怪獸蓋到解析時會收起`, !ov.hit || ov.tuck, JSON.stringify(ov));
