@@ -1,14 +1,14 @@
 "use strict";
 /* ═══ 首頁繼續任務＋浮動元件避讓（2026-12-22）═══
-   1. 首頁「練習挑戰」卡的「開始練習」：今日任務做到一半時改成「繼續今日任務 3/12」，
-      按了一樣去練習頁（任務停在原題），不另開入口、不改版面。
+   1. （已關閉）首頁「練習挑戰」卡按鈕維持「開始練習」；做到一半的任務改由右下小怪獸驚嘆號提醒（69 號檔）。
    2. 右下小怪獸：答題、換題後也檢查會不會蓋住解析或按鈕，會就收到旁邊（24 號檔只在捲動後檢查）。
    3. 提示條：出現時若蓋住按鈕，改顯示在畫面上方。 */
 (function(){
 var btn=document.querySelector('.entries .entry a.btn[href="#quiz"]');
 var origHTML=btn?btn.innerHTML:"";
+var RESUME_ON_ENTRY=false; /* 2026-12-22 使用者選首頁留金句、提醒放右下驚嘆號：練習卡維持「開始練習」 */
 function paintBtn(){
-  if(!btn)return;
+  if(!btn||!RESUME_ON_ENTRY)return;
   var st=typeof window.todayMissionState==="function"?window.todayMissionState():null;
   if(st){
     var n=Math.min(st.n,st.i+1);
