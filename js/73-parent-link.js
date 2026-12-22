@@ -22,17 +22,8 @@ function applyHide(){
 applyHide();
 /* 18 號檔稍後切 parent-page 時再檢查一次，避免隱藏誤傷家長頁 */
 setTimeout(applyHide,600);
-/* 頁尾小入口永遠在（2026-12-22 修：隱藏邏輯把主頁入口全擋，已有帳號的家長找不到）：
-   不明顯、不進主選單，點了仍需家長密碼；孩子裝置主選單照樣隱藏。 */
-(function(){
-  if(document.getElementById("footParentLink"))return;
-  var foot=document.querySelector("footer .foot-copy")||document.querySelector("footer");
-  if(!foot)return;
-  var p=document.createElement("p");
-  p.style.cssText="margin-top:10px;font-size:13.5px";
-  p.innerHTML='<a href="parent.html" id="footParentLink" style="color:inherit;opacity:.85;text-decoration:underline">家長專區（需家長密碼）</a>';
-  foot.appendChild(p);
-})();
+/* 家長入口在首頁分享卡下方方塊（index.html #parentHomeCard，2026-12-22 定版），
+   頁尾小連結已移除避免重複；主選單家長入口照樣依裝置隱藏。 */
 /* 從家長專區加入主畫面時，存的是家長版圖示（獨立 manifest），不是孩子版 */
 if(/[?&]parent=/.test(location.search)){
   var mf=document.querySelector('link[rel="manifest"]');
