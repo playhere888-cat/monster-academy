@@ -44,7 +44,11 @@ function mainLabel(){
   }
   return{t:"▶ 今日微課程",s:"看觀念＋答 3 題"};
 }
+/* 2026-12-22 使用者：「首頁留金句，提醒改驚嘆號在右下入口提醒」→ 金句卡不放主按鈕，
+   任務提醒只在右下小怪獸的驚嘆號（69 號檔），做到一半點小怪獸面板的每日任務就接著做 */
+var MAIN_BTN_OFF=true;
 function addMainBtn(){
+  if(MAIN_BTN_OFF){var s0=document.getElementById("todayMission");var o0=s0&&s0.querySelector(".mp-main");if(o0)o0.remove();return}
   var sec=document.getElementById("todayMission");
   if(!sec||sec.hidden||!hasMe())return;
   var old=sec.querySelector(".mp-main");
