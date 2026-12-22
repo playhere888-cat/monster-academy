@@ -1,0 +1,17 @@
+{
+  "name": "怪獸學院家長專區",
+  "short_name": "家長專區",
+  "id": "./parent.html",
+  "lang": "zh-Hant",
+  "start_url": "./parent.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e7f6ec",
+  "theme_color": "#14532d",
+  "icons": [
+    {"src": "img/icon-parent.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ],
+  "description": "怪獸學院家長專屬入口：學習報告、弱點專練、獎勵與護眼設定，需家長密碼。"
+}

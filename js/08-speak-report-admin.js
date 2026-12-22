@@ -492,6 +492,23 @@ function storeParentHash(){
 }
 if(!LS.parentCodeHash)LS.parentCodeHash=loadParentHash();
 parentUnlocked=false;
+/* 家長裝置記住解鎖 30 天：只在開過 parent.html 的裝置生效，孩子裝置每次都要密碼。
+   憑證綁家長密碼雜湊，改密碼／清除／重新上鎖即失效，不存明文。 */
+var PARENT_REMEMBER_KEY="ma_parent_remember_until";
+function isParentDevice(){try{return localStorage.getItem("ma_parent_device")==="1"}catch(e){return false}}
+function rememberParentUnlock(){
+  if(!isParentDevice()||!LS.parentCodeHash)return;
+  try{localStorage.setItem(PARENT_REMEMBER_KEY,JSON.stringify({until:Date.now()+30*864e5,fp:LS.parentCodeHash}))}catch(e){}
+}
+function forgetParentUnlock(){try{localStorage.removeItem(PARENT_REMEMBER_KEY)}catch(e){}}
+(function(){
+  if(!isParentDevice()||!LS.parentCodeHash)return;
+  try{
+    var r=JSON.parse(localStorage.getItem(PARENT_REMEMBER_KEY)||"null");
+    if(r&&r.fp===LS.parentCodeHash&&Number(r.until)>Date.now())parentUnlocked=true;
+    else if(r)forgetParentUnlock();
+  }catch(e){}
+})();
 function hashParentCode(code){
   var h1=5381,h2=52711,s="monster-academy-parent:"+code;
   for(var round=0;round<1000;round++){
@@ -515,11 +532,13 @@ function setParentPassword(code){
   LS.parentCodeHash=hashParentCode(code);
   storeParentHash();
   parentUnlocked=true;
+  rememberParentUnlock();
 }
 function clearParentPassword(){
   LS.parentCodeHash="";
   storeParentHash();
   parentUnlocked=false;
+  forgetParentUnlock();
 }
 function renderAdminLock(){
   var lm=$("lockMonster");if(lm&&!lm.innerHTML&&typeof petSVG==="function"){try{lm.innerHTML=petStageHTML(LS.pet||"coral","idle",LS.level||1)}catch(e){}}
@@ -537,7 +556,7 @@ function renderAdminLock(){
     :"輸入家長密碼才能看報告、月報、作答明細和獎勵設定，避免孩子自己改目標或進度。";
   var state=$("parentCodeState");
   if(state)state.textContent=LS.parentCodeHash
-    ?"家長密碼已設定：每次開啟頁面，進家長專區要先輸入密碼解鎖。密碼只以雜湊存在這台裝置，不存明文。"
+    ?(isParentDevice()?"家長密碼已設定：這台是家長裝置，解鎖一次記住 30 天；按「重新上鎖」會立刻清除。密碼只以雜湊存在這台裝置，不存明文。":"家長密碼已設定：每次開啟頁面，進家長專區要先輸入密碼解鎖。密碼只以雜湊存在這台裝置，不存明文。")
     :"尚未設定家長密碼。";
   var clear=$("parentCodeClear"),relock=$("adminRelock");
   if(clear)clear.classList.toggle("hidden",!LS.parentCodeHash);
@@ -1123,7 +1142,7 @@ $("adminUnlock").onclick=function(){
   var code=$("adminCodeInput").value.trim();
   if(parentCodeMatches(code)){
     unlockFails=0;
-    parentUnlocked=true;$("adminCodeInput").value="";
+    parentUnlocked=true;rememberParentUnlock();$("adminCodeInput").value="";
     $("adminLockMsg").textContent="";
     renderAdminLock();toast("家長專區已解鎖");
   }else{
@@ -1197,7 +1216,7 @@ $("parentCodeClear").onclick=function(){
   $("parents").scrollIntoView({behavior:"smooth",block:"start"});
 };
 $("adminRelock").onclick=function(){
-  parentUnlocked=false;renderAdminLock();
+  parentUnlocked=false;forgetParentUnlock();renderAdminLock();
   toast("家長專區已上鎖");
   $("parents").scrollIntoView({behavior:"smooth",block:"start"});
 };

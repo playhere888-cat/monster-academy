@@ -20,21 +20,36 @@
 <meta name="twitter:description" content="家長專屬入口：學習報告、弱點專練、獎勵與護眼設定，需家長密碼。">
 <meta name="twitter:image" content="https://monster-academy.onrender.com/og-cover.jpg">
 <meta name="robots" content="noindex">
+<link rel="manifest" href="parent.webmanifest">
+<meta name="theme-color" content="#14532d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="家長專區">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" href="img/icon-parent.svg" type="image/svg+xml">
 <style>body{font-family:system-ui,"Noto Sans TC",sans-serif;background:#f3fbf5;color:#14532d;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;box-sizing:border-box;text-align:center}main{max-width:420px;background:#fff;border-radius:28px;padding:32px 24px;box-shadow:0 12px 36px rgba(20,83,45,.14)}h1{font-size:26px;margin:8px 0}p{color:#5b7a68;font-weight:700;line-height:1.7}a{display:inline-block;background:#1d7a4f;color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:14px 28px;margin-top:10px}</style>
 </head>
 <body>
 <main>
-<div style="font-size:44px" aria-hidden="true">🏠</div>
+<img src="img/icon-parent.svg" alt="" width="84" height="84" style="border-radius:22px">
 <h1>怪獸學院家長專區</h1>
-<p>正在前往家長專區，進去後請輸入家長密碼。<br>另一支手機第一次使用，請登入同一個家長雲端帳號並下載進度，就能看到孩子的資料。</p>
+<p>家長專屬入口，進去後請輸入家長密碼。<br>另一支手機第一次使用，請登入同一個家長雲端帳號並下載進度，就能看到孩子的資料。</p>
 <a id="go" href="./?parent=1">進入家長專區</a>
+<div id="installGuide" style="display:none;text-align:left;background:#e7f6ec;border-radius:18px;padding:16px 18px;margin-top:20px">
+<b style="color:#14532d">📱 把家長專區存到主畫面（和孩子版分開）</b>
+<p style="margin:8px 0 0" id="installSteps">iPhone：點 Safari 下方「分享」→「加入主畫面」，名稱會是「家長專區」，之後點圖示直接進來。<br>Android：點瀏覽器選單「⋮」→「安裝應用程式／加入主畫面」。</p>
+<p style="margin:8px 0 0">在這支家長手機解鎖一次後，會記住 30 天，不用每次輸入密碼；孩子手機不會顯示家長入口。</p>
+</div>
 </main>
 <script>
-try{localStorage.setItem("ma_parent_device","1")}catch(e){}
+var seen=false;try{seen=localStorage.getItem("ma_parent_device")==="1";localStorage.setItem("ma_parent_device","1")}catch(e){}
 var q=new URLSearchParams(location.search),cat=q.get("cat");
 var dest="./?parent=1"+(cat?"&parentCat="+encodeURIComponent(cat):"");
 document.getElementById("go").href=dest;
-setTimeout(function(){location.replace(dest)},350);
+var standalone=window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+if(standalone||seen){setTimeout(function(){location.replace(dest)},350)}
+else{document.getElementById("installGuide").style.display="block"}
 </script>
 </body>
 </html>
