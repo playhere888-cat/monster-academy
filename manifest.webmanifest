@@ -27,6 +27,65 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "img/icon-maskable.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "description": "國小1–6年級免費課業複習：每日任務、微課程、錯題複習與怪獸養成，加入主畫面像 App 一樣打開，沒網路也能練習。",
+  "categories": [
+    "education",
+    "kids"
+  ],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "shortcuts": [
+    {
+      "name": "開始練習",
+      "short_name": "練習",
+      "url": "./#quiz",
+      "icons": [
+        {
+          "src": "img/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "大冒險地圖",
+      "short_name": "大冒險",
+      "url": "./#monsterPlus",
+      "icons": [
+        {
+          "src": "img/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "家長專區",
+      "short_name": "家長",
+      "url": "./#parents",
+      "icons": [
+        {
+          "src": "img/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "og-cover.jpg",
+      "sizes": "800x420",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "怪獸學院"
     }
   ]
 }

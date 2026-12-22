@@ -3,7 +3,7 @@
    - js/css/圖片：網址帶 ?v= 版本，先用快取，沒有才抓；存新版時刪掉同一檔案的舊版本。
    - 只處理本站；其他網站（訪客計數等）不經過這裡。
    改這個檔案的行為時，把 CACHE 換新名字，舊快取會在啟用時清掉。 */
-var CACHE="ma-cache-v4";
+var CACHE="ma-cache-v5";
 var ROOT=new URL("./",self.registration.scope).href;
 
 self.addEventListener("install",function(e){
@@ -21,7 +21,7 @@ function precache(){
     return fetch(ROOT,{cache:"no-store"}).then(function(r){
       if(!r.ok)return;
       return r.clone().text().then(function(t){
-        var urls={},m,re=/(?:src|href)="((?:js|css|img)\/[^"#]+|manifest\.webmanifest)"/g;
+        var urls={'manifest.webmanifest':1,'img/icon-192.png':1,'img/icon-512.png':1,'img/icon-maskable.svg':1,'img/icon-180.png':1},m,re=/(?:src|href)="((?:js|css|img)\/[^"#]+|manifest\.webmanifest)"/g;
         while((m=re.exec(t)))if(m[1].indexOf('bank-g')<0)urls[m[1]]=1; /* 年級分檔題庫由頁面依年級載入時 runtime 快取，不預抓其他年級 */
         return c.put(ROOT,r).then(function(){
           var list=Object.keys(urls),idx=0;
