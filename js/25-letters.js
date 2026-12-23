@@ -138,7 +138,8 @@ css.textContent=[
 ".ltr-paper .lp-nav{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}",
 ".ltr-paper .lp-nav .btn{min-height:44px}",
 ".ltr-paper .lp-nav .lp-close{margin-left:auto}",
-".ltr-paper .lp-nav .lp-start{min-width:120px}",
+".ltr-paper .lp-go{text-align:center;margin:0 0 14px}",
+".ltr-paper .lp-go .lp-start{min-height:52px;min-width:180px;font-size:18px}",
 ".ltr-paper .lp-thanks{min-height:1.4em;margin:8px 0 0;color:#1f6f5f;font-weight:800;background:#fffaf0;display:inline-block}",
 "@media(max-width:420px){.ltr-reacts{grid-template-columns:repeat(2,minmax(0,1fr))}.ltr-paper{padding:22px 18px 18px}}",
 /* 小怪獸面板與頭像的信件提示 */
@@ -296,6 +297,7 @@ function renderModal(){
   '<p class="lp-to">'+(l.kind&&l.to?h(l.to):'給 '+h(childName())+'：')+'</p>'+
   '<p class="lp-body">'+h(l.text)+'</p>'+
   '<p class="lp-sign">—— '+h(l.kind&&l.sign?l.sign:l.from)+'</p>'+
+  (l.kind==="welcome"?'<div class="lp-go"><button class="btn solid lp-start" type="button">開始練習</button></div>':'')+
   '<div class="lp-react-q">想回'+h(l.from)+'什麼心情？</div>'+
   '<div class="ltr-reacts">'+REACTS.map(function(x){
    return '<button type="button" data-react="'+x.k+'" style="--rc:'+x.c+'" class="'+(r===x.k?"on":"")+'" aria-pressed="'+(r===x.k)+'"><i style="background:'+x.c+'"></i>'+x.t+'</button>';
@@ -304,7 +306,7 @@ function renderModal(){
   '<div class="lp-nav">'+
    (letters.length>1?'<button class="btn ghost" type="button" data-nav="1"'+(viewIdx>=letters.length-1?" disabled":"")+'>← 前一封</button>'+
     '<button class="btn ghost" type="button" data-nav="-1"'+(viewIdx<=0?" disabled":"")+'>下一封 →</button>':"")+
-   (l.kind==="welcome"?'<button class="btn ghost lp-close" type="button">收好信</button><button class="btn solid lp-start" type="button">開始練習</button>':'<button class="btn solid lp-close" type="button">收好信</button>')+'</div></div>';
+   (l.kind==="welcome"?'<button class="btn ghost lp-close" type="button">收好信</button>':'<button class="btn solid lp-close" type="button">收好信</button>')+'</div></div>';
 }
 modal.addEventListener("click",function(e){
  if(e.target===modal){closeModal();return}
