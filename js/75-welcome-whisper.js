@@ -5,7 +5,7 @@
    1. 歡迎信：新同學第一次按「開始學習」建檔後寄一封，寫給同學和家長，介紹怎麼玩、鼓勵開始。
       回來的舊用戶、還原進度、預覽模式都不寄。
    2. 每週悄悄話：每週一起第一次打開時，小怪獸寫一封上週（週一到週日）回顧：
-      練習天數、答題數、答對率、和前一週比較、最拿手科目、可以加強的科目與單元、錯題本剩幾題、這週小目標。
+      開頭一句練習天數與題數，再三點：一個稱讚、一個加強（科目／單元／錯題本）、一個小目標（使用者要求內容精簡）。
       資料全部來自這台裝置的存檔（LS.days、LS.answerLog、LS.wrong），不上傳、不需要後端。
    信件跟著進度碼（25 號檔 letters），換裝置也看得到；同一週只寄一封（id = wk-週一日期）。 */
 (function(){
@@ -28,15 +28,12 @@ function welcomeLetter(){
     title:"歡迎來到怪獸學院！",meta:"給新同學和家長的信",
     to:"親愛的 "+n+" 和家長：",sign:"怪獸學院 和 "+p,
     text:
-"歡迎加入怪獸學院！我是"+p+"，以後由我陪你一起複習功課。\n\n"+
-"在這裡，每天 10 到 15 分鐘就夠了：\n"+
-"・想練習：按首頁的「開始練習」，選一科就能開始。\n"+
-"・不知道做什麼：點右下角的我，看看今天的任務。\n"+
-"・答錯沒關係：錯的題目會收進錯題本，隔天再來挑戰。\n"+
-"・答對有獎勵：拿到經驗和星星，我會長大進化，還能換新衣服。\n\n"+
-"每個星期一，我會寫一封悄悄話給你，告訴你上週進步了多少、哪裡可以再加油。\n\n"+
-"給家長：怪獸學院免費使用，不用註冊，進度存在這台裝置。首頁最下方的「家長專區」可以看學習報告，也能把家長連結傳到自己的手機；換手機前，記得在家長專區備份進度碼。想鼓勵孩子，可以在「敲敲話」寫信，信會寄到這個信箱。\n\n"+
-"慢慢來，每天進步一點點，學習就會好快樂！"};
+"歡迎加入怪獸學院！我是"+p+"，以後陪你一起複習功課。\n"+
+"・每天 10 分鐘就夠了。\n"+
+"・不知道做什麼？點右下角的我，看今天的任務。\n"+
+"・答錯沒關係，錯的題目明天會再來找你。\n"+
+"・每個星期一，我會寫一封悄悄話給你。\n\n"+
+"給家長：首頁最下方的「家長專區」可以看學習報告、備份進度。"};
 }
 var joining=false;
 document.addEventListener("click",function(e){
@@ -107,36 +104,36 @@ function weekData(mon){
     wrong:(LS.wrong||[]).length};
 }
 function whisperText(w){
+  /* 2026-12-23 使用者：內容不要太多。開頭一句進度，再三點：一個稱讚、一個加強、一個小目標 */
   var p=pet(),L=[];
   if(!w.total){
-    L.push("我是"+p+"。上週我們沒有一起練習，我有點想你！沒關係，隨時回來都可以。");
-    L.push("");
-    if(w.wrong)L.push("錯題本還有 "+w.wrong+" 題在等你，答對它們，我會很開心。");
-    L.push("這週的小目標：選 3 天，每次 10 分鐘，從首頁的「開始練習」出發。");
+    L.push("我是"+p+"，上週我們沒有一起練習，我有點想你！");
+    L.push("・這週小目標：選 3 天，每次 10 分鐘就好。");
     L.push("");
     L.push("我在右下角等你喔！");
     return L.join("\n");
   }
-  L.push("我是"+p+"，來說說你上週的學習：");
-  L.push("");
-  L.push("・上週練習了 "+w.days+" 天，一共答了 "+w.total+" 題"+(w.acc!=null?"，答對 "+w.acc+"%":"")+"。");
-  if(w.firstWeek)L.push("・這是我們一起練習的第一週，很棒的開始！");
-  else if(!w.prevTotal)L.push("・前一週休息，上週你回來了，我好開心！");
-  else if(w.total>w.prevTotal)L.push("・比前一週多答了 "+(w.total-w.prevTotal)+" 題，進步看得見！");
-  else if(w.total<w.prevTotal)L.push("・比前一週少了一點，沒關係，這週我們一起追回來。");
-  if(w.best)L.push("・最拿手："+w.best.s+"，答對 "+w.best.r+"%，好厲害！");
-  if(w.weak)L.push("・可以再加強："+w.weak.s+"（答對 "+w.weak.r+"%）"+(w.unit?"，特別是「"+w.unit.u+"」。":"。"));
-  else if(w.unit)L.push("・常卡住的地方："+w.unit.s+"「"+w.unit.u+"」，上週錯了 "+w.unit.n+" 次。");
-  if(w.wrong)L.push("・錯題本還有 "+w.wrong+" 題，每天訂正 2 題，"+Math.ceil(w.wrong/2)+" 天就清完了。");
-  L.push("");
+  L.push("我是"+p+"，上週你練習了 "+w.days+" 天、答了 "+w.total+" 題！");
+  var praise;
+  if(w.best)praise=w.best.s+"答對 "+w.best.r+"%，好厲害！";
+  else if(!w.firstWeek&&w.prevTotal&&w.total>w.prevTotal)praise="比前一週多答了 "+(w.total-w.prevTotal)+" 題！";
+  else if(w.firstWeek)praise="第一週就這麼認真，很棒的開始！";
+  else praise="每一天的練習都算數，你很努力！";
+  L.push("・最棒的："+praise);
+  var gain="";
+  if(w.weak)gain=w.weak.s+(w.unit?"的「"+w.unit.u+"」":"")+"（答對 "+w.weak.r+"%）";
+  else if(w.unit)gain=w.unit.s+"的「"+w.unit.u+"」";
+  else if(w.wrong)gain="錯題本還有 "+w.wrong+" 題";
+  if(gain)L.push("・再加油："+gain+"。");
   var goal;
-  if(w.days<3)goal="這週練 3 天，每次 10 分鐘就好。";
-  else if(w.unit)goal="每天練一點「"+w.unit.u+"」，答對率就會往上爬。";
-  else if(w.wrong)goal="先把錯題本清空，再挑戰新題目。";
-  else goal="繼續保持，每週練 "+w.days+" 天，你一定會越來越棒！";
-  L.push("這週的小目標："+goal);
+  if(w.days<3)goal="練 3 天，每次 10 分鐘就好。";
+  else if(w.weak)goal="每天練幾題"+(w.unit?"「"+w.unit.u+"」":w.weak.s)+"。";
+  else if(w.unit)goal="每天練一點「"+w.unit.u+"」。";
+  else if(w.wrong)goal="每天訂正 2 題錯題。";
+  else goal="繼續保持，每週練 "+w.days+" 天！";
+  L.push("・這週小目標："+goal);
   L.push("");
-  L.push("我會一直陪著你，我們一起加油！");
+  L.push("我們一起加油！");
   return L.join("\n");
 }
 function existedBefore(mon){
