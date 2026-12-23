@@ -36,7 +36,8 @@ function genIdiom(){
   if(pool.length<target)pool=pool.concat(cur.slice(takeCur,takeCur+(target-pool.length)));
   wsItems=pool.slice(0,target).map(function(it,i){
     var fill=i%2===0;
-    return{q:fill?it.sent:("「"+it.mean+"」是哪一個成語？____"),a:it.word,
+    var kw=/^(.)\1(.)\2$/.test(it.word)&&it.word!=="堂堂正正"&&it.word!=="三三兩兩"?"四字語詞":"成語"; /* 疊字詞不是成語（2026-12-23） */
+    return{q:fill?it.sent:("「"+it.mean+"」是哪一個"+kw+"？____"),a:it.word,
       mean:it.mean,sent:it.sent,fill:fill,idiom:true};
   });
 }

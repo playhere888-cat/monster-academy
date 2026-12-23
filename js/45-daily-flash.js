@@ -113,7 +113,8 @@ window.showFlash=function(){
     /* 題庫詞語沒有注音／例句：正面提示與背面補充改寫 */
     setTimeout(function(){
       if(card.idiom){
-        $("flashFrontSub").textContent=card.fill?"想一想：空格裡要填哪個成語？":"想一想：這是哪個成語的意思？";
+        var kw=/^(.)\1(.)\2$/.test(card.word)&&card.word!=="堂堂正正"&&card.word!=="三三兩兩"?"四字語詞":"成語"; /* 疊字詞不是成語（2026-12-23） */
+        $("flashFrontSub").textContent=card.fill?"想一想：空格裡要填哪個"+kw+"？":"想一想：這是哪個"+kw+"的意思？";
         $("flashBackSub").textContent=card.mean+"。例句："+card.sent.replace("____",card.word);
       }else{
         /* 先問後答：正面是意思，背面是詞語／單字（02 號檔已對調） */
