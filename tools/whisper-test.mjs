@@ -41,6 +41,7 @@ for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
     ok(`${w}：通知寫來自怪獸學院`, noteTxt.includes('怪獸學院'), noteTxt.replace(/\s+/g, ' ').slice(0, 60));
     await p.click('#letterNoteOpen'); await p.waitForTimeout(400);
     const m = await p.evaluate(() => { const pp = document.querySelector('#letterModal .ltr-paper'), r = pp.getBoundingClientRect(); return { title: document.getElementById('letterTitle').textContent, to: pp.querySelector('.lp-to').textContent, sign: pp.querySelector('.lp-sign').textContent, fits: r.left >= 0 && r.right <= innerWidth + 1 && r.top >= 0 && r.bottom <= innerHeight + 1, scroll: pp.scrollHeight > pp.clientHeight, hscroll: pp.scrollWidth > pp.clientWidth + 1 }; });
+    ok(`${w}：歡迎信從開頭顯示`, await p.evaluate(() => document.querySelector('#letterModal .ltr-paper').scrollTop === 0));
     ok(`${w}：歡迎信標題與稱呼`, m.title === '歡迎來到怪獸學院！' && m.to.includes('小星星') && m.to.includes('家長') && m.sign.includes('怪獸學院'), JSON.stringify(m));
     ok(`${w}：信紙在畫面內、沒有橫向捲動`, m.fits && !m.hscroll, JSON.stringify(m));
     if (w === 390 || w === 1280) await shot(p, `letter${w}`);
@@ -79,9 +80,10 @@ for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
     await p.click('.nav-in a[href="#quiz"]'); await p.waitForTimeout(800);
     ok(`${w}：離開首頁通知收起`, await p.evaluate(() => !document.getElementById('letterNote').classList.contains('show')));
     await p.click('.nav-in a[href="#top"]'); await p.waitForTimeout(5000);
+    await closeModals(p); await p.waitForTimeout(400);
     await p.evaluate(() => window.__letters.open(true)); await p.waitForTimeout(400);
-    const wm = await p.evaluate(() => { const pp = document.querySelector('#letterModal .ltr-paper'), r = pp.getBoundingClientRect(); return { title: document.getElementById('letterTitle').textContent, fits: r.left >= 0 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1, hscroll: pp.scrollWidth > pp.clientWidth + 1 }; });
-    ok(`${w}：悄悄話信紙在畫面內`, wm.fits && !wm.hscroll && wm.title.includes('悄悄話'), JSON.stringify(wm));
+    const wm = await p.evaluate(() => { const pp = document.querySelector('#letterModal .ltr-paper'), r = pp.getBoundingClientRect(); return { top: pp.scrollTop, title: document.getElementById('letterTitle').textContent, fits: r.left >= 0 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1, hscroll: pp.scrollWidth > pp.clientWidth + 1 }; });
+    ok(`${w}：悄悄話信紙在畫面內、從開頭顯示`, wm.top === 0 && wm.fits && !wm.hscroll && wm.title.includes('悄悄話'), JSON.stringify(wm));
     if (w === 390) await shot(p, 'weekly390');
     await p.click('#letterModal .lp-close'); await p.waitForTimeout(300);
     // 沒練習的週
@@ -89,6 +91,7 @@ for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
     console.log('IDLE_SAMPLE:' + JSON.stringify(idle));
     ok(`${w}：沒練習的週也溫和鼓勵`, idle.includes('沒有一起練習') && idle.includes('小目標'), '');
     // 家長端寄件清單標示自動寄出
+    ok(`${w}：雲端引導不蓋在信上`, await p.evaluate(() => { window.__letters.open(true); const g = document.getElementById('cloudGuideBox'); const r = !g; document.querySelector('#letterModal .lp-close').click(); return r; }));
     ok(`${w}：家長清單標示自動寄出`, await p.evaluate(() => { const ul = document.getElementById('letterList'); return !ul || ul.textContent.includes('怪獸學院自動寄出'); }));
     ok(`${w}：首頁沒有橫向捲動`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   } catch (e) { ok(`${w}：測試流程跑完`, false, e.message.split('\n')[0]); }
