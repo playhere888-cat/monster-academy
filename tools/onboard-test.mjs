@@ -44,6 +44,7 @@ for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
     if (w === 390) await shot(p, 'home390');
     await p.click('#letterNoteOpen'); await p.waitForTimeout(400);
     ok(`${w}：歡迎信有開始練習按鈕`, await vis(p, '#letterModal .lp-start'));
+    if (w < 500) ok(`${w}：開始練習按鈕不用捲就看得到`, await p.evaluate(() => { const b = document.querySelector('#letterModal .lp-start').getBoundingClientRect(), pp = document.querySelector('#letterModal .ltr-paper').getBoundingClientRect(); return b.bottom <= pp.bottom && b.top >= pp.top; }));
     if (w === 390) await shot(p, 'letter390');
     await p.click('#letterModal .lp-start'); await p.waitForTimeout(900);
     ok(`${w}：按開始練習到練習頁`, await p.evaluate(() => document.documentElement.dataset.page === 'quiz') && await vis(p, '#startQuiz') && await p.evaluate(() => document.getElementById('letterModal').classList.contains('hidden')));
