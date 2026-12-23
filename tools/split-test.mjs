@@ -40,7 +40,9 @@ for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
     const b0 = await p.evaluate(() => ({ boss: !!document.getElementById('pvBoss') && !document.getElementById('pvBoss').hidden, hearts: document.querySelectorAll('#pvHearts span').length, n: ch.qs.length, txt: (document.getElementById('pvBoss') || {}).textContent }));
     ok(`${w}：關主魔王有血條和 3 顆愛心`, b0.boss && b0.hearts === 3, JSON.stringify(b0));
     if (w !== 1280) await shot(p, 'boss' + w);
+    const trace = [];
     for (let i = 0; i < 12 && await p.evaluate(() => !document.getElementById('chPlay').classList.contains('hidden')); i++) {
+      trace.push(await p.evaluate(() => ({ i: ch.idx, n: ch.qs.length, a: ch.answered, f: ch.finished, c: ch.correct, nx: document.getElementById('chNext').className, op: getComputedStyle(document.getElementById('chOpts')).display, modal: [...document.querySelectorAll('[aria-modal="true"],.modal:not(.hidden)')].filter(e => e.getClientRects().length).map(e => e.id || e.className).join(','), q: (ch.qs[ch.idx] || {}).q })));
       const before = await p.evaluate(() => ch.idx + '|' + ch.qs.length);
       await p.evaluate(() => { const q = ch.qs[ch.idx]; const o = document.querySelectorAll('#chOpts .opt'); if (o.length && getComputedStyle(document.getElementById('chOpts')).display !== 'none') o[q.ans].click(); else if (typeof answerCh === 'function') answerCh(q.ans, o[q.ans] || document.createElement('button')); });
       await p.waitForTimeout(300); await closeModals(p);
@@ -48,7 +50,7 @@ for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
       await p.waitForTimeout(1500); await closeModals(p);
     }
     const b1 = await p.evaluate(() => ({ res: !document.getElementById('chResult').classList.contains('hidden'), note: (document.querySelector('.pv-boss-note') || {}).textContent || '' }));
-    ok(`${w}：全對打倒關主魔王`, b1.res && b1.note.includes('打倒了關主魔王'), JSON.stringify(b1));
+    ok(`${w}：全對打倒關主魔王`, b1.res && b1.note.includes('打倒了關主魔王'), JSON.stringify(b1) + JSON.stringify(trace));
     await p.evaluate(() => { const b = document.getElementById('chBack') || document.getElementById('chQuit'); if (b) b.click(); });
     await p.waitForTimeout(400);
     await p.click('.stage-node[data-stage="1"]'); await p.waitForTimeout(500);
