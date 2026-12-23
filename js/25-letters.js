@@ -140,6 +140,7 @@ css.textContent=[
 ".ltr-paper .lp-nav .lp-close{margin-left:auto}",
 ".ltr-paper .lp-go{text-align:center;margin:0 0 14px}",
 ".ltr-paper .lp-go .lp-start{min-height:52px;min-width:180px;font-size:18px}",
+"@media(max-width:360px),(max-height:700px){.ltr-modal.lp-welcome-on{padding:8px}.ltr-paper.is-welcome{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);padding:14px 14px 12px;border-width:2px}.ltr-paper.is-welcome .lp-top{margin-bottom:4px;gap:8px}.ltr-paper.is-welcome .lp-top .lp-ic{width:30px;height:30px}.ltr-paper.is-welcome h3{font-size:17px}.ltr-paper.is-welcome .lp-meta{font-size:12px}.ltr-paper.is-welcome .lp-to{margin:4px 0}.ltr-paper.is-welcome .lp-body{font-size:15px;line-height:1.6;padding:9px 11px}.ltr-paper.is-welcome .lp-sign{margin:6px 2px 8px;font-size:14px}.ltr-paper.is-welcome .lp-go{margin:0 0 10px}.ltr-paper.is-welcome .lp-go .lp-start{min-height:48px;font-size:17px}}",
 ".ltr-paper .lp-thanks{min-height:1.4em;margin:8px 0 0;color:#1f6f5f;font-weight:800;background:#fffaf0;display:inline-block}",
 "@media(max-width:420px){.ltr-reacts{grid-template-columns:repeat(2,minmax(0,1fr))}.ltr-paper{padding:22px 18px 18px}}",
 /* 小怪獸面板與頭像的信件提示 */
@@ -292,7 +293,8 @@ function renderModal(){
  var l=letters[viewIdx];if(!l){closeModal();return}
  if(!l.read&&!window.__previewMode){l.read=Date.now();saveSoon()}
  var r=l.react;
- modal.innerHTML='<div class="ltr-paper">'+
+ modal.classList.toggle("lp-welcome-on",l.kind==="welcome");
+ modal.innerHTML='<div class="ltr-paper'+(l.kind==="welcome"?" is-welcome":"")+'">'+
   '<div class="lp-top"><span class="lp-ic">'+envelopeSVG()+'</span><div><h3 id="letterTitle">'+(l.kind&&l.title?h(l.title):'敲敲話・'+h(l.from)+'寫給你的信')+'</h3><div class="lp-meta">'+(l.kind&&l.meta?h(l.meta):fmtDate(l.t))+'</div></div></div>'+
   '<p class="lp-to">'+(l.kind&&l.to?h(l.to):'給 '+h(childName())+'：')+'</p>'+
   '<p class="lp-body">'+h(l.text)+'</p>'+

@@ -275,13 +275,15 @@ function bindBlocks(r){
 
 /* ═══ 國語 ═══ */
 var idiomCache=null;
+/* 疊字詞（快快樂樂、乾乾淨淨…）不是成語，不放進成語接龍；堂堂正正、三三兩兩是成語，保留（2026-12-23 校對） */
+var AABB_OK=["堂堂正正","三三兩兩"];
 function idioms(){
   if(idiomCache)return idiomCache;
   var T=window.IDIOM_TERM||{},all=[],seen={};
   Object.keys(T).forEach(function(g){Object.keys(T[g]).forEach(function(m){
     String(T[g][m]).split(";").forEach(function(x){
       var p=x.split("|");
-      if(p[0]&&p[0].length===4&&p[1]&&!seen[p[0]]){seen[p[0]]=1;all.push({w:p[0],m:p[1],g:+g})}
+      if(p[0]&&p[0].length===4&&p[1]&&!seen[p[0]]&&!(p[0][0]===p[0][1]&&p[0][2]===p[0][3]&&AABB_OK.indexOf(p[0])<0)){seen[p[0]]=1;all.push({w:p[0],m:p[1],g:+g})}
     });
   })});
   return idiomCache=all;
@@ -492,7 +494,7 @@ function bindSort(r){
 var TL={
  3:[
   {t:"一年裡的節日（照農曆時間）",ev:[["春節（過年）","正月初一"],["元宵節","正月十五"],["端午節","五月初五"],["中秋節","八月十五"]]},
-  {t:"我的成長",ev:[["出生","嬰兒"],["上幼兒園","約 3 歲"],["上國小一年級","約 7 歲"],["升上三年級","約 9 歲"]]}
+  {t:"我的成長",ev:[["出生","嬰兒"],["上幼兒園","約 3 歲"],["上國小一年級","約 6 歲"],["升上三年級","約 8 歲"]]}
  ],
  4:[
   {t:"交通工具的改變",ev:[["走路、牛車","很久以前"],["火車","清朝末年開始"],["汽車、公車","日治以後普及"],["高速鐵路","2007 年通車"]]},
