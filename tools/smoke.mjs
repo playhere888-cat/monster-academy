@@ -25,6 +25,7 @@ for (const [w, h] of [[390, 844], [1280, 800]]) {
   p.on('response', r => { if (r.status() >= 400 && !r.url().endsWith('favicon.ico')) ok('檔案都能載入', false, r.url().replace(url, '')); });
   await p.addLocatorHandler(p.locator('#levelupOk'), () => p.click('#levelupOk'));
   await p.addLocatorHandler(p.locator('#a2hsPanel:not(.hidden)'), () => p.evaluate(() => document.getElementById('a2hsOk').click())); // 新使用者會跳一次加入主畫面說明
+  await p.addLocatorHandler(p.locator('#letterNote.show'), () => p.evaluate(() => { const b = document.getElementById('letterNoteLater'); if (b) b.click(); })); // 新同學會收到歡迎信通知，測試先按「等一下再看」
   await p.addLocatorHandler(p.locator('#cloudGuideSkip'), () => p.evaluate(() => document.getElementById('cloudGuideSkip').click())); // 首次建檔會跳雲端備份引導，測試先略過
   try {
     await p.goto(url); await p.waitForFunction(() => window.__entryReady);

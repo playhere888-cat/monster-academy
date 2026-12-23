@@ -14,6 +14,8 @@ var REACTS=[
  {k:"hug",t:"抱抱",c:"#d9775a"},
  {k:"go",t:"我會加油",c:"#2e8b74"}
 ];
+/* 怪獸學院自動寄的信（75 號檔）：kind＝welcome 歡迎信、weekly 每週悄悄話；不用家長寫，也放進同一個信箱 */
+var KINDS={welcome:1,weekly:1},MAX_SYS_TEXT=1200;
 var STARTERS=["今天看到你","謝謝你","對不起，那天我","我想告訴你","其實我一直很驕傲，因為"];
 var letters=[];
 
@@ -27,8 +29,11 @@ function norm(list){
   l=l||{};
   var react=str(l.react,10);
   if(!REACTS.some(function(r){return r.k===react}))react="";
-  return {id:str(l.id,24)||String(num(l.t)),from:str(l.from,MAX_FROM).trim()||"家人",
-   text:str(l.text,MAX_TEXT),t:num(l.t),read:num(l.read),react:react};
+  var kind=KINDS[l.kind]===1?l.kind:"";
+  var o={id:str(l.id,24)||String(num(l.t)),from:str(l.from,MAX_FROM).trim()||"家人",
+   text:str(l.text,kind?MAX_SYS_TEXT:MAX_TEXT),t:num(l.t),read:num(l.read),react:react};
+  if(kind){o.kind=kind;o.title=str(l.title,40);o.to=str(l.to,40);o.sign=str(l.sign,40);o.meta=str(l.meta,40)}
+  return o;
  }).filter(function(l){return l.text.trim()&&l.t});
 }
 function unread(){return letters.filter(function(l){return !l.read})}
@@ -96,6 +101,7 @@ css.textContent=[
 ".ltr-list li:first-child{border-top:0}",
 ".ltr-list .lt-head{font-weight:700;color:var(--ink);font-size:14.5px}",
 ".ltr-list .lt-text{grid-column:1/-1;color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+".ltr-list .lt-sys{display:inline-block;background:#eef4ff;color:#2f5fa8;border-radius:6px;font-size:12px;padding:1px 7px;margin-left:6px;font-weight:700}",
 ".ltr-list .lt-state{font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}",
 ".lt-state.unread{background:#fff3da;color:#7c5310}.lt-state.read{background:#e8f3ef;color:#1f6f5f}",
 ".ltr-list .lt-del{min-height:32px;padding:2px 10px;font-size:13px}",
@@ -204,7 +210,7 @@ function renderParent(){
  if(!letters.length){ul.innerHTML='<li><p class="ltr-empty">還沒有寄出的信。寫下第一封，孩子會很驚喜。</p></li>';return}
  ul.innerHTML=letters.map(function(l){
   var r=reactOf(l.react);
-  return '<li><div class="lt-head">'+fmtDate(l.t)+'・'+h(l.from)+'</div>'+
+  return '<li><div class="lt-head">'+fmtDate(l.t)+'・'+h(l.kind?(l.title||l.from):l.from)+(l.kind?'<span class="lt-sys">怪獸學院自動寄出</span>':'')+'</div>'+
    '<span class="lt-state '+(l.read?"read":"unread")+'">'+(l.read?"已讀":"未讀")+'</span>'+
    '<div class="lt-text">'+h(l.text.split("\n")[0])+'</div>'+
    '<div class="lt-foot">'+(l.read?"孩子在 "+fmtDate(l.read)+" 讀了":"等孩子上線")+
@@ -230,14 +236,20 @@ function busy(){
  if(document.visibilityState==="hidden")return true;
  var ids=["eyeRest","levelup","rewardModal","entryModal","gate"];
  for(var i=0;i<ids.length;i++){var el=$(ids[i]);if(el&&!el.classList.contains("hidden")&&el.offsetParent!==null)return true}
+ /* 其他彈窗（升級、連續天數、加入主畫面、寵物面板…）開著也先等 */
+ var dl=document.querySelectorAll('[aria-modal="true"],#a2hsPanel');
+ for(var j=0;j<dl.length;j++){var d=dl[j];if(d===modal||d.classList.contains("hidden")||d.hidden)continue;
+  if(d.getClientRects().length&&getComputedStyle(d).visibility!=="hidden")return true}
  if(!modal.classList.contains("hidden"))return true;
  return false;
 }
 var sessionStart=Date.now(),dismissedAt=0,hiddenAt=0;
 function pending(){
  /* 只通知「這次打開之前」寫好的信：家長剛寫完不會立刻跳給自己看 */
- return unread().filter(function(l){return l.t<sessionStart});
+ /* 怪獸學院自動寄的信：不限開頁前，但只在首頁、不在作答中時通知 */
+ return unread().filter(function(l){return l.kind?onHome():l.t<sessionStart});
 }
+function onHome(){var pg=document.documentElement.dataset.page;return !pg||pg==="home"}
 function showNote(){
  var list=pending();
  if(!list.length||busy()||dismissedAt>=sessionStart||note.classList.contains("show"))return;
@@ -278,10 +290,10 @@ function renderModal(){
  if(!l.read&&!window.__previewMode){l.read=Date.now();saveSoon()}
  var r=l.react;
  modal.innerHTML='<div class="ltr-paper">'+
-  '<div class="lp-top"><span class="lp-ic">'+envelopeSVG()+'</span><div><h3 id="letterTitle">敲敲話・'+h(l.from)+'寫給你的信</h3><div class="lp-meta">'+fmtDate(l.t)+'</div></div></div>'+
-  '<p class="lp-to">給 '+h(childName())+'：</p>'+
+  '<div class="lp-top"><span class="lp-ic">'+envelopeSVG()+'</span><div><h3 id="letterTitle">'+(l.kind&&l.title?h(l.title):'敲敲話・'+h(l.from)+'寫給你的信')+'</h3><div class="lp-meta">'+(l.kind&&l.meta?h(l.meta):fmtDate(l.t))+'</div></div></div>'+
+  '<p class="lp-to">'+(l.kind&&l.to?h(l.to):'給 '+h(childName())+'：')+'</p>'+
   '<p class="lp-body">'+h(l.text)+'</p>'+
-  '<p class="lp-sign">—— '+h(l.from)+'</p>'+
+  '<p class="lp-sign">—— '+h(l.kind&&l.sign?l.sign:l.from)+'</p>'+
   '<div class="lp-react-q">想回'+h(l.from)+'什麼心情？</div>'+
   '<div class="ltr-reacts">'+REACTS.map(function(x){
    return '<button type="button" data-react="'+x.k+'" style="--rc:'+x.c+'" class="'+(r===x.k?"on":"")+'" aria-pressed="'+(r===x.k)+'"><i style="background:'+x.c+'"></i>'+x.t+'</button>';
@@ -321,7 +333,7 @@ function renderChild(){
  var u=unread().length;
  if(mailBtn){
   mailBtn.hidden=false;
-  mailBtn.innerHTML='<span class="btn-ic" aria-hidden="true">'+envelopeSVG()+'</span><span>敲敲話信箱<br><small>'+(u?u+' 封未讀':'重看家長的信')+'</small></span>';
+  mailBtn.innerHTML='<span class="btn-ic" aria-hidden="true">'+envelopeSVG()+'</span><span>敲敲話信箱<br><small>'+(u?u+' 封未讀':'重看收到的信')+'</small></span>';
  }
  var pill=$("petPill");
  if(pill){
@@ -350,7 +362,25 @@ if(window.MutationObserver)new MutationObserver(function(){
  if(now)clearTimeout(armTimer);
  wasParent=now;
 }).observe(document.body,{attributes:true,attributeFilter:["class"]});
+/* 離開首頁時，只剩自動寄的信要通知就先收起提示條（回首頁再跳），不蓋住作答按鈕 */
+window.addEventListener("ma-page",function(){
+ if(note.classList.contains("show")&&!onHome()&&!pending().length)hideNote();
+});
 setTimeout(showNote,2500);
 setInterval(showNote,4000);
-window.__letters={list:function(){return letters.slice()},show:showNote,open:openLetters};
+/* 75 號檔用：寄一封怪獸學院的信（同 id 不重寄）；每週悄悄話只留最近 6 封，總數超過時先刪最舊的自動信 */
+function addSystem(l){
+ if(window.__previewMode||window.__loadFailed)return false;
+ var n=norm([l])[0];if(!n||!n.kind)return false;
+ if(letters.some(function(x){return x.id===n.id}))return false;
+ letters.unshift(n);
+ var wk=0;letters=letters.filter(function(x){if(x.kind!=="weekly")return true;wk++;return wk<=6});
+ while(letters.length>MAX_LETTERS){
+  var k=-1;for(var i=letters.length-1;i>=0;i--)if(letters[i].kind){k=i;break}
+  letters.splice(k>=0?k:letters.length-1,1);
+ }
+ saveSoon();renderAll();setTimeout(showNote,1200);
+ return true;
+}
+window.__letters={list:function(){return letters.slice()},show:showNote,open:openLetters,addSystem:addSystem};
 })();
