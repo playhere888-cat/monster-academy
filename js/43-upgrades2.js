@@ -546,7 +546,8 @@ function guideReady(){
 }
 function parentUnlocked(){
   var b=document.body,p=el("parents");
-  return b.classList.contains("parent-page")&&!b.classList.contains("parent-demo")&&p&&!p.classList.contains("locked");
+  /* 2026-12-22 新定義：唯讀看報告不跳註冊引導，家長驗證改設定後才提醒備份 */
+  return b.classList.contains("parent-page")&&!b.classList.contains("parent-demo")&&p&&window.parentUnlocked===true;
 }
 function practiceDays(){
   try{var d=(typeof LS!=="undefined"&&LS.days)||{},n=0;for(var k in d)if(Number(d[k])>0)n++;return n}catch(e){return 0}

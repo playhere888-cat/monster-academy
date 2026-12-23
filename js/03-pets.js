@@ -936,7 +936,7 @@ function gateCheck(){
   $("gateStart").disabled=missing.length>0;
   $("gateHint").textContent=missing.length?("還差："+missing.join("、")+"（名字可後填）")
     :("準備好了"+(name?"，"+name:"")+"！"+gateSel.pet.name+"會陪你複習 "+gateSel.grade+" 年級的功課。"+(name?"":"名字之後再補填也可以。"));
-  $("gateStart").innerHTML=iconSVG("rocket")+(missing.length?"開始學習":
+  $("gateStart").innerHTML=iconSVG("rocket")+(missing.length?'<span>開始學習</span><span class="start-zhu" aria-hidden="true">ㄎㄞ ㄕˇ ㄒㄩㄝˊ ㄒㄧˊ</span>':
     ("和"+gateSel.pet.name+"一起開始學習"));
 }
 function adoptPendingGate(){

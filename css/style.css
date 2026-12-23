@@ -3423,3 +3423,33 @@ html.fest-on:not(.xmas) #worksheet #wsAnswers.is-on{background:var(--fest-a);bor
 @media(max-width:860px){#wrongPlay{scroll-margin-top:148px}}
 html.a2hs-on #wrongPlay{scroll-margin-top:154px}
 @media(max-width:860px){html.a2hs-on #wrongPlay{scroll-margin-top:206px}}
+
+/* 2026-12-22 建檔頁：注音在國字右邊同排、標題不掉字 */
+.gate-step h3{flex-wrap:nowrap;gap:7px;white-space:nowrap;font-size:20px}
+.gate-step h3 .sn{width:28px;height:28px;flex:none}
+.gate-step h3 .step-ic{width:30px;height:30px;flex:none}
+.gate-step h3 .zhu{font-size:12px;letter-spacing:0;white-space:nowrap}
+.gate-later{font-size:13px;background:var(--mint);color:var(--green);border-radius:999px;padding:3px 10px;font-weight:700;flex:none;white-space:nowrap}
+.gate details.gate-step{padding:16px 14px}
+.gate details summary{flex-wrap:nowrap;gap:7px;white-space:nowrap;font-size:17px}
+.gate details summary .sn{width:28px;height:28px;flex:none}
+.gate details summary .step-ic{width:30px;height:30px;flex:none}
+.gate-sum-title{white-space:nowrap}
+.gate details summary .opt-tag{flex:none;white-space:nowrap;padding:3px 10px}
+.gate-start{flex-wrap:nowrap;gap:9px;white-space:nowrap}
+.gate-start .start-zhu{color:inherit;font-size:13px;font-weight:700;letter-spacing:.04em;opacity:.85;white-space:nowrap}
+@media(max-width:480px){
+  .gate{padding-left:8px;padding-right:8px}
+  .gate-card{padding-left:14px;padding-right:14px}
+  .gate-step h3{gap:5px;font-size:18.5px}
+  .gate-step h3 .sn{width:26px;height:26px}
+  .gate-step h3 .step-ic{width:28px;height:28px}
+  .gate-step h3 .zhu{font-size:10.5px;word-spacing:-.32em}
+  .gate-later{font-size:12px;padding:3px 8px}
+  .gate details summary{gap:6px;font-size:16px}
+  .gate details summary .sn{width:26px;height:26px}
+  .gate details summary .step-ic{width:28px;height:28px}
+  .gate details summary .opt-tag{font-size:12px;padding:3px 8px}
+  .gate-start{font-size:22px;gap:8px}
+  .gate-start .start-zhu{font-size:12px}
+}

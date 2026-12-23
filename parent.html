@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>怪獸學院家長專區｜學習報告・獎勵・護眼設定</title>
+<meta name="description" content="怪獸學院家長專屬入口：看孩子的學習報告與弱點、設定獎勵與護眼時間。看報告免密碼，改設定才要家長密碼；可用小朋友邀請碼直接連接、免註冊。">
+<link rel="canonical" href="https://monster-academy.onrender.com/parent.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="怪獸學院">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://monster-academy.onrender.com/parent.html">
+<meta property="og:title" content="怪獸學院家長專區｜學習報告・獎勵・護眼設定">
+<meta property="og:description" content="家長專屬入口：學習報告免密碼直接看，改獎勵與護眼設定才要家長密碼；可用小朋友邀請碼連接、免註冊，和孩子手機分開使用。">
+<meta property="og:image" content="https://monster-academy.onrender.com/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="怪獸學院家長專區">
+<meta name="twitter:description" content="家長專屬入口：看報告免密碼，改設定才要家長密碼，可用邀請碼連接免註冊。">
+<meta name="twitter:image" content="https://monster-academy.onrender.com/og-cover.jpg">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="parent.webmanifest">
+<meta name="theme-color" content="#14532d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="家長專區">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" href="img/icon-parent.svg" type="image/svg+xml">
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;background:#f3fbf5;color:#14532d;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;box-sizing:border-box;text-align:center}main{max-width:420px;background:#fff;border-radius:28px;padding:32px 24px;box-shadow:0 12px 36px rgba(20,83,45,.14)}h1{font-size:26px;margin:8px 0}p{color:#5b7a68;font-weight:700;line-height:1.7}a{display:inline-block;background:#1d7a4f;color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:14px 28px;margin-top:10px}</style>
+</head>
+<body>
+<main>
+<img src="img/icon-parent.svg" alt="" width="84" height="84" style="border-radius:22px">
+<h1>怪獸學院家長專區</h1>
+<p>家長專屬入口：看孩子的學習報告不用密碼，改獎勵、護眼等設定才要家長密碼。<br>第一次連接：在小朋友裝置的家長專區「設定」產生 6 碼邀請碼，家長手機進去後輸入邀請碼就連上了，不用註冊。</p>
+<a id="go" href="./?parent=1">進入家長專區</a>
+<div id="installGuide" style="display:none;text-align:left;background:#e7f6ec;border-radius:18px;padding:16px 18px;margin-top:20px">
+<b style="color:#14532d">📱 把家長專區存到主畫面（和孩子版分開）</b>
+<p style="margin:8px 0 0" id="installSteps">iPhone：點 Safari 下方「分享」→「加入主畫面」，名稱會是「家長專區」，之後點圖示直接進來。<br>Android：點瀏覽器選單「⋮」→「安裝應用程式／加入主畫面」。</p>
+<p style="margin:8px 0 0">看報告不用密碼；改設定時解鎖一次會記住 30 天。</p>
+</div>
+</main>
+<script>
+var seen=false;try{seen=localStorage.getItem("ma_parent_device")==="1";localStorage.setItem("ma_parent_device","1")}catch(e){}
+var q=new URLSearchParams(location.search),cat=q.get("cat"),inv=q.get("invite");
+var dest="./?parent="+(inv?"eye":"1")+(cat?"&parentCat="+encodeURIComponent(cat):"")+(inv?"&invite="+encodeURIComponent(inv):"");
+document.getElementById("go").href=dest;
+var standalone=window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+if(standalone||seen){setTimeout(function(){location.replace(dest)},350)}
+else{document.getElementById("installGuide").style.display="block"}
+</script>
+</body>
+</html>

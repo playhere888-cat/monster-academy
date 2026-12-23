@@ -32,9 +32,9 @@ const b = await call('POST', '/api/register', null, { email: 'b@test.tw', passwo
 ok(a.status === 201 && b.status === 201, '兩帳號註冊');
 
 const pa = await call('POST', '/api/friends/profile', a.data.token,
-  { nickname: '小明怪獸', petName: '姊姊', grade: 3, level: 12, weekTotal: 80, weekCorrect: 65, streak: 5 });
+  { nickname: '小明怪獸', petName: '姊姊', grade: 3, level: 12, weekTotal: 80, weekCorrect: 65, weekDays: 3, streak: 5 });
 const pb = await call('POST', '/api/friends/profile', b.data.token,
-  { nickname: '阿花', petName: '三三', grade: 3, level: 9, weekTotal: 60, weekCorrect: 40, streak: 3 });
+  { nickname: '阿花', petName: '三三', grade: 3, level: 9, weekTotal: 60, weekCorrect: 40, weekDays: 2, streak: 3 });
 ok(/^MON-[A-Z0-9]{4}$/.test(pa.data.me.code), '自動生成好友碼 ' + pa.data.me.code);
 ok(pa.data.me.code !== pb.data.me.code, '好友碼不重複');
 
@@ -51,6 +51,7 @@ await call('POST', '/api/friends/respond', b.data.token, { friendshipId: fid, ac
 const listA = await call('GET', '/api/friends', a.data.token);
 ok(listA.data.friends.length === 1 && listA.data.friends[0].nickname === '阿花', '同意後監督牆出現好友');
 ok(!JSON.stringify(listA.data).includes('b@test.tw'), '不洩漏 Email');
+ok(listA.data.me.weekDays === 3 && listA.data.friends[0].weekDays === 2, '合作週目標天數合計 5 天');
 
 const star = await call('POST', '/api/friends/star', a.data.token, { code: pb.data.me.code, msg: 0 });
 ok(star.status === 200, '送星星');

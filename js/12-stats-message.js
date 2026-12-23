@@ -109,7 +109,7 @@ window.__recentQ.push(q.q);
 if(window.__recentQ.length>120)window.__recentQ=window.__recentQ.slice(-120);
 try{localStorage.setItem("ma-recent-q",JSON.stringify(window.__recentQ))}catch(e){}
 }
-if(!LS.parentCodeHash||parentUnlocked)renderVisitStats();
+renderVisitStats();
 };
 if(typeof renderAdminLock==="function"){
 var _visitRenderAdminLock=renderAdminLock;
