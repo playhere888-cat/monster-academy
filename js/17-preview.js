@@ -122,7 +122,7 @@ function formalEntry(){
     step.classList.add("entry-flash");
     setTimeout(function(){step.classList.remove("entry-flash")},1800);
   }
-  pToast("正式開始：先選年級，再寫名字、選小怪獸");
+  /* 2026-12-23：不再跳提示條（會蓋住最下方的「開始學習」）；進站畫面標題已寫「選年級・寫名字・挑怪獸」 */
 }
 $("previewStart").addEventListener("click",enterPreview);
 $("formalStart").addEventListener("click",formalEntry);

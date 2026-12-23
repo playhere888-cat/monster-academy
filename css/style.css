@@ -2240,6 +2240,7 @@ body.in-parents .pet-widget{opacity:0;pointer-events:none;transform:translateY(1
 .entry-card .dots{justify-content:center;margin-bottom:10px}
 .entry-card .logo-word{font-size:clamp(36px,9vw,48px)}
 .entry-sub{font-size:19px;font-weight:900;color:var(--green);margin:12px 0 0}
+.entry-intro{font-size:15px;font-weight:800;color:var(--muted,#5d6b66);margin:8px 0 0;line-height:1.5} /* 2026-12-23 進站一句介紹 */
 .entry-choices{margin:20px 0 14px}
 .entry-choices .btn{flex:1 1 150px;min-height:64px;font-size:21px;justify-content:center}
 .entry-note{margin:0;font-size:15px}

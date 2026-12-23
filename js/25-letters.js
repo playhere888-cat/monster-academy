@@ -138,6 +138,7 @@ css.textContent=[
 ".ltr-paper .lp-nav{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}",
 ".ltr-paper .lp-nav .btn{min-height:44px}",
 ".ltr-paper .lp-nav .lp-close{margin-left:auto}",
+".ltr-paper .lp-nav .lp-start{min-width:120px}",
 ".ltr-paper .lp-thanks{min-height:1.4em;margin:8px 0 0;color:#1f6f5f;font-weight:800;background:#fffaf0;display:inline-block}",
 "@media(max-width:420px){.ltr-reacts{grid-template-columns:repeat(2,minmax(0,1fr))}.ltr-paper{padding:22px 18px 18px}}",
 /* 小怪獸面板與頭像的信件提示 */
@@ -303,12 +304,18 @@ function renderModal(){
   '<div class="lp-nav">'+
    (letters.length>1?'<button class="btn ghost" type="button" data-nav="1"'+(viewIdx>=letters.length-1?" disabled":"")+'>← 前一封</button>'+
     '<button class="btn ghost" type="button" data-nav="-1"'+(viewIdx<=0?" disabled":"")+'>下一封 →</button>':"")+
-   '<button class="btn solid lp-close" type="button">收好信</button></div></div>';
+   (l.kind==="welcome"?'<button class="btn ghost lp-close" type="button">收好信</button><button class="btn solid lp-start" type="button">開始練習</button>':'<button class="btn solid lp-close" type="button">收好信</button>')+'</div></div>';
 }
 modal.addEventListener("click",function(e){
  if(e.target===modal){closeModal();return}
  var t=e.target.closest?e.target:null;if(!t)return;
  if(t.closest(".lp-close")){closeModal();return}
+ if(t.closest(".lp-start")){ /* 歡迎信：讀完直接去練習 */
+  closeModal();
+  var go=document.querySelector('.nav-in a[href="#quiz"]');if(go)go.click();
+  setTimeout(function(){var s=document.getElementById("startQuiz");if(s&&s.getClientRects().length)try{s.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}},350);
+  return;
+ }
  var nb=t.closest("[data-nav]");
  if(nb&&!nb.disabled){viewIdx=Math.max(0,Math.min(letters.length-1,viewIdx+Number(nb.getAttribute("data-nav"))));renderModal();return}
  var rb=t.closest("[data-react]");
