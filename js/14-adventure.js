@@ -880,7 +880,7 @@ function finishTeach(){
 $("teachStart").onclick=startTeach;
 
 /* ═══ 怪獸世界地圖：故事冒險，進度和「闖關」分開算 ═══
-   每個地點 3 段冒險（1–2 年級每段 3 題、不扣愛心；3–6 年級每段 5 題、3 顆愛心），
+   每個地點 3 段冒險（1–2 年級每段 3 題、3–6 年級每段 5 題；2026-12-23 起都不扣愛心，答錯繞路多答一題），
    第 3 段最後一題是守護者大題。首次完成第 1、2 段各得 1 塊碎片，第 3 段得 2 塊＋地點徽章。
    進度存在 plusState().world[年級]={done:{科目:已完成段數}}；第一次打開某年級時，
    依舊的闖關進度換算一次（通過幾關＝完成幾段，最多 3），之後各算各的。 */
@@ -917,7 +917,18 @@ var WORLD_META={
 var worldView={screen:"map",place:""},worldPlay=null;
 function worldSubs(g){return subjectsOf(g||plusGrade()).concat(["綜合"])}
 function worldQPer(g){return (g||plusGrade())<=2?3:5}
-function worldHearts(g){return (g||plusGrade())<=2?0:3}
+/* 2026-12-23 拉開闖關和世界地圖：闖關有愛心、會失敗、每天重來；世界地圖是故事冒險，不扣愛心、不會失敗，
+   答錯就「繞路」多答一題（每段最多繞 worldQPer 次），答對的題數湊滿才抵達。 */
+function worldHearts(g){return 0}
+function worldDetourQ(r){
+  var isBoss=r.boss&&r.idx===r.qs.length-1;
+  var cand=(drawQuestions(r.g,r.s,6,[2,4,6][r.k])||[]).filter(function(q){
+    return q&&q.opts&&q.opts.length>=2&&!r.qs.some(function(x){return x.q===q.q})});
+  if(!cand.length)return null;
+  if(!isBoss)return cand[0];
+  var hi=0;cand.forEach(function(q,i){if((q.diff||2)>(cand[hi].diff||2))hi=i});
+  return cand[hi];
+}
 function worldGradeState(g){
   g=g||plusGrade();
   var p=plusState();
@@ -1045,7 +1056,7 @@ function renderWorld(){
     +"<p>"+esc(msg)+"</p>"
     +'<div class="ship-meter" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="學院飛船修復進度"><i style="width:'+pct+'%"></i></div></div>'
     +'<div class="ship-frag"><b>★ '+frag+'</b><span>碎片 / '+total+(badges?"・徽章 "+badges:"")+'</span></div></div>'
-    +'<p class="world-tip">像大富翁一樣沿著棋盤格前進：怪獸棋子站在下一站，點地點格子進挑戰，每個地點 3 段冒險，最後一段有守護者大題。</p>'
+    +'<p class="world-tip">像大富翁一樣沿著棋盤格前進：怪獸棋子站在下一站，點地點格子進挑戰，每個地點 3 段故事冒險，最後一段有守護者大題。這裡不扣愛心、不會失敗，答錯只是要繞路多答一題；碎片收好就永久保存。</p>'
     +worldBoardHTML(list,g,next,frag,total,pct);
   box.querySelectorAll("[data-world]").forEach(function(b){
     b.onclick=function(){
@@ -1071,7 +1082,7 @@ function renderWorldPlace(s){
       return '<div class="wd-seg '+cls+'"><span class="wd-n">'+(k<d?"✓":k+1)+"</span><span><b>"+esc(sg[0])+"</b><span>"
         +esc(sg[1])+(k===2?"最後一題是守護者大題。":"")+"・"+(k===2?"★ 碎片 ×2 ＋徽章":"★ 碎片 ×1")+"</span></span></div>";
     }).join("")+"</div>"
-    +'<p class="wd-rule">每段 '+n+" 題"+(h?"，有 "+h+" 顆愛心，答錯扣一顆，用完就換一批題目重來":"，答錯不扣分，看懂解析再繼續")+"。</p>"
+    +'<p class="wd-rule">每段 '+n+" 題"+(h?"，有 "+h+" 顆愛心，答錯扣一顆，用完就換一批題目重來":"，答錯不扣愛心，只要繞路多答一題（最多繞 "+n+" 次），看懂解析再繼續")+"。</p>"
     +(d>=3?worldNextBtnHTML(s,g):"")
     +'<button class="btn '+(d>=3?"ghost":"solid")+' wd-go-btn" type="button" id="wdGo"'+(d>=3?' style="margin-top:10px"':"")+'>'
     +esc(d>=3?"再玩一次第 3 段":"出發：第 "+(d+1)+" 段・"+M.segs[d][0])+"</button>";
@@ -1153,13 +1164,18 @@ function answerWorld(i,btn){
   }
   btn.classList.add("wrong");
   if(r.maxHearts)r.hearts--;
+  var detour=false;
+  if((r.detours||0)<worldQPer(r.g)){
+    var extra=null;try{extra=worldDetourQ(r)}catch(e){}
+    if(extra){r.qs.splice(r.idx+1,0,extra);r.detours=(r.detours||0)+1;detour=true}
+  }
   hud=worldHud();
   if(hs)hs.outerHTML=hud.hearts;if(st)st.outerHTML=hud.steps;
   fb.className="feedback show bad";
-  fb.innerHTML="<span><b>"+(r.maxHearts?"扣一顆愛心！":"再想想！")+"正確答案是「"+esc(q.opts[q.ans])+"」。</b>"+esc(q.ex||"")+"</span>";
+  fb.innerHTML="<span><b>"+(r.maxHearts?"扣一顆愛心！":detour?"走錯路了，要繞一段路：多答一題！":"再想想！")+"正確答案是「"+esc(q.opts[q.ans])+"」。</b>"+esc(q.ex||"")+"</span>";
   var out=r.maxHearts&&r.hearts<=0;
   $("wdSay").textContent=out?"愛心用完了……我們換一批題目再試一次吧！"
-    :r.maxHearts?"沒關係，看懂答案再繼續，還有 "+r.hearts+" 顆愛心！":"沒關係，看懂答案再繼續！";
+    :r.maxHearts?"沒關係，看懂答案再繼續，還有 "+r.hearts+" 顆愛心！":detour?"沒關係，我們繞一小段路，多答一題就回到原路！":"沒關係，看懂答案再繼續！";
   var c=$("wdCont");
   c.textContent=out?"看結果":"看懂了，繼續冒險";
   c.classList.remove("hidden");
@@ -1182,7 +1198,7 @@ function winWorld(){
   var box=$("worldBox");
   box.innerHTML='<div class="result wd-result">'+worldPetHTML("celebrate")
     +"<h3>"+esc(r.k===2?M.guard+"把碎片交給你了！":"第 "+(r.k+1)+" 段冒險完成！")+"</h3>"
-    +"<p>答對 "+ok+" / "+r.qs.length+" 題"+(r.maxHearts?"，剩下 "+r.hearts+" 顆愛心":"")+"。</p>"
+    +"<p>答對 "+ok+" / "+r.qs.length+" 題"+(r.maxHearts?"，剩下 "+r.hearts+" 顆愛心":"")+(r.detours?"，繞了 "+r.detours+" 段路":"，一步都沒繞路")+"。</p>"
     +(gain?'<span class="wd-gain">★ 星星碎片 +'+gain+"</span>":'<span class="wd-gain">重玩不再給碎片，但一樣很棒！</span>')
     +(badge?'<div class="wd-badge-wrap"><span class="wd-badge" style="background:'+M.color+'">'+esc(M.ch)+"</span><b>得到「"+esc(M.place)+"徽章」</b></div>":"")
     +'<div class="qactions" style="justify-content:center">'

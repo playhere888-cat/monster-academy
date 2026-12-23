@@ -70,7 +70,7 @@ if(typeof showResult==="function"){
 }
 
 /* ── 2. 錯題本 → 打錯題魔王（一個人） ── */
-var boss={on:false,pending:false,hp:0,max:0,streak:0,beaten:false};
+var boss={on:false,pending:false,hp:0,max:0,streak:0,beaten:false,dmg:0};
 var wa=$("wrongAll");
 if(wa&&typeof startWrongRetry==="function"&&typeof showWrongQuestion==="function"){
   wa.innerHTML=ic("flame")+"打錯題魔王";
@@ -78,7 +78,7 @@ if(wa&&typeof startWrongRetry==="function"&&typeof showWrongQuestion==="function
   wa.onclick=function(e){boss.pending=true;try{return _waClick&&_waClick.call(this,e)}finally{boss.pending=false}};
   var _swr=startWrongRetry;
   startWrongRetry=function(items){
-    boss.on=boss.pending;boss.streak=0;boss.beaten=false;
+    boss.on=boss.pending;boss.streak=0;boss.beaten=false;boss.dmg=0;
     var r;
     try{r=_swr.apply(this,arguments)}finally{
       if(boss.on){boss.max=boss.hp=Math.max(1,(typeof wrongQueue!=="undefined"&&wrongQueue.length)||1);drawHud()}
@@ -95,7 +95,7 @@ if(wa&&typeof startWrongRetry==="function"&&typeof showWrongQuestion==="function
         end.textContent=boss.beaten?"🎉 你打倒了錯題魔王！"
           :"👹 錯題魔王還剩 "+boss.hp+" / "+boss.max+" 血，答錯的題目還在錯題本，明天再來打！";
         var box=$("wrongPlay");box.insertBefore(end,box.firstChild);
-        boss.on=false;
+        boss.on=false;teamHit(boss.dmg,end);
       }else drawHud();
     }catch(e){}
     return r;
@@ -107,7 +107,7 @@ if(wa&&typeof startWrongRetry==="function"&&typeof showWrongQuestion==="function
       try{
         if(boss.on&&(source==="錯題重練"||source==="間隔複習")&&typeof wrongCurrent!=="undefined"&&q===wrongCurrent){
           var hit=0;
-          if(right){boss.streak++;hit=boss.streak>=3?2:1;boss.hp=Math.max(0,boss.hp-hit)}else boss.streak=0;
+          if(right){boss.streak++;hit=boss.streak>=3?2:1;boss.hp=Math.max(0,boss.hp-hit);boss.dmg+=hit}else boss.streak=0;
           if(right&&boss.hp===0&&!boss.beaten){
             boss.beaten=true;
             if(window.toast)toast("打倒錯題魔王了！剩下的錯題小怪獸也一起收服吧");
@@ -130,7 +130,22 @@ function drawHud(hit){
     '<div class="mm-boss-bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+boss.max+'" aria-valuenow="'+boss.hp+'"><i style="width:'+pct+'%"></i></div>'+
     '<p class="mm-boss-tip">'+(boss.beaten?"魔王已經被打倒了，剩下的錯題一起收服吧！":
       hit===2?"連擊爆擊！魔王扣 2 血":hit===1?"答對了！魔王扣 1 血":
-      boss.streak===2?"連對 2 題，再對一題就爆擊":"答對扣 1 血，連續答對 3 題起每題扣 2 血")+"</p>";
+      boss.streak===2?"連對 2 題，再對一題就爆擊":"答對扣 1 血，連續答對 3 題起每題扣 2 血")+"</p>"+
+    '<p class="mm-boss-tip mm-boss-kind">錯題魔王不會輸：答錯的題目留在錯題本，下次再打。有組隊的話，打掉的血也算進本週組隊魔王。</p>';
+}
+/* 錯題魔王只有一種（2026-12-23）：錯題本自己打的血，有隊伍時也算進本週組隊魔王
+   （後端 /api/team/hit 每人每天上限 30 血、沒隊伍回 404 就不顯示；不送任何題目或個資） */
+function teamHit(dmg,end){
+  if(!dmg||window.__previewMode)return;
+  var c={};try{c=JSON.parse(localStorage.getItem("ma-cloud-v1")||"{}")||{}}catch(e){}
+  if(!c.token)return;
+  var api=(c.api||"https://monster-academy.playhere888.workers.dev").replace(/\/+$/,"");
+  try{
+    fetch(api+"/api/team/hit",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+c.token},
+      body:JSON.stringify({correct:Math.min(20,dmg)})}).then(function(r){return r.ok?r.json():null}).then(function(d){
+      if(d&&d.damage>0&&end&&end.parentNode)end.textContent+=" 你的隊伍組隊魔王也被打掉 "+d.damage+" 血！";
+    }).catch(function(){});
+  }catch(e){}
 }
 window.__modeMerge={boss:boss,startDailyBonus:startDailyBonus}; /* 測試用 */
 })();

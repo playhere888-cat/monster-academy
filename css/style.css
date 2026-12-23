@@ -3405,6 +3405,18 @@ html.fest-on:not(.xmas) #worksheet #wsAnswers.is-on{background:var(--fest-a);bor
 .pv-hearts{color:#e05252;font-weight:900;letter-spacing:1px;font-size:20px}
 .pv-hearts .off{color:#d9cfcf}
 .pv-heart-note{font-weight:900;color:#c0392b}
+/* 2026-12-23：闖關第 6 關＝關主魔王（和章節魔王同規則） */
+.pv-boss{display:flex;align-items:center;gap:12px;background:#fdf2f2;border:2px solid #f3c2c2;border-radius:18px;padding:10px 14px;margin:0 0 12px}
+.pv-boss[hidden]{display:none}
+.pv-boss-mon{font-size:42px;line-height:1;flex:none}
+.pv-boss-mon.hit{animation:pvBossHit .35s}
+@keyframes pvBossHit{0%,100%{transform:none}25%{transform:translateX(-6px) rotate(-6deg)}75%{transform:translateX(6px) rotate(6deg)}}
+.pv-boss-bars{flex:1;min-width:0;color:#7a2e2e}
+.pv-boss-bars b{font-size:16px}
+.pv-boss-bars small{display:block;font-weight:700;color:#8a5a5a;font-size:13px;line-height:1.4}
+.pv-boss-bar{background:#f3d9d9;border-radius:999px;height:14px;margin:6px 0;overflow:hidden}
+.pv-boss-bar i{display:block;height:100%;background:#e05252;transition:width .3s}
+@media(prefers-reduced-motion:reduce){.pv-boss-mon.hit{animation:none}}
 @media (max-width:420px){.pv-match{grid-template-columns:1.4fr 1fr}.pv-left{font-size:15.5px}.pv-right{font-size:17px}}
 
 /* 2026-12-21：合併重複模式（63 號檔）：每日分頁收進今日任務、錯題本改打錯題魔王 */

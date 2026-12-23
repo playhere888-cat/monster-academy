@@ -227,6 +227,20 @@ function drawHearts(){
   var h="";for(var i=0;i<heartsMax;i++)h+='<span class="'+(i<hearts?"":"off")+'">♥</span>';
   el.innerHTML=h;el.setAttribute("aria-label","愛心剩 "+hearts+" / "+heartsMax);
 }
+var boss=null;
+function drawBoss(hit){
+  var el=$("pvBoss");
+  if(chMode!=="stage"||!boss||boss.run!==ch.runId){if(el)el.hidden=true;return}
+  if(!el){
+    var q=$("chQ");if(!q||!q.parentNode)return;
+    el=document.createElement("div");el.id="pvBoss";el.className="pv-boss";q.parentNode.insertBefore(el,q);
+  }
+  el.hidden=false;
+  el.innerHTML='<span class="pv-boss-mon'+(hit?" hit":"")+'" aria-hidden="true">'+(boss.hp>0?"👹":"😵")+'</span>'+
+    '<div class="pv-boss-bars"><b>關主魔王 血量 '+boss.hp+' / '+boss.max+'</b>'+
+    '<div class="pv-boss-bar" role="progressbar" aria-label="魔王血量" aria-valuemin="0" aria-valuemax="'+boss.max+'" aria-valuenow="'+boss.hp+'"><i style="width:'+(boss.hp/boss.max*100)+'%"></i></div>'+
+    '<small>答對打魔王，連對 3 題起暴擊 ×2；答錯少 1 顆愛心</small></div>';
+}
 var nextBtn=$("chNext");
 if(nextBtn)nextBtn.addEventListener("click",function(e){
   if(chMode==="stage"&&heartsOut&&!ch.finished){
@@ -241,10 +255,13 @@ showChQuestion=function(){
   cleanup();
   if(chMode==="stage"&&heartsRun!==ch.runId){
     heartsRun=ch.runId;heartsMax=Math.floor(ch.qs.length*0.6)+1;hearts=heartsMax;heartsOut=false;
+    /* 第 6 關＝關主魔王（2026-12-23）：和知識冒險的章節魔王同一種規則：3 顆愛心、答對打魔王、連對 3 題起暴擊 ×2，打倒才算贏 */
+    boss=ch.stage===6?{hp:Math.max(2,ch.qs.length-1),max:Math.max(2,ch.qs.length-1),run:ch.runId}:null;
+    if(boss){heartsMax=3;hearts=3}
   }
   var r=_show.apply(this,arguments);
   try{
-    drawHearts();
+    drawHearts();drawBoss(false);
     var q=ch.qs[ch.idx],f=formatNow();
     if(f==="tf")renderTF(q);
     else if(f==="fill")renderFill(q,numInfo(q));
@@ -267,6 +284,15 @@ answerCh=function(i,btn){
       $("chScore").textContent="分數 "+ch.score;
       if(mult>1)$("chCombo").textContent="連擊 ×"+ch.combo+"・分數 ×"+mult+"！";
     }
+    if(chMode==="stage"&&boss&&boss.run===ch.runId&&right&&boss.hp>0){
+      var dmg=ch.combo>=3?2:1;boss.hp=Math.max(0,boss.hp-dmg);drawBoss(true);
+      $("chPetSay").textContent=boss.hp<=0?"打倒關主魔王了！":dmg>1?"暴擊！魔王少了 2 格血！":"打中魔王了！";
+      if(boss.hp<=0&&ch.idx<ch.qs.length-1){
+        ch.qs=ch.qs.slice(0,ch.idx+1); /* 魔王倒了就結算，星星照答過的題目算 */
+        setBar("chBar",1);
+        var nb=$("chNext");if(nb)nb.innerHTML="看結算"+ic("arrow-right");
+      }
+    }
     if(chMode==="stage"&&!right&&!heartsOut){
       hearts=Math.max(0,hearts-1);drawHearts();
       if(hearts===0&&ch.idx<ch.qs.length-1){
@@ -283,11 +309,11 @@ answerCh=function(i,btn){
 if(typeof finishChallenge==="function"){
   var _fin=finishChallenge;
   finishChallenge=function(){
-    var mode=chMode,was=ch.finished,out=heartsOut,left=hearts,max=heartsMax;
+    var mode=chMode,was=ch.finished,out=heartsOut,left=hearts,max=heartsMax,bs=boss&&boss.run===ch.runId?boss:null;
     var r=_fin.apply(this,arguments);
     try{
       if(was||mode!=="stage")return r;
-      heartsOut=false;heartsRun=-1;
+      heartsOut=false;heartsRun=-1;boss=null;
       var passed=!out&&ch.qs.length&&ch.correct/ch.qs.length>=0.4;
       var res=document.querySelector("#chResult .result h3");
       if(!res)return r;
@@ -310,6 +336,11 @@ if(typeof finishChallenge==="function"){
           :"♥ 還剩 "+left+" / "+max+" 顆愛心，今天愛心換金幣已達上限 "+cap+" 枚，明天再換！";
       }else p.textContent="♥ 還剩 "+left+" / "+max+" 顆愛心。";
       res.parentNode.insertBefore(p,res.nextSibling);
+      if(bs){
+        var bp=document.createElement("p");bp.className="pv-heart-note pv-boss-note";
+        bp.textContent=bs.hp<=0?"👑 你打倒了關主魔王！":"👹 關主魔王還剩 "+bs.hp+" / "+bs.max+" 格血，看懂解析再來挑戰！";
+        res.parentNode.insertBefore(bp,res.nextSibling);
+      }
     }catch(e){}
     return r;
   };
@@ -318,7 +349,7 @@ if(typeof finishChallenge==="function"){
 /* ── 設定畫面：一句話說明這個模式的玩法 ── */
 var RULES={
   daily:"加分回合玩法：選擇、是非快答、自己填、配對連連看，題型混著來。",
-  stage:"闖關玩法：每關有愛心，答錯少一顆，用完就要重來；剩下的愛心換金幣（每天上限 20 枚），同一關重複通過獎勵遞減。第 4 關起，數字答案要自己填。",
+  stage:"闖關玩法：每天重新開始搶星星。每關有愛心，答錯少一顆，用完就要重來；剩下的愛心換金幣（每天上限 20 枚）。第 4 關起數字答案自己填，第 6 關是關主魔王。",
   timed:"計時玩法：選擇和是非快答輪流出，連對 3 題分數 ×2、連對 6 題 ×3，答錯連擊歸零。"
 };
 function drawRule(){

@@ -83,7 +83,7 @@ function render(){
   var b=bossInfo(),frag=fragments(),unlocked=frag>=NEED_FRAG;
   var head="<h3 style=\"margin:0 0 4px;color:#7a2e2e\">👹 最終關・錯題魔王</h3>"+
     "<p style=\"margin:0;color:#8a5a5a;line-height:1.7\">魔王就住在飛船旁邊！本週是<b>"+b.subj+
-    "魔王 Lv."+b.level+"</b>（"+b.hp+" 血，下週更強）。和好同學組隊，答對自己的錯題就扣魔王血，連續答對 3 題起每題爆擊扣 2 血，"+
+    "魔王 Lv."+b.level+"</b>（"+b.hp+" 血，下週更強）。和好同學組隊，答對自己的錯題就扣魔王血，連續答對 3 題起每題爆擊扣 2 血（在錯題本自己打錯題魔王，扣的血也算進來），"+
     "打贏全隊領限定徽章＋20 顆星星。</p>";
   if(!unlocked){
     box.innerHTML=head+"<p style=\"font-weight:800;color:#7a2e2e;margin:10px 0 0\">🔒 收集 "+

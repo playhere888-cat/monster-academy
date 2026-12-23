@@ -205,7 +205,7 @@ function startBoss(g,s){
   fight={g:g,s:s,qs:qs,i:0,hp:hp,max:hp,hearts:3,streak:0,right:0,answered:false};
   modal.classList.remove("hidden");
   body.innerHTML='<h3 style="margin-top:0">👹 '+esc(label(s,g))+'章節魔王</h3>'+
-    '<p>魔王用這條路線學過的單元出題。答對打魔王（連對 3 題起暴擊 ×2），答錯會被打掉 1 顆愛心，3 顆愛心用完就輸了。</p>'+
+    '<p><b>關主魔王</b>（和闖關第 6 關同一種）：用這條路線學過的單元出題，答對打魔王（連對 3 題起暴擊 ×2），答錯少 1 顆愛心，3 顆愛心用完就輸了，打倒才算過關。</p>'+
     '<div class="trial-actions"><button type="button" class="btn solid" id="kmGo">開始對戰</button>'+
     '<button type="button" class="btn ghost" id="kmBack">先不要</button></div>';
   el("kmGo").onclick=showQ;el("kmBack").onclick=closeBoss;

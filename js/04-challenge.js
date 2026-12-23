@@ -127,7 +127,7 @@ function renderChallengeSetup(){
   updateDiffLines(chGrade);
 }
 function renderStageMap(){
-  var st=stageState(),names=["暖身關","小試身手","穩扎穩打","進階挑戰","高手關","魔王關"];
+  var st=stageState(),names=["暖身關","小試身手","穩扎穩打","進階挑戰","高手關","關主魔王"];
   var totalStars=Object.keys(st.stars).reduce(function(a,k){return a+st.stars[k]},0);
   var html='<p style="font-weight:700;color:var(--muted);margin:16px 0 0">'+iconSVG("map-flag","hud-ic")+chGrade+" 年級難度 · "+subjLabel(chSubject,chGrade)+
     "闖關地圖（每關 "+diffOf(chGrade).stage+" 題，越後面越進階）：今天已收集 "+totalStars+" / 18 顆星。答對率達四成就能解鎖下一關；每天重新開始，題目也每天換新。</p><div class=\"stage-map\">";
