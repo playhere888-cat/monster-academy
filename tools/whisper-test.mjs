@@ -70,7 +70,7 @@ for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
     ok(`${w}：每週悄悄話寄出`, !!weekly, '');
     if (weekly) {
       console.log('WEEKLY_SAMPLE:' + JSON.stringify(weekly));
-      ok(`${w}：悄悄話數字正確`, weekly.text.includes('練習了 4 天') && weekly.text.includes('答了 60 題') && weekly.text.includes('多答了 36 題') && weekly.text.includes('最拿手：數學') && weekly.text.includes('可以再加強：英文') && weekly.text.includes('錯題本還有 5 題'), weekly.text.replace(/\n/g, ' / '));
+      ok(`${w}：悄悄話數字正確`, weekly.text.includes('練習了 4 天、答了 60 題') && weekly.text.includes('最棒的：數學答對 95%') && weekly.text.includes('再加油：英文') && weekly.text.includes('這週小目標') && weekly.text.split('\n').filter(l => l.startsWith('・')).length === 3, weekly.text.replace(/\n/g, ' / '));
     }
     await p.evaluate(() => window.__whisper.check());
     ok(`${w}：同一週只寄一封`, await p.evaluate(() => window.__letters.list().filter(l => l.kind === 'weekly').length === 1));
