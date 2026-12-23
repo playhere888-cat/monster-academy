@@ -447,7 +447,7 @@ function cloudGuideBusy(){
   if(b.classList.contains("gate-open")||b.classList.contains("parent-page"))return true;
   var ids=["levelup","rewardModal","entryModal","eyeRest","letterModal","a2hsPanel","cloudResetBox"];
   for(var i=0;i<ids.length;i++){var e=el(ids[i]);
-    if(e&&!e.classList.contains("hidden")&&e.offsetParent!==null)return true;}
+    if(e&&!e.classList.contains("hidden")&&e.getClientRects().length)return true;} /* 彈窗多是 fixed，offsetParent 永遠是 null，改看有沒有畫在畫面上 */
   return false;
 }
 function showCloudGuide(){
@@ -562,7 +562,7 @@ function queueGuide(forParent){
     if(forParent){
       if(!parentUnlocked()){guideWaiting=false;return}
       var ids=["levelup","rewardModal","eyeRest","letterModal","a2hsPanel","cloudResetBox"],busy=false;
-      ids.forEach(function(i){var e=el(i);if(e&&!e.classList.contains("hidden")&&e.offsetParent!==null)busy=true});
+      ids.forEach(function(i){var e=el(i);if(e&&!e.classList.contains("hidden")&&e.getClientRects().length)busy=true});
       if(busy){setTimeout(wait,700);return}
     }else if(cloudGuideBusy()){setTimeout(wait,700);return}
     guideWaiting=false;

@@ -237,7 +237,7 @@ function busy(){
  var ids=["eyeRest","levelup","rewardModal","entryModal","gate"];
  for(var i=0;i<ids.length;i++){var el=$(ids[i]);if(el&&!el.classList.contains("hidden")&&el.offsetParent!==null)return true}
  /* 其他彈窗（升級、連續天數、加入主畫面、寵物面板…）開著也先等 */
- var dl=document.querySelectorAll('[aria-modal="true"],#a2hsPanel');
+ var dl=document.querySelectorAll('[aria-modal="true"],#a2hsPanel,#cloudGuideBox');
  for(var j=0;j<dl.length;j++){var d=dl[j];if(d===modal||d.classList.contains("hidden")||d.hidden)continue;
   if(d.getClientRects().length&&getComputedStyle(d).visibility!=="hidden")return true}
  if(!modal.classList.contains("hidden"))return true;
@@ -277,7 +277,8 @@ function openLetters(unreadFirst){
  lastFocus=document.activeElement;
  modal.classList.remove("hidden");
  renderModal();
- var c=modal.querySelector(".lp-close");if(c)c.focus();
+ var c=modal.querySelector(".lp-close");if(c)try{c.focus({preventScroll:true})}catch(e){}
+ var pp=modal.querySelector(".ltr-paper");if(pp)pp.scrollTop=0; /* 長信從開頭讀，不要因為焦點跳到最下面 */
 }
 function closeModal(){
  modal.classList.add("hidden");
