@@ -31,7 +31,7 @@ for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
     await p.evaluate(() => document.querySelector('#gateStart').scrollIntoView({ block: 'end' }));
     await p.click('#gateStart'); await p.waitForTimeout(900);
     for (let k = 0; k < 6; k++) { await closeModals(p); await p.waitForTimeout(500); }
-    await p.evaluate(() => { const m = document.getElementById('letterModal'); if (m) m.classList.add('hidden'); const n = document.getElementById('letterNote'); if (n) n.classList.remove('show'); });
+    await p.evaluate(() => { const m = document.getElementById('letterModal'); if (m) m.classList.add('hidden'); const n = document.getElementById('letterNote'); if (n) { n.classList.remove('show'); n.hidden = true; } });
     // ── 闖關第 6 關＝關主魔王
     await p.evaluate(() => { __showPage('challenge'); chMode = 'stage'; renderChallengeSetup(); const st = stageState(); st.unlocked = 6; renderChallengeSetup(); });
     await p.waitForTimeout(400);
