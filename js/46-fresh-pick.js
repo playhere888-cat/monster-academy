@@ -85,6 +85,8 @@ if(typeof preferFresh==="function"){
         +seenPenalty(q)+conceptPenalty(q)+Math.random()*4;
       return {q:q,s:s};
     }).sort(function(a,b){return a.s-b.s});
+    /* 77 號檔：目前單元的題目和其他題交錯（一輪約一半跟著學校進度） */
+    if(typeof window.__unitInterleave==="function")try{scored=window.__unitInterleave(scored)}catch(e){}
     var used={},head=[],tail=[];
     scored.forEach(function(x){if(anyUsed(used,x.q))tail.push(x.q);else{useKeys(used,x.q);head.push(x.q)}});
     return head.concat(tail);

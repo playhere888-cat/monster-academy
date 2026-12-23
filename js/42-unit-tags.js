@@ -9,6 +9,10 @@ var TOPICS={
 "生活":[["安全","生活安全"],["健康","健康習慣"],["環保","環境保護"],["禮貌","品格與禮貌"]]};
 function tag(q){
  if(!q||q.subj==="數學")return "";
+ /* 77 號檔：題庫題目有主題標記；屬於目前單元（且選了課本版本）時顯示單元 */
+ var ti=typeof window.__qTopicInfo==="function"?window.__qTopicInfo(q.q):null;
+ if(ti&&ti.unit)return "目前單元・"+ti.unit;
+ if(ti&&ti.name)return "108課綱・"+q.subj+"・"+ti.name;
  var list=TOPICS[q.subj]||[];
  for(var i=0;i<list.length;i++)if(String(q.q).indexOf(list[i][0])>=0)return "108課綱・"+q.subj+"・"+list[i][1];
  return "108課綱・"+q.subj+"・綜合複習";
