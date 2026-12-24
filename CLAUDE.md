@@ -22,6 +22,7 @@
 ## 檢查與上線
 
 ```
+node tools/verify.mjs   # 改完自查，一次跑完下面的健檢、題庫、雲端後端、設定與機密；有瀏覽器時含操作測試，--full 再加全站掃描（見 .claude/skills/verify/SKILL.md）
 node tools/check.mjs    # 健檢，數秒
 node tools/smoke.mjs    # 操作測試，需先 npm install --no-save playwright 並安裝 chromium
 node tools/sweep.mjs    # 全站掃描（約 10 分鐘）：程式錯誤、404、吃字／超出畫面、圖片圖示、按鍵沒反應或被蓋住、出題負數、學習單算式驗算
