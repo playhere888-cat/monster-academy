@@ -38,7 +38,8 @@ function zyReadings(s){
   while((m=re.exec(s))){var r=zySeg(m[0]);for(var k=0;k<r.length;k++)out[m.index+k]=r[k]}
   return out;
 }
-var zyOn=false;try{zyOn=localStorage.getItem("ma-zhuyin")==="1"}catch(e){}
+/* 2026-12-25：1–2 年級預設打開；孩子或家長按過開關（"1"／"0"）就照他們選的 */
+var zyOn=true;try{zyOn=localStorage.getItem("ma-zhuyin")!=="0"}catch(e){}
 var zyBusy=false;
 var ZY_QUIZ=/[\u3105-\u3129\u02ca\u02c7\u02cb\u02d9]|注音|拼音|聲調|讀音|破音|同音|發音|唸作|讀作|怎麼唸|怎麼讀/;
 /* 取文字但不含已加上的注音（.zp），否則加過注音的題目會被誤判成考注音 */
@@ -118,7 +119,7 @@ function zyAll(){ZY_IDS.forEach(function(id){zyApply($(id))})}
 var quizSetup=$("quizSetup");
 if(quizSetup){
   var row=el("div","sel-row");
-  row.innerHTML='<span class="lab">注音</span><button type="button" class="btn ghost" id="zyToggle" aria-pressed="'+zyOn+'">'+(zyOn?"注音：開":"注音：關")+'</button><span class="type-note">打開後題目會標注音</span>';
+  row.innerHTML='<span class="lab">注音</span><button type="button" class="btn ghost" id="zyToggle" aria-pressed="'+zyOn+'">'+(zyOn?"注音：開":"注音：關")+'</button><span class="type-note">題目旁邊會標注音，按一下可以開或關</span>';
   quizSetup.appendChild(row);
   /* 注音開關只在 1、2 年級顯示 */
   var zyRowSync=function(){var g=typeof currentGrade!=="undefined"?currentGrade:(typeof quizGrade!=="undefined"?quizGrade:3);row.style.display=+g<=2?"":"none"};

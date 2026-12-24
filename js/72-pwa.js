@@ -73,7 +73,8 @@ if(navigator.onLine===false)setTimeout(showOffline,800);
 
 /* ── 3. 自己年級題庫快取確認 ── */
 function grade(){
-  var g=window.__bankInitialGrade;
+  /* 已建檔就用孩子的年級；新同學開站時還沒選，__bankInitialGrade 會是預設的 3 */
+  var g=(typeof profile!=="undefined"&&profile&&profile.pet&&+profile.grade)||window.__bankInitialGrade;
   if(!(g>=1&&g<=6)){try{g=+localStorage.getItem("ma-bank-grade")}catch(e){}}
   return (g>=1&&g<=6)?g:3;
 }
@@ -111,6 +112,6 @@ function ensureBankCached(){
 }
 if(document.readyState==="complete")setTimeout(ensureBankCached,1500);
 else window.addEventListener("load",function(){setTimeout(ensureBankCached,1500)});
-document.addEventListener("ma-bank-grade",function(){setTimeout(ensureBankCached,600)});
+window.addEventListener("ma-bank-grade",function(){setTimeout(ensureBankCached,600)});
 window.__pwaEnsureBank=ensureBankCached;
 })();

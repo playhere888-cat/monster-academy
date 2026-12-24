@@ -49,7 +49,10 @@
   if(card){
     var box=document.createElement("div");box.className="rescue";
     var sp=spare();
-    box.innerHTML='<button class="rescue-link" type="button" data-rs="open">已經有進度？貼上進度碼接著玩</button>'
+    /* 從 iPhone 主畫面圖示第一次打開會是空的：直接說明怎麼接回 Safari 的進度（2026-12-25） */
+    var iosHome=navigator.standalone===true&&!get(KEY);
+    box.innerHTML=(iosHome?'<p class="rescue-home">在 Safari 玩過了嗎？圖示這邊要貼上進度碼，才會接著原本的進度。</p>':'')
+      +'<button class="'+(iosHome?'btn solid':'rescue-link')+'" type="button" data-rs="open">'+(iosHome?'貼上進度碼接著玩':'已經有進度？貼上進度碼接著玩')+'</button>'
       +(sp?'<button class="btn ghost rescue-spare" type="button" data-rs="spare">找回這台的上一份進度：'+esc(sp.i.name)+'（'+sp.i.grade+' 年級・Lv.'+sp.i.lv+'）</button>':"")
       +'<div class="rescue-form hidden"><textarea aria-label="貼上進度碼" placeholder="把進度碼整段貼在這裡"></textarea>'
       +'<button class="btn solid" type="button" data-rs="go">還原進度</button>'

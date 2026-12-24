@@ -31,8 +31,8 @@ function makeMath(g,diff,rng){
     if(t===5){a=_R(rng,6,17);b=a+_P(rng,[-3,-2,2,3]);if(b<1||b>20)b=a-2;
       var big=Math.max(a,b);
       return {q:a+" 和 "+b+"，哪一個比較大？",ans:big,ansText:String(big),
-        opts:[String(a),String(b),String(big===20?18:big+2)],
-        ex:"數一數，"+big+" 比較大。",hint:"十位數先看，十位一樣再看個位。"}}
+        opts:[String(a),String(b),"一樣大"],
+        ex:"數一數，"+big+" 比較大。",hint:big<10?"一個一個數，數到後面的數比較大。":Math.min(a,b)<10?"兩位數比一位數大。":"十位數先看，十位一樣再看個位。"}}
     a=_P(rng,[3,6,9,12]);
     return {q:"時鐘的短針指著 "+a+"，長針指著 12，現在是幾點？",ans:a,ansText:a+" 點",
       opts:[a+" 點",((a+2)%12||12)+" 點",((a+9)%12||12)+" 點"],
@@ -458,7 +458,7 @@ function setQuizGrade(g){
   buildSubjectGrid($("quizSubjects"),subs,quizSubject,g,function(s){quizSubject=s;setQuizGrade(quizGrade)});
   var ver=(window.__versions&&quizSubject!=="綜合")?(" · 版本："+(window.__versions[label(quizSubject)]||"課綱通用")):"";
   var d=diffOf(g);
-  $("quizInfo").textContent=g+" 年級難度 · "+(quizSubject==="綜合"?"綜合挑戰 "+d.quizMixed+" 題"
+  $("quizInfo").textContent=g+" 年級難度 · "+(quizSubject==="綜合"?"綜合挑戰 "+d.quizMixed+" 題"+(g<=2?"（國語、數學、生活）":"")
     :label(quizSubject)+" "+(quizSubject==="數學"?d.quizMath+" 題（每次新題目）":d.quizSubj+" 題"))
     +" · "+d.opts+" 個選項"+ver;
 }
@@ -480,7 +480,7 @@ return shuffle(qs);
 }
   if(quizSubject==="綜合"){
     var mathN=Math.max(2,Math.round(d.quizMixed/3)),bankN=d.quizMixed-mathN;
- subjectsOf(quizGrade).forEach(function(s){
+ mixSubjects(quizGrade).forEach(function(s){
 preferFresh(shuffle(BANK[quizGrade][s])).slice(0,6).forEach(function(q){
         qs.push({q:q[0],opts:q[1],ans:q[2],ex:q[3],subj:s,diff:q[4]||2});
       });

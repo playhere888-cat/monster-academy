@@ -214,7 +214,8 @@ function speakQuestion(q){
     var en=(q.q.match(/[A-Za-z][A-Za-z' ]*/g)||[]).join(" ").trim();
     if(en&&speakText(en,"en-US"))return;
   }
-  var zh=q.q.replace(/[＿_★]/g,"").trim();
+  var zh=q.q.replace(/[＿_★]/g,"").replace(/\s*＝\s*[?？]|\s*=\s*[?？]/g,"等於多少？").replace(/[=＝]/g,"等於").replace(/[+＋]/g,"加")
+    .replace(/[−－]/g,"減").replace(/×/g,"乘").replace(/÷/g,"除以").replace(/□/g,"空格").trim(); /* 算式符號換成唸得出來的字 */
   if(!speakText(zh,"zh-TW"))toast("這台裝置沒有語音功能，請大人唸給你聽喔");
 }
 function addSpeakButton(row,q){
@@ -340,14 +341,15 @@ $("wrongNext").onclick=function(){wrongQueue.shift();showWrongQuestion()};
 function reportData(){
 var subs=Object.keys(LS.stats),total=0,correct=0;
 subs.forEach(function(s){total+=LS.stats[s].total;correct+=LS.stats[s].correct});
-var weak=null;
+var weak=null,enough=0,few=[];
 subs.forEach(function(s){
-var st=LS.stats[s];if(st.total<3)return;
-var rate=st.correct/st.total;
+var st=LS.stats[s];if(st.total<3){if(st.correct<st.total)few.push(s);return}
+enough++;
+var rate=st.correct/st.total;if(rate>=0.85)return; /* 答對率 85% 以上不算弱點（和 70 號檔本週結論同標準，2026-12-25） */
 if(!weak||rate<weak.rate||(rate===weak.rate&&st.total>weak.total))
 weak={subj:s,rate:rate,total:st.total,correct:st.correct};
 });
-return{subs:subs,total:total,correct:correct,weak:weak};
+return{subs:subs,total:total,correct:correct,weak:weak,enough:enough,few:few};
 }
 function stageStarsTotal(){
 var n=0;
@@ -386,7 +388,8 @@ html+=r.weak
 "%）。建議先重練錯題本裡的"+esc(r.weak.subj)+"題，再做一回合"+esc(r.weak.subj)+"練習。"+
         '<br><button class="btn solid" type="button" style="margin-top:10px" data-weak-subject="'+esc(r.weak.subj)+'">'+
         iconSVG("target")+"一鍵派題："+esc(r.weak.subj)+"練習</button></div>"
-:'<div class="weak-note">每一科都還在累積中，答滿 3 題以上就會指出最需要加強的科目。</div>';
+:'<div class="weak-note">'+(r.enough?"目前答滿 3 題的科目都答得不錯，沒有特別需要加強的。":"每一科都還在累積中，答滿 3 題以上就會指出最需要加強的科目。")+
+(r.enough&&r.few.length?esc(r.few.join("、"))+"有答錯，但題數還少，多練幾題會看得更準。":"")+'</div>';
 var recent=LS.sessions.slice(0,5);
 html+='<div class="report-cols"><div><h4>最近練習</h4>'+
 (recent.length?"<ul>"+recent.map(function(s){
@@ -650,7 +653,7 @@ function makeFillQ(){
 }
 function makeChoiceQ(){
   var r=reportData();
-  var subj=(r.weak&&Math.random()<0.5&&subjectsOf(currentGrade).indexOf(r.weak.subj)>=0)
+  var subj=(r.weak&&Math.random()<0.5&&mixSubjects(currentGrade).indexOf(r.weak.subj)>=0)
     ?r.weak.subj:"綜合";
   var pool=poolFor(currentGrade,subj);
   var q=finalizeQ(pick(pool),currentGrade);
