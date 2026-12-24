@@ -3473,3 +3473,4 @@ html.a2hs-on #wrongPlay{scroll-margin-top:154px}
 .a2hs-keep b{color:#7a4b12}.a2hs-keep p{margin:4px 0 10px;font-size:15px;line-height:1.6}
 .a2hs-same{margin:10px 0 0;font-size:15px}
 .rescue-home{margin:0 0 8px;font-weight:800}
+@media (max-width:360px){#qHintRow .zy .zp,#chHintRow .zy .zp{display:none}} /* 小螢幕：提示列不標注音，選項才不會被推太下面 */
