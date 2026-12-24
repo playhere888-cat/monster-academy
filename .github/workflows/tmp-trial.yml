@@ -18,3 +18,18 @@ jobs:
       - name: 新功能測試
         if: always()
         run: node tools/trial-test.mjs
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/check.mjs
+      - run: |
+          npm install --no-save --no-package-lock --silent playwright@1
+          npx playwright install --with-deps chromium > /dev/null
+      - name: 新功能測試
+        if: always()
+        run: node tools/smoke.mjs

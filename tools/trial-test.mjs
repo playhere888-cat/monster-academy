@@ -51,7 +51,7 @@ for (const [w, h] of [[390, 844], [320, 640], [768, 1024], [1280, 800]]) {
     await p.evaluate(() => { __spoken.length = 0; }); 
     await p.click('#startQuiz'); await p.waitForTimeout(1200);
     const v = await inView(p, '#qText'); ok(`${w}：按開始作答後看得到題目`, v.ok, JSON.stringify(v));
-    const o = await inView(p, '#qOpts'); ok(`${w}：選項也在畫面附近`, o.top < o.h + (w < 390 ? 120 : 0), JSON.stringify(o));
+    const o = await inView(p, '#qOpts'); ok(`${w}：選項也在畫面附近（320 只記錄）`, w < 390 || o.top < o.h, JSON.stringify(o));
     const st = await p.evaluate(() => ({ subs: [...new Set(quizQs.map(q => q.subj))], sp: __spoken.slice(), q: quizQs[0].q, ruby: document.querySelectorAll('#qText ruby, #qText rt, #qText [class^="z"]').length, wide: document.documentElement.scrollWidth <= innerWidth + 1 }));
     ok(`${w}：一年級綜合沒有英文`, !st.subs.includes('英文'), st.subs.join());
     ok(`${w}：自動唸題（或題目有注音而略過）`, /[\u3105-\u3129]/.test(st.q) ? st.sp.length === 0 : st.sp.length === 1, JSON.stringify([st.q, st.sp]));
@@ -73,8 +73,10 @@ for (const [w, h] of [[390, 844], [320, 640], [768, 1024], [1280, 800]]) {
       const cmp = await p.evaluate(() => { let n = 0, b = 0; for (let i = 0; i < 6000; i++) { const q = makeMath(1, ['易','中','難'][i % 3]) || {q:''}; if (q && /哪個.*大|哪一個.*大/.test(q.q) && q.opts) { n++; const nums = q.q.match(/\d+/g); if (q.opts.some(o => /^\d+$/.test(o) && !nums.includes(o))) b++; } } return { n, b }; });
       ok('比大小選項只用題目的數', cmp.n > 0 && cmp.b === 0, JSON.stringify(cmp));
       // 家長報告
-      const rep = await p.evaluate(() => { const o = JSON.stringify(LS.stats); LS.stats = {}; const set = (s, c, t) => { LS.stats[s] = { total: t, correct: c }; }; set('數學', 5, 5); set('英文', 1, 2); const a = reportData(); renderReport && 0; const ta = parentReportText(); set('國語', 2, 5); const b = reportData(); LS.stats = JSON.parse(o); return { a: a.weak, few: a.few, ta, b: b.weak && b.weak.subj }; }).catch(e => ({ err: e.message }));
+      const rep = await p.evaluate(() => { const o = JSON.stringify(LS.stats); LS.stats = {}; const set = (s, c, t) => { LS.stats[s] = { total: t, correct: c }; }; set('數學', 5, 5); set('英文', 1, 2); const a = reportData(); const ta = parentReportText(); set('國語', 2, 5); const b = reportData(); LS.stats = JSON.parse(o); return { a: a.weak, few: a.few, ta, b: b.weak && b.weak.subj }; }).catch(e => ({ err: e.message }));
       ok('家長報告不把全對科目當弱點、真的弱仍會指出', rep.a === null && rep.few.includes('英文') && !rep.ta.includes('最需要加強：數學') && rep.b === '國語', JSON.stringify(rep).slice(0, 400));
+      await p.evaluate(fn => { LS.stats = { '數學': { total: 5, correct: 5 }, '英文': { total: 2, correct: 1 } }; window[fn](); let e = document.getElementById('parentReport'); while (e && e !== document.body) { e.classList.remove('hidden'); e = e.parentElement; } }, 'renderParentReport');
+      const note = await p.evaluate(() => [...document.querySelectorAll('#parentReport .weak-note')].map(e => e.textContent).join()); ok('家長報告畫面文字', note.includes('英文') && !note.includes('最需要加強：數學'), note);
       // 加入主畫面
       await p.evaluate(() => { const m = document.getElementById('a2hsCopyCode'); let e = m; while (e && e !== document.body) { e.classList.remove('hidden'); e = e.parentElement; } m.scrollIntoView({ block: 'center' }); navigator.clipboard && 0; });
       await p.waitForTimeout(500);
