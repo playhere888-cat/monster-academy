@@ -209,6 +209,8 @@ for (const w of WIDTHS) {
         });
         for (const b of list) {
           if (DANGER.test(b.t)) { out.skipped.add(`${sec}: ${b.t}`); continue; }
+          // 新同學的歡迎信通知會晚幾秒從下方跳出，先按「等一下再看」（和 smoke.mjs 一樣），才不會被當成蓋住按鍵
+          if (!/^letterNote/.test(b.id)) await p.evaluate(() => { const n = document.getElementById('letterNote'), l = document.getElementById('letterNoteLater'); if (n && l && !n.hidden) { l.click(); n.hidden = true; } });
           const r = await p.evaluate(k => new Promise(res => {
             const e = document.querySelector(`[data-swk="${k}"]`);
             if (!e || !e.isConnected) return res({ gone: 1 });
