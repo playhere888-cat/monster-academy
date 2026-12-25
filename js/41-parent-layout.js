@@ -111,11 +111,11 @@ function renderSummary(){
   vals.forEach(function(v,i){bars+='<i class="'+(i===6?"today":"")+'" style="height:'+Math.max(6,Math.round(v/max*100))+'%" title="'+v+' 題"></i>'});
   var subj="";
   if(typeof LS!=="undefined"&&LS.stats)Object.keys(LS.stats).forEach(function(s){
-   var st=LS.stats[s];if(!st||st.total<3)return;
+   var st=LS.stats[s];if(!st||!st.total)return;
    var rate=Math.round(st.correct/st.total*100);
-   subj+='<div class="ps-subj"><label><span>'+esc(s)+'</span><span>'+rate+'%（'+st.correct+'/'+st.total+'）</span></label><div class="ps-track"><div class="ps-fill'+(rate<60?" low":"")+'" style="width:'+rate+'%"></div></div></div>'});
+   subj+='<div class="ps-subj"><label><span>'+esc(s)+'</span><span>'+rate+'%（'+st.correct+'/'+st.total+'）</span></label><div class="ps-track"><div class="ps-fill'+(rate<60&&st.total>=3?" low":"")+'" style="width:'+rate+'%"></div></div></div>'});
   dash='<div class="ps-dash"><div class="ps-card"><h4>📊 近 7 天學習量</h4><div class="ps-bars">'+bars+'</div><div class="ps-days">'+days+'</div></div>'+
-   '<div class="ps-card"><h4>🎯 各科正確率</h4>'+(subj||'<div class="ps-empty">練習滿 3 題的科目會出現在這裡</div>')+'</div></div>';
+   '<div class="ps-card"><h4>🎯 各科正確率</h4>'+(subj||'<div class="ps-empty">開始練習後，各科答對率會出現在這裡</div>')+'</div></div>';
  }catch(e){}
  sum.innerHTML='<div class="ps-row"><div class="ps-pet">'+(art||"")+'</div><div class="ps-main"><b>'+esc(name)+'・'+esc(petName)+' '+esc(lv)+'</b><span>'+esc(grade)+'　今天已練習 '+today+' 題'+(today?"，做得很好！":"，還沒開始喔")+'</span></div></div>'+
  '<div class="ps-nums"><div><b>'+today+'</b><span>今日題數</span></div><div><b>'+streak+' 天</b><span>連續練習</span></div><div><b>★ '+stars+'</b><span>星星</span></div><div><b>'+wrong+' 題</b><span>錯題待重練</span></div></div>'+dash;

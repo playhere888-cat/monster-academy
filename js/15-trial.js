@@ -2,7 +2,7 @@
 /* ═══ P0：訪客試玩 3 題／先逛逛，玩完引導建檔（名字可後填）═══ */
 var trialGrade=3,trialQs=[],trialIdx=0,trialScore=0,trialAnswered=false;
 function trialPickQuestions(g){
-  var subs=shuffle(subjectsOf(g)),out=[],seen={};
+  var subs=shuffle(mixSubjects(g)),out=[],seen={};
   subs.forEach(function(subj){
     if(out.length>=3)return;
     var bank=shuffle((BANK[g]&&BANK[g][subj])||[]);

@@ -13,7 +13,7 @@ function hasMe(){return typeof profile!=="undefined"&&profile&&profile.name&&pro
 function shuffleA(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function weakest(g){
   var best=null,br=2;
-  subjectsOf(g).forEach(function(s){var st=LS.stats[normSubj(s)];if(!st||st.total<5)return;var r=st.correct/st.total;if(r<br){br=r;best=s}});
+  mixSubjects(g).forEach(function(s){var st=LS.stats[normSubj(s)];if(!st||st.total<5)return;var r=st.correct/st.total;if(r<br){br=r;best=s}});
   return best;
 }
 function plan(){
@@ -22,7 +22,7 @@ function plan(){
   dueReviews().slice(0,3).forEach(function(r){if(add({q:r.q,opts:r.opts.slice(),ans:r.ans,ex:r.ex,subj:r.subj,diff:2,_review:true,stage:r.stage,grade:r.grade,misses:r.misses}))info.review++});
   LS.wrong.filter(function(w){return typeof wrongReady!=="function"||wrongReady(w)}).sort(function(a,b){return (b.misses||1)-(a.misses||1)}).slice(0,3).forEach(function(w){
     if(add({q:w.q,opts:w.opts.slice(),ans:w.ans,ex:w.ex,subj:w.subj,diff:2,grade:w.grade}))info.wrong++});
-  var left=n-out.length,subs=subjectsOf(g);
+  var left=n-out.length,subs=mixSubjects(g);
   var mathN=subs.indexOf("數學")>=0?Math.max(2,Math.round(left*0.35)):0;
   for(var i=0,t=0;i<mathN&&t<mathN*6;t++){var m=mathQuestion(g,2);if(add(m)){i++;info.math++}}
   var weak=weakest(g);

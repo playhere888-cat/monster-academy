@@ -29,7 +29,7 @@ function welcomeLetter(){
     to:"親愛的 "+n+" 和家長：",sign:"怪獸學院 和 "+p,
     text:
 "歡迎加入怪獸學院！我是"+p+"，以後陪你一起複習功課。\n"+
-"・每天 10 分鐘就夠了。\n"+
+"・每天 15 分鐘就夠了。\n"+
 "・不知道做什麼？點右下角的我，看今天的任務。\n"+
 "・答錯沒關係，錯的題目明天會再來找你。\n"+
 "・每個星期一，我會寫一封悄悄話給你。\n\n"+
@@ -108,7 +108,7 @@ function whisperText(w){
   var p=pet(),L=[];
   if(!w.total){
     L.push("我是"+p+"，上週我們沒有一起練習，我有點想你！");
-    L.push("・這週小目標：選 3 天，每次 10 分鐘就好。");
+    L.push("・這週小目標：選 3 天，每次 15 分鐘就好。");
     L.push("");
     L.push("我在右下角等你喔！");
     return L.join("\n");
@@ -126,7 +126,7 @@ function whisperText(w){
   else if(w.wrong)gain="錯題本還有 "+w.wrong+" 題";
   if(gain)L.push("・再加油："+gain+"。");
   var goal;
-  if(w.days<3)goal="練 3 天，每次 10 分鐘就好。";
+  if(w.days<3)goal="練 3 天，每次 15 分鐘就好。";
   else if(w.weak)goal="每天練幾題"+(w.unit?"「"+w.unit.u+"」":w.weak.s)+"。";
   else if(w.unit)goal="每天練一點「"+w.unit.u+"」。";
   else if(w.wrong)goal="每天訂正 2 題錯題。";

@@ -77,6 +77,12 @@ document.addEventListener("click",function(e){
   setTimeout(function(){bringIntoView(box)},60);
 },false);
 window.__maBringIntoView=bringIntoView; /* 測試用 */
+/* 開始作答（2026-12-25）：練習設定收起後頁面變短，畫面會停在頁尾；作答區一出現就捲到第一題 */
+var qp=$("quizPlay"),qpOpen=shown(qp);
+if(qp&&window.MutationObserver)new MutationObserver(function(){
+  var now=shown(qp);if(now===qpOpen)return;qpOpen=now;
+  if(now)setTimeout(function(){if(shown(qp))bringIntoView(qp)},60);
+}).observe(qp,{attributes:true,attributeFilter:["class"]});
 
 /* 新玩家第一次完成一回合後，才打開加入主畫面說明（09 號檔 __a2hsAfterRound） */
 ["quizResult","chResult"].forEach(function(id){

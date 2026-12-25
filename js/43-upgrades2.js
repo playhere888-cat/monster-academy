@@ -545,6 +545,7 @@ function guideReady(){
   return guidePending()&&!cloudGuideShown()&&!cloudState().token&&!window.__previewMode&&!window.__loadFailed;
 }
 function parentUnlocked(){
+  if(window.__parentConnecting)return false; /* 正在連接爸媽手機：註冊引導會蓋住邀請碼，下次再提醒 */
   var b=document.body,p=el("parents");
   /* 2026-12-22 新定義：唯讀看報告不跳註冊引導，家長驗證改設定後才提醒備份 */
   return b.classList.contains("parent-page")&&!b.classList.contains("parent-demo")&&p&&window.parentUnlocked===true;
