@@ -50,7 +50,8 @@ const join = async (p, name, g = 2) => {
 };
 const answer = (p, n, right) => p.evaluate(([n, right]) => { for (let i = 0; i < n; i++) recordAnswer({ subj: '數學', q: '測試題' + i, opts: ['1', '2'], ans: 0, ex: '' }, i < right, '練習', 2); if (typeof persistProgress === 'function') persistProgress(); }, [n, right]);
 const noWide = p => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
-const showCard = async (p, name) => { await p.evaluate(() => { document.querySelectorAll('.toast').forEach(t => t.remove()); document.getElementById('parentHomeCard').scrollIntoView({ block: 'center' }); }); await p.waitForTimeout(500); await shot(p, name); };
+const inView2 = (p, s) => p.evaluate(s => { const e = document.querySelector(s), r = e.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!t && (t === e || e.contains(t)); }, s);
+const showCard = async (p, name) => { await p.evaluate(() => { document.querySelectorAll('.toast,#letterNote').forEach(t => t.remove()); document.getElementById('parentHomeCard').scrollIntoView({ block: 'center' }); }); await p.waitForTimeout(500); await shot(p, name); };
 try {
   const { p: kid } = await phone();
   await join(kid, '小星星');
@@ -70,7 +71,7 @@ try {
   const code = await kid.textContent('#inviteCodeShow');
   ok('設好密碼自動產生邀請碼', await vis(kid, '#inviteCodeShow') && await vis(kid, '#inviteLine'));
   ok('LINE 連結帶著邀請碼', await kid.evaluate(c => { const u = decodeURIComponent(document.getElementById('inviteLine').href); return u.startsWith('https://line.me/R/share?text=') && u.includes(c) && u.includes('parent.html?invite=' + c); }, code));
-  await kid.waitForTimeout(900); await kid.evaluate(() => document.querySelectorAll('.toast').forEach(t => t.remove())); await shot(kid, 'kid-invite');
+  await kid.waitForTimeout(3500); ok('邀請碼沒有被註冊視窗蓋住', !(await kid.evaluate(() => !!document.getElementById('cloudGuideBox'))) && (await inView2(kid, '#inviteCodeShow'))); await kid.evaluate(() => document.querySelectorAll('.toast').forEach(t => t.remove())); await shot(kid, 'kid-invite');
   // 家長手機
   const { p: par } = await phone();
   await par.goto(url + 'parent.html?invite=' + code); await par.waitForTimeout(600);
