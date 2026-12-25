@@ -2108,7 +2108,7 @@ window.__gatePick=function(kind,val,btn){
   </div>
 </div>
 
-<script defer src="js/01-question-bank.js?v=b840bb9aade"></script>
+<script defer src="js/01-question-bank.js?v=b830fb6495c"></script>
 <script>/* 題庫依年級分檔：依存檔年級只載該年級題庫（defer 順序在 core 後、程式前） */
 (function(){var g=3;try{var s=localStorage.getItem("ma-bank-grade");if(s)g=+s;else{var c=localStorage.getItem("monster-academy-progress-v1");if(c&&c.indexOf("MA1.")===0){var bin=atob(c.slice(4)),b=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);var d=JSON.parse(new TextDecoder().decode(b));if(d.profile&&d.profile.grade&&d.profile.name&&d.profile.petId)g=Math.min(6,Math.max(1,Math.round(Number(d.profile.grade))||3))}}}catch(e){}if(!(g>=1&&g<=6))g=3;window.__bankInitialGrade=g;var el=document.querySelector('script[src^="js/01-question-bank.js"]');var m=el&&el.src.match(/[?&]v=([^&]+)/);document.write('<script defer src="js/bank-g'+g+'.js?v='+(m?m[1]:"")+'"><\/script>')})();</script>
 
