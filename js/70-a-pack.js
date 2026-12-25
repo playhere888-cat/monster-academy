@@ -108,7 +108,7 @@ function weekWeak(){
     });
     return best;
   }
-  var unit=worst(byUnit,4),subj=worst(bySubj,5);
+  var unit=worst(byUnit,4),subj=worst(bySubj,3);
   if(unit&&unit.rate<0.85)return{kind:"unit",subj:unit.subj,unit:unit.unit,rate:unit.rate,c:unit.c,t:unit.t};
   if(subj&&subj.rate<0.85)return{kind:"subj",subj:subj.subj,unit:"",rate:subj.rate,c:subj.c,t:subj.t};
   if(subj)return{kind:"good",subj:subj.subj,rate:subj.rate,c:subj.c,t:subj.t};
@@ -125,7 +125,7 @@ function addConclusion(){
     box.innerHTML="<p>📌 本週結論：最需要加強的是 <b>"+esc2(w.kind==="unit"?w.subj+"・"+w.unit:w.subj)+"</b>（近 7 天答對率 "+pct+"%，"+w.c+"／"+w.t+" 題）。建議今天陪孩子做一回合 <b>"+esc2(w.subj)+"弱點專練</b>，約 5 分鐘就好。</p>"
       +'<button type="button" class="btn solid" data-ps-weak="'+esc2(w.subj)+'">🎯 一鍵開始'+esc2(w.subj)+"弱點專練</button>";
   }else if(w){
-    box.innerHTML="<p>📌 本週結論：各科答對率都穩（最低的 <b>"+esc2(w.subj)+"</b> 也有 "+Math.round(w.rate*100)+"%）。"+(due?"今天有 <b>"+due+" 題</b>間隔複習到期，做完今日任務就會一起複習。":"維持每天一回合就很好，不用加量。")+"</p>"
+    box.innerHTML="<p>📌 本週結論：答滿 3 題的科目都答得不錯（最低的 <b>"+esc2(w.subj)+"</b> 也有 "+Math.round(w.rate*100)+"%）。"+(due?"今天有 <b>"+due+" 題</b>間隔複習到期，做完今日任務就會一起複習。":"維持每天一回合就很好，不用加量。")+"</p>"
       +'<button type="button" class="btn solid" data-ps-mission="1">▶ 開始今天任務</button>';
   }else{
     box.innerHTML="<p>📌 本週結論：近 7 天作答還不夠多，先陪孩子完成一回合，這裡就會指出最需要加強的科目和單元。"+(wrong?"錯題本目前有 <b>"+wrong+" 題</b>待重練。":"")+"</p>"

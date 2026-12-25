@@ -354,7 +354,7 @@ window.microPickQuestions=pickQuestions;
 
 /* 今天的微課程：依日期輪替科目與單元（每日任務入口用） */
 function todayPick(){
-  var g=gradeNow(),subs=subjectsOf(g);
+  var g=gradeNow(),subs=mixSubjects(g);
   var d=new Date(),dayNum=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
   var s=subs[dayNum%subs.length],units=unitsOf(g,s);
   var idx=units.length?Math.floor(dayNum/subs.length)%units.length:0;

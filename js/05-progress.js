@@ -85,7 +85,7 @@ function fmtTime(t){
   return (today?"今天":(d.getMonth()+1)+"/"+d.getDate())+" "+hh+":"+mm;
 }
 
-/* ── 學習狀態列：連續天數＋錯題＋報告入口 ── */
+/* ── 學習狀態列：連續天數＋錯題＋題型樂園（家長入口只留首頁下方「家長專區」，2026-12-25） ── */
 function renderLearnStrip(){
   var el=$("learnStrip");if(!el)return;
   var dots="",names=["日","一","二","三","四","五","六"];
@@ -103,9 +103,7 @@ function renderLearnStrip(){
     '<a class="learn-chip" href="#wrongbook"><span class="lc-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-notebook"/></svg></span>'+
       '<span><b>錯題本 '+LS.wrong.length+' 題</b><span>'+(dueReviews().length?"今天有 "+dueReviews().length+" 題間隔複習到期":LS.wrong.length?"點我重練，答對排入間隔複習":"目前沒有錯題，繼續保持")+(LS.learned?"・已學會 "+LS.learned+" 題":"")+'</span></span></a>'+
     '<a class="learn-chip" href="#typelab"><span class="lc-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-target"/></svg></span>'+
-      '<span><b>題型樂園</b><span>聽力・排序・填空，換個玩法練</span></span></a>'+
-    '<a class="learn-chip" href="#parents"><span class="lc-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-heart-house"/></svg></span>'+
-      '<span><b>家長報告</b><span>各科答對率・弱點・最近練習</span></span></a>';
+      '<span><b>題型樂園</b><span>聽力・排序・填空，換個玩法練</span></span></a>';
 }
 
 /* ── 觀念講解卡（答題前看、答錯後複習）── */
@@ -214,7 +212,8 @@ function speakQuestion(q){
     var en=(q.q.match(/[A-Za-z][A-Za-z' ]*/g)||[]).join(" ").trim();
     if(en&&speakText(en,"en-US"))return;
   }
-  var zh=q.q.replace(/[＿_★]/g,"").trim();
+  var zh=q.q.replace(/[＿_★]/g,"").replace(/\s*＝\s*[?？]|\s*=\s*[?？]/g,"等於多少？").replace(/[=＝]/g,"等於").replace(/[+＋]/g,"加")
+    .replace(/[−－]/g,"減").replace(/×/g,"乘").replace(/÷/g,"除以").replace(/□/g,"空格").trim(); /* 算式符號換成唸得出來的字 */
   if(!speakText(zh,"zh-TW"))toast("這台裝置沒有語音功能，請大人唸給你聽喔");
 }
 function addSpeakButton(row,q){
@@ -340,14 +339,15 @@ $("wrongNext").onclick=function(){wrongQueue.shift();showWrongQuestion()};
 function reportData(){
 var subs=Object.keys(LS.stats),total=0,correct=0;
 subs.forEach(function(s){total+=LS.stats[s].total;correct+=LS.stats[s].correct});
-var weak=null;
+var weak=null,enough=0,few=[];
 subs.forEach(function(s){
-var st=LS.stats[s];if(st.total<3)return;
-var rate=st.correct/st.total;
+var st=LS.stats[s];if(st.total<3){if(st.correct<st.total)few.push(s);return}
+enough++;
+var rate=st.correct/st.total;if(rate>=0.85)return; /* 答對率 85% 以上不算弱點（和 70 號檔本週結論同標準，2026-12-25） */
 if(!weak||rate<weak.rate||(rate===weak.rate&&st.total>weak.total))
 weak={subj:s,rate:rate,total:st.total,correct:st.correct};
 });
-return{subs:subs,total:total,correct:correct,weak:weak};
+return{subs:subs,total:total,correct:correct,weak:weak,enough:enough,few:few};
 }
 function stageStarsTotal(){
 var n=0;
@@ -370,38 +370,20 @@ var petLine=(typeof profile!=="undefined"&&profile.pet)
 var html='<div class="report-grid">'+
 '<div class="report-stat"><b>'+r.total+'</b><span>累計練習題數</span></div>'+
 '<div class="report-stat"><b>'+(r.total?acc+"%":"—")+'</b><span>整體答對率</span></div>'+
-'<div class="report-stat"><b>'+streakDays()+' 天</b><span>連續練習</span></div>'+
-'<div class="report-stat"><b>'+LS.wrong.length+' 題</b><span>錯題待重練<br>已學會 '+LS.learned+' 題</span></div></div>';
+'<div class="report-stat"><b>'+LS.learned+' 題</b><span>已學會的錯題</span></div></div>';
+/* 連續天數、錯題待重練、各科答對率和弱點在最上面的孩子摘要（41、70 號檔），這裡不重複（2026-12-25） */
 if(!r.total){
 html+='<div class="empty-note">還沒有練習紀錄。先陪孩子完成一回合練習或挑戰，這裡就會出現各科答對率和弱點科目。</div>';
 }else{
-var order=["國語","數學","英文","生活","自然","社會"];
-html+=order.filter(function(s){return LS.stats[s]}).map(function(s){
-var st=LS.stats[s],rate=Math.round(st.correct/st.total*100);
-return '<div class="subj-bar"><span>'+s+'</span><span class="track"><span class="fill" style="display:block;width:'+rate+'%"></span></span>'+
-'<span class="val">'+rate+"%（"+st.correct+"/"+st.total+"）</span></div>";
-}).join("");
-html+=r.weak
-?'<div class="weak-note">目前最需要加強：'+esc(r.weak.subj)+"（答對率 "+Math.round(r.weak.rate*100)+
-"%）。建議先重練錯題本裡的"+esc(r.weak.subj)+"題，再做一回合"+esc(r.weak.subj)+"練習。"+
-        '<br><button class="btn solid" type="button" style="margin-top:10px" data-weak-subject="'+esc(r.weak.subj)+'">'+
-        iconSVG("target")+"一鍵派題："+esc(r.weak.subj)+"練習</button></div>"
-:'<div class="weak-note">每一科都還在累積中，答滿 3 題以上就會指出最需要加強的科目。</div>';
 var recent=LS.sessions.slice(0,5);
 html+='<div class="report-cols"><div><h4>最近練習</h4>'+
 (recent.length?"<ul>"+recent.map(function(s){
 return "<li>"+fmtTime(s.t)+"・"+esc(s.label)+"："+s.correct+(s.total?" / "+s.total:"")+" 題</li>";
 }).join("")+"</ul>":"<ul><li>完成一回合後會記錄在這裡</li></ul>")+"</div>"+
 '<div><h4>學習狀態</h4><ul><li>小怪獸：'+esc(petLine)+"</li>"+
-"<li>今天已練習 "+(LS.days[dayKeyOf(new Date())]||0)+" 題</li>"+
-"<li>錯題本待重練 "+LS.wrong.length+" 題，已學會 "+LS.learned+" 題</li>"+
       "<li>間隔複習：今天到期 "+dueReviews().length+" 題，排程中 "+LS.review.length+" 題</li></ul></div></div>";
 }
 el.innerHTML=html;
-var weakBtn=el.querySelector("[data-weak-subject]");
-if(weakBtn)weakBtn.onclick=function(){
-if(window.startWeakPractice)startWeakPractice(weakBtn.dataset.weakSubject);
-};
 }
 function parentReportText(){
 var r=reportData();
@@ -650,7 +632,7 @@ function makeFillQ(){
 }
 function makeChoiceQ(){
   var r=reportData();
-  var subj=(r.weak&&Math.random()<0.5&&subjectsOf(currentGrade).indexOf(r.weak.subj)>=0)
+  var subj=(r.weak&&Math.random()<0.5&&mixSubjects(currentGrade).indexOf(r.weak.subj)>=0)
     ?r.weak.subj:"綜合";
   var pool=poolFor(currentGrade,subj);
   var q=finalizeQ(pick(pool),currentGrade);

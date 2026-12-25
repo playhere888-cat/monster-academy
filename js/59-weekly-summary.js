@@ -38,6 +38,7 @@ function weekData(){
     if(!weak||x.r<weak.r)weak=x;
   });
   if(best&&weak&&(best===weak||best.r-weak.r<10))weak=null;
+  if(best&&best.r<70){if(!weak)weak=best;best=null} /* 答對率不到 70% 不說是最拿手（2026-12-25） */
   var oldest=log.length?log[log.length-1].t:0;
   return{from:start,to:now,days:days,total:total,prevDays:prevDays,prevTotal:prevTotal,
     acc:cnt?Math.round(right/cnt*100):null,cnt:cnt,partial:log.length>=200&&oldest>=from,
@@ -72,7 +73,8 @@ function shareText(w){
   if(!w.total){lines.push("這一週還沒有練習紀錄。");}
   else{
     lines.push("練習 "+w.days+" 天，共答 "+w.total+" 題"+(w.acc!=null?"，答對率 "+w.acc+"%":"")+"（"+diff(w.total,w.prevTotal," 題")+"）");
-    if(w.best)lines.push("最拿手："+w.best.s+" "+w.best.r+"%"+(w.weak?"；可以多練："+w.weak.s+" "+w.weak.r+"%":""));
+    var bw=[];if(w.best)bw.push("最拿手："+w.best.s+" "+w.best.r+"%");if(w.weak)bw.push("可以多練："+w.weak.s+" "+w.weak.r+"%");
+    if(bw.length)lines.push(bw.join("；"));
   }
   lines.push("連續練習 "+w.streak+" 天，錯題本還有 "+w.wrong+" 題待重練");
   lines.push("下週小目標："+goalText(w));
@@ -85,19 +87,14 @@ var card=document.createElement("div");card.className="progress-code weekly-card
 function render(){
   var demo=document.body.classList.contains("parent-demo");
   var w;try{w=demo?demoData():weekData()}catch(e){return}
-  var stats=[[w.days+" 天","練習天數"],[w.total+" 題","答題數"],[w.acc==null?"—":w.acc+"%","答對率"],[w.streak+" 天","連續練習"]];
-  var bars=w.list.map(function(x){
-    return '<div class="ws-subj"><span>'+esc(x.s)+'</span><span class="ws-track"><i class="'+(x.r<60?"low":"")+'" style="width:'+x.r+'%"></i></span><span class="ws-val">'+x.r+'%（'+x.c+'/'+x.t+'）</span></div>';
-  }).join("");
+  var stats=[[w.days+" 天","練習天數"],[w.total+" 題","答題數"],[w.acc==null?"—":w.acc+"%","答對率"]];
   card.innerHTML='<h4>'+iconSVG("calendar-star","foot-ic")+'本週學習摘要<span class="wk-range">'+md(w.from)+'–'+md(w.to)+(w.demo?"・示範":"")+'</span></h4>'+
     '<div class="wk-stats">'+stats.map(function(s){return '<div><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'}).join("")+'</div>'+
     (w.total?'<p class="wk-line">'+esc(diff(w.total,w.prevTotal," 題"))+"・"+esc(diff(w.days,w.prevDays," 天"))+'</p>':
       '<p class="wk-line">這一週還沒有練習紀錄，孩子答第一題後這裡就會出現。</p>')+
-    (bars?'<div class="wk-subjs">'+bars+'</div>':(w.total?'<p class="wk-line wk-muted">各科答滿 5 題後會顯示答對率。</p>':""))+
     '<ul class="wk-points">'+
       (w.best?'<li><b>最拿手：</b>'+esc(w.best.s)+" "+w.best.r+"%</li>":"")+
       (w.weak?'<li><b>可以多練：</b>'+esc(w.weak.s)+" "+w.weak.r+"%</li>":"")+
-      '<li><b>錯題本：</b>還有 '+w.wrong+' 題待重練</li>'+
       '<li><b>保護卡：</b>'+w.cards+' 張（忘了練習一天，連續天數不會歸零）</li>'+
       '<li><b>下週小目標：</b>'+esc(goalText(w))+'</li></ul>'+
     (w.partial?'<p class="wk-line wk-muted">這週答題很多，答對率以最近 200 題計算。</p>':"")+

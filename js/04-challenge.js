@@ -26,7 +26,7 @@ function flashQuestions(g,kind,rng){
 }
 function poolFor(g,subject,rng){
   var out=[];
-  var subs=subject==="綜合"?subjectsOf(g):[subject];
+  var subs=subject==="綜合"?mixSubjects(g):[subject];
  subs.forEach(function(s){
 (BANK[g][s]||[]).forEach(function(q){out.push({q:q[0],opts:q[1].slice(),ans:q[2],ex:q[3],subj:s,diff:q[4]||2})});
 if(s==="數學")return;

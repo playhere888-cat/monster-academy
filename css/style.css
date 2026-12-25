@@ -3467,3 +3467,10 @@ html.a2hs-on #wrongPlay{scroll-margin-top:154px}
   .gate-start{font-size:22px;gap:8px}
   .gate-start .start-zhu{font-size:12px}
 }
+/* 2026-12-25：自動唸題開關、iPhone 帶著進度加入主畫面 */
+.auto-read-btn{font-size:14px;padding:8px 14px;background:var(--mint)}
+.a2hs-keep{margin-top:12px;padding:12px 14px;border-radius:16px;background:#fff8ea;border:2px solid #f0c75e}
+.a2hs-keep b{color:#7a4b12}.a2hs-keep p{margin:4px 0 10px;font-size:15px;line-height:1.6}
+.a2hs-same{margin:10px 0 0;font-size:15px}
+.rescue-home{margin:0 0 8px;font-weight:800}
+@media (max-width:360px){#qHintRow .zy .zp,#chHintRow .zy .zp{display:none}} /* 小螢幕：提示列不標注音，選項才不會被推太下面 */

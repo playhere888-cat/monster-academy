@@ -492,10 +492,11 @@ function storeParentHash(){
 }
 if(!LS.parentCodeHash)LS.parentCodeHash=loadParentHash();
 parentUnlocked=false;
-/* 家長裝置記住解鎖 30 天：只在開過 parent.html 的裝置生效，孩子裝置每次都要密碼。
+/* 家長裝置記住解鎖 30 天：只在用邀請碼連接過的家長手機生效，孩子裝置每次都要密碼。
    憑證綁家長密碼雜湊，改密碼／清除／重新上鎖即失效，不存明文。 */
 var PARENT_REMEMBER_KEY="ma_parent_remember_until";
-function isParentDevice(){try{return localStorage.getItem("ma_parent_device")==="1"}catch(e){return false}}
+/* 輸入過孩子邀請碼的才算家長手機（2026-12-25；以前開過 parent.html 就算，孩子手機會被誤認） */
+function isParentDevice(){try{var s=JSON.parse(localStorage.getItem("ma-parent-link-v1")||"{}");return !!s.parentToken&&!s.childToken}catch(e){return false}}
 function rememberParentUnlock(){
   if(!isParentDevice()||!LS.parentCodeHash)return;
   try{localStorage.setItem(PARENT_REMEMBER_KEY,JSON.stringify({until:Date.now()+30*864e5,fp:LS.parentCodeHash}))}catch(e){}

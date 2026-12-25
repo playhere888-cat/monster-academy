@@ -188,7 +188,7 @@ function bossQuestions(){
     var pool=((BANK[g]&&BANK[g][b.subj])||[]).map(function(q){
       return{q:q[0],opts:q[1],ans:q[2],ex:q[3]||""}});
     if(!pool.length&&typeof subjectsOf==="function")
-      subjectsOf(g).forEach(function(s){(BANK[g]&&BANK[g][s]||[]).forEach(function(q){
+      mixSubjects(g).forEach(function(s){(BANK[g]&&BANK[g][s]||[]).forEach(function(q){
         pool.push({q:q[0],opts:q[1],ans:q[2],ex:q[3]||""})})});
     pool.sort(function(){return Math.random()-.5});
     for(var i=0;i<pool.length&&qs.length<10;i++)push(pool[i]);
