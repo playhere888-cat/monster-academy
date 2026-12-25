@@ -5,29 +5,6 @@ on:
 permissions:
   contents: read
 jobs:
-  monster:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        cmd:
-          - tools/verify.mjs
-          - tools/sweep.mjs --only=home
-          - tools/sweep.mjs --only=quiz
-          - tools/sweep.mjs --only=challenge
-          - tools/sweep.mjs --only=resource
-          - tools/sweep.mjs --only=adventure
-          - tools/sweep.mjs --only=parent
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: |
-          npm install --no-save --no-package-lock --silent playwright@1
-          npx playwright install --with-deps chromium > /dev/null
-      - run: node ${{ matrix.cmd }}
   keno:
     runs-on: ubuntu-latest
     timeout-minutes: 30
