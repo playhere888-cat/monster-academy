@@ -65,7 +65,7 @@ for (const [w, h] of [[390, 844], [1280, 800]]) {
     ok('分頁：首頁不用滑很長', await p.evaluate(() => document.documentElement.scrollHeight < 9000), await p.evaluate(() => document.documentElement.scrollHeight));
     ok('入口插圖比例正確', await p.evaluate(() => [...document.querySelectorAll('.entry img')].every(e => Math.abs(e.clientWidth / e.clientHeight - 2.11) < .05)));
     ok('沒有左右超出畫面', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await p.click('#parentHomeCard a[href="parent.html"]'); await p.click('#go'); await p.waitForFunction(() => window.__entryReady);
+    await p.click('#parentHomeView'); await p.waitForTimeout(400);
     ok('家長看報告免密碼', await p.isVisible('#parentCat-overview') && !(await p.isVisible('#parentSetupCode')));
     await p.click('.pg-btn[data-cat="eye"]'); await p.click('#inviteCreate');
     ok('產生邀請碼才要設定家長密碼', await p.isVisible('#parentSetupCode'));

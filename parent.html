@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>怪獸學院家長專區｜學習報告・獎勵・護眼設定</title>
-<meta name="description" content="怪獸學院家長專屬入口：看孩子的學習報告與弱點、設定獎勵與護眼時間。看報告免密碼，改設定才要家長密碼；可用小朋友邀請碼直接連接、免註冊。">
+<meta name="description" content="怪獸學院家長專屬入口：用孩子手機上的 6 碼邀請碼連接，在自己的手機看孩子的學習報告，免註冊。">
 <link rel="canonical" href="https://monster-academy.onrender.com/parent.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="怪獸學院">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:url" content="https://monster-academy.onrender.com/parent.html">
 <meta property="og:title" content="怪獸學院家長專區｜學習報告・獎勵・護眼設定">
-<meta property="og:description" content="家長專屬入口：學習報告免密碼直接看，改獎勵與護眼設定才要家長密碼；可用小朋友邀請碼連接、免註冊，和孩子手機分開使用。">
+<meta property="og:description" content="家長專屬入口：用孩子手機上的 6 碼邀請碼連接，在自己的手機看學習報告，免註冊。">
 <meta property="og:image" content="https://monster-academy.onrender.com/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="怪獸學院家長專區">
-<meta name="twitter:description" content="家長專屬入口：看報告免密碼，改設定才要家長密碼，可用邀請碼連接免註冊。">
+<meta name="twitter:description" content="家長專屬入口：用 6 碼邀請碼連接，在自己的手機看孩子的學習報告。">
 <meta name="twitter:image" content="https://monster-academy.onrender.com/og-cover.jpg">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="parent.webmanifest">
@@ -34,22 +34,32 @@
 <main>
 <img src="img/icon-parent.svg" alt="" width="84" height="84" style="border-radius:22px">
 <h1>怪獸學院家長專區</h1>
-<p>家長專屬入口：看孩子的學習報告不用密碼，改獎勵、護眼等設定才要家長密碼。<br>第一次連接：在小朋友裝置的家長專區「設定」產生 6 碼邀請碼，家長手機進去後輸入邀請碼就連上了，不用註冊。</p>
-<a id="go" href="./?parent=1">進入家長專區</a>
-<div id="installGuide" style="display:none;text-align:left;background:#e7f6ec;border-radius:18px;padding:16px 18px;margin-top:20px">
-<b style="color:#14532d">📱 把家長專區存到主畫面（和孩子版分開）</b>
-<p style="margin:8px 0 0" id="installSteps">iPhone：點 Safari 下方「分享」→「加入主畫面」，名稱會是「家長專區」，之後點圖示直接進來。<br>Android：點瀏覽器選單「⋮」→「安裝應用程式／加入主畫面」。</p>
-<p style="margin:8px 0 0">看報告不用密碼；改設定時解鎖一次會記住 30 天。</p>
+<p>用自己的手機看孩子的學習報告，不用註冊。</p>
+<form id="linkForm" style="background:#e7f6ec;border-radius:18px;padding:16px 18px;margin-top:16px">
+<label for="code" style="display:block;font-weight:800;color:#14532d;margin-bottom:8px">輸入孩子手機上的 6 碼邀請碼</label>
+<input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 碼" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #9fcfb0;border-radius:12px;font-size:26px;font-weight:800;letter-spacing:8px;text-align:center;background:#fff;color:#14532d">
+<button type="submit" style="width:100%;margin-top:10px;padding:14px;border:0;border-radius:999px;background:#14532d;color:#fff;font-size:18px;font-weight:800;font-family:inherit;cursor:pointer">連接，看孩子的報告</button>
+<p id="codeMsg" role="status" style="margin:8px 0 0;color:#a13d2d;font-weight:700"></p>
+<p style="margin:8px 0 0;font-size:15px">在孩子手機打開怪獸學院，首頁最下面「家長專區」按「連接爸媽手機」，就會出現邀請碼。24 小時內有效。</p>
+</form>
+<div id="installGuide" style="text-align:left;margin-top:18px">
+<b style="color:#14532d">想放到主畫面</b>
+<p style="margin:6px 0 0" id="installSteps">iPhone：先用 Safari 點「分享」→「加入主畫面」，再從新圖示打開，輸入同一組邀請碼。圖示和 Safari 的資料是分開的。<br>Android：點選單「⋮」→「加入主畫面」。</p>
 </div>
+<p style="margin:18px 0 0"><a id="go" href="./?parent=1" style="background:none;color:#14532d;padding:0;font-size:15px;text-decoration:underline;box-shadow:none">不用邀請碼，看這支手機的報告</a></p>
 </main>
 <script>
-var seen=false;try{seen=localStorage.getItem("ma_parent_device")==="1";localStorage.setItem("ma_parent_device","1")}catch(e){}
-var q=new URLSearchParams(location.search),cat=q.get("cat"),inv=q.get("invite");
-var dest="./?parent="+(inv?"eye":"1")+(cat?"&parentCat="+encodeURIComponent(cat):"")+(inv?"&invite="+encodeURIComponent(inv):"");
-document.getElementById("go").href=dest;
-var standalone=window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
-if(standalone||seen){setTimeout(function(){location.replace(dest)},350)}
-else{document.getElementById("installGuide").style.display="block"}
+/* 連接過的家長手機直接進報告；還沒連接的先輸入邀請碼（2026-12-25） */
+var linked=false;try{var s=JSON.parse(localStorage.getItem("ma-parent-link-v1")||"{}");linked=!!s.parentToken&&!s.childToken;localStorage.removeItem("ma_parent_device")}catch(e){}
+var q=new URLSearchParams(location.search),inv=(q.get("invite")||"").replace(/\D/g,"").slice(0,6);
+var input=document.getElementById("code");
+if(inv)input.value=inv;
+if(linked&&!inv)location.replace("./?parent=1");
+document.getElementById("linkForm").addEventListener("submit",function(e){
+  e.preventDefault();var c=input.value.replace(/\D/g,"");
+  if(c.length!==6){document.getElementById("codeMsg").textContent="邀請碼是 6 個數字，請再看一次。";input.focus();return}
+  location.href="./?parent=1&invite="+c;
+});
 </script>
 </body>
 </html>

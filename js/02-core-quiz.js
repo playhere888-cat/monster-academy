@@ -439,7 +439,7 @@ Object.keys(GRADES).forEach(function(gk){
 var unitGrade=3;
 function setUnitGrade(g){
   unitGrade=g;
-  buildPills($("unitGrades"),GRADE_ITEMS,g,syncAllGrades);
+  buildPills($("unitGrades"),GRADE_ITEMS,g,function(v){syncAllGrades(v)});
   var units=GRADES[g].units;
   $("unitGrid").innerHTML=Object.keys(units).map(function(s){
     return '<div class="unit"><h4><span class="unit-ic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#ic-'+subjIconName(s)+'"/></svg></span>'+esc(s)+"</h4><ul>"+
@@ -451,7 +451,7 @@ function setUnitGrade(g){
 var quizGrade=3,quizSubject="綜合",quizQs=[],quizIdx=0,quizScore=0,quizWrong=[],quizAnswered=false;
 function setQuizGrade(g){
   quizGrade=g;
-  buildPills($("quizGrades"),GRADE_ITEMS,g,syncAllGrades);
+  buildPills($("quizGrades"),GRADE_ITEMS,g,function(v){syncAllGrades(v)});
   var subs=["綜合"].concat(subjectsOf(g));
   if(subs.indexOf(quizSubject)<0)quizSubject="綜合";
   var label=function(s){return s==="綜合"?"綜合挑戰":s==="英文"?(g<=2?"英文啟蒙":"英語"):s==="自然"?"自然科學":s};
@@ -599,7 +599,7 @@ function resetFlash(shuffleIt){
 }
 function setFlashGrade(g){
   flashGrade=g;
-  buildPills($("flashGrades"),GRADE_ITEMS,g,syncAllGrades);
+  buildPills($("flashGrades"),GRADE_ITEMS,g,function(v){syncAllGrades(v)});
   buildPills($("flashKinds"),[{v:"chinese",t:"國語生字",ic:"subj-chinese"},{v:"english",t:"英文單字",ic:"subj-english"},{v:"idiom",t:"成語練習",ic:"subj-chinese"}],flashKind,function(k){flashKind=k;setFlashGrade(flashGrade)},true);
   resetFlash(false);
 }
@@ -644,7 +644,7 @@ $("flashKnow").addEventListener("click",function(){
 var speedGrade=3,speedScore=0,speedTimer=null,speedLeft=60,speedBest={};
 function setSpeedGrade(g){
   speedGrade=g;
-  buildPills($("speedGrades"),GRADE_ITEMS,g,syncAllGrades,true);
+  buildPills($("speedGrades"),GRADE_ITEMS,g,function(v){syncAllGrades(v)},true);
   $("speedBest").textContent=speedBest[g]?"你在 "+g+" 年級（"+diffOf(g).speed+" 秒）的最佳紀錄：答對 "+speedBest[g]+" 題":"";
 }
 function speedQuestion(){
@@ -707,7 +707,7 @@ $("speedAgain").addEventListener("click",startSpeed);
 var wsGrade=3,wsKind="math",wsItems=[],wsShowAns=false;
 function setWsGrade(g){
   wsGrade=g;
-  buildPills($("wsGrades"),GRADE_ITEMS,g,syncAllGrades);
+  buildPills($("wsGrades"),GRADE_ITEMS,g,function(v){syncAllGrades(v)});
   buildPills($("wsKinds"),[{v:"math",t:"數學計算",ic:"subj-math"},{v:"idiom",t:"成語練習",ic:"subj-chinese"}] /* 國語生字、英文單字學習單已移除（2026-12-20 使用者要求） */,wsKind,
     function(k){wsKind=k;setWsGrade(wsGrade);genWorksheet()},true);
 }
