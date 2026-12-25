@@ -31,7 +31,6 @@ function readOnlyPhone(){
   if(!linkedPhone())return false;
   try{return !JSON.parse(localStorage.getItem("ma-cloud-v1")||"{}").token}catch(e){return true}
 }
-function notDeployed(e){return e&&e.status===404}
 
 /* ── 改設定閘門 ── */
 function settingsUnlocked(){
@@ -138,9 +137,7 @@ if(host&&!$("parentInviteBox")){
       $("inviteCreate").textContent="重新產生邀請碼";
       status("把邀請碼傳給爸媽，24 小時內有效。這支手機開著怪獸學院時，會把新進度傳過去。");
     }).catch(function(e){
-      status(notDeployed(e)
-        ?"邀請碼後端還沒部署到雲端（Worker 需重新部署），部署後這裡就能產生邀請碼；目前先用家長帳號同步。"
-        :"產生失敗："+e.message);
+      status("產生失敗："+e.message);
     });
   });
   if($("inviteShare"))$("inviteShare").addEventListener("click",function(){
@@ -165,9 +162,7 @@ if(host&&!$("parentInviteBox")){
         setTimeout(function(){location.reload()},900);
       }else{status("連接成功。孩子手機還沒有進度，練習後就看得到。");setTimeout(function(){location.reload()},900)}
     }).catch(function(e){
-      status(notDeployed(e)
-        ?"邀請碼後端還沒部署到雲端（Worker 需重新部署），部署後輸入邀請碼就能連；目前先用家長帳號同步。"
-        :"連接失敗："+e.message);
+      status("連接失敗："+e.message);
     });
   }
   $("inviteRedeem").addEventListener("click",function(){redeem($("inviteInput").value)});

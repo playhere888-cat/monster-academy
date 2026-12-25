@@ -35,6 +35,7 @@ function makeInvite(){
 function unlocked(){return typeof parentUnlocked!=="undefined"&&parentUnlocked===true}
 if(connect&&!linked)connect.addEventListener("click",function(){
   if(window.__previewMode){if(typeof toast==="function")toast("預覽模式不能連接，按「正式開始」建立小朋友後就可以");return}
+  window.__parentConnecting=true;
   open("eye");
   if(unlocked()){makeInvite();return}
   pending=true;if(window.__showParentLock)window.__showParentLock();
@@ -42,7 +43,7 @@ if(connect&&!linked)connect.addEventListener("click",function(){
 ["parentSetupSave","adminUnlock"].forEach(function(id){
   var b=$(id);if(b)b.addEventListener("click",function(){if(pending&&unlocked())setTimeout(makeInvite,50)});
 });
-var back=$("parentBackBtn");if(back)back.addEventListener("click",function(){pending=false});
+var back=$("parentBackBtn");if(back)back.addEventListener("click",function(){pending=false;window.__parentConnecting=false});
 
 /* ── 家長專區最上面 ── */
 var css=document.createElement("style");
@@ -58,7 +59,9 @@ css.textContent=[
 ".parent-phone-note{background:#fff6e6;border-left:4px solid #d9893a;border-radius:10px;color:#6b4a1f!important;font-weight:700!important;padding:12px 14px;margin:0 0 14px;line-height:1.6}",
 /* 會在這支手機開始練習的按鈕，家長手機不顯示（練習要在孩子手機做） */
 "body.parent-phone.parent-page [data-ps-weak],body.parent-phone.parent-page [data-ps-mission]{display:none!important}",
-"body.parent-phone.parent-page #parents>.sec-head p{display:none}"
+"body.parent-phone.parent-page #parents>.sec-head p{display:none}",
+"body.parent-page #parents #parentReport .report-grid,body.parent-page #parents .wk-stats{grid-template-columns:repeat(3,1fr)}",
+"@media(max-width:560px){body.parent-page #parents #parentReport .report-stat{padding:12px 4px}body.parent-page #parents #parentReport .report-stat b{font-size:22px}}"
 ].join("\n");
 document.head.appendChild(css);
 var hasKid=typeof profile!=="undefined"&&profile&&profile.pet,bar=null;
