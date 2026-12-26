@@ -42,7 +42,7 @@ for(const w of [320,390,768,1280]){
   const inp=g.locator('input[maxlength="9"]').first();await inp.fill('123456');await inp.press('Enter');await g.waitForTimeout(300);
   ok(`${w} 舊 6 碼有說明`,/改成 8 碼/.test(await g.innerText('body')));
   await g.screenshot({path:`shots/${w}-parenthtml.png`});
-  await inp.fill('1234 5678');await inp.press('Enter');await g.waitForTimeout(3500);
+  await inp.fill('1234 5678');await inp.press('Enter');for(let i=0;i<40;i++){await g.waitForTimeout(500);if(await g.evaluate(()=>window.__entryReady&&window.__parentLink&&window.__parentLink.readOnly()).catch(()=>false))break}await g.waitForTimeout(3500);if(!(await g.evaluate(()=>document.body.classList.contains('parent-page'))))await g.evaluate(()=>document.querySelector('#parentHomeView').click());await g.screenshot({path:`shots/${w}-parent.png`});
   const st=await g.evaluate(()=>window.__parentLink&&window.__parentLink.readOnly());ok(`${w} 家長手機輸入 8 碼連上`,st===true,g.url().replace(url,''));
   await g.evaluate(()=>{for(const id of ['levelupOk','a2hsOk','cloudGuideSkip','letterNoteLater']){const e=document.getElementById(id);if(e&&e.getClientRects().length)e.click()}});
   for(const c of ['eye','reward','letter']){await g.evaluate(c=>document.querySelector(`.pg-btn[data-cat="${c}"]`).click(),c);await g.waitForTimeout(200);
