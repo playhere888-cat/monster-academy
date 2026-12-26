@@ -5,14 +5,18 @@ on:
 permissions:
   contents: read
 jobs:
-  keno:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [keno, verify, ui, sweep]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: playhere888-cat/keno-monitor
-          ref: claude/verify-security-20261224
+          repository: ${{ matrix.job == 'keno' && 'playhere888-cat/keno-monitor' || github.repository }}
+          ref: ${{ matrix.job == 'keno' && 'claude/fix-weak-20261226' || github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -20,4 +24,16 @@ jobs:
           npm install --no-save --no-package-lock --silent --prefix "$RUNNER_TEMP/pw" playwright@1
           "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium > /dev/null
           echo "PLAYWRIGHT=$RUNNER_TEMP/pw/node_modules/playwright" >> "$GITHUB_ENV"
-      - run: node tests/verify.mjs
+      - if: matrix.job == 'keno'
+        run: node tests/verify.mjs
+      - if: matrix.job == 'verify'
+        run: node tools/verify.mjs
+      - if: matrix.job == 'sweep'
+        run: node tools/sweep.mjs --only=parent
+      - if: matrix.job == 'ui'
+        run: node tools/tmp-ui.mjs
+      - if: matrix.job == 'ui' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots
