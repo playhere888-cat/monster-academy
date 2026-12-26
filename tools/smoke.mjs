@@ -67,6 +67,12 @@ for (const [w, h] of [[390, 844], [1280, 800]]) {
     ok('沒有左右超出畫面', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await p.click('#parentHomeView'); await p.waitForTimeout(400);
     ok('家長看報告免密碼', await p.isVisible('#parentCat-overview') && !(await p.isVisible('#parentSetupCode')));
+    await p.click('.pg-btn[data-cat="eye"]');
+    // 說明展開和看信全文不用密碼（2026-12-26）
+    await p.evaluate(() => { document.querySelectorAll('#parentCat-eye details').forEach(d => d.open = true); [...document.querySelectorAll('#parentCat-eye .pdesc-more')].find(b => b.getClientRects().length).click(); });
+    ok('設定的說明不用密碼就能展開', await p.evaluate(() => [...document.querySelectorAll('#parentCat-eye .pdesc-more')].some(b => b.textContent.includes('收起'))));
+    await p.click('.pg-btn[data-cat="letter"]'); await p.evaluate(() => { document.querySelectorAll('#parentCat-letter details').forEach(d => d.open = true); document.querySelector('#letterList .lt-text').click(); });
+    ok('寄出的敲敲話可以點開看全文', await p.evaluate(() => { const t = document.querySelector('#letterList .lt-text'); return t.getAttribute('aria-expanded') === 'true' && t.scrollWidth <= t.clientWidth + 2 && t.clientHeight > 30; }));
     await p.click('.pg-btn[data-cat="eye"]'); await p.click('#inviteCreate');
     ok('產生邀請碼才要設定家長密碼', await p.isVisible('#parentSetupCode'));
     await p.fill('#parentSetupCode', '2468'); await p.fill('#parentSetupCode2', '2468'); await p.click('#parentSetupSave');

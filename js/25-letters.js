@@ -100,7 +100,9 @@ css.textContent=[
 ".ltr-list li{border-top:1px solid #e6ebee;padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start}",
 ".ltr-list li:first-child{border-top:0}",
 ".ltr-list .lt-head{font-weight:700;color:var(--ink);font-size:14.5px}",
-".ltr-list .lt-text{grid-column:1/-1;color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+".ltr-list .lt-text{grid-column:1/-1;color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}",
+".ltr-list .lt-text.open{white-space:pre-line;overflow-wrap:anywhere}",
+".ltr-list .lt-text::before{content:'▸ ';color:var(--green)}.ltr-list .lt-text.open::before{content:'▾ '}",
 ".ltr-list .lt-sys{display:inline-block;background:#eef4ff;color:#2f5fa8;border-radius:6px;font-size:12px;padding:1px 7px;margin-left:6px;font-weight:700}",
 ".ltr-list .lt-state{font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}",
 ".lt-state.unread{background:#fff3da;color:#7c5310}.lt-state.read{background:#e8f3ef;color:#1f6f5f}",
@@ -199,7 +201,11 @@ if(cat){
   msg.textContent="已寄出！孩子下次打開怪獸學院時，"+petName()+"會通知有信來了。";
  });
  try{var lastFrom=localStorage.getItem("ma-letter-from");if(lastFrom)from.value=lastFrom.slice(0,MAX_FROM)}catch(e){}
+ function toggleText(e){var t=e.target.closest&&e.target.closest(".lt-text");if(!t)return false;
+  t.setAttribute("aria-expanded",t.classList.toggle("open")?"true":"false");return true}
+ $("letterList").addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&toggleText(e))e.preventDefault()});
  $("letterList").addEventListener("click",function(e){
+  if(toggleText(e))return;
   var b=e.target.closest&&e.target.closest("[data-del]");if(!b)return;
   if(document.body.classList.contains("parent-demo"))return;
   var id=b.getAttribute("data-del");
@@ -215,7 +221,7 @@ function renderParent(){
   var r=reactOf(l.react);
   return '<li><div class="lt-head">'+fmtDate(l.t)+'・'+h(l.kind?(l.title||l.from):l.from)+(l.kind?'<span class="lt-sys">怪獸學院自動寄出</span>':'')+'</div>'+
    '<span class="lt-state '+(l.read?"read":"unread")+'">'+(l.read?"已讀":"未讀")+'</span>'+
-   '<div class="lt-text">'+h(l.text.split("\n")[0])+'</div>'+
+   '<div class="lt-text" role="button" tabindex="0" aria-expanded="false" title="點一下看全文">'+h(l.text)+'</div>'+
    '<div class="lt-foot">'+(l.read?"孩子在 "+fmtDate(l.read)+" 讀了":"等孩子上線")+
    (r?'・孩子回了「<b style="color:'+r.c+'">'+r.t+'</b>」':"")+
    '<button class="btn ghost lt-del" type="button" data-del="'+h(l.id)+'" style="margin-left:auto">刪除</button></div></li>';
