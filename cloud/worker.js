@@ -12,7 +12,8 @@
 //   GET  /              健康檢查                        -> 200 { ok: true, service: "monster-academy-cloud" }
 //   GET  /admin         站長監測後台（ADMIN_PASSWORD secret 保護）
 //   POST /api/parent-link/create { code } -> { inviteCode, childToken }（孩子裝置，免註冊）
-    //   POST /api/parent-link/redeem { inviteCode } -> { parentToken, code }（家長手機，免註冊）
+//   POST /api/parent-link/redeem { inviteCode } -> { parentToken, code }（家長手機，免註冊）
+//   GET  /api/parent-link/phones / POST /api/parent-link/disconnect（孩子裝置：看連了幾支、全部中斷）
 //   GET  /api/announcement                              -> 目前公告
 //   POST /api/report    { type, name, message, version } -> 錯誤/留言同步進後台
 //
@@ -927,17 +928,31 @@ async function handleTeamLeave(request, env, origin) {
 
 
 // ── 家長邀請碼串接（2026-12-22 新定義）──────────────────────────────
-// 孩子裝置產生 6 碼邀請碼（24 小時有效、只存雜湊），家長手機輸入即連、免註冊。
+// 孩子裝置產生 8 碼邀請碼（24 小時有效、只存雜湊），家長手機輸入即連、免註冊。
 // 孩子端拿 childToken 之後自動上傳；家長端兌換拿 parentToken 之後唯讀抓最新。
-// 兌換限流：同來源 IP 每小時最多試 10 次，防亂猜 6 碼。
+// 兌換限流：同來源每小時最多試 10 次，防亂猜；IPv6 以前四段（/64，同一戶）算同一來源，換位址不能重算。
+// 孩子端可以看到連了幾支、一次中斷所有家長手機（2026-12-26）。重新產生邀請碼不會中斷已連接的，才能再連第二支。
 const INVITE_TTL_MS = 24 * 60 * 60 * 1000;
+const INVITE_DIGITS = 8;
+const INVITE_TRIES_PER_HOUR = 10;
+function inviteSource(ip) {
+  if (!ip.includes(":")) return ip;
+  const v4 = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(ip);
+  if (v4) return v4[1];
+  const [head, tail] = ip.toLowerCase().split("::");
+  const a = head ? head.split(":") : [], b = tail ? tail.split(":") : [];
+  const full = tail === undefined ? a : [...a, ...Array(Math.max(0, 8 - a.length - b.length)).fill("0"), ...b];
+  return full.slice(0, 4).map((x) => x.replace(/^0+(?=.)/, "")).join(":") + "::/64";
+}
 async function inviteIpHash(request, env) {
-  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const ip = inviteSource(request.headers.get("CF-Connecting-IP") || "unknown");
   return bytesToBase64(await sha256Bytes((env.SESSION_PEPPER || "") + ":invite-ip:" + ip));
 }
 function genInviteCode() {
-  const b = crypto.getRandomValues(new Uint32Array(1))[0] % 1000000;
-  return String(b).padStart(6, "0");
+  const max = 10 ** INVITE_DIGITS, limit = Math.floor(2 ** 32 / max) * max;
+  let n;
+  do { n = crypto.getRandomValues(new Uint32Array(1))[0]; } while (n >= limit); // 每組碼機率一樣
+  return String(n % max).padStart(INVITE_DIGITS, "0");
 }
 async function storeLinkProgress(env, linkId, code) {
   const chunks = [];
@@ -968,6 +983,28 @@ async function linkByToken(env, request, column) {
   if (!m) return null;
   return env.DB.prepare("SELECT * FROM parent_links WHERE " + column + " = ?")
     .bind(await hashToken(env, m[1].trim())).first();
+}
+async function linkedPhones(env, linkId) {
+  const { results } = await env.DB.prepare(
+    "SELECT created_at FROM parent_link_parents WHERE link_id = ? ORDER BY created_at DESC LIMIT 50",
+  ).bind(linkId).all();
+  return (results || []).map((r) => new Date(r.created_at).toISOString());
+}
+// 孩子手機查連了幾支家長手機（只回連接時間）
+async function handleParentLinkPhones(request, env, origin) {
+  const link = await linkByToken(env, request, "child_token_hash");
+  if (!link) return fail(origin, 401, "連接已失效，請重新產生邀請碼");
+  return json(origin, 200, { phones: await linkedPhones(env, link.id) });
+}
+// 孩子手機中斷所有家長手機：刪掉家長端憑證，還沒用的邀請碼也一起作廢
+async function handleParentLinkDisconnect(request, env, origin) {
+  const link = await linkByToken(env, request, "child_token_hash");
+  if (!link) return fail(origin, 401, "連接已失效，請重新產生邀請碼");
+  await env.DB.batch([
+    env.DB.prepare("UPDATE parent_links SET invite_code_hash = '', invite_expires_at = 0, updated_at = ? WHERE id = ?").bind(Date.now(), link.id),
+    env.DB.prepare("DELETE FROM parent_link_parents WHERE link_id = ?").bind(link.id),
+  ]);
+  return json(origin, 200, { ok: true, phones: [] });
 }
 async function handleParentLinkCreate(request, env, origin) {
   const { body, error } = await readJsonBody(request, MAX_PROGRESS_BODY);
@@ -1009,15 +1046,15 @@ async function handleParentLinkRedeem(request, env, origin) {
   const { body, error } = await readJsonBody(request, MAX_AUTH_BODY);
   if (error) return fail(origin, 400, error);
   const code = typeof body.inviteCode === "string" ? body.inviteCode.replace(/\D/g, "") : "";
-  if (code.length !== 6) return fail(origin, 400, "邀請碼是 6 碼數字");
+  if (code.length !== INVITE_DIGITS) return fail(origin, 400, "邀請碼是 " + INVITE_DIGITS + " 個數字。如果拿到的是舊的 6 碼，請在孩子手機重新產生");
   const now = Date.now();
   const ipHash = await inviteIpHash(request, env);
-  const recent = await env.DB.prepare(
-    "SELECT COUNT(*) AS n FROM parent_invite_tries WHERE ip_hash = ? AND created_at > ?",
-  ).bind(ipHash, now - 3600 * 1000).first();
-  if (recent && recent.n >= 10) return fail(origin, 429, "邀請碼試太多次了，請 1 小時後再試，或請小朋友裝置重新產生一組");
-  await env.DB.prepare("INSERT INTO parent_invite_tries (id, ip_hash, created_at) VALUES (?, ?, ?)")
-    .bind(crypto.randomUUID(), ipHash, now).run();
+  // 計次和寫入在同一句完成，同時送很多次也不會超過上限
+  const allowed = await env.DB.prepare(
+    "INSERT INTO parent_invite_tries (id, ip_hash, created_at) SELECT ?, ?, ? " +
+      "WHERE (SELECT COUNT(*) FROM parent_invite_tries WHERE ip_hash = ? AND created_at > ?) < ? RETURNING id",
+  ).bind(crypto.randomUUID(), ipHash, now, ipHash, now - 3600 * 1000, INVITE_TRIES_PER_HOUR).first();
+  if (!allowed) return fail(origin, 429, "邀請碼試太多次了，請 1 小時後再試");
   const link = await env.DB.prepare(
     "SELECT * FROM parent_links WHERE invite_code_hash = ? AND invite_expires_at > ? ORDER BY created_at DESC LIMIT 1",
   ).bind(await hashToken(env, "invite:" + code), now).first();
@@ -1763,6 +1800,8 @@ export default {
       if (path === "/api/team/leave" && request.method === "POST") return await handleTeamLeave(request, env, origin);
       if (path === "/api/parent-link/create" && request.method === "POST") return await handleParentLinkCreate(request, env, origin);
       if (path === "/api/parent-link/refresh" && request.method === "POST") return await handleParentLinkRefresh(request, env, origin);
+      if (path === "/api/parent-link/phones" && request.method === "GET") return await handleParentLinkPhones(request, env, origin);
+      if (path === "/api/parent-link/disconnect" && request.method === "POST") return await handleParentLinkDisconnect(request, env, origin);
       if (path === "/api/parent-link/progress" && request.method === "PUT") return await handleParentLinkPut(request, env, origin);
       if (path === "/api/parent-link/progress" && request.method === "GET") return await handleParentLinkGet(request, env, origin);
       if (path === "/api/parent-link/redeem" && request.method === "POST") return await handleParentLinkRedeem(request, env, origin);
