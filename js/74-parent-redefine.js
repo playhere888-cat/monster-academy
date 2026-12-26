@@ -4,9 +4,10 @@
    - 改設定（獎勵、敲敲話、護眼、行事曆、進度碼、雲端、刪除、邀請碼產生）：要家長密碼，
      第一次先設定，家長裝置解鎖記住 30 天（08 號檔既有機制）。
    - 2026-12-25：輸入過邀請碼的才是家長手機；資料只從孩子傳到家長，家長手機的設定只能看（readOnlyPhone）。
-   - 孩子邀請碼串接：孩子裝置產生 6 碼邀請碼（24 小時有效），家長手機開 parent.html
+   - 孩子邀請碼串接：孩子裝置產生 8 碼邀請碼（24 小時有效），家長手機開 parent.html
      輸入邀請碼（或點邀請連結）直接連上、免註冊；之後孩子裝置自動上傳、
-     家長裝置進專區自動抓最新。家長帳號註冊保留選配（跨多台備份）。 */
+     家長裝置進專區自動抓最新。家長帳號註冊保留選配（跨多台備份）。
+   - 2026-12-26：孩子手機看得到連了幾支家長手機，可以一次全部中斷。重新產生邀請碼不會中斷已連接的。 */
 (function(){
 "use strict";
 function $(id){return document.getElementById(id)}
@@ -50,6 +51,7 @@ window.__showParentLock=showLock;
 function isSensitive(t){
   if(!t||!t.closest)return false;
   if(t.closest("#parentLock"))return false;
+  if(t.closest(".pdesc-more,.lt-text"))return false; /* 展開說明、看信的全文只是看，不用密碼 */
   if(t.closest("#parentInviteBox .invite-redeem"))return false; /* 家長輸入邀請碼免密碼 */
   if(t.closest("#parentCat-reward,#parentCat-letter"))return true;
   if(t.closest("#parentCat-eye")){
@@ -95,19 +97,23 @@ if(host&&!$("parentInviteBox")){
    '<div class="qactions" style="margin:10px 0"><button class="btn ghost" id="inviteUnlink" type="button">取消連接</button></div>'
    :
    '<h4 style="color:var(--green);font-size:19px;margin:0 0 6px">連接爸媽手機</h4>'+
-   '<p class="visit-note">在這支手機產生 6 碼邀請碼，傳給爸媽。爸媽打開連結輸入邀請碼，就能在自己的手機看報告，不用註冊。</p>'+
+   '<p class="visit-note">在這支手機產生 8 碼邀請碼，傳給爸媽。爸媽打開連結輸入邀請碼，就能在自己的手機看報告，不用註冊。</p>'+
    '<div class="qactions" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">'+
    '<button class="btn solid" id="inviteCreate" type="button">產生邀請碼</button></div>'+
    '<p id="inviteCodeShow" style="display:none;font-size:34px;font-weight:900;letter-spacing:6px;color:var(--green);background:var(--mint,#e7f6ec);border-radius:14px;padding:12px 14px;margin:10px 0;text-align:center"></p>'+
    '<div class="qactions" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">'+
    '<a class="btn solid hidden" id="inviteLine" target="monster-share" rel="noopener" href="#" style="text-decoration:none">傳到 LINE</a>'+
-   '<button class="btn ghost hidden" id="inviteShare" type="button">其他分享方式</button></div>')+
+   '<button class="btn ghost hidden" id="inviteShare" type="button">其他分享方式</button></div>'+
+   '<div id="linkedPhones" class="hidden" style="border-top:2px dashed var(--line,#cfe6d6);margin-top:14px;padding-top:14px">'+
+   '<p id="linkedPhonesText" style="font-weight:800;margin:0"></p>'+
+   '<p class="visit-note" style="margin:6px 0 10px">看到不認得的連接，就全部中斷，再產生新的邀請碼給爸媽。</p>'+
+   '<button class="btn ghost" id="inviteDisconnect" type="button">中斷所有家長手機</button></div>')+
    '<p class="visit-note" id="inviteStatus" role="status" style="margin-top:10px">'+
    (linked?"":st.childToken?"這支手機會把進度傳給用邀請碼連接的家長手機。":"")+'</p>'+
    '<details class="invite-redeem" style="border-top:2px dashed var(--line,#cfe6d6);margin-top:14px;padding-top:14px">'+
    '<summary style="cursor:pointer;font-weight:800;color:var(--green);min-height:32px">'+(linked?"改連另一位孩子":"這支是家長手機？輸入邀請碼")+'</summary>'+
    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+
-   '<input id="inviteInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 碼邀請碼" aria-label="邀請碼" style="flex:1 1 160px;padding:12px;border:1px solid #bfe3c8;border-radius:12px;font-size:20px;letter-spacing:4px;text-align:center">'+
+   '<input id="inviteInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="9" placeholder="8 碼邀請碼" aria-label="邀請碼" style="flex:1 1 160px;padding:12px;border:1px solid #bfe3c8;border-radius:12px;font-size:20px;letter-spacing:4px;text-align:center">'+
    '<button class="btn solid" id="inviteRedeem" type="button">連接孩子</button></div></details>';
   var linkBox=$("parentLinkBox");
   if(linkBox&&linkBox.parentNode===host)host.insertBefore(box,linkBox);
@@ -131,14 +137,37 @@ if(host&&!$("parentInviteBox")){
       if(d.childToken)s2.childToken=d.childToken;
       s2.childUpdatedAt=d.updatedAt||s2.childUpdatedAt;s2.lastCode=code;saveLink(s2);
       lastInvite=d.inviteCode||"";
-      var show=$("inviteCodeShow");show.style.display="block";show.textContent=lastInvite;
+      var show=$("inviteCodeShow");show.style.display="block";show.textContent=lastInvite.replace(/(\d{4})(?=\d)/g,"$1 "); /* 四碼一組比較好念 */
       $("inviteShare").classList.remove("hidden");$("inviteLine").classList.remove("hidden");
       $("inviteLine").href="https://line.me/R/share?text="+encodeURIComponent(inviteText()+"\n"+inviteLink());
       $("inviteCreate").textContent="重新產生邀請碼";
       status("把邀請碼傳給爸媽，24 小時內有效。這支手機開著怪獸學院時，會把新進度傳過去。");
+      loadPhones();
     }).catch(function(e){
       status("產生失敗："+e.message);
     });
+  });
+  /* 連了幾支家長手機：打開「設定」時查一次 */
+  function showPhones(list){
+    var p=$("linkedPhones");if(!p)return;
+    p.classList.toggle("hidden",!list.length);
+    var days=list.slice(0,5).map(function(t){var d=new Date(t);return (d.getMonth()+1)+"/"+d.getDate()+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)});
+    $("linkedPhonesText").textContent=list.length?"已連接 "+list.length+" 支家長手機（連接時間："+days.join("、")+(list.length>5?"…":"")+"）":"";
+  }
+  function loadPhones(){
+    var s=linkState();if(linked||!s.childToken||window.__previewMode)return;
+    api("/api/parent-link/phones",{token:s.childToken}).then(function(d){showPhones(d.phones||[])}).catch(function(){});
+  }
+  document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest('.pg-btn[data-cat="eye"],#parentHomeConnect'))loadPhones()});
+  if($("inviteDisconnect"))$("inviteDisconnect").addEventListener("click",function(){
+    if(!settingsUnlocked()){showLock();return}
+    if(!window.confirm("所有家長手機都會停止收到新進度，還沒用的邀請碼也會失效。要中斷嗎？"))return;
+    status("中斷中…");
+    api("/api/parent-link/disconnect",{method:"POST",token:linkState().childToken}).then(function(){
+      showPhones([]);lastInvite="";$("inviteCodeShow").style.display="none";
+      $("inviteShare").classList.add("hidden");$("inviteLine").classList.add("hidden");
+      status("已中斷所有家長手機。要再連接，請重新產生邀請碼。");
+    }).catch(function(e){status("中斷失敗："+e.message)});
   });
   if($("inviteShare"))$("inviteShare").addEventListener("click",function(){
     var link=inviteLink(),data={title:"怪獸學院家長專區",text:inviteText(),url:link};
@@ -148,7 +177,7 @@ if(host&&!$("parentInviteBox")){
   });
   function redeem(code){
     code=String(code||"").replace(/\D/g,"");
-    if(code.length!==6){status("邀請碼是 6 碼數字，請再確認。");return}
+    if(code.length!==8){status(code.length===6?"邀請碼改成 8 碼了，請在孩子手機重新產生一組。":"邀請碼是 8 個數字，請再確認。");return}
     /* 這支手機原本有自己的進度：連接後會換成孩子手機的，先問清楚 */
     var s0=linkState(),own=typeof profile!=="undefined"&&profile&&profile.pet;
     if(!s0.parentToken&&own&&!window.confirm("這支手機已經有「"+(profile.name||"小朋友")+"」的進度。連接後會變成家長手機，改成顯示孩子手機的進度。要繼續嗎？")){status("沒有連接，這支手機的進度沒有變。");return}
@@ -171,9 +200,9 @@ if(host&&!$("parentInviteBox")){
     if(!window.confirm("取消後，這支手機不會再收到孩子的新進度。要取消連接嗎？"))return;
     var s=linkState();delete s.parentToken;delete s.parentUpdatedAt;saveLink(s);location.reload();
   });
-  /* 邀請連結 parent.html?invite=123456 → ?parent=1&invite=… 自動連接 */
+  /* 邀請連結 parent.html?invite=12345678 → ?parent=1&invite=… 自動連接 */
   var q=new URLSearchParams(location.search),inv=q.get("invite");
-  if(inv&&/^\d{6}$/.test(inv)&&document.body.classList.contains("parent-page")){
+  if(inv&&/^\d{6,8}$/.test(inv)&&document.body.classList.contains("parent-page")){
     $("inviteInput").value=inv;
     try{history.replaceState(null,"",location.pathname+"?parent=1")}catch(e){}
     setTimeout(function(){redeem(inv)},600);

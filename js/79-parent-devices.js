@@ -55,7 +55,7 @@ css.textContent=[
 ".parent-device b{display:block;font-size:19px;color:#173f36;line-height:1.35;overflow-wrap:anywhere}",
 ".parent-device span,.parent-device p{color:#4c6a61;font-weight:700;font-size:14.5px;line-height:1.55;margin:0}",
 ".parent-device p:empty{display:none}.parent-device p{margin-top:6px}",
-".parent-device input{flex:1 1 140px;min-width:0;padding:11px;font-size:21px;font-weight:800;letter-spacing:5px;text-align:center}",
+".parent-device input{flex:1 1 180px;min-width:0;padding:11px 8px;font-size:21px;font-weight:800;letter-spacing:3px;text-align:center}",
 ".parent-phone-note{background:#fff6e6;border-left:4px solid #d9893a;border-radius:10px;color:#6b4a1f!important;font-weight:700!important;padding:12px 14px;margin:0 0 14px;line-height:1.6}",
 /* 會在這支手機開始練習的按鈕，家長手機不顯示（練習要在孩子手機做） */
 "body.parent-phone.parent-page [data-ps-weak],body.parent-phone.parent-page [data-ps-mission]{display:none!important}",
@@ -73,7 +73,7 @@ if(linked||!hasKid){
     bar.innerHTML='<div class="pd-row"><div class="pd-main"><b></b><span></span></div><button class="btn solid" id="parentRefresh" type="button">更新</button></div><p id="parentDeviceMsg" role="status"></p>';
     bar.querySelector("b").textContent=kidName()+"的學習報告";bar.querySelector("span").textContent=when;
   }else{
-    bar.innerHTML='<b>連接孩子的手機</b><p>輸入孩子手機上的 6 碼邀請碼，就能看報告。</p><div class="pd-row" style="margin-top:10px"><input id="parentCodeIn" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 碼" aria-label="邀請碼"><button class="btn solid" id="parentCodeGo" type="button">連接</button></div><p id="parentDeviceMsg" role="status"></p>';
+    bar.innerHTML='<b>連接孩子的手機</b><p>輸入孩子手機上的 8 碼邀請碼，就能看報告。</p><div class="pd-row" style="margin-top:10px"><input id="parentCodeIn" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="9" placeholder="8 碼" aria-label="邀請碼"><button class="btn solid" id="parentCodeGo" type="button">連接</button></div><p id="parentDeviceMsg" role="status"></p>';
   }
   var head=section.querySelector(".sec-head");
   section.insertBefore(bar,head?head.nextSibling:section.firstChild);
