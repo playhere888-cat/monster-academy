@@ -16,7 +16,7 @@ for(const w of [320,390,768,1280]){
   return r.abort()});
  const p=await ctx.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>ok('沒有程式錯誤',false,e.message));p.on('dialog',d=>d.accept());
  const clear=()=>p.evaluate(()=>{for(const id of ['levelupOk','rewardModalOk','a2hsOk','cloudGuideSkip','letterNoteLater']){const e=document.getElementById(id);if(e&&e.getClientRects().length)e.click()}});
- const shot=n=>p.screenshot({path:`shots/${w}-${n}.png`});
+ const shot=n=>p.screenshot({path:`shots/${w}-${n}.png`,type:'jpeg',quality:55});
  const ev=(q)=>p.evaluate(q=>document.querySelector(q).click(),q);
  try{
   await p.goto(url);await p.waitForFunction(()=>window.__entryReady);await p.click('#formalStart');await p.waitForTimeout(800);
@@ -36,13 +36,13 @@ for(const w of [320,390,768,1280]){
   ok(`${w} 中斷後清空`,!(await p.isVisible('#linkedPhones'))&&/已中斷/.test(await p.innerText('#parentInviteBox')));
   // 家長手機
   const q=await ctx.browser().newContext({viewport:{width:w,height:800},locale:'zh-TW',timezoneId:'Asia/Taipei',reducedMotion:'reduce'});
-  await q.route(u=>!u.href.startsWith(url),async r=>{const u=r.request().url(),h={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'};if(r.request().method()==='OPTIONS')return r.fulfill({status:204,headers:h});if(u.includes('/parent-link/'))return r.fulfill({status:200,headers:h,contentType:'application/json',body:JSON.stringify({parentToken:'p'.repeat(64),code,updatedAt:Date.now()})});return r.abort()});
+  await q.route(u=>!u.href.startsWith(url),async r=>{const u=r.request().url(),h={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'};if(r.request().method()==='OPTIONS')return r.fulfill({status:204,headers:h});if(u.includes('/parent-link/'))return r.fulfill({status:200,headers:h,contentType:'application/json',body:JSON.stringify({parentToken:'p'.repeat(64),code,updatedAt:1766700000000})});return r.abort()});
   const g=await q.newPage();g.setDefaultTimeout(8000);g.on('dialog',d=>d.accept());g.on('pageerror',e=>ok('家長手機沒有程式錯誤',false,e.message));
   await g.goto(url+'parent.html');
   const inp=g.locator('input[maxlength="9"]').first();await inp.fill('123456');await inp.press('Enter');await g.waitForTimeout(300);
   ok(`${w} 舊 6 碼有說明`,/改成 8 碼/.test(await g.innerText('body')));
-  await g.screenshot({path:`shots/${w}-parenthtml.png`});
-  await inp.fill('1234 5678');await inp.press('Enter');for(let i=0;i<40;i++){await g.waitForTimeout(500);if(await g.evaluate(()=>window.__entryReady&&window.__parentLink&&window.__parentLink.readOnly()).catch(()=>false))break}await g.waitForTimeout(3500);if(!(await g.evaluate(()=>document.body.classList.contains('parent-page'))))await g.evaluate(()=>document.querySelector('#parentHomeView').click());await g.screenshot({path:`shots/${w}-parent.png`});
+  await g.screenshot({path:`shots/${w}-parenthtml.png`,type:'jpeg',quality:55});
+  await inp.fill('1234 5678');await inp.press('Enter');for(let i=0;i<40;i++){await g.waitForTimeout(500);if(await g.evaluate(()=>window.__entryReady&&window.__parentLink&&window.__parentLink.readOnly()).catch(()=>false))break}await g.waitForTimeout(3500);if(!(await g.evaluate(()=>document.body.classList.contains('parent-page'))))await g.evaluate(()=>document.querySelector('#parentHomeView').click());
   const st=await g.evaluate(()=>window.__parentLink&&window.__parentLink.readOnly());ok(`${w} 家長手機輸入 8 碼連上`,st===true,g.url().replace(url,''));
   await g.evaluate(()=>{for(const id of ['levelupOk','a2hsOk','cloudGuideSkip','letterNoteLater']){const e=document.getElementById(id);if(e&&e.getClientRects().length)e.click()}});
   for(const c of ['eye','reward','letter']){await g.evaluate(c=>document.querySelector(`.pg-btn[data-cat="${c}"]`).click(),c);await g.waitForTimeout(200);
@@ -50,8 +50,9 @@ for(const w of [320,390,768,1280]){
   const t=await g.evaluate(()=>{const t=[...document.querySelectorAll('#letterList .lt-text')].find(x=>x.textContent.includes('第二行'));if(!t)return null;t.click();return{o:t.classList.contains('open'),h:t.clientHeight,ov:t.scrollWidth-t.clientWidth}});
   ok(`${w} 家長手機看信全文`,!!t&&t.o&&t.h>40&&t.ov<=2,JSON.stringify(t));
   const before=await g.locator('#letterList li').count();await g.evaluate(()=>{const d=document.querySelector('#letterList [data-del]');if(d)d.click()});ok(`${w} 家長手機不能刪信`,await g.locator('#letterList li').count()===before);
-  await g.evaluate(()=>{const t=document.querySelector('#letterList');t.scrollIntoView({block:'center'})});await g.screenshot({path:`shots/${w}-letter.png`});await q.close();
+  await g.evaluate(()=>{const t=document.querySelector('#letterList');t.scrollIntoView({block:'center'})});await g.screenshot({path:`shots/${w}-letter.png`,type:'jpeg',quality:55});await q.close();
  }catch(e){ok(`${w} 流程中斷`,false,e.message.split('\n').slice(0,3).join(' '));await shot('err')}
  await ctx.close();
 }
+for(const f of ['320-phones','390-phones','390-letter','320-parenthtml'])if(fs.existsSync('shots/'+f+'.png'))console.log('IMG',f,fs.readFileSync('shots/'+f+'.png').toString('base64'));
 await b.close();server.close();process.exit(bad?1:0);
