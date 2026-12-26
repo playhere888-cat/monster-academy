@@ -28,7 +28,7 @@ for(const w of [320,390,768,1280]){
   await ev('.pg-btn[data-cat="eye"]');await ev('#inviteCreate');await p.waitForTimeout(800);
   ok(`${w} 邀請碼 8 碼分兩組`,(await p.innerText('#inviteCodeShow'))==='1234 5678',await p.innerText('#inviteCodeShow'));
   ok(`${w} 看得到 2 支`,/已連接 2 支/.test(await p.innerText('#linkedPhonesText')),await p.innerText('#linkedPhonesText'));
-  await p.locator('#linkedPhones').scrollIntoViewIfNeeded();await shot('phones');
+  await p.locator('#linkedPhones').scrollIntoViewIfNeeded();await p.evaluate(()=>{const s=document.getElementById('cloudGuideSkip');if(s)s.click()});await p.waitForTimeout(500);await p.locator('#linkedPhones').scrollIntoViewIfNeeded();await shot('phones');
   ok(`${w} 沒有左右超出`,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await ev('.pg-btn[data-cat="letter"]');await p.fill('#parentCat-letter textarea','第一行寫得很長很長很長很長很長很長很長很長很長很長很長很長很長很長\n第二行也要看得到');await p.evaluate(()=>{const x=[...document.querySelectorAll('#parentCat-letter button')].find(b=>/寄出/.test(b.textContent));x.click()});await p.waitForTimeout(500);
   code=await p.evaluate(()=>encodeProgress());
